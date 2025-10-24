@@ -1,73 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:sovangels/core/constants/app_colors.dart';
 import 'package:sovangels/core/constants/app_sizer.dart';
+import 'package:sovangels/modules/tab_bar_controller/settings/controllers/profile_controller.dart';
 
-class SettingsScreen extends StatefulWidget {
+class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
 
   @override
-  State<SettingsScreen> createState() => _SettingsScreenState();
-}
-
-class _SettingsScreenState extends State<SettingsScreen>
-    with TickerProviderStateMixin {
-  int selectedTab = 0; // 0 for Overview, 1 for Settings
-  late AnimationController _animationController;
-  late AnimationController _progressController;
-  late Animation<double> _fadeAnimation;
-  late Animation<Offset> _slideAnimation;
-  late Animation<double> _progressAnimation;
-
-  @override
-  void initState() {
-    super.initState();
-    _animationController = AnimationController(
-      duration: const Duration(milliseconds: 300),
-      vsync: this,
-    );
-    _progressController = AnimationController(
-      duration: const Duration(milliseconds: 1500),
-      vsync: this,
-    );
-
-    _fadeAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(parent: _animationController, curve: Curves.easeInOut),
-    );
-    _slideAnimation =
-        Tween<Offset>(begin: const Offset(0, 0.1), end: Offset.zero).animate(
-          CurvedAnimation(
-            parent: _animationController,
-            curve: Curves.easeOutCubic,
-          ),
-        );
-
-    _progressAnimation = Tween<double>(begin: 0.0, end: 0.87).animate(
-      CurvedAnimation(parent: _progressController, curve: Curves.easeOutCubic),
-    );
-
-    _animationController.forward();
-    _progressController.forward();
-  }
-
-  @override
-  void dispose() {
-    _animationController.dispose();
-    _progressController.dispose();
-    super.dispose();
-  }
-
-  void _onTabChanged(int tab) {
-    if (tab != selectedTab) {
-      setState(() {
-        selectedTab = tab;
-      });
-      _animationController.reset();
-      _animationController.forward();
-    }
-  }
-
-  @override
   Widget build(BuildContext context) {
+    // Initialize the GetX controller
+    final ProfileController controller = Get.put(ProfileController());
     AppSizer sizer = AppSizer(context);
 
     return Scaffold(
@@ -85,125 +28,63 @@ class _SettingsScreenState extends State<SettingsScreen>
         ),
         centerTitle: true,
         bottom: PreferredSize(
-          preferredSize: const Size.fromHeight(80),
+          preferredSize: const Size.fromHeight(60),
           child: Column(
             children: [
               const Text(
                 'Track your contributions and safety impact',
                 style: TextStyle(color: AppColors.grey1, fontSize: 14),
               ),
-              const SizedBox(height: 20),
-              Container(
-                margin: const EdgeInsets.symmetric(horizontal: 20),
-                padding: const EdgeInsets.all(4),
-                decoration: BoxDecoration(
-                  color: AppColors.white2.withOpacity(0.3),
-                  borderRadius: BorderRadius.circular(12),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withOpacity(0.05),
-                      blurRadius: 8,
-                      offset: const Offset(0, 2),
-                    ),
-                  ],
-                ),
-                child: Row(
+              const SizedBox(height: 16),
+              Obx(
+                () => Row(
                   children: [
                     Expanded(
-                      child: AnimatedContainer(
-                        duration: const Duration(milliseconds: 200),
-                        curve: Curves.easeInOut,
-                        child: GestureDetector(
-                          onTap: () => _onTabChanged(0),
-                          child: Container(
-                            height: 44,
-                            decoration: BoxDecoration(
-                              gradient: selectedTab == 0
-                                  ? const LinearGradient(
-                                      colors: [
-                                        AppColors.goldenAmber,
-                                        Color(0xFFB8860B),
-                                      ],
-                                      begin: Alignment.topLeft,
-                                      end: Alignment.bottomRight,
-                                    )
-                                  : null,
-                              color: selectedTab == 0
-                                  ? null
-                                  : Colors.transparent,
-                              borderRadius: BorderRadius.circular(8),
-                              boxShadow: selectedTab == 0
-                                  ? [
-                                      BoxShadow(
-                                        color: AppColors.goldenAmber
-                                            .withOpacity(0.3),
-                                        blurRadius: 8,
-                                        offset: const Offset(0, 2),
-                                      ),
-                                    ]
-                                  : null,
-                            ),
-                            child: Center(
-                              child: Text(
-                                'Overview',
-                                style: TextStyle(
-                                  color: selectedTab == 0
-                                      ? AppColors.white
-                                      : AppColors.grey1,
-                                  fontWeight: FontWeight.w600,
-                                  fontSize: 16,
-                                ),
+                      child: GestureDetector(
+                        onTap: () => controller.changeTab(0),
+                        child: Container(
+                          height: 40,
+                          margin: const EdgeInsets.symmetric(horizontal: 20),
+                          decoration: BoxDecoration(
+                            color: controller.selectedTab == 0
+                                ? AppColors.goldenAmber
+                                : AppColors.white,
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          child: Center(
+                            child: Text(
+                              'Overview',
+                              style: TextStyle(
+                                color: controller.selectedTab == 0
+                                    ? AppColors.white
+                                    : AppColors.grey1,
+                                fontWeight: FontWeight.w600,
                               ),
                             ),
                           ),
                         ),
                       ),
                     ),
-                    const SizedBox(width: 4),
                     Expanded(
-                      child: AnimatedContainer(
-                        duration: const Duration(milliseconds: 200),
-                        curve: Curves.easeInOut,
-                        child: GestureDetector(
-                          onTap: () => _onTabChanged(1),
-                          child: Container(
-                            height: 44,
-                            decoration: BoxDecoration(
-                              gradient: selectedTab == 1
-                                  ? const LinearGradient(
-                                      colors: [
-                                        AppColors.goldenAmber,
-                                        Color(0xFFB8860B),
-                                      ],
-                                      begin: Alignment.topLeft,
-                                      end: Alignment.bottomRight,
-                                    )
-                                  : null,
-                              color: selectedTab == 1
-                                  ? null
-                                  : Colors.transparent,
-                              borderRadius: BorderRadius.circular(8),
-                              boxShadow: selectedTab == 1
-                                  ? [
-                                      BoxShadow(
-                                        color: AppColors.goldenAmber
-                                            .withOpacity(0.3),
-                                        blurRadius: 8,
-                                        offset: const Offset(0, 2),
-                                      ),
-                                    ]
-                                  : null,
-                            ),
-                            child: Center(
-                              child: Text(
-                                'Settings',
-                                style: TextStyle(
-                                  color: selectedTab == 1
-                                      ? AppColors.white
-                                      : AppColors.grey1,
-                                  fontWeight: FontWeight.w600,
-                                  fontSize: 16,
-                                ),
+                      child: GestureDetector(
+                        onTap: () => controller.changeTab(1),
+                        child: Container(
+                          height: 40,
+                          margin: const EdgeInsets.symmetric(horizontal: 20),
+                          decoration: BoxDecoration(
+                            color: controller.selectedTab == 1
+                                ? AppColors.goldenAmber
+                                : AppColors.white,
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          child: Center(
+                            child: Text(
+                              'Settings',
+                              style: TextStyle(
+                                color: controller.selectedTab == 1
+                                    ? AppColors.white
+                                    : AppColors.grey1,
+                                fontWeight: FontWeight.w600,
                               ),
                             ),
                           ),
@@ -218,660 +99,735 @@ class _SettingsScreenState extends State<SettingsScreen>
           ),
         ),
       ),
-      body: AnimatedBuilder(
-        animation: _animationController,
-        builder: (context, child) {
-          return FadeTransition(
-            opacity: _fadeAnimation,
-            child: SlideTransition(
-              position: _slideAnimation,
-              child: selectedTab == 0
-                  ? _buildOverviewTab(sizer)
-                  : _buildSettingsTab(sizer),
-            ),
-          );
-        },
+      body: Obx(
+        () => controller.selectedTab == 0
+            ? _buildOverviewTab(sizer, controller)
+            : _buildSettingsTab(sizer, controller),
       ),
     );
   }
 
-  Widget _buildOverviewTab(AppSizer sizer) {
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(20),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // User Profile Card with enhanced styling
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(24),
-            decoration: BoxDecoration(
-              gradient: const LinearGradient(
-                colors: [AppColors.white, Color(0xFFFAFAFA)],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
+  Widget _buildOverviewTab(AppSizer sizer, ProfileController controller) {
+    return Obx(() {
+      if (controller.isLoading) {
+        return const Center(
+          child: CircularProgressIndicator(
+            valueColor: AlwaysStoppedAnimation<Color>(AppColors.goldenAmber),
+          ),
+        );
+      }
+
+      if (controller.profile == null) {
+        return Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const Icon(Icons.person_off, size: 80, color: AppColors.grey1),
+              const SizedBox(height: 16),
+              const Text(
+                'No Profile Data',
+                style: TextStyle(
+                  fontSize: 24,
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.primary,
+                ),
               ),
-              borderRadius: BorderRadius.circular(16),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withOpacity(0.08),
-                  blurRadius: 20,
-                  offset: const Offset(0, 4),
+              const SizedBox(height: 8),
+              const Text(
+                'Unable to load profile information',
+                style: TextStyle(fontSize: 16, color: AppColors.grey1),
+              ),
+              const SizedBox(height: 16),
+              ElevatedButton(
+                onPressed: () => controller.refreshProfile(),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppColors.goldenAmber,
+                  foregroundColor: AppColors.white,
                 ),
-                BoxShadow(
-                  color: AppColors.goldenAmber.withOpacity(0.1),
-                  blurRadius: 10,
-                  offset: const Offset(0, 2),
-                ),
-              ],
-            ),
-            child: Row(
-              children: [
-                Container(
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    gradient: const LinearGradient(
-                      colors: [AppColors.goldenAmber, Color(0xFFB8860B)],
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
+                child: const Text('Retry'),
+              ),
+            ],
+          ),
+        );
+      }
+
+      return SingleChildScrollView(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // User Profile Card
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                color: AppColors.white,
+                borderRadius: BorderRadius.circular(12),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(0.05),
+                    blurRadius: 10,
+                    offset: const Offset(0, 2),
+                  ),
+                ],
+              ),
+              child: Row(
+                children: [
+                  CircleAvatar(
+                    radius: 30,
+                    backgroundColor: AppColors.grey1,
+                    backgroundImage: controller.profileImage.isNotEmpty
+                        ? NetworkImage(controller.profileImage)
+                        : null,
+                    child: controller.profileImage.isEmpty
+                        ? const Icon(
+                            Icons.person,
+                            color: AppColors.white,
+                            size: 30,
+                          )
+                        : null,
+                  ),
+                  const SizedBox(width: 16),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Text(
+                              controller.userName,
+                              style: const TextStyle(
+                                fontSize: 18,
+                                fontWeight: FontWeight.bold,
+                                color: AppColors.primary,
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 8,
+                                vertical: 4,
+                              ),
+                              decoration: BoxDecoration(
+                                color: controller.isVerified
+                                    ? Colors.green
+                                    : AppColors.goldenAmber,
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                              child: Text(
+                                controller.isVerified
+                                    ? 'Verified'
+                                    : 'Not Verified',
+                                style: const TextStyle(
+                                  color: AppColors.white,
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          'Member since ${controller.memberSince}',
+                          style: const TextStyle(
+                            color: AppColors.grey1,
+                            fontSize: 14,
+                          ),
+                        ),
+                      ],
                     ),
-                    boxShadow: [
-                      BoxShadow(
-                        color: AppColors.goldenAmber.withOpacity(0.3),
-                        blurRadius: 10,
-                        offset: const Offset(0, 4),
+                  ),
+                ],
+              ),
+            ),
+
+            const SizedBox(height: 20),
+
+            // Trust Score Section
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                color: AppColors.white,
+                borderRadius: BorderRadius.circular(12),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(0.05),
+                    blurRadius: 10,
+                    offset: const Offset(0, 2),
+                  ),
+                ],
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'Trust Score',
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.primary,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Row(
+                    children: [
+                      Text(
+                        '${controller.trustScore}/100',
+                        style: const TextStyle(
+                          fontSize: 24,
+                          fontWeight: FontWeight.bold,
+                          color: AppColors.primary,
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: LinearProgressIndicator(
+                          value: controller.trustScorePercentage,
+                          backgroundColor: AppColors.white2,
+                          valueColor: const AlwaysStoppedAnimation<Color>(
+                            AppColors.goldenAmber,
+                          ),
+                          borderRadius: BorderRadius.circular(4),
+                        ),
                       ),
                     ],
                   ),
-                  padding: const EdgeInsets.all(3),
-                  child: const CircleAvatar(
-                    radius: 32,
-                    backgroundColor: AppColors.white,
-                    child: Icon(
-                      Icons.person,
-                      color: AppColors.goldenAmber,
-                      size: 32,
-                    ),
+                  const SizedBox(height: 8),
+                  const Text(
+                    'Your trust score affects the weight of your reports and reviews',
+                    style: TextStyle(color: AppColors.grey1, fontSize: 12),
                   ),
-                ),
-                const SizedBox(width: 20),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          const Text(
-                            'Jane Doe',
-                            style: TextStyle(
-                              fontSize: 20,
-                              fontWeight: FontWeight.bold,
-                              color: AppColors.primary,
-                            ),
-                          ),
-                          const SizedBox(width: 12),
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 12,
-                              vertical: 6,
-                            ),
-                            decoration: BoxDecoration(
-                              gradient: const LinearGradient(
-                                colors: [
-                                  AppColors.goldenAmber,
-                                  Color(0xFFB8860B),
-                                ],
-                              ),
-                              borderRadius: BorderRadius.circular(12),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: AppColors.goldenAmber.withOpacity(0.3),
-                                  blurRadius: 4,
-                                  offset: const Offset(0, 2),
-                                ),
-                              ],
-                            ),
-                            child: const Text(
-                              'Not Verified',
-                              style: TextStyle(
+                ],
+              ),
+            ),
+
+            const SizedBox(height: 20),
+
+            // Verify ID Section
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                color: AppColors.white,
+                borderRadius: BorderRadius.circular(12),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(0.05),
+                    blurRadius: 10,
+                    offset: const Offset(0, 2),
+                  ),
+                ],
+              ),
+              child: Column(
+                children: [
+                  Obx(
+                    () => Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.symmetric(vertical: 12),
+                      decoration: BoxDecoration(
+                        color: controller.isVerified
+                            ? Colors.green
+                            : AppColors.goldenAmber,
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: InkWell(
+                        onTap: controller.isVerified
+                            ? null
+                            : () => controller.verifyId(),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text(
+                              controller.isVerified
+                                  ? 'ID Verified'
+                                  : 'Verify ID',
+                              style: const TextStyle(
                                 color: AppColors.white,
-                                fontSize: 12,
+                                fontSize: 16,
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
+                            if (!controller.isVerified) ...[
+                              const SizedBox(width: 8),
+                              const Icon(
+                                Icons.arrow_forward_ios,
+                                color: AppColors.white,
+                                size: 16,
+                              ),
+                            ],
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    controller.isVerified
+                        ? 'Your ID has been verified successfully'
+                        : 'Your ID is not Verified Please Verify Your ID',
+                    style: const TextStyle(
+                      color: AppColors.grey1,
+                      fontSize: 14,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                ],
+              ),
+            ),
+
+            const SizedBox(height: 20),
+
+            // Activity Statistics
+            Row(
+              children: [
+                Expanded(
+                  child: Container(
+                    padding: const EdgeInsets.all(20),
+                    decoration: BoxDecoration(
+                      color: AppColors.white,
+                      borderRadius: BorderRadius.circular(12),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withOpacity(0.05),
+                          blurRadius: 10,
+                          offset: const Offset(0, 2),
+                        ),
+                      ],
+                    ),
+                    child: Column(
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.all(12),
+                          decoration: BoxDecoration(
+                            color: Colors.orange.withOpacity(0.1),
+                            borderRadius: BorderRadius.circular(8),
                           ),
-                        ],
-                      ),
-                      const SizedBox(height: 8),
-                      const Text(
-                        'Member since March 2024',
-                        style: TextStyle(color: AppColors.grey1, fontSize: 14),
-                      ),
-                    ],
+                          child: const Icon(
+                            Icons.warning,
+                            color: Colors.orange,
+                            size: 24,
+                          ),
+                        ),
+                        const SizedBox(height: 12),
+                        Text(
+                          '${controller.reportsCount}',
+                          style: const TextStyle(
+                            fontSize: 24,
+                            fontWeight: FontWeight.bold,
+                            color: AppColors.primary,
+                          ),
+                        ),
+                        const Text(
+                          'Reports',
+                          style: TextStyle(
+                            color: AppColors.grey1,
+                            fontSize: 14,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          '${controller.verifiedReportsCount} verified',
+                          style: const TextStyle(
+                            color: AppColors.grey1,
+                            fontSize: 12,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Container(
+                    padding: const EdgeInsets.all(20),
+                    decoration: BoxDecoration(
+                      color: AppColors.white,
+                      borderRadius: BorderRadius.circular(12),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withOpacity(0.05),
+                          blurRadius: 10,
+                          offset: const Offset(0, 2),
+                        ),
+                      ],
+                    ),
+                    child: Column(
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.all(12),
+                          decoration: BoxDecoration(
+                            color: Colors.green.withOpacity(0.1),
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          child: const Icon(
+                            Icons.thumb_up,
+                            color: Colors.green,
+                            size: 24,
+                          ),
+                        ),
+                        const SizedBox(height: 12),
+                        Text(
+                          '${controller.helpfulVotes}',
+                          style: const TextStyle(
+                            fontSize: 24,
+                            fontWeight: FontWeight.bold,
+                            color: AppColors.primary,
+                          ),
+                        ),
+                        const Text(
+                          'Helpful Votes',
+                          style: TextStyle(
+                            color: AppColors.grey1,
+                            fontSize: 14,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        const Text(
+                          'from community',
+                          style: TextStyle(
+                            color: AppColors.grey1,
+                            fontSize: 12,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ],
             ),
-          ),
 
-          const SizedBox(height: 24),
+            const SizedBox(height: 40),
 
-          // Trust Score Section with animated progress
+            // App Branding
+            Center(
+              child: Column(
+                children: [
+                  const Text(
+                    'SOVANGELS',
+                    style: TextStyle(
+                      color: AppColors.grey1,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w500,
+                      letterSpacing: 1,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  const Text(
+                    'Find Your Safest Route',
+                    style: TextStyle(color: AppColors.grey1, fontSize: 12),
+                  ),
+                  const SizedBox(height: 8),
+                  const Icon(Icons.flight, color: AppColors.grey1, size: 20),
+                ],
+              ),
+            ),
+          ],
+        ),
+      );
+    });
+  }
+
+  Widget _buildSettingsTab(AppSizer sizer, ProfileController controller) {
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(20),
+      child: Column(
+        children: [
+          // Account Setting Section
           Container(
             width: double.infinity,
-            padding: const EdgeInsets.all(24),
+            padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
-              gradient: const LinearGradient(
-                colors: [AppColors.white, Color(0xFFFAFAFA)],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ),
-              borderRadius: BorderRadius.circular(16),
+              color: AppColors.white,
+              borderRadius: BorderRadius.circular(12),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.08),
-                  blurRadius: 20,
-                  offset: const Offset(0, 4),
+                  color: Colors.black.withOpacity(0.05),
+                  blurRadius: 10,
+                  offset: const Offset(0, 2),
                 ),
               ],
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.all(8),
-                      decoration: BoxDecoration(
-                        color: AppColors.goldenAmber.withOpacity(0.1),
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      child: const Icon(
-                        Icons.verified_user,
-                        color: AppColors.goldenAmber,
-                        size: 20,
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    const Text(
-                      'Trust Score',
-                      style: TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold,
-                        color: AppColors.primary,
-                      ),
-                    ),
-                  ],
+                const Text(
+                  'Account Setting',
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.primary,
+                  ),
                 ),
                 const SizedBox(height: 16),
-                Row(
-                  children: [
-                    AnimatedBuilder(
-                      animation: _progressAnimation,
-                      builder: (context, child) {
-                        return Text(
-                          '${(_progressAnimation.value * 100).toInt()}/100',
-                          style: const TextStyle(
-                            fontSize: 28,
-                            fontWeight: FontWeight.bold,
-                            color: AppColors.primary,
-                          ),
-                        );
-                      },
-                    ),
-                    const SizedBox(width: 16),
-                    Expanded(
-                      child: Container(
-                        height: 8,
-                        decoration: BoxDecoration(
-                          color: AppColors.white2,
-                          borderRadius: BorderRadius.circular(4),
-                        ),
-                        child: AnimatedBuilder(
-                          animation: _progressAnimation,
-                          builder: (context, child) {
-                            return FractionallySizedBox(
-                              alignment: Alignment.centerLeft,
-                              widthFactor: _progressAnimation.value,
-                              child: Container(
-                                decoration: BoxDecoration(
-                                  gradient: const LinearGradient(
-                                    colors: [
-                                      AppColors.goldenAmber,
-                                      Color(0xFFB8860B),
-                                    ],
-                                  ),
-                                  borderRadius: BorderRadius.circular(4),
-                                ),
-                              ),
-                            );
-                          },
-                        ),
-                      ),
-                    ),
-                  ],
+                _buildSettingItem(
+                  icon: Icons.person,
+                  title: 'Profile Information',
+                  onTap: () => _showProfileEditDialog(controller),
                 ),
-                const SizedBox(height: 12),
-                const Text(
-                  'Your trust score affects the weight of your reports and reviews',
-                  style: TextStyle(color: AppColors.grey1, fontSize: 13),
+                const Divider(height: 1),
+                _buildSettingItem(
+                  icon: Icons.lock,
+                  title: 'Change Passwords',
+                  onTap: () => _showChangePasswordDialog(controller),
                 ),
               ],
             ),
-          ),
-
-          const SizedBox(height: 24),
-
-          // Verify ID Section with enhanced button
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(24),
-            decoration: BoxDecoration(
-              gradient: const LinearGradient(
-                colors: [AppColors.white, Color(0xFFFAFAFA)],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ),
-              borderRadius: BorderRadius.circular(16),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withOpacity(0.08),
-                  blurRadius: 20,
-                  offset: const Offset(0, 4),
-                ),
-              ],
-            ),
-            child: Column(
-              children: [
-                Container(
-                  width: double.infinity,
-                  padding: const EdgeInsets.symmetric(vertical: 16),
-                  decoration: BoxDecoration(
-                    gradient: const LinearGradient(
-                      colors: [AppColors.goldenAmber, Color(0xFFB8860B)],
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                    ),
-                    borderRadius: BorderRadius.circular(12),
-                    boxShadow: [
-                      BoxShadow(
-                        color: AppColors.goldenAmber.withOpacity(0.3),
-                        blurRadius: 8,
-                        offset: const Offset(0, 4),
-                      ),
-                    ],
-                  ),
-                  child: const Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(
-                        Icons.verified_user,
-                        color: AppColors.white,
-                        size: 20,
-                      ),
-                      SizedBox(width: 8),
-                      Text(
-                        'Verify ID',
-                        style: TextStyle(
-                          color: AppColors.white,
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                      SizedBox(width: 8),
-                      Icon(
-                        Icons.arrow_forward_ios,
-                        color: AppColors.white,
-                        size: 16,
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 12),
-                const Text(
-                  'Your ID is not Verified Please Verify Your ID',
-                  style: TextStyle(color: AppColors.grey1, fontSize: 14),
-                  textAlign: TextAlign.center,
-                ),
-              ],
-            ),
-          ),
-
-          const SizedBox(height: 24),
-
-          // Activity Statistics with enhanced cards
-          Row(
-            children: [
-              Expanded(
-                child: _buildStatCard(
-                  icon: Icons.warning_rounded,
-                  iconColor: Colors.orange,
-                  iconBgColor: Colors.orange.withOpacity(0.1),
-                  title: '23',
-                  subtitle: 'Reports',
-                  description: '19 verified',
-                ),
-              ),
-              const SizedBox(width: 16),
-              Expanded(
-                child: _buildStatCard(
-                  icon: Icons.thumb_up_rounded,
-                  iconColor: Colors.green,
-                  iconBgColor: Colors.green.withOpacity(0.1),
-                  title: '156',
-                  subtitle: 'Helpful Votes',
-                  description: 'from community',
-                ),
-              ),
-            ],
-          ),
-
-          const SizedBox(height: 40),
-
-          // App Branding with enhanced styling
-          Center(
-            child: Column(
-              children: [
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 20,
-                    vertical: 12,
-                  ),
-                  decoration: BoxDecoration(
-                    color: AppColors.white,
-                    borderRadius: BorderRadius.circular(12),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withOpacity(0.05),
-                        blurRadius: 10,
-                        offset: const Offset(0, 2),
-                      ),
-                    ],
-                  ),
-                  child: Column(
-                    children: [
-                      const Text(
-                        'SOVANGELS',
-                        style: TextStyle(
-                          color: AppColors.grey1,
-                          fontSize: 18,
-                          fontWeight: FontWeight.w600,
-                          letterSpacing: 2,
-                        ),
-                      ),
-                      const SizedBox(height: 4),
-                      const Text(
-                        'Find Your Safest Route',
-                        style: TextStyle(color: AppColors.grey1, fontSize: 12),
-                      ),
-                      const SizedBox(height: 8),
-                      Container(
-                        padding: const EdgeInsets.all(8),
-                        decoration: BoxDecoration(
-                          color: AppColors.goldenAmber.withOpacity(0.1),
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        child: const Icon(
-                          Icons.flight,
-                          color: AppColors.goldenAmber,
-                          size: 20,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildStatCard({
-    required IconData icon,
-    required Color iconColor,
-    required Color iconBgColor,
-    required String title,
-    required String subtitle,
-    required String description,
-  }) {
-    return Container(
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [AppColors.white, Color(0xFFFAFAFA)],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-        borderRadius: BorderRadius.circular(16),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.08),
-            blurRadius: 20,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
-      child: Column(
-        children: [
-          Container(
-            padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              color: iconBgColor,
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Icon(icon, color: iconColor, size: 24),
-          ),
-          const SizedBox(height: 16),
-          Text(
-            title,
-            style: const TextStyle(
-              fontSize: 24,
-              fontWeight: FontWeight.bold,
-              color: AppColors.primary,
-            ),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            subtitle,
-            style: const TextStyle(
-              color: AppColors.grey1,
-              fontSize: 14,
-              fontWeight: FontWeight.w500,
-            ),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            description,
-            style: const TextStyle(color: AppColors.grey1, fontSize: 12),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildSettingsTab(AppSizer sizer) {
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(20),
-      child: Column(
-        children: [
-          // Account Setting Section
-          _buildSettingsSection(
-            title: 'Account Setting',
-            icon: Icons.person_outline,
-            children: [
-              _buildSettingsItem(
-                icon: Icons.person,
-                title: 'Profile Information',
-                onTap: () {},
-              ),
-              _buildSettingsItem(
-                icon: Icons.lock,
-                title: 'Change Passwords',
-                onTap: () {},
-              ),
-            ],
           ),
 
           const SizedBox(height: 20),
 
           // Help & Feedback Section
-          _buildSettingsSection(
-            title: 'Help & Feedback',
-            icon: Icons.help_outline,
-            children: [
-              _buildSettingsItem(
-                icon: Icons.help_outline,
-                title: 'Help Support',
-                onTap: () {},
-              ),
-              _buildSettingsItem(
-                icon: Icons.description,
-                title: 'Terms and Conditions',
-                onTap: () {},
-              ),
-              _buildSettingsItem(
-                icon: Icons.security,
-                title: 'Privacy Policy',
-                onTap: () {},
-              ),
-            ],
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(20),
+            decoration: BoxDecoration(
+              color: AppColors.white,
+              borderRadius: BorderRadius.circular(12),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withOpacity(0.05),
+                  blurRadius: 10,
+                  offset: const Offset(0, 2),
+                ),
+              ],
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                  'Help & Feedback',
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.primary,
+                  ),
+                ),
+                const SizedBox(height: 16),
+                _buildSettingItem(
+                  icon: Icons.help_outline,
+                  title: 'Help Support',
+                  onTap: () => _showHelpSupport(),
+                ),
+                const Divider(height: 1),
+                _buildSettingItem(
+                  icon: Icons.description,
+                  title: 'Terms and Conditions',
+                  onTap: () => _showTermsAndConditions(),
+                ),
+                const Divider(height: 1),
+                _buildSettingItem(
+                  icon: Icons.security,
+                  title: 'Privacy Policy',
+                  onTap: () => _showPrivacyPolicy(),
+                ),
+              ],
+            ),
           ),
 
           const SizedBox(height: 20),
 
           // Setting Section
-          _buildSettingsSection(
-            title: 'Setting',
-            icon: Icons.settings_outlined,
-            children: [
-              _buildSettingsItem(
-                icon: Icons.notifications,
-                title: 'Notification',
-                onTap: () {},
-              ),
-              _buildSettingsItem(
-                icon: Icons.logout,
-                title: 'Log Out',
-                onTap: () {},
-              ),
-              _buildSettingsItem(
-                icon: null,
-                title: 'Delete Account',
-                textColor: Colors.red,
-                onTap: () {},
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildSettingsSection({
-    required String title,
-    required IconData icon,
-    required List<Widget> children,
-  }) {
-    return Container(
-      width: double.infinity,
-      decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [AppColors.white, Color(0xFFFAFAFA)],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-        borderRadius: BorderRadius.circular(16),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.08),
-            blurRadius: 20,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Padding(
+          Container(
+            width: double.infinity,
             padding: const EdgeInsets.all(20),
-            child: Row(
-              children: [
-                Container(
-                  padding: const EdgeInsets.all(8),
-                  decoration: BoxDecoration(
-                    color: AppColors.goldenAmber.withOpacity(0.1),
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: Icon(icon, color: AppColors.goldenAmber, size: 20),
+            decoration: BoxDecoration(
+              color: AppColors.white,
+              borderRadius: BorderRadius.circular(12),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withOpacity(0.05),
+                  blurRadius: 10,
+                  offset: const Offset(0, 2),
                 ),
-                const SizedBox(width: 12),
-                Text(
-                  title,
-                  style: const TextStyle(
-                    fontSize: 18,
+              ],
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                  'Setting',
+                  style: TextStyle(
+                    fontSize: 16,
                     fontWeight: FontWeight.bold,
                     color: AppColors.primary,
                   ),
                 ),
+                const SizedBox(height: 16),
+                Obx(
+                  () => _buildSettingItem(
+                    icon: Icons.notifications,
+                    title: 'Notification',
+                    onTap: () => controller.toggleSetting('notifications'),
+                    trailing: Switch(
+                      value: controller.getSetting('notifications'),
+                      onChanged: (value) =>
+                          controller.toggleSetting('notifications'),
+                      activeColor: AppColors.goldenAmber,
+                    ),
+                  ),
+                ),
+                const Divider(height: 1),
+                _buildSettingItem(
+                  icon: Icons.logout,
+                  title: 'Log Out',
+                  onTap: () => controller.logout(),
+                ),
+                const Divider(height: 1),
+                _buildSettingItem(
+                  icon: null,
+                  title: 'Delete Account',
+                  textColor: Colors.red,
+                  onTap: () => controller.deleteAccount(),
+                ),
               ],
             ),
           ),
-          ...children,
         ],
       ),
     );
   }
 
-  Widget _buildSettingsItem({
+  Widget _buildSettingItem({
     required String title,
     required VoidCallback onTap,
     IconData? icon,
     Color? textColor,
+    Widget? trailing,
   }) {
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(12),
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-          child: Row(
-            children: [
-              if (icon != null) ...[
-                Container(
-                  padding: const EdgeInsets.all(8),
-                  decoration: BoxDecoration(
-                    color: (textColor ?? AppColors.grey1).withOpacity(0.1),
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: Icon(
-                    icon,
-                    color: textColor ?? AppColors.grey1,
-                    size: 20,
-                  ),
-                ),
-                const SizedBox(width: 16),
-              ],
-              Expanded(
-                child: Text(
-                  title,
-                  style: TextStyle(
-                    fontSize: 16,
-                    color: textColor ?? AppColors.primary,
-                    fontWeight: textColor == Colors.red
-                        ? FontWeight.w600
-                        : FontWeight.w500,
-                  ),
+    return InkWell(
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 16),
+        child: Row(
+          children: [
+            if (icon != null) ...[
+              Icon(icon, color: textColor ?? AppColors.grey1, size: 20),
+              const SizedBox(width: 16),
+            ],
+            Expanded(
+              child: Text(
+                title,
+                style: TextStyle(
+                  fontSize: 16,
+                  color: textColor ?? AppColors.primary,
+                  fontWeight: textColor == Colors.red
+                      ? FontWeight.w500
+                      : FontWeight.normal,
                 ),
               ),
-              if (icon != null)
-                Icon(Icons.arrow_forward_ios, color: AppColors.grey1, size: 16),
+            ),
+            if (trailing != null)
+              trailing
+            else if (icon != null)
+              const Icon(
+                Icons.arrow_forward_ios,
+                color: AppColors.grey1,
+                size: 16,
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  void _showProfileEditDialog(ProfileController controller) {
+    final nameController = TextEditingController(text: controller.userName);
+    final emailController = TextEditingController(text: controller.userEmail);
+    final phoneController = TextEditingController(text: controller.userPhone);
+    final bioController = TextEditingController(text: controller.userBio);
+
+    Get.dialog(
+      AlertDialog(
+        title: const Text('Edit Profile'),
+        content: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextField(
+                controller: nameController,
+                decoration: const InputDecoration(
+                  labelText: 'Name',
+                  border: OutlineInputBorder(),
+                ),
+              ),
+              const SizedBox(height: 16),
+              TextField(
+                controller: emailController,
+                decoration: const InputDecoration(
+                  labelText: 'Email',
+                  border: OutlineInputBorder(),
+                ),
+              ),
+              const SizedBox(height: 16),
+              TextField(
+                controller: phoneController,
+                decoration: const InputDecoration(
+                  labelText: 'Phone',
+                  border: OutlineInputBorder(),
+                ),
+              ),
+              const SizedBox(height: 16),
+              TextField(
+                controller: bioController,
+                decoration: const InputDecoration(
+                  labelText: 'Bio',
+                  border: OutlineInputBorder(),
+                ),
+                maxLines: 3,
+              ),
             ],
           ),
         ),
+        actions: [
+          TextButton(onPressed: () => Get.back(), child: const Text('Cancel')),
+          TextButton(
+            onPressed: () {
+              controller.updateProfile(
+                name: nameController.text,
+                email: emailController.text,
+                phone: phoneController.text,
+                bio: bioController.text,
+              );
+              Get.back();
+            },
+            child: const Text('Save'),
+          ),
+        ],
       ),
+    );
+  }
+
+  void _showChangePasswordDialog(ProfileController controller) {
+    Get.snackbar(
+      'Info',
+      'Change password functionality will be implemented',
+      snackPosition: SnackPosition.BOTTOM,
+    );
+  }
+
+  void _showHelpSupport() {
+    Get.snackbar(
+      'Info',
+      'Help support functionality will be implemented',
+      snackPosition: SnackPosition.BOTTOM,
+    );
+  }
+
+  void _showTermsAndConditions() {
+    Get.snackbar(
+      'Info',
+      'Terms and conditions functionality will be implemented',
+      snackPosition: SnackPosition.BOTTOM,
+    );
+  }
+
+  void _showPrivacyPolicy() {
+    Get.snackbar(
+      'Info',
+      'Privacy policy functionality will be implemented',
+      snackPosition: SnackPosition.BOTTOM,
     );
   }
 }
