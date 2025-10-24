@@ -655,19 +655,25 @@ class SettingsScreen extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 16),
-                Obx(
-                  () => _buildSettingItem(
-                    icon: Icons.notifications,
-                    title: 'Notification',
-                    onTap: () => controller.toggleSetting('notifications'),
-                    trailing: Switch(
-                      value: controller.getSetting('notifications'),
-                      onChanged: (value) =>
-                          controller.toggleSetting('notifications'),
-                      activeColor: AppColors.goldenAmber,
-                    ),
-                  ),
-                ),
+                 Obx(
+                   () => _buildSettingItem(
+                     icon: Icons.notifications,
+                     title: 'Notification',
+                     onTap: () => controller.toggleSetting('notifications'),
+                     trailing: controller.isProfileLoaded
+                         ? Switch(
+                             value: controller.getSetting('notifications'),
+                             onChanged: (value) =>
+                                 controller.toggleSetting('notifications'),
+                             activeColor: AppColors.goldenAmber,
+                           )
+                         : const SizedBox(
+                             width: 20,
+                             height: 20,
+                             child: CircularProgressIndicator(strokeWidth: 2),
+                           ),
+                   ),
+                 ),
                 const Divider(height: 1),
                 _buildSettingItem(
                   icon: Icons.logout,
@@ -733,6 +739,15 @@ class SettingsScreen extends StatelessWidget {
   }
 
   void _showProfileEditDialog(ProfileController controller) {
+    if (!controller.isProfileLoaded) {
+      Get.snackbar(
+        'Error',
+        'Profile not loaded. Please try again.',
+        snackPosition: SnackPosition.BOTTOM,
+      );
+      return;
+    }
+
     final nameController = TextEditingController(text: controller.userName);
     final emailController = TextEditingController(text: controller.userEmail);
     final phoneController = TextEditingController(text: controller.userPhone);

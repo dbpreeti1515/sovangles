@@ -74,7 +74,14 @@ class ProfileController extends GetxController {
     String? phone,
     String? bio,
   }) async {
-    if (_profile.value == null) return;
+    if (_profile.value == null) {
+      Get.snackbar(
+        'Error',
+        'Profile not loaded. Please try again.',
+        snackPosition: SnackPosition.BOTTOM,
+      );
+      return;
+    }
 
     _isUpdating.value = true;
 
@@ -111,7 +118,14 @@ class ProfileController extends GetxController {
 
   // Update profile image
   Future<void> updateProfileImage(String imagePath) async {
-    if (_profile.value == null) return;
+    if (_profile.value == null) {
+      Get.snackbar(
+        'Error',
+        'Profile not loaded. Please try again.',
+        snackPosition: SnackPosition.BOTTOM,
+      );
+      return;
+    }
 
     _isUpdating.value = true;
 
@@ -139,7 +153,14 @@ class ProfileController extends GetxController {
 
   // Verify ID
   Future<void> verifyId() async {
-    if (_profile.value == null) return;
+    if (_profile.value == null) {
+      Get.snackbar(
+        'Error',
+        'Profile not loaded. Please try again.',
+        snackPosition: SnackPosition.BOTTOM,
+      );
+      return;
+    }
 
     _isUpdating.value = true;
 
@@ -169,7 +190,14 @@ class ProfileController extends GetxController {
 
   // Update settings
   Future<void> updateSettings(Map<String, dynamic> newSettings) async {
-    if (_profile.value == null) return;
+    if (_profile.value == null) {
+      Get.snackbar(
+        'Error',
+        'Profile not loaded. Please try again.',
+        snackPosition: SnackPosition.BOTTOM,
+      );
+      return;
+    }
 
     _isUpdating.value = true;
 
@@ -262,6 +290,9 @@ class ProfileController extends GetxController {
     await _loadProfile();
   }
 
+  // Check if profile is loaded
+  bool get isProfileLoaded => _profile.value != null;
+
   // Get setting value
   bool getSetting(String key, {bool defaultValue = false}) {
     return _profile.value?.settings[key] ?? defaultValue;
@@ -269,6 +300,15 @@ class ProfileController extends GetxController {
 
   // Toggle setting
   Future<void> toggleSetting(String key) async {
+    if (!isProfileLoaded) {
+      Get.snackbar(
+        'Error',
+        'Profile not loaded. Please try again.',
+        snackPosition: SnackPosition.BOTTOM,
+      );
+      return;
+    }
+    
     final currentValue = getSetting(key);
     await updateSettings({key: !currentValue});
   }
