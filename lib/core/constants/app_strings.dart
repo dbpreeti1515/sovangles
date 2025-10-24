@@ -1,0 +1,21 @@
+class AppStrings {
+  static const String appName = 'Sovangles';
+
+  /// Sign Up Screen
+  static const String createYourAccount = 'Create Your Account';
+  static const String signupDesc =
+      'Start your journey toward safer travel and instant alerts.';
+  static const String fullName = 'Full Name';
+  static const String enterFullName = "Enter user's full name";
+  static const String phoneNum = 'Phone Number';
+  static const String enterPhoneNum = 'Enter Phone Number';
+  static const String email = 'Email Address';
+  static const String enterEmail = 'Enter Email Address';
+  static const String password = 'Password';
+  static const String enterPassword = 'Enter Your Password';
+  static const String agreeWith = 'Agree with ';
+  static const String termsAndConditions = 'Terms & Condition';
+  static const String createAccount = 'Create Account';
+  static const String haveAnAccount = 'Have an account? ';
+  static const String login = 'Login';
+}
