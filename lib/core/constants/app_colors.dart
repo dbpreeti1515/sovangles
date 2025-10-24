@@ -9,5 +9,6 @@ class AppColors {
   static const Color grey1 = Color(0xFF777272);
   static const Color shelterGrey = Color(0xFF606060);
   static const Color shelterBlack = Color(0xFF212121);
+  static const Color shelterGrey2 = Color(0xFF606060);
   static const Color goldenAmber = Color(0xFFCF9B44);
 }
