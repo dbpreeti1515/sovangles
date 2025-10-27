@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:sovangels/core/constants/app_colors.dart';
 
@@ -8,18 +9,29 @@ class AppTextfield extends StatelessWidget {
     this.hintText = '',
     this.obscureText = false,
     this.prefixIcon,
+    this.controller,
+    this.keyboardType,
+    this.onToggleVisibility,
+    this.isPasswordHidden,
   });
 
   final String hintText;
   final bool obscureText;
   final Widget? prefixIcon;
+  final TextEditingController? controller;
+  final TextInputType? keyboardType;
+
+  final RxBool? isPasswordHidden;
+  final VoidCallback? onToggleVisibility;
 
   @override
   Widget build(BuildContext context) {
     final w = MediaQuery.of(context).size.width;
 
     return TextFormField(
-      obscureText: obscureText,
+      controller: controller,
+      keyboardType: keyboardType,
+      obscureText: obscureText && (isPasswordHidden?.value ?? true),
       style: TextStyle(
         fontFamily: GoogleFonts.montserrat().fontFamily,
         fontSize: w * 0.0348,
@@ -31,8 +43,18 @@ class AppTextfield extends StatelessWidget {
         fillColor: AppColors.white,
         prefixIcon: prefixIcon,
         suffixIcon: obscureText
-            ? const Icon(Icons.remove_red_eye_outlined, color: Colors.grey)
+            ? Obx(() => GestureDetector(
+          onTap: onToggleVisibility,
+          child: Icon(
+            (isPasswordHidden?.value ?? true)
+                ? Icons.visibility_off_outlined
+                : Icons.visibility_outlined,
+            color: AppColors.grey1,
+          ),
+        ),
+        )
             : null,
+
         hintText: hintText,
         hintStyle: TextStyle(
           fontFamily: GoogleFonts.montserrat().fontFamily,
@@ -45,7 +67,7 @@ class AppTextfield extends StatelessWidget {
           horizontal: 16,
         ),
         border: OutlineInputBorder(
-          borderRadius: const BorderRadius.all(Radius.circular(10)),
+          borderRadius: BorderRadius.circular(10),
           borderSide: BorderSide(color: AppColors.white2),
         ),
       ),

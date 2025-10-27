@@ -18,4 +18,13 @@ class AppStrings {
   static const String createAccount = 'Create Account';
   static const String haveAnAccount = 'Have an account? ';
   static const String login = 'Login';
+
+  /// verify OTP Screen
+  static const String verify = 'verify';
+  static const String letsVerifyPhNum = 'Let’s Verify Your Phone Number';
+  static const String weSent = 'We sent your code to 123123123, go ahead and enter it below';
+  static const String verifyOTP = 'Verify OTP';
+  static const String iDidntReceive = 'I didn’t receive a code?';
+  static const String resend = 'Resend';
+
 }
