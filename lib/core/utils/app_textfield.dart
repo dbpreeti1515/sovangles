@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:sovangels/core/constants/app_colors.dart';
 
@@ -9,20 +8,17 @@ class AppTextfield extends StatelessWidget {
     this.hintText = '',
     this.obscureText = false,
     this.prefixIcon,
+    this.suffixIcon,
     this.controller,
     this.keyboardType,
-    this.onToggleVisibility,
-    this.isPasswordHidden,
   });
 
   final String hintText;
   final bool obscureText;
   final Widget? prefixIcon;
+  final Widget? suffixIcon;
   final TextEditingController? controller;
   final TextInputType? keyboardType;
-
-  final RxBool? isPasswordHidden;
-  final VoidCallback? onToggleVisibility;
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +27,7 @@ class AppTextfield extends StatelessWidget {
     return TextFormField(
       controller: controller,
       keyboardType: keyboardType,
-      obscureText: obscureText && (isPasswordHidden?.value ?? true),
+      obscureText: obscureText,
       style: TextStyle(
         fontFamily: GoogleFonts.montserrat().fontFamily,
         fontSize: w * 0.0348,
@@ -42,19 +38,7 @@ class AppTextfield extends StatelessWidget {
         filled: true,
         fillColor: AppColors.white,
         prefixIcon: prefixIcon,
-        suffixIcon: obscureText
-            ? Obx(() => GestureDetector(
-          onTap: onToggleVisibility,
-          child: Icon(
-            (isPasswordHidden?.value ?? true)
-                ? Icons.visibility_off_outlined
-                : Icons.visibility_outlined,
-            color: AppColors.grey1,
-          ),
-        ),
-        )
-            : null,
-
+        suffixIcon: suffixIcon,
         hintText: hintText,
         hintStyle: TextStyle(
           fontFamily: GoogleFonts.montserrat().fontFamily,

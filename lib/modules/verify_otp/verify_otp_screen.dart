@@ -4,6 +4,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sovangels/core/constants/app_colors.dart';
+import 'package:sovangels/core/constants/app_constants.dart';
 import 'package:sovangels/core/constants/app_strings.dart';
 import 'package:sovangels/core/constants/app_svgs.dart';
 import 'package:sovangels/core/utils/app_button.dart';
@@ -20,7 +21,9 @@ class VerifyOtpScreen extends StatelessWidget {
     final h = MediaQuery.of(context).size.height;
 
     return Scaffold(
+      backgroundColor: AppColors.white,
       appBar: AppBar(
+        backgroundColor: Colors.transparent,
         automaticallyImplyLeading: false,
         title: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -55,7 +58,7 @@ class VerifyOtpScreen extends StatelessWidget {
                 ),
                 SizedBox(height: h * 0.00572),
                 AppText(
-                  text: AppStrings.weSent,
+                  text: AppStrings.verifyDesc,
                   fontSize: w * 0.0348,
                   fontWeight: FontWeight.w500,
                   color: AppColors.grey1,
@@ -89,6 +92,9 @@ class VerifyOtpScreen extends StatelessWidget {
                               border: OutlineInputBorder(
                                 borderSide: BorderSide.none,
                               ),
+                              focusedBorder: OutlineInputBorder(
+                                borderSide: BorderSide(color: AppColors.black),
+                              ),
                             ),
                             onChanged: (value) =>
                                 controller.onChanged(value, index),
@@ -102,7 +108,12 @@ class VerifyOtpScreen extends StatelessWidget {
             ),
             Column(
               children: [
-                AppButton(onTap: () {}, text: AppStrings.verifyOTP),
+                AppButton(
+                  onTap: () {
+                    context.push(AppConstants.residenceRoutes);
+                  },
+                  text: AppStrings.verifyOTP,
+                ),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
@@ -120,6 +131,7 @@ class VerifyOtpScreen extends StatelessWidget {
                     ),
                   ],
                 ),
+                SizedBox(height: h * 0.04),
               ],
             ),
           ],
