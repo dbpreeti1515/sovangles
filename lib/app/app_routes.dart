@@ -4,13 +4,11 @@ import 'package:sovangels/modules/login/login_screen.dart';
 import 'package:sovangels/modules/residence/residence_screen.dart';
 import 'package:sovangels/modules/sign_up/sign_up_screen.dart';
 import 'package:sovangels/modules/verify_otp/verify_otp_screen.dart';
-import 'package:sovangels/modules/sign_up/verify_otp_screen.dart';
 import 'package:sovangels/modules/tab_bar_controller/tab_bar_widget.dart';
-
 
 class AppRoutes {
   static final router = GoRouter(
-    initialLocation: AppConstants.tabBarRoute,
+    initialLocation: AppConstants.signupRoute,
     routes: [
       // Sign up route
       GoRoute(
@@ -25,7 +23,7 @@ class AppRoutes {
       // Residence route
       GoRoute(
         path: AppConstants.residenceRoutes,
-        builder: (context, state) => const ResidenceScreen(),
+        builder: (context, state) => ResidenceScreen(),
       ),
       // Login route
       GoRoute(
