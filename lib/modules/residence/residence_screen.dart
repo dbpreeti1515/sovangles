@@ -127,7 +127,9 @@ class ResidenceScreen extends StatelessWidget {
                                   isSelected
                                       ? Icons.check_circle
                                       : Icons.circle_outlined,
-                                  color: AppColors.primary,
+                                  color: isSelected
+                                      ? AppColors.primary
+                                      : AppColors.grey1,
                                   size: appSizer.w(24),
                                 ),
                               ],
