@@ -12,7 +12,9 @@ import 'package:sovangels/core/utils/app_text.dart';
 import 'otp_controller.dart';
 
 class VerifyOtpScreen extends StatelessWidget {
-  const VerifyOtpScreen({super.key});
+  const VerifyOtpScreen({super.key, required this.nextRoute});
+
+  final String nextRoute;
 
   @override
   Widget build(BuildContext context) {
@@ -110,7 +112,7 @@ class VerifyOtpScreen extends StatelessWidget {
               children: [
                 AppButton(
                   onTap: () {
-                    context.push(AppConstants.residenceRoutes);
+                    context.push(nextRoute);
                   },
                   text: AppStrings.verifyOTP,
                 ),
