@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:flutter_map/flutter_map.dart' as flutter_map;
 import 'package:sovangels/core/constants/app_colors.dart';
+import 'package:sovangels/core/constants/app_gifImage.dart';
 import 'package:sovangels/core/constants/app_sizer.dart';
+import 'package:sovangels/core/constants/app_strings.dart';
 import 'package:sovangels/core/utils/app_text.dart';
 import 'package:sovangels/modules/tab_bar_controller/home/controllers/map_controller.dart';
 
@@ -15,36 +17,48 @@ class HomeScreen extends StatelessWidget {
     final MapController mapController = Get.put(MapController());
     AppSizer as = AppSizer(context);
 
+    // Initialize FlutterMap controller
+    if (mapController.mapController == null) {
+      mapController.setMapController(flutter_map.MapController());
+    }
+
     return Scaffold(
       backgroundColor: AppColors.white1,
-      body: Obx(
-        () => Stack(
-          children: [
-            // Full screen map
-            _buildFullScreenMap(as, mapController),
-            // Floating controls
-            _buildFloatingControls(as, mapController),
-          ],
-        ),
-      ),
+      body:
+          //  Obx(
+          //   () =>
+          Stack(
+            children: [
+              // Full screen map
+              //  _buildFullScreenMap(as, mapController),
+              Center(child: Text('Map')),
+              // Floating controls
+              _buildFloatingControls(as, mapController),
+            ],
+          ),
+      // ),
     );
   }
 
   Widget _buildFullScreenMap(AppSizer as, MapController mapController) {
-    return Obx(
-      () => GoogleMap(
-        initialCameraPosition: mapController.initialPosition,
-        markers: mapController.markers,
-        onMapCreated: (GoogleMapController controller) {
-          mapController.setMapController(controller);
+    return flutter_map.FlutterMap(
+      mapController: mapController.mapController,
+      options: flutter_map.MapOptions(
+        initialCenter: mapController.initialPosition,
+        initialZoom: mapController.zoom,
+        minZoom: 3.0,
+        maxZoom: 18.0,
+        onMapReady: () {
+          // Map is ready
         },
-        myLocationEnabled: true,
-        myLocationButtonEnabled: false,
-        zoomControlsEnabled: false,
-        mapType: MapType.normal,
-        compassEnabled: true,
-        mapToolbarEnabled: false,
       ),
+      children: [
+        flutter_map.TileLayer(
+          urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+          userAgentPackageName: 'com.sovangels.app',
+        ),
+        Obx(() => flutter_map.MarkerLayer(markers: mapController.markers)),
+      ],
     );
   }
 
@@ -66,71 +80,51 @@ class HomeScreen extends StatelessWidget {
     return Padding(
       padding: EdgeInsets.all(as.w(16)),
       child: Obx(
-        () => Container(
-          width: double.infinity,
-          padding: EdgeInsets.all(as.w(16)),
-          decoration: BoxDecoration(
-            color: AppColors.white.withOpacity(0.95),
-            borderRadius: BorderRadius.circular(as.w(12)),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withOpacity(0.1),
-                blurRadius: 10,
-                spreadRadius: 2,
-                offset: const Offset(0, 2),
+        () => Column(
+          spacing: as.h(16),
+          children: [
+            Container(
+              width: double.infinity,
+              padding: EdgeInsets.all(as.w(16)),
+              decoration: BoxDecoration(
+                color: AppColors.white.withOpacity(0.95),
+                borderRadius: BorderRadius.circular(as.w(12)),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(0.1),
+                    blurRadius: 10,
+                    spreadRadius: 2,
+                    offset: const Offset(0, 2),
+                  ),
+                ],
               ),
-            ],
-          ),
-          child: Row(
-            children: [
-              Container(
-                width: as.w(40),
-                height: as.h(40),
-                decoration: BoxDecoration(
-                  color: AppColors.primary.withOpacity(0.1),
-                  borderRadius: BorderRadius.circular(as.w(8)),
-                ),
-                child: Icon(
-                  Icons.location_on,
-                  color: AppColors.primary,
-                  size: as.w(20),
-                ),
-              ),
-              SizedBox(width: as.w(12)),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    AppText(
-                      text: 'Current Location',
-                      fontSize: as.w(14),
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.primary,
-                    ),
-                    SizedBox(height: as.h(2)),
-                    AppText(
-                      text: mapController.currentLocation.isNotEmpty
-                          ? mapController.currentLocation
-                          : 'Getting location...',
-                      fontSize: as.w(12),
-                      color: AppColors.grey1,
-                    ),
-                  ],
-                ),
-              ),
-              if (mapController.isLoading)
-                SizedBox(
-                  width: as.w(20),
-                  height: as.h(20),
-                  child: CircularProgressIndicator(
-                    strokeWidth: 2,
-                    valueColor: AlwaysStoppedAnimation<Color>(
-                      AppColors.primary,
+              child: Row(
+                children: [
+                  Icon(Icons.search, color: AppColors.primary, size: as.w(20)),
+                  SizedBox(width: as.w(12)),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        AppText(
+                          text: 'Where to?',
+                          fontSize: as.w(14),
+                          fontWeight: FontWeight.bold,
+                          color: AppColors.primary,
+                        ),
+                      ],
                     ),
                   ),
-                ),
-            ],
-          ),
+                  // if (mapController.isLoading)
+                  Icon(Icons.mic, color: AppColors.primary, size: as.w(20)),
+                ],
+              ),
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [_buildEmergencyButton(as)],
+            ),
+          ],
         ),
       ),
     );
@@ -143,7 +137,7 @@ class HomeScreen extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           // Left side - Emergency button
-          _buildEmergencyButton(as),
+
           // Right side - Map controls
           Row(
             children: [
@@ -171,16 +165,16 @@ class HomeScreen extends StatelessWidget {
     return GestureDetector(
       onTap: () {
         // Navigate to SOS screen
-        Get.toNamed('/sos');
+        //Get.toNamed('/sos');
       },
       child: Container(
-        padding: EdgeInsets.symmetric(horizontal: as.w(20), vertical: as.h(12)),
+        padding: EdgeInsets.symmetric(horizontal: as.w(5), vertical: as.h(4)),
         decoration: BoxDecoration(
-          color: Colors.red,
-          borderRadius: BorderRadius.circular(as.w(25)),
+          color: AppColors.red,
+          borderRadius: BorderRadius.circular(as.w(5)),
           boxShadow: [
             BoxShadow(
-              color: Colors.red.withOpacity(0.3),
+              color: AppColors.red.withValues(alpha: 0.7),
               blurRadius: 10,
               spreadRadius: 2,
               offset: const Offset(0, 4),
@@ -188,14 +182,22 @@ class HomeScreen extends StatelessWidget {
           ],
         ),
         child: Row(
-          mainAxisSize: MainAxisSize.min,
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.warning, color: AppColors.white, size: as.w(18)),
+            Image.asset(
+              AppGifImage.nearbyAlerts,
+              width: as.w(34),
+              height: as.h(34),
+              fit: BoxFit.contain,
+              gaplessPlayback: true,
+              repeat: ImageRepeat.repeat,
+              isAntiAlias: true,
+            ),
             SizedBox(width: as.w(8)),
             AppText(
-              text: 'SOS',
+              text: AppStrings.nearbyAlerts,
               fontSize: as.w(14),
-              fontWeight: FontWeight.bold,
+              fontWeight: FontWeight.w600,
               color: AppColors.white,
             ),
           ],

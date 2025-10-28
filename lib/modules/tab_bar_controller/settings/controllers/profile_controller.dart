@@ -11,6 +11,10 @@ class ProfileController extends GetxController {
   final RxInt _selectedTab = 0.obs; // 0 for Overview, 1 for Settings
   final RxBool _isEditingProfile = false.obs;
 
+  // Navigation callback
+  VoidCallback? onLogout;
+  VoidCallback? onDeleteAccount;
+
   // Getters
   ProfileModel? get profile => _profile.value;
   bool get isLoading => _isLoading.value;
@@ -37,6 +41,15 @@ class ProfileController extends GetxController {
   void onInit() {
     super.onInit();
     _loadProfile();
+  }
+
+  @override
+  void onReady() {
+    super.onReady();
+    // Ensure GetX is properly initialized
+    if (Get.context == null) {
+      print('Warning: GetX context is null in ProfileController');
+    }
   }
 
   // Load profile data
@@ -233,56 +246,138 @@ class ProfileController extends GetxController {
 
   // Logout
   void logout() {
-    Get.dialog(
-      AlertDialog(
-        title: const Text('Logout'),
-        content: const Text('Are you sure you want to logout?'),
-        actions: [
-          TextButton(onPressed: () => Get.back(), child: const Text('Cancel')),
-          TextButton(
-            onPressed: () {
-              Get.back();
-              // Clear profile data
-              _profile.value = null;
-              // Navigate to login screen
-              Get.offAllNamed('/login');
-            },
-            child: const Text('Logout'),
-          ),
-        ],
-      ),
-    );
+    try {
+      Get.dialog(
+        AlertDialog(
+          title: const Text('Logout'),
+          content: const Text('Are you sure you want to logout?'),
+          actions: [
+            TextButton(
+              onPressed: () {
+                try {
+                  Get.back();
+                } catch (e) {
+                  // Handle dialog close error
+                  print('Error closing dialog: $e');
+                }
+              },
+              child: const Text('Cancel'),
+            ),
+            TextButton(
+              onPressed: () {
+                try {
+                  Get.back();
+                  // Clear profile data
+                  _profile.value = null;
+                  // Show logout success message
+                  Get.snackbar(
+                    'Logged Out',
+                    'You have been successfully logged out.',
+                    snackPosition: SnackPosition.BOTTOM,
+                    backgroundColor: Get.theme.primaryColor,
+                    colorText: Get.theme.colorScheme.onPrimary,
+                  );
+                  // Call navigation callback if provided
+                  onLogout?.call();
+                } catch (e) {
+                  print('Error in logout action: $e');
+                  // Fallback: just clear profile and show message
+                  _profile.value = null;
+                  Get.snackbar(
+                    'Logged Out',
+                    'You have been successfully logged out.',
+                    snackPosition: SnackPosition.BOTTOM,
+                  );
+                  onLogout?.call();
+                }
+              },
+              child: const Text('Logout'),
+            ),
+          ],
+        ),
+        barrierDismissible: true,
+      );
+    } catch (e) {
+      print('Error showing logout dialog: $e');
+      // Fallback: show snackbar instead of dialog
+      Get.snackbar(
+        'Logout',
+        'Are you sure you want to logout?',
+        snackPosition: SnackPosition.BOTTOM,
+        duration: const Duration(seconds: 3),
+      );
+    }
   }
 
   // Delete account
   void deleteAccount() {
-    Get.dialog(
-      AlertDialog(
-        title: const Text('Delete Account'),
-        content: const Text(
-          'This action cannot be undone. All your data will be permanently deleted.',
-        ),
-        actions: [
-          TextButton(onPressed: () => Get.back(), child: const Text('Cancel')),
-          TextButton(
-            onPressed: () {
-              Get.back();
-              // Clear profile data
-              _profile.value = null;
-              // Navigate to login screen
-              Get.offAllNamed('/login');
-              Get.snackbar(
-                'Account Deleted',
-                'Your account has been deleted.',
-                snackPosition: SnackPosition.BOTTOM,
-              );
-            },
-            style: TextButton.styleFrom(foregroundColor: Colors.red),
-            child: const Text('Delete'),
+    try {
+      Get.dialog(
+        AlertDialog(
+          title: const Text('Delete Account'),
+          content: const Text(
+            'This action cannot be undone. All your data will be permanently deleted.',
           ),
-        ],
-      ),
-    );
+          actions: [
+            TextButton(
+              onPressed: () {
+                try {
+                  Get.back();
+                } catch (e) {
+                  print('Error closing dialog: $e');
+                }
+              },
+              child: const Text('Cancel'),
+            ),
+            TextButton(
+              onPressed: () {
+                try {
+                  Get.back();
+                  // Clear profile data
+                  _profile.value = null;
+                  // Show account deleted message
+                  Get.snackbar(
+                    'Account Deleted',
+                    'Your account has been deleted.',
+                    snackPosition: SnackPosition.BOTTOM,
+                    backgroundColor: Colors.red,
+                    colorText: Colors.white,
+                  );
+                  // Call navigation callback if provided
+                  onDeleteAccount?.call();
+                } catch (e) {
+                  print('Error in delete account action: $e');
+                  // Fallback: just clear profile and show message
+                  _profile.value = null;
+                  Get.snackbar(
+                    'Account Deleted',
+                    'Your account has been deleted.',
+                    snackPosition: SnackPosition.BOTTOM,
+                    backgroundColor: Colors.red,
+                    colorText: Colors.white,
+                  );
+                  onDeleteAccount?.call();
+                }
+              },
+              style: TextButton.styleFrom(foregroundColor: Colors.red),
+              child: const Text('Delete'),
+            ),
+          ],
+        ),
+        barrierDismissible: true,
+      );
+    } catch (e) {
+      print('Error showing delete account dialog: $e');
+      // Fallback: show snackbar instead of dialog
+      Get.snackbar(
+        'Delete Account',
+        'This action cannot be undone. All your data will be permanently deleted.',
+        snackPosition: SnackPosition.BOTTOM,
+        duration: const Duration(seconds: 5),
+        backgroundColor: Colors.red,
+        colorText: Colors.white,
+      );
+    }
   }
 
   // Refresh profile data
@@ -308,8 +403,22 @@ class ProfileController extends GetxController {
       );
       return;
     }
-    
+
     final currentValue = getSetting(key);
     await updateSettings({key: !currentValue});
+  }
+
+  // Set navigation callbacks
+  void setNavigationCallbacks({
+    VoidCallback? onLogoutCallback,
+    VoidCallback? onDeleteAccountCallback,
+  }) {
+    onLogout = onLogoutCallback;
+    onDeleteAccount = onDeleteAccountCallback;
+  }
+
+  // Clear profile data (public method)
+  void clearProfile() {
+    _profile.value = null;
   }
 }
