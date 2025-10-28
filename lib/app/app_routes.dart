@@ -20,6 +20,7 @@ class AppRoutes {
         path: AppConstants.verifyOtpRoute,
         builder: (context, state) => const VerifyOtpScreen(),
       ),
+
       // Residence route
       GoRoute(
         path: AppConstants.residenceRoutes,

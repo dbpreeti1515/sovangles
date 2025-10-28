@@ -1,8 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:sovangels/core/constants/app_colors.dart';
+import 'package:sovangels/core/constants/appImage_png.dart';
 import 'package:sovangels/core/constants/app_sizer.dart';
+import 'package:sovangels/core/utils/app_text.dart';
 import 'package:sovangels/modules/tab_bar_controller/settings/controllers/profile_controller.dart';
+
+import '../../../core/constants/app_strings.dart';
+import '../../../core/constants/app_svgs.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -13,96 +19,178 @@ class SettingsScreen extends StatelessWidget {
     final ProfileController controller = Get.put(ProfileController());
     AppSizer sizer = AppSizer(context);
 
+    // Set up navigation callbacks
+    controller.setNavigationCallbacks(
+      onLogoutCallback: () {
+        // Handle logout navigation here
+        // For now, just show a message
+        Get.snackbar(
+          'Navigation',
+          'Logout navigation should be handled by parent widget',
+          snackPosition: SnackPosition.BOTTOM,
+        );
+      },
+      onDeleteAccountCallback: () {
+        // Handle delete account navigation here
+        // For now, just show a message
+        Get.snackbar(
+          'Navigation',
+          'Delete account navigation should be handled by parent widget',
+          snackPosition: SnackPosition.BOTTOM,
+        );
+      },
+    );
+
     return Scaffold(
       backgroundColor: AppColors.white1,
-      appBar: AppBar(
-        backgroundColor: AppColors.white,
-        elevation: 0,
-        title: const Text(
-          'Your Profile',
-          style: TextStyle(
-            color: AppColors.primary,
-            fontSize: 24,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-        centerTitle: true,
-        bottom: PreferredSize(
-          preferredSize: const Size.fromHeight(60),
-          child: Column(
-            children: [
-              const Text(
-                'Track your contributions and safety impact',
-                style: TextStyle(color: AppColors.grey1, fontSize: 14),
+      body: Stack(
+        children: [
+          Positioned(
+            top: sizer.h(0),
+            left: 0,
+            right: 0,
+            child: Container(
+              decoration: BoxDecoration(
+                color: AppColors.white,
+                borderRadius: BorderRadius.only(
+                  bottomLeft: Radius.circular(sizer.w(20)),
+                  bottomRight: Radius.circular(sizer.w(20)),
+                ),
+                border: Border(
+                  bottom: BorderSide(
+                    width: 1,
+                    color: AppColors.grey1.withOpacity(0.3),
+                  ),
+                ),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(0.1),
+                    blurRadius: 10,
+                    offset: const Offset(0, 2),
+                  ),
+                ],
               ),
-              const SizedBox(height: 16),
-              Obx(
-                () => Row(
+              padding: EdgeInsets.fromLTRB(
+                sizer.w(21),
+                sizer.h(12),
+                sizer.w(21),
+                sizer.h(12),
+              ),
+              child: Padding(
+                padding: EdgeInsets.only(top: sizer.h(55), bottom: sizer.h(12)),
+                child: Column(
                   children: [
-                    Expanded(
-                      child: GestureDetector(
-                        onTap: () => controller.changeTab(0),
-                        child: Container(
-                          height: 40,
-                          margin: const EdgeInsets.symmetric(horizontal: 20),
-                          decoration: BoxDecoration(
-                            color: controller.selectedTab == 0
-                                ? AppColors.goldenAmber
-                                : AppColors.white,
-                            borderRadius: BorderRadius.circular(8),
-                          ),
-                          child: Center(
-                            child: Text(
-                              'Overview',
-                              style: TextStyle(
-                                color: controller.selectedTab == 0
-                                    ? AppColors.white
-                                    : AppColors.grey1,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
+                    // Title
+                    AppText(
+                      text: AppStrings.yourProfile,
+                      color: AppColors.primary,
+                      fontSize: sizer.w(20),
+                      fontWeight: FontWeight.w400,
                     ),
-                    Expanded(
-                      child: GestureDetector(
-                        onTap: () => controller.changeTab(1),
-                        child: Container(
-                          height: 40,
-                          margin: const EdgeInsets.symmetric(horizontal: 20),
-                          decoration: BoxDecoration(
-                            color: controller.selectedTab == 1
-                                ? AppColors.goldenAmber
-                                : AppColors.white,
-                            borderRadius: BorderRadius.circular(8),
-                          ),
-                          child: Center(
-                            child: Text(
-                              'Settings',
-                              style: TextStyle(
-                                color: controller.selectedTab == 1
-                                    ? AppColors.white
-                                    : AppColors.grey1,
-                                fontWeight: FontWeight.w600,
+                    const SizedBox(height: 20), // gap: 20px
+                    // Subtitle
+                    AppText(
+                      text: AppStrings.trackYourContributionsAndSafetyImpact,
+                      color: AppColors.grey1,
+                      fontSize: sizer.w(14),
+                      fontWeight: FontWeight.w400,
+                    ),
+                    const SizedBox(height: 20), // gap: 20px
+                    // Tab buttons
+                    Obx(
+                      () => Container(
+                        width: double.infinity,
+                        decoration: BoxDecoration(
+                          color: AppColors.settingTabBarColor,
+                          borderRadius: BorderRadius.circular(sizer.w(20)),
+                        ),
+                        child: Row(
+                          spacing: sizer.w(20),
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Expanded(
+                              child: GestureDetector(
+                                onTap: () => controller.changeTab(0),
+                                child: Container(
+                                  height: sizer.h(40),
+                                  decoration: BoxDecoration(
+                                    color: controller.selectedTab == 0
+                                        ? AppColors.goldenAmber
+                                        : Colors.transparent,
+                                    borderRadius: BorderRadius.circular(
+                                      sizer.h(20),
+                                    ),
+                                  ),
+                                  child: Center(
+                                    child: AppText(
+                                      text: AppStrings.overview,
+                                      color: controller.selectedTab == 0
+                                          ? AppColors.white
+                                          : AppColors.black,
+                                      fontWeight: controller.selectedTab == 0
+                                          ? FontWeight.w500
+                                          : FontWeight.w400,
+                                      fontSize: controller.selectedTab == 0
+                                          ? sizer.w(16)
+                                          : sizer.w(14),
+                                    ),
+                                  ),
+                                ),
                               ),
                             ),
-                          ),
+                            Expanded(
+                              child: GestureDetector(
+                                onTap: () => controller.changeTab(1),
+                                child: Container(
+                                  height: sizer.h(40),
+                                  decoration: BoxDecoration(
+                                    color: controller.selectedTab == 1
+                                        ? AppColors.goldenAmber
+                                        : Colors.transparent,
+                                    borderRadius: BorderRadius.circular(
+                                      sizer.h(20),
+                                    ),
+                                  ),
+                                  child: Center(
+                                    child: AppText(
+                                      text: AppStrings.settings,
+                                      color: controller.selectedTab == 1
+                                          ? AppColors.white
+                                          : AppColors.black,
+                                      fontWeight: controller.selectedTab == 1
+                                          ? FontWeight.w500
+                                          : FontWeight.w400,
+                                      fontSize: controller.selectedTab == 1
+                                          ? sizer.w(16)
+                                          : sizer.w(14),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                     ),
                   ],
                 ),
               ),
-              const SizedBox(height: 16),
-            ],
+            ),
           ),
-        ),
-      ),
-      body: Obx(
-        () => controller.selectedTab == 0
-            ? _buildOverviewTab(sizer, controller)
-            : _buildSettingsTab(sizer, controller),
+
+          // Body content positioned below the custom AppBar
+          Positioned(
+            top: sizer.h(230),
+            left: 0,
+            right: 0,
+            bottom: 0,
+            child: Obx(
+              () => controller.selectedTab == 0
+                  ? _buildOverviewTab(sizer, controller)
+                  : _buildSettingsTab(sizer, controller, context),
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -157,88 +245,106 @@ class SettingsScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // User Profile Card
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(20),
-              decoration: BoxDecoration(
-                color: AppColors.white,
-                borderRadius: BorderRadius.circular(12),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withOpacity(0.05),
-                    blurRadius: 10,
-                    offset: const Offset(0, 2),
-                  ),
-                ],
+            Card(
+              color: AppColors.white,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(sizer.w(14)),
               ),
-              child: Row(
-                children: [
-                  CircleAvatar(
-                    radius: 30,
-                    backgroundColor: AppColors.grey1,
-                    backgroundImage: controller.profileImage.isNotEmpty
-                        ? NetworkImage(controller.profileImage)
-                        : null,
-                    child: controller.profileImage.isEmpty
-                        ? const Icon(
-                            Icons.person,
-                            color: AppColors.white,
-                            size: 30,
-                          )
-                        : null,
-                  ),
-                  const SizedBox(width: 16),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+              child: Padding(
+                padding: EdgeInsets.only(
+                  left: sizer.w(21),
+                  right: sizer.w(21),
+                  top: sizer.h(12),
+                  bottom: sizer.h(12),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      spacing: sizer.w(15),
+                      mainAxisAlignment: MainAxisAlignment.start,
                       children: [
-                        Row(
-                          children: [
-                            Text(
-                              controller.userName,
-                              style: const TextStyle(
-                                fontSize: 18,
-                                fontWeight: FontWeight.bold,
-                                color: AppColors.primary,
-                              ),
-                            ),
-                            const SizedBox(width: 8),
-                            Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 8,
-                                vertical: 4,
-                              ),
-                              decoration: BoxDecoration(
-                                color: controller.isVerified
-                                    ? Colors.green
-                                    : AppColors.goldenAmber,
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                              child: Text(
-                                controller.isVerified
-                                    ? 'Verified'
-                                    : 'Not Verified',
-                                style: const TextStyle(
-                                  color: AppColors.white,
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w500,
-                                ),
-                              ),
-                            ),
-                          ],
+                        Image.asset(
+                          AppImagesPng.profileUser,
+                          width: sizer.w(64),
+                          height: sizer.w(64),
                         ),
-                        const SizedBox(height: 4),
-                        Text(
-                          'Member since ${controller.memberSince}',
-                          style: const TextStyle(
-                            color: AppColors.grey1,
-                            fontSize: 14,
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  AppText(
+                                    text: controller.userName,
+                                    fontSize: sizer.w(18),
+                                    fontWeight: FontWeight.w500,
+                                    color: AppColors.black,
+                                  ),
+
+                                  Container(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 8,
+                                      vertical: 4,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: controller.isVerified
+                                          ? Colors.green
+                                          : const Color.fromARGB(
+                                              255,
+                                              248,
+                                              225,
+                                              75,
+                                            ).withValues(alpha: 0.5),
+                                      borderRadius: BorderRadius.circular(12),
+                                    ),
+                                    child: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
+                                      spacing: sizer.w(4),
+                                      children: [
+                                        controller.isVerified
+                                            ? Image.asset(
+                                                AppImagesPng.notVerified,
+                                                width: sizer.w(16),
+                                                height: sizer.h(16),
+                                                fit: BoxFit.contain,
+                                              )
+                                            : Image.asset(
+                                                AppImagesPng.verified,
+                                                width: sizer.w(16),
+                                                height: sizer.h(16),
+                                                fit: BoxFit.contain,
+                                              ),
+                                        AppText(
+                                          text: controller.isVerified
+                                              ? 'Verified'
+                                              : 'Not Verified',
+                                          fontSize: sizer.w(12),
+                                          fontWeight: FontWeight.w400,
+                                          color: AppColors.goldenAmber2,
+                                        ),
+                                        const SizedBox(width: 4),
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              AppText(
+                                text: 'Member since ${controller.memberSince}',
+                                fontSize: sizer.w(14),
+                                fontWeight: FontWeight.w400,
+                                color: AppColors.grey1,
+                              ),
+                            ],
                           ),
                         ),
                       ],
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
 
@@ -529,165 +635,158 @@ class SettingsScreen extends StatelessWidget {
     });
   }
 
-  Widget _buildSettingsTab(AppSizer sizer, ProfileController controller) {
+  Widget _buildSettingsTab(
+    AppSizer sizer,
+    ProfileController controller,
+    BuildContext context,
+  ) {
+    AppSizer sizer = AppSizer(context);
     return SingleChildScrollView(
-      padding: const EdgeInsets.all(20),
+      padding: EdgeInsets.all(sizer.w(20)),
       child: Column(
         children: [
           // Account Setting Section
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(20),
-            decoration: BoxDecoration(
-              color: AppColors.white,
-              borderRadius: BorderRadius.circular(12),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withOpacity(0.05),
-                  blurRadius: 10,
-                  offset: const Offset(0, 2),
-                ),
-              ],
+          Row(
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              AppText(
+                text: 'Account Setting',
+                fontSize: 14,
+                fontWeight: FontWeight.w600,
+                color: AppColors.black,
+              ),
+            ],
+          ),
+          SizedBox(height: sizer.h(8)),
+          Card(
+            color: AppColors.white,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(6),
             ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Text(
-                  'Account Setting',
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.primary,
+            child: Padding(
+              padding: EdgeInsets.all(sizer.w(12)),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _buildSettingItem(
+                    icon: Icons.person,
+                    title: 'Profile Information',
+                    onTap: () => _showProfileEditDialog(controller),
+                    context: context,
                   ),
-                ),
-                const SizedBox(height: 16),
-                _buildSettingItem(
-                  icon: Icons.person,
-                  title: 'Profile Information',
-                  onTap: () => _showProfileEditDialog(controller),
-                ),
-                const Divider(height: 1),
-                _buildSettingItem(
-                  icon: Icons.lock,
-                  title: 'Change Passwords',
-                  onTap: () => _showChangePasswordDialog(controller),
-                ),
-              ],
+
+                  _buildSettingItem(
+                    icon: Icons.lock,
+                    title: 'Change Passwords',
+                    onTap: () => _showChangePasswordDialog(controller),
+                    context: context,
+                  ),
+                ],
+              ),
             ),
           ),
 
           const SizedBox(height: 20),
 
           // Help & Feedback Section
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(20),
-            decoration: BoxDecoration(
-              color: AppColors.white,
-              borderRadius: BorderRadius.circular(12),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withOpacity(0.05),
-                  blurRadius: 10,
-                  offset: const Offset(0, 2),
-                ),
-              ],
+          Row(
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              AppText(
+                text: 'Help & Feedback',
+                fontSize: 14,
+                fontWeight: FontWeight.w600,
+                color: AppColors.black,
+              ),
+            ],
+          ),
+          SizedBox(height: sizer.h(8)),
+          Card(
+            color: AppColors.white,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(6),
             ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Text(
-                  'Help & Feedback',
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.primary,
+            child: Padding(
+              padding: EdgeInsets.all(sizer.w(12)),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _buildSettingItem(
+                    icon: Icons.help_outline,
+                    title: 'Help Support',
+                    onTap: () => _showHelpSupport(),
+                    context: context,
                   ),
-                ),
-                const SizedBox(height: 16),
-                _buildSettingItem(
-                  icon: Icons.help_outline,
-                  title: 'Help Support',
-                  onTap: () => _showHelpSupport(),
-                ),
-                const Divider(height: 1),
-                _buildSettingItem(
-                  icon: Icons.description,
-                  title: 'Terms and Conditions',
-                  onTap: () => _showTermsAndConditions(),
-                ),
-                const Divider(height: 1),
-                _buildSettingItem(
-                  icon: Icons.security,
-                  title: 'Privacy Policy',
-                  onTap: () => _showPrivacyPolicy(),
-                ),
-              ],
+                  _buildSettingItem(
+                    icon: Icons.description,
+                    title: 'Terms and Conditions',
+                    onTap: () => _showTermsAndConditions(),
+                    context: context,
+                  ),
+
+                  _buildSettingItem(
+                    icon: Icons.security,
+                    title: 'Privacy Policy',
+                    onTap: () => _showPrivacyPolicy(),
+                    context: context,
+                  ),
+                ],
+              ),
             ),
           ),
 
           const SizedBox(height: 20),
 
           // Setting Section
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(20),
-            decoration: BoxDecoration(
-              color: AppColors.white,
-              borderRadius: BorderRadius.circular(12),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withOpacity(0.05),
-                  blurRadius: 10,
-                  offset: const Offset(0, 2),
-                ),
-              ],
+          Row(
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              AppText(
+                text: 'Setting',
+                fontSize: 14,
+                fontWeight: FontWeight.w600,
+                color: AppColors.black,
+              ),
+            ],
+          ),
+          SizedBox(height: sizer.h(8)),
+          Card(
+            color: AppColors.white,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(6),
             ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Text(
-                  'Setting',
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.primary,
+            child: Padding(
+              padding: EdgeInsets.all(sizer.w(12)),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _buildSettingItem(
+                    icon: Icons.logout,
+                    title: 'Notification',
+                    onTap: () => _showLogoutDialog(controller),
+                    context: context,
                   ),
-                ),
-                const SizedBox(height: 16),
-                 Obx(
-                   () => _buildSettingItem(
-                     icon: Icons.notifications,
-                     title: 'Notification',
-                     onTap: () => controller.toggleSetting('notifications'),
-                     trailing: controller.isProfileLoaded
-                         ? Switch(
-                             value: controller.getSetting('notifications'),
-                             onChanged: (value) =>
-                                 controller.toggleSetting('notifications'),
-                             activeColor: AppColors.goldenAmber,
-                           )
-                         : const SizedBox(
-                             width: 20,
-                             height: 20,
-                             child: CircularProgressIndicator(strokeWidth: 2),
-                           ),
-                   ),
-                 ),
-                const Divider(height: 1),
-                _buildSettingItem(
-                  icon: Icons.logout,
-                  title: 'Log Out',
-                  onTap: () => controller.logout(),
-                ),
-                const Divider(height: 1),
-                _buildSettingItem(
-                  icon: null,
-                  title: 'Delete Account',
-                  textColor: Colors.red,
-                  onTap: () => controller.deleteAccount(),
-                ),
-              ],
+
+                  _buildSettingItem(
+                    icon: Icons.logout,
+                    title: 'Log Out',
+                    onTap: () => _showLogoutDialog(controller),
+                    context: context,
+                  ),
+
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      AppText(
+                        text: 'Delete Account',
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.red,
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             ),
           ),
         ],
@@ -701,36 +800,34 @@ class SettingsScreen extends StatelessWidget {
     IconData? icon,
     Color? textColor,
     Widget? trailing,
+    required BuildContext context,
   }) {
+    AppSizer sizer = AppSizer(context);
     return InkWell(
       onTap: onTap,
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 16),
+        padding: EdgeInsets.symmetric(vertical: sizer.h(16)),
         child: Row(
           children: [
             if (icon != null) ...[
               Icon(icon, color: textColor ?? AppColors.grey1, size: 20),
-              const SizedBox(width: 16),
+              SizedBox(width: sizer.w(16)),
             ],
             Expanded(
-              child: Text(
-                title,
-                style: TextStyle(
-                  fontSize: 16,
-                  color: textColor ?? AppColors.primary,
-                  fontWeight: textColor == Colors.red
-                      ? FontWeight.w500
-                      : FontWeight.normal,
-                ),
+              child: AppText(
+                text: title,
+                fontSize: sizer.w(14),
+                fontWeight: FontWeight.w500,
+                color: textColor ?? AppColors.black,
               ),
             ),
             if (trailing != null)
               trailing
             else if (icon != null)
-              const Icon(
+              Icon(
                 Icons.arrow_forward_ios,
-                color: AppColors.grey1,
-                size: 16,
+                color: AppColors.black,
+                size: sizer.w(16),
               ),
           ],
         ),
@@ -843,6 +940,81 @@ class SettingsScreen extends StatelessWidget {
       'Info',
       'Privacy policy functionality will be implemented',
       snackPosition: SnackPosition.BOTTOM,
+    );
+  }
+
+  void _showLogoutDialog(ProfileController controller) {
+    showDialog(
+      context: Get.context!,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: const Text('Logout'),
+          content: const Text('Are you sure you want to logout?'),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(),
+              child: const Text('Cancel'),
+            ),
+            TextButton(
+              onPressed: () {
+                Navigator.of(context).pop();
+                // Clear profile data
+                controller.clearProfile();
+                // Show logout success message
+                Get.snackbar(
+                  'Logged Out',
+                  'You have been successfully logged out.',
+                  snackPosition: SnackPosition.BOTTOM,
+                  backgroundColor: Get.theme.primaryColor,
+                  colorText: Get.theme.colorScheme.onPrimary,
+                );
+                // Call navigation callback if provided
+                controller.onLogout?.call();
+              },
+              child: const Text('Logout'),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  void _showDeleteAccountDialog(ProfileController controller) {
+    showDialog(
+      context: Get.context!,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: const Text('Delete Account'),
+          content: const Text(
+            'This action cannot be undone. All your data will be permanently deleted.',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(),
+              child: const Text('Cancel'),
+            ),
+            TextButton(
+              onPressed: () {
+                Navigator.of(context).pop();
+                // Clear profile data
+                controller.clearProfile();
+                // Show account deleted message
+                Get.snackbar(
+                  'Account Deleted',
+                  'Your account has been deleted.',
+                  snackPosition: SnackPosition.BOTTOM,
+                  backgroundColor: Colors.red,
+                  colorText: Colors.white,
+                );
+                // Call navigation callback if provided
+                controller.onDeleteAccount?.call();
+              },
+              style: TextButton.styleFrom(foregroundColor: Colors.red),
+              child: const Text('Delete'),
+            ),
+          ],
+        );
+      },
     );
   }
 }

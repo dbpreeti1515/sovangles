@@ -1,28 +1,28 @@
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:flutter_map/flutter_map.dart' as flutter_map;
+import 'package:latlong2/latlong.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 class MapController extends GetxController {
   // Observable variables
-  final Rx<GoogleMapController?> _mapController = Rx<GoogleMapController?>(
-    null,
+  final Rx<flutter_map.MapController?> _flutterMapController =
+      Rx<flutter_map.MapController?>(null);
+  final Rx<LatLng> _initialPosition = Rx<LatLng>(
+    const LatLng(51.5074, -0.1278), // London coordinates
   );
-  final Rx<CameraPosition> _initialPosition = Rx<CameraPosition>(
-    const CameraPosition(
-      target: LatLng(51.5074, -0.1278), // London coordinates
-      zoom: 15.0,
-    ),
-  );
-  final Rx<Set<Marker>> _markers = Rx<Set<Marker>>({});
+  final RxDouble _zoom = 15.0.obs;
+  final RxList<flutter_map.Marker> _markers = RxList<flutter_map.Marker>([]);
   final RxBool _isLoading = false.obs;
   final RxString _currentLocation = ''.obs;
   final Rx<LatLng?> _userLocation = Rx<LatLng?>(null);
 
   // Getters
-  GoogleMapController? get mapController => _mapController.value;
-  CameraPosition get initialPosition => _initialPosition.value;
-  Set<Marker> get markers => _markers.value;
+  flutter_map.MapController? get mapController => _flutterMapController.value;
+  LatLng get initialPosition => _initialPosition.value;
+  double get zoom => _zoom.value;
+  List<flutter_map.Marker> get markers => _markers;
   bool get isLoading => _isLoading.value;
   String get currentLocation => _currentLocation.value;
   LatLng? get userLocation => _userLocation.value;
@@ -39,11 +39,11 @@ class MapController extends GetxController {
     if (status.isGranted) {
       _getCurrentLocation();
     } else {
-      Get.snackbar(
-        'Permission Required',
-        'Location permission is needed to show your current location on the map.',
-        snackPosition: SnackPosition.TOP,
-      );
+      // Get.snackbar(
+      //   'Permission Required',
+      //   'Location permission is needed to show your current location on the map.',
+      //   snackPosition: SnackPosition.TOP,
+      // );
     }
   }
 
@@ -60,7 +60,8 @@ class MapController extends GetxController {
       _userLocation.value = latLng;
 
       // Update camera position to user location
-      _initialPosition.value = CameraPosition(target: latLng, zoom: 15.0);
+      _initialPosition.value = latLng;
+      _zoom.value = 15.0;
 
       // Add user location marker
       _addUserLocationMarker(latLng);
@@ -81,50 +82,64 @@ class MapController extends GetxController {
 
   // Add user location marker
   void _addUserLocationMarker(LatLng position) {
-    final marker = Marker(
-      markerId: const MarkerId('user_location'),
-      position: position,
-      icon: BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueBlue),
-      infoWindow: const InfoWindow(
-        title: 'Your Location',
-        snippet: 'You are here',
+    final marker = flutter_map.Marker(
+      point: position,
+      width: 40,
+      height: 40,
+      child: Container(
+        decoration: BoxDecoration(
+          color: Colors.blue,
+          shape: BoxShape.circle,
+          border: Border.all(color: Colors.white, width: 2),
+        ),
+        child: const Icon(Icons.location_on, color: Colors.white, size: 20),
       ),
     );
 
-    _markers.value = {marker};
+    _markers.clear();
+    _markers.add(marker);
   }
 
   // Set map controller
-  void setMapController(GoogleMapController controller) {
-    _mapController.value = controller;
+  void setMapController(flutter_map.MapController controller) {
+    _flutterMapController.value = controller;
   }
 
   // Animate to user location
   Future<void> animateToUserLocation() async {
-    if (_userLocation.value != null && _mapController.value != null) {
-      await _mapController.value!.animateCamera(
-        CameraUpdate.newLatLng(_userLocation.value!),
-      );
+    if (_userLocation.value != null && _flutterMapController.value != null) {
+      _flutterMapController.value!.move(_userLocation.value!, _zoom.value);
     }
   }
 
   // Add emergency marker
   void addEmergencyMarker(LatLng position, String title) {
-    final marker = Marker(
-      markerId: MarkerId('emergency_${DateTime.now().millisecondsSinceEpoch}'),
-      position: position,
-      icon: BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueRed),
-      infoWindow: InfoWindow(title: title, snippet: 'Emergency location'),
+    final marker = flutter_map.Marker(
+      point: position,
+      width: 40,
+      height: 40,
+      child: Container(
+        decoration: BoxDecoration(
+          color: Colors.red,
+          shape: BoxShape.circle,
+          border: Border.all(color: Colors.white, width: 2),
+        ),
+        child: const Icon(Icons.warning, color: Colors.white, size: 20),
+      ),
     );
 
-    _markers.value = {..._markers.value, marker};
+    _markers.add(marker);
   }
 
   // Clear all markers except user location
   void clearEmergencyMarkers() {
-    _markers.value = _markers.value
-        .where((marker) => marker.markerId.value == 'user_location')
-        .toSet();
+    _markers.removeWhere(
+      (marker) =>
+          marker.child is! Container ||
+          (marker.child as Container).child is! Icon ||
+          ((marker.child as Container).child as Icon?)?.icon !=
+              Icons.location_on,
+    );
   }
 
   // Refresh location

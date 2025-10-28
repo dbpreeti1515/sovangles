@@ -22,6 +22,26 @@ class AppStrings {
   /// verify OTP Screen
   static const String verify = 'Verify';
   static const String letsVerifyPhNum = 'Let’s Verify Your Phone Number';
+  static const String weSent =
+      'We sent your code to 123123123, go ahead and enter it below';
+  static const String verifyOTP = 'Verify OTP';
+  static const String iDidntReceive = 'I didn’t receive a code?';
+  static const String resend = 'Resend';
+  static const String yourProfile = 'Your Profile';
+  static const String trackYourContributionsAndSafetyImpact =
+      'Track your contributions and safety impact';
+  static const String logout = 'Logout';
+  static const String deleteAccount = 'Delete Account';
+  static const String logoutDesc = 'Are you sure you want to logout?';
+  static const String deleteAccountDesc =
+      'Are you sure you want to delete your account?';
+  static const String logoutConfirm = 'Yes, Logout';
+  static const String deleteAccountConfirm = 'Yes, Delete Account';
+  static const String logoutCancel = 'No, Cancel';
+  static const String deleteAccountCancel = 'No, Delete Account';
+  static const String overview = 'Overview';
+  static const String settings = 'Settings';
+  static const String nearbyAlerts = 'Nearby Alerts';
   static const String verifyDesc = 'We sent your code to 123123123, go ahead and enter it below';
   static const String verifyOTP = 'Verify OTP';
   static const String iDidntReceive = 'I didn’t receive a code?';
