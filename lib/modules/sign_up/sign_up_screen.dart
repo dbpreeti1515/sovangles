@@ -18,7 +18,7 @@ class SignUpScreen extends StatelessWidget {
   final TextEditingController phoneController = TextEditingController();
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
-  final SignUpController controller = Get.put(SignUpController());
+  final SignUpController signUpController = Get.put(SignUpController());
 
   @override
   Widget build(BuildContext context) {
@@ -28,6 +28,7 @@ class SignUpScreen extends StatelessWidget {
       backgroundColor: AppColors.primary,
       resizeToAvoidBottomInset: true,
       body: SafeArea(
+        bottom: false,
         child: SingleChildScrollView(
           child: Column(
             children: [
@@ -166,26 +167,36 @@ class SignUpScreen extends StatelessWidget {
                             color: AppColors.shelterBlack,
                           ),
                           SizedBox(height: 5),
-                          AppTextfield(
-                            keyboardType: TextInputType.visiblePassword,
-                            controller: passwordController,
-                            hintText: AppStrings.enterPassword,
-                            prefixIcon: Padding(
-                              padding: EdgeInsets.only(
-                                top: h * 0.0183,
-                                bottom: h * 0.0183,
-                                left: w * 0.0497,
-                                right: w * 0.02985,
+                          Obx(
+                            () => AppTextfield(
+                              controller: passwordController,
+                              hintText: AppStrings.enterPassword,
+                              keyboardType: TextInputType.visiblePassword,
+                              obscureText:
+                                  signUpController.obscurePassword.value,
+                              prefixIcon: Padding(
+                                padding: EdgeInsets.only(
+                                  top: h * 0.0183,
+                                  bottom: h * 0.0183,
+                                  left: w * 0.0497,
+                                  right: w * 0.02985,
+                                ),
+                                child: SvgPicture.asset(
+                                  AppSvgs.lockIcon,
+                                  width: w * 0.0497,
+                                ),
                               ),
-                              child: SvgPicture.asset(
-                                AppSvgs.lockIcon,
-                                width: w * 0.0497,
+                              suffixIcon: GestureDetector(
+                                onTap: () =>
+                                    signUpController.togglePasswordVisibility(),
+                                child: Icon(
+                                  signUpController.obscurePassword.value
+                                      ? Icons.visibility_off_outlined
+                                      : Icons.visibility_outlined,
+                                  color: AppColors.grey1,
+                                ),
                               ),
                             ),
-                            obscureText: true,
-                            isPasswordHidden: controller.isPasswordHidden,
-                            onToggleVisibility:
-                                controller.togglePasswordVisibility,
                           ),
                           SizedBox(height: 12),
                           Row(
@@ -240,6 +251,7 @@ class SignUpScreen extends StatelessWidget {
                               ),
                             ],
                           ),
+                          SizedBox(height: h * 0.04),
                         ],
                       ),
                     ),

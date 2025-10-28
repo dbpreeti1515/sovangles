@@ -42,4 +42,14 @@ class AppStrings {
   static const String overview = 'Overview';
   static const String settings = 'Settings';
   static const String nearbyAlerts = 'Nearby Alerts';
+  static const String verifyDesc = 'We sent your code to 123123123, go ahead and enter it below';
+  static const String verifyOTP = 'Verify OTP';
+  static const String iDidntReceive = 'I didn’t receive a code?';
+  static const String resend = 'Resend';
+
+  /// Residence id Screen
+  static const String residenceId = 'Residence Id';
+  static const String verifyYourIdentity = 'Verify Your Identity';
+  static const String residenceDesc = 'To enhance safety and trust, please verify your ID. Your information is securely stored.';
+
 }
