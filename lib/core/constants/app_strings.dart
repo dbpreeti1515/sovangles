@@ -61,4 +61,33 @@ class AppStrings {
   static const String expiryDate = 'Expiry Date';
   static const String uploadPassport = 'Upload Passport';
   static const String skipForNow = 'Skip For now';
+  static const String editProfile = 'Edit Profile';
+
+  /// Settings Screen
+  static const String profileInformation = 'Profile Information';
+  static const String changePasswords = 'Change Passwords';
+  static const String helpSupport = 'Help Support';
+  static const String termsAndConditionss = 'Terms and Conditions';
+  static const String privacyPolicy = 'Privacy Policy';
+  static const String notification = 'Notification';
+  static const String logOut = 'Log Out';
+  static const String deletedAccount = 'Deleted Account';
+  static const String setting = 'Setting';
+  static const String accountSetting = 'Account Setting';
+  static const String helpAndSupport = 'Help & Feedback';
+  static const String saveChanges = 'Save';
+
+  /// Change Password Screen
+  static const String currentPassword = 'Current Password';
+  static const String newPassword = 'New Password';
+  static const String confirmNewPassword = 'Confirm New Password';
+  static const String enterCurrentPassword = 'Enter your current password';
+  static const String enterNewPassword = 'Enter your new password';
+  static const String enterConfirmNewPassword =
+      'Enter your confirm new password';
+  static const String submit = 'Submit';
+  static const String submitting = 'Submitting...';
+  static const String success = 'Success';
+  static const String passwordChangedSuccessfully =
+      'Password changed successfully!';
 }

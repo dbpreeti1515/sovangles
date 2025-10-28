@@ -1,4 +1,4 @@
-import 'package:sovangels/modules/tab_bar_controller/settings/models/profile_model.dart';
+import 'package:sovangels/modules/tab_bar_controller/settings/YourProfile/models/profile_model.dart';
 
 class ProfileService {
   // Simulate API calls with delays

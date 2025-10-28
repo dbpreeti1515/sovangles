@@ -10,7 +10,7 @@ import 'package:sovangels/modules/tab_bar_controller/home/home_screen.dart';
 import 'package:sovangels/modules/tab_bar_controller/routes/routes_screen.dart';
 import 'package:sovangels/modules/tab_bar_controller/sos/sos_screen.dart';
 import 'package:sovangels/modules/tab_bar_controller/reports/reports_screen.dart';
-import 'package:sovangels/modules/tab_bar_controller/settings/settings_screen.dart';
+import 'package:sovangels/modules/tab_bar_controller/settings/YourProfile/settings_screen.dart';
 
 class TabBarWidget extends StatelessWidget {
   const TabBarWidget({super.key});
@@ -114,7 +114,7 @@ class TabBarWidget extends StatelessWidget {
       return GestureDetector(
         onTap: () => controller.changeTab(index),
         child: Container(
-          padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
+          padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 8),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [

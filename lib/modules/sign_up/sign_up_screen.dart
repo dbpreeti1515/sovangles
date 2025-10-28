@@ -226,7 +226,7 @@ class SignUpScreen extends StatelessWidget {
                           SizedBox(height: h * 0.048),
                           AppButton(
                             text: AppStrings.createAccount,
-                            onTap: () {
+                            onPressed: () {
                               context.push(AppConstants.verifyOtpRoute);
                             },
                           ),

@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:sovangels/core/constants/app_colors.dart';
 import 'package:sovangels/core/constants/appImage_png.dart';
 import 'package:sovangels/core/constants/app_sizer.dart';
 import 'package:sovangels/core/utils/app_text.dart';
-import 'package:sovangels/modules/tab_bar_controller/settings/controllers/profile_controller.dart';
-
-import '../../../core/constants/app_strings.dart';
-import '../../../core/constants/app_svgs.dart';
+import 'package:sovangels/modules/tab_bar_controller/settings/YourProfile/controllers/profile_controller.dart';
+import 'package:sovangels/modules/tab_bar_controller/settings/Logout/logout_popup.dart';
+import '../../../../core/constants/app_constants.dart';
+import '../../../../core/constants/app_strings.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -650,8 +650,8 @@ class SettingsScreen extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
               AppText(
-                text: 'Account Setting',
-                fontSize: 14,
+                text: AppStrings.accountSetting,
+                fontSize: sizer.w(14),
                 fontWeight: FontWeight.w600,
                 color: AppColors.black,
               ),
@@ -669,16 +669,20 @@ class SettingsScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   _buildSettingItem(
-                    icon: Icons.person,
-                    title: 'Profile Information',
-                    onTap: () => _showProfileEditDialog(controller),
+                    imageUrl: AppImagesPng.settingProfile,
+                    title: AppStrings.profileInformation,
+                    onTap: () {
+                      context.push(AppConstants.editProfileRoute);
+                    },
                     context: context,
                   ),
 
                   _buildSettingItem(
-                    icon: Icons.lock,
-                    title: 'Change Passwords',
-                    onTap: () => _showChangePasswordDialog(controller),
+                    imageUrl: AppImagesPng.password,
+                    title: AppStrings.changePasswords,
+                    onTap: () {
+                      context.push(AppConstants.changePasswordRoute);
+                    },
                     context: context,
                   ),
                 ],
@@ -693,7 +697,7 @@ class SettingsScreen extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
               AppText(
-                text: 'Help & Feedback',
+                text: AppStrings.helpAndSupport,
                 fontSize: 14,
                 fontWeight: FontWeight.w600,
                 color: AppColors.black,
@@ -712,22 +716,28 @@ class SettingsScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   _buildSettingItem(
-                    icon: Icons.help_outline,
-                    title: 'Help Support',
-                    onTap: () => _showHelpSupport(),
+                    imageUrl: AppImagesPng.messageQuestion,
+                    title: AppStrings.helpSupport,
+                    onTap: () {
+                      context.push(AppConstants.helpSupportRoute);
+                    },
                     context: context,
                   ),
                   _buildSettingItem(
-                    icon: Icons.description,
-                    title: 'Terms and Conditions',
-                    onTap: () => _showTermsAndConditions(),
+                    imageUrl: AppImagesPng.documentText,
+                    title: AppStrings.termsAndConditionss,
+                    onTap: () {
+                      context.push(AppConstants.termsAndConditionsRoute);
+                    },
                     context: context,
                   ),
 
                   _buildSettingItem(
-                    icon: Icons.security,
-                    title: 'Privacy Policy',
-                    onTap: () => _showPrivacyPolicy(),
+                    imageUrl: AppImagesPng.privacyPolicy,
+                    title: AppStrings.privacyPolicy,
+                    onTap: () {
+                      context.push(AppConstants.privacyPolicyRoute);
+                    },
                     context: context,
                   ),
                 ],
@@ -742,7 +752,7 @@ class SettingsScreen extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
               AppText(
-                text: 'Setting',
+                text: AppStrings.setting,
                 fontSize: 14,
                 fontWeight: FontWeight.w600,
                 color: AppColors.black,
@@ -761,16 +771,20 @@ class SettingsScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   _buildSettingItem(
-                    icon: Icons.logout,
-                    title: 'Notification',
-                    onTap: () => _showLogoutDialog(controller),
+                    imageUrl: AppImagesPng.notificationStatus,
+                    title: AppStrings.notification,
+                    onTap: () {
+                      context.push(AppConstants.notificationRoute);
+                    },
                     context: context,
                   ),
 
                   _buildSettingItem(
-                    icon: Icons.logout,
-                    title: 'Log Out',
-                    onTap: () => _showLogoutDialog(controller),
+                    imageUrl: AppImagesPng.logout,
+                    title: AppStrings.logOut,
+                    onTap: () {
+                      Get.dialog(const LogoutPopup(), barrierDismissible: true);
+                    },
                     context: context,
                   ),
 
@@ -778,7 +792,7 @@ class SettingsScreen extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       AppText(
-                        text: 'Delete Account',
+                        text: AppStrings.deletedAccount,
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
                         color: AppColors.red,
@@ -797,7 +811,7 @@ class SettingsScreen extends StatelessWidget {
   Widget _buildSettingItem({
     required String title,
     required VoidCallback onTap,
-    IconData? icon,
+    String? imageUrl,
     Color? textColor,
     Widget? trailing,
     required BuildContext context,
@@ -809,8 +823,8 @@ class SettingsScreen extends StatelessWidget {
         padding: EdgeInsets.symmetric(vertical: sizer.h(16)),
         child: Row(
           children: [
-            if (icon != null) ...[
-              Icon(icon, color: textColor ?? AppColors.grey1, size: 20),
+            if (imageUrl != null) ...[
+              Image.asset(imageUrl, width: sizer.w(20), height: sizer.h(20)),
               SizedBox(width: sizer.w(16)),
             ],
             Expanded(
@@ -823,7 +837,7 @@ class SettingsScreen extends StatelessWidget {
             ),
             if (trailing != null)
               trailing
-            else if (icon != null)
+            else if (imageUrl != null)
               Icon(
                 Icons.arrow_forward_ios,
                 color: AppColors.black,
@@ -832,189 +846,6 @@ class SettingsScreen extends StatelessWidget {
           ],
         ),
       ),
-    );
-  }
-
-  void _showProfileEditDialog(ProfileController controller) {
-    if (!controller.isProfileLoaded) {
-      Get.snackbar(
-        'Error',
-        'Profile not loaded. Please try again.',
-        snackPosition: SnackPosition.BOTTOM,
-      );
-      return;
-    }
-
-    final nameController = TextEditingController(text: controller.userName);
-    final emailController = TextEditingController(text: controller.userEmail);
-    final phoneController = TextEditingController(text: controller.userPhone);
-    final bioController = TextEditingController(text: controller.userBio);
-
-    Get.dialog(
-      AlertDialog(
-        title: const Text('Edit Profile'),
-        content: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              TextField(
-                controller: nameController,
-                decoration: const InputDecoration(
-                  labelText: 'Name',
-                  border: OutlineInputBorder(),
-                ),
-              ),
-              const SizedBox(height: 16),
-              TextField(
-                controller: emailController,
-                decoration: const InputDecoration(
-                  labelText: 'Email',
-                  border: OutlineInputBorder(),
-                ),
-              ),
-              const SizedBox(height: 16),
-              TextField(
-                controller: phoneController,
-                decoration: const InputDecoration(
-                  labelText: 'Phone',
-                  border: OutlineInputBorder(),
-                ),
-              ),
-              const SizedBox(height: 16),
-              TextField(
-                controller: bioController,
-                decoration: const InputDecoration(
-                  labelText: 'Bio',
-                  border: OutlineInputBorder(),
-                ),
-                maxLines: 3,
-              ),
-            ],
-          ),
-        ),
-        actions: [
-          TextButton(onPressed: () => Get.back(), child: const Text('Cancel')),
-          TextButton(
-            onPressed: () {
-              controller.updateProfile(
-                name: nameController.text,
-                email: emailController.text,
-                phone: phoneController.text,
-                bio: bioController.text,
-              );
-              Get.back();
-            },
-            child: const Text('Save'),
-          ),
-        ],
-      ),
-    );
-  }
-
-  void _showChangePasswordDialog(ProfileController controller) {
-    Get.snackbar(
-      'Info',
-      'Change password functionality will be implemented',
-      snackPosition: SnackPosition.BOTTOM,
-    );
-  }
-
-  void _showHelpSupport() {
-    Get.snackbar(
-      'Info',
-      'Help support functionality will be implemented',
-      snackPosition: SnackPosition.BOTTOM,
-    );
-  }
-
-  void _showTermsAndConditions() {
-    Get.snackbar(
-      'Info',
-      'Terms and conditions functionality will be implemented',
-      snackPosition: SnackPosition.BOTTOM,
-    );
-  }
-
-  void _showPrivacyPolicy() {
-    Get.snackbar(
-      'Info',
-      'Privacy policy functionality will be implemented',
-      snackPosition: SnackPosition.BOTTOM,
-    );
-  }
-
-  void _showLogoutDialog(ProfileController controller) {
-    showDialog(
-      context: Get.context!,
-      builder: (BuildContext context) {
-        return AlertDialog(
-          title: const Text('Logout'),
-          content: const Text('Are you sure you want to logout?'),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.of(context).pop(),
-              child: const Text('Cancel'),
-            ),
-            TextButton(
-              onPressed: () {
-                Navigator.of(context).pop();
-                // Clear profile data
-                controller.clearProfile();
-                // Show logout success message
-                Get.snackbar(
-                  'Logged Out',
-                  'You have been successfully logged out.',
-                  snackPosition: SnackPosition.BOTTOM,
-                  backgroundColor: Get.theme.primaryColor,
-                  colorText: Get.theme.colorScheme.onPrimary,
-                );
-                // Call navigation callback if provided
-                controller.onLogout?.call();
-              },
-              child: const Text('Logout'),
-            ),
-          ],
-        );
-      },
-    );
-  }
-
-  void _showDeleteAccountDialog(ProfileController controller) {
-    showDialog(
-      context: Get.context!,
-      builder: (BuildContext context) {
-        return AlertDialog(
-          title: const Text('Delete Account'),
-          content: const Text(
-            'This action cannot be undone. All your data will be permanently deleted.',
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.of(context).pop(),
-              child: const Text('Cancel'),
-            ),
-            TextButton(
-              onPressed: () {
-                Navigator.of(context).pop();
-                // Clear profile data
-                controller.clearProfile();
-                // Show account deleted message
-                Get.snackbar(
-                  'Account Deleted',
-                  'Your account has been deleted.',
-                  snackPosition: SnackPosition.BOTTOM,
-                  backgroundColor: Colors.red,
-                  colorText: Colors.white,
-                );
-                // Call navigation callback if provided
-                controller.onDeleteAccount?.call();
-              },
-              style: TextButton.styleFrom(foregroundColor: Colors.red),
-              child: const Text('Delete'),
-            ),
-          ],
-        );
-      },
     );
   }
 }
