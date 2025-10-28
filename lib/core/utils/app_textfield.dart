@@ -11,6 +11,7 @@ class AppTextfield extends StatelessWidget {
     this.suffixIcon,
     this.controller,
     this.keyboardType,
+    this.readOnly = false,
   });
 
   final String hintText;
@@ -19,12 +20,14 @@ class AppTextfield extends StatelessWidget {
   final Widget? suffixIcon;
   final TextEditingController? controller;
   final TextInputType? keyboardType;
+  final bool readOnly;
 
   @override
   Widget build(BuildContext context) {
     final w = MediaQuery.of(context).size.width;
 
     return TextFormField(
+      readOnly: readOnly,
       controller: controller,
       keyboardType: keyboardType,
       obscureText: obscureText,
@@ -50,7 +53,11 @@ class AppTextfield extends StatelessWidget {
           vertical: 14,
           horizontal: 16,
         ),
-        border: OutlineInputBorder(
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(10),
+          borderSide: BorderSide(color: AppColors.white2),
+        ),
+        focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),
           borderSide: BorderSide(color: AppColors.white2),
         ),

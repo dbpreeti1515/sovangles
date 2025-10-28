@@ -3,6 +3,7 @@ import 'dart:ui';
 class AppColors {
   static const Color primary = Color(0xFF1A3833);
   static const Color black = Color(0xFF000000);
+  static const Color lightBlack = Color(0xFF1D1D1D);
   static const Color white = Color(0xFFFFFFFF);
   static const Color white1 = Color(0xFFFFFDF9);
   static const Color white2 = Color(0xFFD2D2D2);
