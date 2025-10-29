@@ -42,6 +42,9 @@ dependencies:
   geolocator: ^10.1.0
   permission_handler: ^11.3.1
   flutter_map: ^8.2.2
+  latlong2: ^0.9.1
+  fluttertoast: ^9.0.0
+  lottie: ^3.3.2
 
 dev_dependencies:
   flutter_test:
@@ -69,6 +72,7 @@ flutter:
     - assets/png/
     - assets/svgs/
     - assets/gif/
+    - assets/json/
   #   - images/a_dot_ham.jpeg
 
   # An image asset can refer to one or more resolution-specific "variants", see

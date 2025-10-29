@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:sovangels/core/constants/app_sizer.dart';
@@ -194,7 +193,7 @@ class ResidencePermitForm extends StatelessWidget {
         ),
         SizedBox(height: h(10)),
         AppText(
-          text: AppStrings.uploadFront,
+          text: AppStrings.uploadBack,
           fontSize: appSizer.w(13),
           fontWeight: FontWeight.w600,
           color: AppColors.shelterBlack,

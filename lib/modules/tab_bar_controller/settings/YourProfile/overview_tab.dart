@@ -1,10 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:sovangels/core/constants/app_colors.dart';
-import 'package:sovangels/core/constants/appImage_png.dart';
+import 'package:sovangels/core/constants/app_constants.dart';
+import 'package:sovangels/core/constants/app_image_png.dart';
 import 'package:sovangels/core/constants/app_sizer.dart';
+import 'package:sovangels/core/constants/app_svgs.dart';
 import 'package:sovangels/core/utils/app_text.dart';
 import 'package:sovangels/modules/tab_bar_controller/settings/YourProfile/controllers/profile_controller.dart';
+import 'package:sovangels/modules/tab_bar_controller/settings/YourProfile/widgets/achievement_card.dart';
+import 'package:sovangels/modules/tab_bar_controller/settings/YourProfile/widgets/dashed_border.dart';
+import 'package:sovangels/modules/tab_bar_controller/settings/YourProfile/widgets/reports_container.dart';
 
 class OverviewTab extends StatelessWidget {
   final AppSizer sizer;
@@ -14,6 +20,7 @@ class OverviewTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final mq = MediaQuery.of(context).size;
     return Obx(() {
       if (controller.isLoading) {
         return const Center(
@@ -58,11 +65,11 @@ class OverviewTab extends StatelessWidget {
       }
 
       return SingleChildScrollView(
-        padding: const EdgeInsets.all(20),
+        padding: EdgeInsets.all(mq.width * 0.025),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
           children: [
-            // User Profile Card
             Card(
               color: AppColors.white,
               shape: RoundedRectangleBorder(
@@ -109,14 +116,15 @@ class OverviewTab extends StatelessWidget {
                                     ),
                                     decoration: BoxDecoration(
                                       color: controller.isVerified
-                                          ? Colors.green
-                                          : const Color.fromARGB(
-                                              255,
-                                              248,
-                                              225,
-                                              75,
-                                            ).withValues(alpha: 0.5),
-                                      borderRadius: BorderRadius.circular(12),
+                                          ? AppColors.green.withAlpha(
+                                              (.1 * 255).round(),
+                                            )
+                                          : AppColors.goldenAmber2.withAlpha(
+                                              (.1 * 255).round(),
+                                            ),
+                                      borderRadius: BorderRadius.circular(
+                                        mq.width * 0.015,
+                                      ),
                                     ),
                                     child: Row(
                                       mainAxisAlignment:
@@ -129,6 +137,8 @@ class OverviewTab extends StatelessWidget {
                                                 width: sizer.w(16),
                                                 height: sizer.h(16),
                                                 fit: BoxFit.contain,
+                                                color: AppColors.green,
+                                                colorBlendMode: BlendMode.srcIn,
                                               )
                                             : Image.asset(
                                                 AppImagesPng.verified,
@@ -142,7 +152,9 @@ class OverviewTab extends StatelessWidget {
                                               : 'Not Verified',
                                           fontSize: sizer.w(12),
                                           fontWeight: FontWeight.w400,
-                                          color: AppColors.goldenAmber2,
+                                          color: controller.isVerified
+                                              ? AppColors.green
+                                              : AppColors.goldenAmber2,
                                         ),
                                         const SizedBox(width: 4),
                                       ],
@@ -161,292 +173,191 @@ class OverviewTab extends StatelessWidget {
                         ),
                       ],
                     ),
+                    SizedBox(height: mq.height * 0.01),
+                    Row(
+                      children: [
+                        AppText(
+                          text: 'User Level',
+                          fontSize: mq.width * 0.032,
+                          fontWeight: FontWeight.w500,
+                          color: AppColors.black1,
+                        ),
+                        Spacer(),
+                        AppText(
+                          text: '${controller.trustScore}/100',
+                          fontSize: mq.width * 0.032,
+                          fontWeight: FontWeight.w400,
+                          color: AppColors.green,
+                        ),
+                        SizedBox(width: mq.width * 0.03),
+                        Container(
+                          alignment: Alignment.center,
+                          height: mq.width * 0.07,
+                          width: mq.width * 0.21,
+                          decoration: BoxDecoration(
+                            color: AppColors.green.withAlpha(
+                              (.1 * 255).round(),
+                            ),
+                            borderRadius: BorderRadius.circular(
+                              mq.width * 0.015,
+                            ),
+                            border: Border.all(
+                              color: AppColors.green,
+                              width: 1,
+                            ),
+                          ),
+                          child: AppText(
+                            text: 'Low Trust',
+                            fontSize: mq.width * 0.032,
+                            fontWeight: FontWeight.w400,
+                            color: AppColors.green,
+                            maxLines: 1,
+                          ),
+                        ),
+                      ],
+                    ),
+                    SizedBox(height: mq.height * 0.02),
+                    LinearProgressIndicator(
+                      minHeight: mq.width * .02,
+                      value: controller.trustScorePercentage,
+                      backgroundColor: AppColors.white2,
+                      valueColor: const AlwaysStoppedAnimation<Color>(
+                        AppColors.black,
+                      ),
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                    SizedBox(height: mq.height * 0.02),
+                    AppText(
+                      text:
+                          'Your trust score affects the weight of your reports and reviews',
+                      fontSize: mq.width * 0.032,
+                      fontWeight: FontWeight.w400,
+                      color: AppColors.grey1,
+                    ),
                   ],
                 ),
               ),
             ),
 
-            const SizedBox(height: 20),
-
             // Trust Score Section
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(20),
-              decoration: BoxDecoration(
-                color: AppColors.white,
-                borderRadius: BorderRadius.circular(12),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withOpacity(0.05),
-                    blurRadius: 10,
-                    offset: const Offset(0, 2),
+            SizedBox(height: mq.height * 0.02),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: mq.width * 0.02),
+              child: GestureDetector(
+                onTap: () {
+                  context.push(AppConstants.identityVerificationRoute);
+                },
+                child: Container(
+                  height: mq.height * 0.05,
+                  decoration: BoxDecoration(
+                    color: AppColors.grey2,
+                    borderRadius: BorderRadius.circular(mq.width * 0.015),
                   ),
-                ],
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Text(
-                    'Trust Score',
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.primary,
+                  child: CustomPaint(
+                    painter: DashedBorderPainter(
+                      color: Colors.grey.shade400,
+                      strokeWidth: mq.width * 0.005,
+                      dashWidth: mq.width * 0.01,
+                      dashSpace: mq.width * 0.01,
+                      radius: mq.width * 0.015,
                     ),
-                  ),
-                  const SizedBox(height: 8),
-                  Row(
-                    children: [
-                      Text(
-                        '${controller.trustScore}/100',
-                        style: const TextStyle(
-                          fontSize: 24,
-                          fontWeight: FontWeight.bold,
-                          color: AppColors.primary,
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: LinearProgressIndicator(
-                          value: controller.trustScorePercentage,
-                          backgroundColor: AppColors.white2,
-                          valueColor: const AlwaysStoppedAnimation<Color>(
-                            AppColors.goldenAmber,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Padding(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: mq.width * 0.04,
                           ),
-                          borderRadius: BorderRadius.circular(4),
+                          child: AppText(
+                            text: 'Verify ID',
+                            fontSize: mq.width * 0.032,
+                            fontWeight: FontWeight.w500,
+                            color: AppColors.grey1,
+                          ),
                         ),
-                      ),
-                    ],
+                        Padding(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: mq.width * 0.04,
+                          ),
+                          child: Icon(
+                            Icons.arrow_forward_ios,
+                            size: 16,
+                            color: Colors.grey,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
-                  const SizedBox(height: 8),
-                  const Text(
-                    'Your trust score affects the weight of your reports and reviews',
-                    style: TextStyle(color: AppColors.grey1, fontSize: 12),
-                  ),
-                ],
+                ),
+              ),
+            ),
+            SizedBox(height: mq.height * 0.01),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: mq.width * 0.02),
+              child: AppText(
+                text: 'Your trust score affects the weight of your report',
+                fontSize: mq.width * 0.032,
+                fontWeight: FontWeight.w500,
+                color: AppColors.greyText,
               ),
             ),
 
-            const SizedBox(height: 20),
-
-            // Verify ID Section
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(20),
-              decoration: BoxDecoration(
-                color: AppColors.white,
-                borderRadius: BorderRadius.circular(12),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withOpacity(0.05),
-                    blurRadius: 10,
-                    offset: const Offset(0, 2),
-                  ),
-                ],
-              ),
-              child: Column(
-                children: [
-                  Obx(
-                    () => Container(
-                      width: double.infinity,
-                      padding: const EdgeInsets.symmetric(vertical: 12),
-                      decoration: BoxDecoration(
-                        color: controller.isVerified
-                            ? Colors.green
-                            : AppColors.goldenAmber,
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      child: InkWell(
-                        onTap: controller.isVerified
-                            ? null
-                            : () => controller.verifyId(),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Text(
-                              controller.isVerified
-                                  ? 'ID Verified'
-                                  : 'Verify ID',
-                              style: const TextStyle(
-                                color: AppColors.white,
-                                fontSize: 16,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                            if (!controller.isVerified) ...[
-                              const SizedBox(width: 8),
-                              const Icon(
-                                Icons.arrow_forward_ios,
-                                color: AppColors.white,
-                                size: 16,
-                              ),
-                            ],
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    controller.isVerified
-                        ? 'Your ID has been verified successfully'
-                        : 'Your ID is not Verified Please Verify Your ID',
-                    style: const TextStyle(
-                      color: AppColors.grey1,
-                      fontSize: 14,
-                    ),
-                    textAlign: TextAlign.center,
-                  ),
-                ],
-              ),
-            ),
-
-            const SizedBox(height: 20),
+            SizedBox(height: mq.height * 0.02),
 
             // Activity Statistics
             Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
-                Expanded(
-                  child: Container(
-                    padding: const EdgeInsets.all(20),
-                    decoration: BoxDecoration(
-                      color: AppColors.white,
-                      borderRadius: BorderRadius.circular(12),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withOpacity(0.05),
-                          blurRadius: 10,
-                          offset: const Offset(0, 2),
-                        ),
-                      ],
-                    ),
-                    child: Column(
-                      children: [
-                        Container(
-                          padding: const EdgeInsets.all(12),
-                          decoration: BoxDecoration(
-                            color: Colors.orange.withOpacity(0.1),
-                            borderRadius: BorderRadius.circular(8),
-                          ),
-                          child: const Icon(
-                            Icons.warning,
-                            color: Colors.orange,
-                            size: 24,
-                          ),
-                        ),
-                        const SizedBox(height: 12),
-                        Text(
-                          '${controller.reportsCount}',
-                          style: const TextStyle(
-                            fontSize: 24,
-                            fontWeight: FontWeight.bold,
-                            color: AppColors.primary,
-                          ),
-                        ),
-                        const Text(
-                          'Reports',
-                          style: TextStyle(
-                            color: AppColors.grey1,
-                            fontSize: 14,
-                          ),
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          '${controller.verifiedReportsCount} verified',
-                          style: const TextStyle(
-                            color: AppColors.grey1,
-                            fontSize: 12,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
+                ReportsContainer(
+                  icon: Icons.thumb_up_alt_outlined,
+                  iconColor: Colors.green,
+                  title: 'Helpful Votes',
+                  value: '${controller.helpfulVotes}',
+                  description: 'From community',
                 ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Container(
-                    padding: const EdgeInsets.all(20),
-                    decoration: BoxDecoration(
-                      color: AppColors.white,
-                      borderRadius: BorderRadius.circular(12),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withOpacity(0.05),
-                          blurRadius: 10,
-                          offset: const Offset(0, 2),
-                        ),
-                      ],
-                    ),
-                    child: Column(
-                      children: [
-                        Container(
-                          padding: const EdgeInsets.all(12),
-                          decoration: BoxDecoration(
-                            color: Colors.green.withOpacity(0.1),
-                            borderRadius: BorderRadius.circular(8),
-                          ),
-                          child: const Icon(
-                            Icons.thumb_up,
-                            color: Colors.green,
-                            size: 24,
-                          ),
-                        ),
-                        const SizedBox(height: 12),
-                        Text(
-                          '${controller.helpfulVotes}',
-                          style: const TextStyle(
-                            fontSize: 24,
-                            fontWeight: FontWeight.bold,
-                            color: AppColors.primary,
-                          ),
-                        ),
-                        const Text(
-                          'Helpful Votes',
-                          style: TextStyle(
-                            color: AppColors.grey1,
-                            fontSize: 14,
-                          ),
-                        ),
-                        const SizedBox(height: 4),
-                        const Text(
-                          'from community',
-                          style: TextStyle(
-                            color: AppColors.grey1,
-                            fontSize: 12,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
+                ReportsContainer(
+                  icon: Icons.warning_amber_sharp,
+                  iconColor: Colors.orange,
+                  title: 'Reports',
+                  value: '${controller.reportsCount}',
+                  description: '${controller.verifiedReportsCount} verified',
                 ),
               ],
             ),
-
-            const SizedBox(height: 40),
-
-            // App Branding
-            Center(
-              child: Column(
-                children: [
-                  const Text(
-                    'SOVANGELS',
-                    style: TextStyle(
-                      color: AppColors.grey1,
-                      fontSize: 16,
-                      fontWeight: FontWeight.w500,
-                      letterSpacing: 1,
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  const Text(
-                    'Find Your Safest Route',
-                    style: TextStyle(color: AppColors.grey1, fontSize: 12),
-                  ),
-                  const SizedBox(height: 8),
-                  const Icon(Icons.flight, color: AppColors.grey1, size: 20),
-                ],
+            SizedBox(height: mq.height * 0.02),
+            AchievementCard(
+              title: 'Achievement',
+              achievements: [
+                AchievementItem(
+                  title: 'First Report',
+                  subtitle: 'Submitted your first safety report',
+                  isEarned: true,
+                  imageUrl: AppSvgs.earnIcon,
+                ),
+                AchievementItem(
+                  title: 'First Report',
+                  subtitle: 'Submitted your first safety report',
+                  imageUrl: AppSvgs.earnIcon,
+                ),
+                AchievementItem(
+                  title: 'Super Verifier',
+                  subtitle: 'Verified 50 Reports',
+                  imageUrl: AppSvgs.earnIcon,
+                ),
+              ],
+            ),
+            SizedBox(height: mq.height * 0.02),
+            // // App Branding
+            Align(
+              alignment: Alignment.bottomRight,
+              child: Image.asset(
+                AppImagesPng.bottomImage,
+                width: mq.width * .8,
+                height: mq.width * 0.2,
               ),
             ),
+            SizedBox(height: mq.height * 0.04),
           ],
         ),
       );

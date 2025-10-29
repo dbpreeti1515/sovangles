@@ -52,6 +52,7 @@ class AppStrings {
 
   /// Residence id Screen
   static const String residenceId = 'Residence ID';
+  static const String verifyId = 'Verify ID';
   static const String verifyYourIdentity = 'Verify Your Identity';
   static const String residenceDesc =
       'To enhance safety and trust, please verify your ID. Your information is securely stored.';

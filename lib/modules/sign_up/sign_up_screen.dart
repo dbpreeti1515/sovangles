@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sovangels/core/constants/app_colors.dart';
 import 'package:sovangels/core/constants/app_constants.dart';
+import 'package:sovangels/core/constants/app_image_png.dart';
 import 'package:sovangels/core/constants/app_strings.dart';
 import 'package:sovangels/core/constants/app_svgs.dart';
 import 'package:sovangels/core/utils/app_button.dart';
@@ -38,7 +39,7 @@ class SignUpScreen extends StatelessWidget {
               SizedBox(height: h * 0.08),
               Align(
                 alignment: Alignment.topCenter,
-                child: Image.asset('assets/temp/logo.png', width: w * 0.27),
+                child: Image.asset(AppImagesPng.logo, width: w * 0.27),
               ),
               SizedBox(height: h * 0.008),
               Container(
@@ -55,7 +56,7 @@ class SignUpScreen extends StatelessWidget {
                   children: [
                     Padding(
                       padding: EdgeInsets.only(
-                        top: w * 0.07,
+                        top: w * 0.04,
                         left: w * 0.07,
                         right: w * 0.07,
                       ),
@@ -228,7 +229,11 @@ class SignUpScreen extends StatelessWidget {
                           ),
                           SizedBox(height: h * 0.048),
                           AppButton(
+                            height: w * 0.13,
                             text: AppStrings.createAccount,
+                            color: AppColors.goldenAmber,
+                            textColor: AppColors.white,
+                            borderRadius: w * 0.035,
                             onPressed: () {
                               context.push(AppConstants.verifyOtpRoute1);
                             },

@@ -15,4 +15,7 @@ class AppImagesPng {
   static const String settingProfile = '$svgURL/settingProfile.png';
   static const String helpSupport = '$svgURL/imgHelpAndSupport.png';
   static const String emailSupport = '$svgURL/imgHelpEmail.png';
+
+  // ¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬ Prashant Dev¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬
+  static const String bottomImage = 'assets/png/bottom_image.png';
 }

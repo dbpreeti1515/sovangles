@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:sovangels/core/constants/appImage_png.dart';
+import 'package:sovangels/core/constants/app_image_png.dart';
 import 'package:sovangels/core/constants/app_colors.dart';
 import 'package:sovangels/core/constants/app_constants.dart';
 import 'package:sovangels/core/constants/app_sizer.dart';

@@ -23,4 +23,15 @@ class AppSvgs {
   static const String verified = '$svgURL/verified.svg';
   static const String eyeIcon = '$svgURL/eye.svg';
   static const String eyeOffIcon = '$svgURL/eye-off.svg';
+
+  // ¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬ Prashant Dev¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬
+  static const String achievementIcon = '$svgURL/achievement.svg';
+  static const String earnIcon = '$svgURL/earn_icon.svg';
+  static const String bottomImage = 'assets/svgs/bottom_image.svg';
+  static const String bottomLogo = '$svgURL/bottom_logo.svg';
+
+  static const String groupIcon = '$svgURL/group.svg';
+  static const String phoneIcon = '$svgURL/alert_call.svg';
+  static const String locationIcon = '$svgURL/location.svg';
+  static const String shieldIcon = '$svgURL/shield.svg';
 }

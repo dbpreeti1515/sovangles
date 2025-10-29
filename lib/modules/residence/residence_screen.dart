@@ -6,7 +6,6 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:sovangels/core/constants/app_constants.dart';
 import 'package:sovangels/core/constants/app_sizer.dart';
 import 'package:sovangels/core/utils/app_button.dart';
-import 'package:sovangels/core/utils/app_textfield.dart';
 import 'package:sovangels/modules/residence/identity_form.dart';
 import 'package:sovangels/modules/residence/residence_controller.dart';
 
@@ -116,26 +115,31 @@ class ResidenceScreen extends StatelessWidget {
                                       width: appSizer.w(48),
                                     ),
                                     SizedBox(width: appSizer.w(16)),
-                                    Text(
-                                      residenceController.nameList[index],
-                                      style: TextStyle(
-                                        color: AppColors.primary,
-                                        fontSize: appSizer.w(16),
-                                        fontWeight: FontWeight.w600,
-                                        fontFamily:
-                                            GoogleFonts.roboto().fontFamily,
+                                    SizedBox(
+                                      width: w * 0.58,
+                                      child: Text(
+                                        residenceController.nameList[index],
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: GoogleFonts.roboto(
+                                          fontSize: w * 0.037,
+                                          fontWeight: FontWeight.w600,
+                                          color: AppColors.primary,
+                                        ),
                                       ),
                                     ),
                                   ],
                                 ),
-                                Icon(
-                                  isSelected
-                                      ? Icons.check_circle
-                                      : Icons.circle_outlined,
-                                  color: isSelected
-                                      ? AppColors.primary
-                                      : AppColors.grey1,
-                                  size: appSizer.w(24),
+                                Expanded(
+                                  child: Icon(
+                                    isSelected
+                                        ? Icons.check_circle
+                                        : Icons.circle_outlined,
+                                    color: isSelected
+                                        ? AppColors.primary
+                                        : AppColors.grey1,
+                                    size: appSizer.w(24),
+                                  ),
                                 ),
                               ],
                             ),

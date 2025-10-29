@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:sovangels/modules/tab_bar_controller/settings/YourProfile/models/profile_model.dart';
 import 'package:sovangels/modules/tab_bar_controller/settings/YourProfile/services/profile_service.dart';
@@ -182,13 +183,7 @@ class ProfileController extends GetxController {
 
       if (success) {
         _profile.value = _profile.value!.copyWith(isVerified: true);
-        Get.snackbar(
-          'Success',
-          'ID verification completed!',
-          snackPosition: SnackPosition.BOTTOM,
-          backgroundColor: Get.theme.primaryColor,
-          colorText: Get.theme.colorScheme.onPrimary,
-        );
+        Fluttertoast.showToast(msg: 'ID verification completed!');
       }
     } catch (e) {
       Get.snackbar(

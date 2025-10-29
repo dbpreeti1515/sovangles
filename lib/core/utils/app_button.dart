@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:sovangels/core/constants/app_colors.dart';
+import 'package:sovangels/core/utils/app_text.dart';
 
 class AppButton extends StatelessWidget {
   final String text;
@@ -45,14 +45,11 @@ class AppButton extends StatelessWidget {
           ),
           side: BorderSide(color: borderColor ?? Colors.transparent),
         ),
-        child: Text(
-          text,
-          style: GoogleFonts.poppins(
-            fontSize: fontSize ?? 16,
-            fontWeight: fontWeight ?? FontWeight.w600,
-            color: textColor ?? AppColors.black,
-          ),
-          //style: TextStyle(color: textColor, fontSize: fontSize,fontWeight: fontWeight.w600,fontFamily: 'urbanist'),
+        child: AppText(
+          text: text,
+          fontSize: fontSize ?? 16,
+          fontWeight: fontWeight ?? FontWeight.w600,
+          color: textColor ?? AppColors.black,
         ),
       ),
     );

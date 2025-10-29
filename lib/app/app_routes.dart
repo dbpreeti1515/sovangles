@@ -6,6 +6,7 @@ import 'package:sovangels/modules/login/location_access_screen.dart';
 import 'package:sovangels/modules/login/login_screen.dart';
 import 'package:sovangels/modules/residence/residence_screen.dart';
 import 'package:sovangels/modules/sign_up/sign_up_screen.dart';
+import 'package:sovangels/modules/tab_bar_controller/settings/identity_verification/views/identity_verification_screen.dart';
 import 'package:sovangels/modules/verify_otp/verify_otp_screen.dart';
 import 'package:sovangels/modules/tab_bar_controller/tab_bar_widget.dart';
 import 'package:sovangels/modules/tab_bar_controller/settings/EditProfile/edit_profile_screen.dart';
@@ -96,6 +97,10 @@ class AppRoutes {
       GoRoute(
         path: AppConstants.privacyPolicyRoute,
         builder: (context, state) => const PrivacyPolicyScreen(),
+      ),
+      GoRoute(
+        path: AppConstants.identityVerificationRoute,
+        builder: (context, state) => IdentityVerificationScreen(),
       ),
     ],
   );

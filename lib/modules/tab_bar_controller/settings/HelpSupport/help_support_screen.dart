@@ -5,7 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:sovangels/core/constants/app_colors.dart';
 import 'package:sovangels/core/constants/app_sizer.dart';
 import 'package:sovangels/core/constants/app_svgs.dart';
-import 'package:sovangels/core/constants/appImage_png.dart';
+import 'package:sovangels/core/constants/app_image_png.dart';
 import 'package:sovangels/core/utils/app_text.dart';
 import 'package:sovangels/core/utils/app_textfield.dart';
 import 'package:sovangels/core/utils/app_button.dart';

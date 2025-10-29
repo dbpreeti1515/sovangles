@@ -13,6 +13,7 @@ class SettingsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final mq = MediaQuery.of(context).size;
     // Initialize the GetX controller
     final ProfileController controller = Get.put(ProfileController());
     AppSizer sizer = AppSizer(context);
@@ -81,11 +82,11 @@ class SettingsScreen extends StatelessWidget {
                     // Title
                     AppText(
                       text: AppStrings.yourProfile,
-                      color: AppColors.primary,
+                      color: AppColors.black1,
                       fontSize: sizer.w(20),
-                      fontWeight: FontWeight.w400,
+                      fontWeight: FontWeight.w500,
                     ),
-                    const SizedBox(height: 20), // gap: 20px
+                    SizedBox(height: sizer.h(5)),
                     // Subtitle
                     AppText(
                       text: AppStrings.trackYourContributionsAndSafetyImpact,
@@ -93,14 +94,15 @@ class SettingsScreen extends StatelessWidget {
                       fontSize: sizer.w(14),
                       fontWeight: FontWeight.w400,
                     ),
-                    const SizedBox(height: 20), // gap: 20px
+                    SizedBox(height: sizer.h(20)),
                     // Tab buttons
                     Obx(
                       () => Container(
-                        width: double.infinity,
+                        height: sizer.h(38),
+                        padding: EdgeInsets.all(sizer.w(3)),
                         decoration: BoxDecoration(
                           color: AppColors.settingTabBarColor,
-                          borderRadius: BorderRadius.circular(sizer.w(20)),
+                          borderRadius: BorderRadius.circular(sizer.w(13)),
                         ),
                         child: Row(
                           spacing: sizer.w(20),
@@ -110,13 +112,12 @@ class SettingsScreen extends StatelessWidget {
                               child: GestureDetector(
                                 onTap: () => controller.changeTab(0),
                                 child: Container(
-                                  height: sizer.h(40),
                                   decoration: BoxDecoration(
                                     color: controller.selectedTab == 0
                                         ? AppColors.goldenAmber
                                         : Colors.transparent,
                                     borderRadius: BorderRadius.circular(
-                                      sizer.h(20),
+                                      sizer.h(13),
                                     ),
                                   ),
                                   child: Center(
@@ -128,9 +129,7 @@ class SettingsScreen extends StatelessWidget {
                                       fontWeight: controller.selectedTab == 0
                                           ? FontWeight.w500
                                           : FontWeight.w400,
-                                      fontSize: controller.selectedTab == 0
-                                          ? sizer.w(16)
-                                          : sizer.w(14),
+                                      fontSize: sizer.w(14),
                                     ),
                                   ),
                                 ),
@@ -140,13 +139,12 @@ class SettingsScreen extends StatelessWidget {
                               child: GestureDetector(
                                 onTap: () => controller.changeTab(1),
                                 child: Container(
-                                  height: sizer.h(40),
                                   decoration: BoxDecoration(
                                     color: controller.selectedTab == 1
                                         ? AppColors.goldenAmber
                                         : Colors.transparent,
                                     borderRadius: BorderRadius.circular(
-                                      sizer.h(20),
+                                      sizer.h(13),
                                     ),
                                   ),
                                   child: Center(
@@ -154,13 +152,11 @@ class SettingsScreen extends StatelessWidget {
                                       text: AppStrings.settings,
                                       color: controller.selectedTab == 1
                                           ? AppColors.white
-                                          : AppColors.black,
+                                          : AppColors.black1,
                                       fontWeight: controller.selectedTab == 1
                                           ? FontWeight.w500
                                           : FontWeight.w400,
-                                      fontSize: controller.selectedTab == 1
-                                          ? sizer.w(16)
-                                          : sizer.w(14),
+                                      fontSize: sizer.w(14),
                                     ),
                                   ),
                                 ),
@@ -176,9 +172,8 @@ class SettingsScreen extends StatelessWidget {
             ),
           ),
 
-          // Body content positioned below the custom AppBar
           Positioned(
-            top: sizer.h(230),
+            top: mq.height * 0.24,
             left: 0,
             right: 0,
             bottom: 0,

@@ -17,4 +17,6 @@ class AppConstants {
   static const String helpSupportRoute = '/help_support_screen';
   static const String termsAndConditionsRoute = '/terms_and_conditions_screen';
   static const String privacyPolicyRoute = '/privacy_policy_screen';
+  static const String identityVerificationRoute =
+      '/identity_verification_screen';
 }

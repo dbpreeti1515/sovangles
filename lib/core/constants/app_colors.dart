@@ -3,6 +3,7 @@ import 'dart:ui';
 class AppColors {
   static const Color primary = Color(0xFF1A3833);
   static const Color black = Color(0xFF000000);
+  static const Color black1 = Color(0xFF0A0A0A);
   static const Color lightBlack = Color(0xFF1D1D1D);
   static const Color white = Color(0xFFFFFFFF);
   static const Color white1 = Color(0xFFFFFDF9);
@@ -17,5 +18,13 @@ class AppColors {
   static const Color settingTabBarColor = Color(0xFFECECF0);
   static const Color green = Color(0xFF008000);
   static const Color red = Color(0xFFE7000B);
-  static const Color lightOrange = Color(0xFFFBFFA980);
+  static const Color lightOrange = Color(0xFFBFA980);
+
+  // prashant colors
+  static const Color greyText = Color(0xFF717182);
+  static const Color greyBorder = Color(0xFFECECF0);
+  static const Color greyContainer = Color(0xFFF9F9FB);
+  static const Color greenContainer = Color(0xFFF0FDF4);
+  static const Color redAlert = Color(0xFF9F0712);
+  static const Color redAlertText = Color(0xFFC10007);
 }
