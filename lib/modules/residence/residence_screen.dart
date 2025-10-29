@@ -6,7 +6,6 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:sovangels/core/constants/app_constants.dart';
 import 'package:sovangels/core/constants/app_sizer.dart';
 import 'package:sovangels/core/utils/app_button.dart';
-import 'package:sovangels/core/utils/app_textfield.dart';
 import 'package:sovangels/modules/residence/identity_form.dart';
 import 'package:sovangels/modules/residence/residence_controller.dart';
 

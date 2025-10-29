@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sovangels/core/constants/appImage_png.dart';
 import 'package:sovangels/core/constants/app_sizer.dart';
 import 'package:sovangels/modules/sign_up/signup_controller.dart';
 
@@ -35,7 +36,7 @@ class LoginScreen extends StatelessWidget {
               SizedBox(height: appSizer.h(71)),
               Align(
                 alignment: Alignment.topCenter,
-                child: Image.asset('assets/temp/logo.png', width: w * 0.27),
+                child: Image.asset(AppImagesPng.logo, width: w * 0.27),
               ),
               SizedBox(height: appSizer.h(7)),
               Container(
