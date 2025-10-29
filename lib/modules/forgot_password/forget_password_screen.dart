@@ -12,8 +12,8 @@ import 'package:sovangels/core/utils/app_text.dart';
 import 'package:sovangels/core/utils/app_textfield.dart';
 import 'package:sovangels/modules/sign_up/signup_controller.dart';
 
-class ChangePasswordScreen extends StatelessWidget {
-  ChangePasswordScreen({super.key});
+class ForgetPasswordScreen extends StatelessWidget {
+  ForgetPasswordScreen({super.key});
 
   final TextEditingController passwordController = TextEditingController();
   final SignUpController signUpController = Get.find<SignUpController>();
@@ -129,7 +129,7 @@ class ChangePasswordScreen extends StatelessWidget {
                 ),
                 SizedBox(height: appSizer.h(302)),
                 AppButton(
-                  onTap: () {
+                  onPressed: () {
                     context.go(AppConstants.locationAccesRoute);
                   },
                   text: 'Change Password',

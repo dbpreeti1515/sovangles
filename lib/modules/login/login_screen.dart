@@ -90,6 +90,7 @@ class LoginScreen extends StatelessWidget {
                           AppTextfield(
                             keyboardType: TextInputType.phone,
                             controller: phoneController,
+                            maxLines: 1,
                             hintText: AppStrings.enterPhoneNum,
                             prefixIcon: Padding(
                               padding: EdgeInsets.only(
@@ -114,6 +115,7 @@ class LoginScreen extends StatelessWidget {
                           SizedBox(height: 5),
                           Obx(
                             () => AppTextfield(
+                              maxLines: 1,
                               controller: passwordController,
                               hintText: AppStrings.enterPassword,
                               keyboardType: TextInputType.visiblePassword,
@@ -150,9 +152,7 @@ class LoginScreen extends StatelessWidget {
                               SizedBox(),
                               GestureDetector(
                                 onTap: () {
-                                  context.push(
-                                    AppConstants.forgotPasswordRoute,
-                                  );
+                                  context.push(AppConstants.phoneSendOtpRoute);
                                 },
                                 child: AppText(
                                   text: 'Forgot Password?',
@@ -165,7 +165,15 @@ class LoginScreen extends StatelessWidget {
                           SizedBox(height: appSizer.h(236)),
                           AppButton(
                             text: AppStrings.login,
-                            onTap: () {
+                            borderRadius: 10,
+                            borderColor: AppColors.goldenAmber2,
+                            color: AppColors.goldenAmber2,
+                            textColor: AppColors.white,
+                            fontSize: w * 0.0348,
+                            fontWeight: FontWeight.w700,
+                            height: appSizer.h(50),
+                            width: w,
+                            onPressed: () {
                               context.push(AppConstants.tabBarRoute);
                             },
                           ),

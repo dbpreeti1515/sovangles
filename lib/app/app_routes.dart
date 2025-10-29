@@ -1,7 +1,7 @@
 import 'package:go_router/go_router.dart';
 import 'package:sovangels/core/constants/app_constants.dart';
-import 'package:sovangels/modules/forgot_password/change_password_screen.dart';
-import 'package:sovangels/modules/forgot_password/forgot_password_screen.dart';
+import 'package:sovangels/modules/forgot_password/forget_password_screen.dart';
+import 'package:sovangels/modules/forgot_password/phone_send_otp_screen.dart';
 import 'package:sovangels/modules/login/location_access_screen.dart';
 import 'package:sovangels/modules/login/login_screen.dart';
 import 'package:sovangels/modules/residence/residence_screen.dart';
@@ -17,7 +17,7 @@ import 'package:sovangels/modules/tab_bar_controller/settings/PrivacyPolicy/priv
 
 class AppRoutes {
   static final router = GoRouter(
-    initialLocation: AppConstants.tabBarRoute,
+    initialLocation: AppConstants.loginRoute,
     routes: [
       // Sign up route
       GoRoute(
@@ -48,13 +48,13 @@ class AppRoutes {
       ),
       // Forgot Password route
       GoRoute(
-        path: AppConstants.forgotPasswordRoute,
-        builder: (context, state) => const ForgotPasswordScreen(),
+        path: AppConstants.phoneSendOtpRoute,
+        builder: (context, state) => const PhoneSendOtpScreen(),
       ),
       // Change Password route
       GoRoute(
-        path: AppConstants.changePasswordRoute,
-        builder: (context, state) => ChangePasswordScreen(),
+        path: AppConstants.forgetPasswordRoute,
+        builder: (context, state) => ForgetPasswordScreen(),
       ),
       // Location Access route
       GoRoute(

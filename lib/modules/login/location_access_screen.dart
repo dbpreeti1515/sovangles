@@ -40,7 +40,7 @@ class LocationAccessScreen extends StatelessWidget {
                 ),
                 SizedBox(height: appSizer.h(362)),
                 AppButton(
-                  onTap: () {
+                  onPressed: () {
                     context.go(AppConstants.tabBarRoute);
                   },
                   text: 'Continue',
