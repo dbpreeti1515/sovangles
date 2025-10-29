@@ -8,7 +8,6 @@ class AppSvgs {
   static const String passport = '$svgURL/passport.svg';
   static const String uploads = '$svgURL/uploads.svg';
 
-
   static const String userIcon = '$svgURL/user.svg';
   static const String mailIcon = '$svgURL/mail.svg';
   static const String lockIcon = '$svgURL/lock.svg';
@@ -22,4 +21,6 @@ class AppSvgs {
   static const String profileUser = '$svgURL/profile_userpv.svg';
   static const String notVerified = '$svgURL/notVerifiy.svg';
   static const String verified = '$svgURL/verified.svg';
+  static const String eyeIcon = '$svgURL/eye.svg';
+  static const String eyeOffIcon = '$svgURL/eye-off.svg';
 }

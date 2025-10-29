@@ -169,7 +169,7 @@ class ResidenceScreen extends StatelessWidget {
                 children: [
                   SizedBox(height: h(12)),
                   AppButton(
-                    onTap: () {
+                    onPressed: () {
                       context.push(AppConstants.tabBarRoute);
                     },
                     text: AppStrings.verify,

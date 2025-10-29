@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sovangels/modules/tab_bar_controller/settings/models/profile_model.dart';
-import 'package:sovangels/modules/tab_bar_controller/settings/services/profile_service.dart';
+import 'package:sovangels/modules/tab_bar_controller/settings/YourProfile/models/profile_model.dart';
+import 'package:sovangels/modules/tab_bar_controller/settings/YourProfile/services/profile_service.dart';
 
 class ProfileController extends GetxController {
   // Observable profile data

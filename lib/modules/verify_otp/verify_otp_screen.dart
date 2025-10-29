@@ -111,8 +111,8 @@ class VerifyOtpScreen extends StatelessWidget {
             Column(
               children: [
                 AppButton(
-                  onTap: () {
-                    context.push(nextRoute);
+                  onPressed: () {
+                    context.push(AppConstants.residenceRoutes);
                   },
                   text: AppStrings.verifyOTP,
                 ),
