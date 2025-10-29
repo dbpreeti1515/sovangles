@@ -1,5 +1,8 @@
 import 'package:go_router/go_router.dart';
 import 'package:sovangels/core/constants/app_constants.dart';
+import 'package:sovangels/modules/forgot_password/change_password_screen.dart';
+import 'package:sovangels/modules/forgot_password/forgot_password_screen.dart';
+import 'package:sovangels/modules/login/location_access_screen.dart';
 import 'package:sovangels/modules/login/login_screen.dart';
 import 'package:sovangels/modules/residence/residence_screen.dart';
 import 'package:sovangels/modules/sign_up/sign_up_screen.dart';
@@ -23,8 +26,14 @@ class AppRoutes {
       ),
       // Verify OTP route
       GoRoute(
-        path: AppConstants.verifyOtpRoute,
-        builder: (context, state) => const VerifyOtpScreen(),
+        path: AppConstants.verifyOtpRoute1,
+        builder: (context, state) =>
+            VerifyOtpScreen(nextRoute: AppConstants.residenceRoutes),
+      ),
+      GoRoute(
+        path: AppConstants.verifyOtpRoute2,
+        builder: (context, state) =>
+            VerifyOtpScreen(nextRoute: AppConstants.changePasswordRoute),
       ),
 
       // Residence route
@@ -35,7 +44,22 @@ class AppRoutes {
       // Login route
       GoRoute(
         path: AppConstants.loginRoute,
-        builder: (context, state) => const LoginScreen(),
+        builder: (context, state) => LoginScreen(),
+      ),
+      // Forgot Password route
+      GoRoute(
+        path: AppConstants.forgotPasswordRoute,
+        builder: (context, state) => const ForgotPasswordScreen(),
+      ),
+      // Change Password route
+      GoRoute(
+        path: AppConstants.changePasswordRoute,
+        builder: (context, state) => ChangePasswordScreen(),
+      ),
+      // Location Access route
+      GoRoute(
+        path: AppConstants.locationAccesRoute,
+        builder: (context, state) => LocationAccessScreen(),
       ),
       // Tab Bar route
       GoRoute(

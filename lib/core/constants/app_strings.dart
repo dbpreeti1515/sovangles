@@ -18,6 +18,7 @@ class AppStrings {
   static const String createAccount = 'Create Account';
   static const String haveAnAccount = 'Have an account? ';
   static const String login = 'Login';
+  static const String signup = 'Signup';
 
   /// verify OTP Screen
   static const String verify = 'Verify';
@@ -44,6 +45,7 @@ class AppStrings {
   static const String nearbyAlerts = 'Nearby Alerts';
   static const String verifyDesc =
       'We sent your code to 123123123, go ahead and enter it below';
+
   // static const String verifyOTP = 'Verify OTP';
   // static const String iDidntReceive = 'I didn’t receive a code?';
   // static const String resend = 'Resend';
@@ -61,6 +63,7 @@ class AppStrings {
   static const String expiryDate = 'Expiry Date';
   static const String uploadPassport = 'Upload Passport';
   static const String skipForNow = 'Skip For now';
+
   static const String editProfile = 'Edit Profile';
 
   /// Settings Screen
@@ -90,4 +93,22 @@ class AppStrings {
   static const String success = 'Success';
   static const String passwordChangedSuccessfully =
       'Password changed successfully!';
+
+  static const String licenseNum = 'License Number';
+  static const String stateOfIssue = 'State / Region of issue';
+  static const String uploadFront = 'Upload Front Side';
+  static const String uploadBack = 'Upload Back Side';
+  static const String selectState = 'Select State/origin';
+  static const String residenceNum = 'Residence ID Number';
+
+
+  /// login screen
+  static const String welcomeBack = 'Welcome Back';
+  static const String loginDesc = 'Sign in to your account';
+
+  /// Forgot Password
+  static const String forgotDesc = 'Enter your registered number and we’ll send you an OTP to reset your password.';
+  static const String changePasswordDesc = 'Create a strong password to secure your account. Use at least 8 characters, including uppercase letters, numbers, and special symbols.';
+
+
 }

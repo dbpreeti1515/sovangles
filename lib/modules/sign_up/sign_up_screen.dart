@@ -11,6 +11,8 @@ import 'package:sovangels/core/utils/app_text.dart';
 import 'package:sovangels/core/utils/app_textfield.dart';
 import 'package:sovangels/modules/sign_up/signup_controller.dart';
 
+import '../../core/constants/app_sizer.dart';
+
 class SignUpScreen extends StatelessWidget {
   SignUpScreen({super.key});
 
@@ -22,6 +24,7 @@ class SignUpScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final appSizer = AppSizer(context);
     final h = MediaQuery.of(context).size.height;
     final w = MediaQuery.of(context).size.width;
     return Scaffold(
@@ -65,7 +68,7 @@ class SignUpScreen extends StatelessWidget {
                             fontWeight: FontWeight.w700,
                             color: AppColors.primary,
                           ),
-                          SizedBox(height: 5),
+                          SizedBox(height: appSizer.h(5)),
                           AppText(
                             text: AppStrings.signupDesc,
                             textAlign: TextAlign.center,
@@ -241,7 +244,9 @@ class SignUpScreen extends StatelessWidget {
                                 color: AppColors.grey1,
                               ),
                               GestureDetector(
-                                onTap: () {},
+                                onTap: () {
+                                  context.push(AppConstants.loginRoute);
+                                },
                                 child: AppText(
                                   text: AppStrings.login,
                                   fontWeight: FontWeight.w500,
