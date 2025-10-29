@@ -25,4 +25,7 @@ class ResidenceController extends GetxController {
       selectedMethod.value = method;
     }
   }
+
+
+
 }

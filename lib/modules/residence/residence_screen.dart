@@ -7,6 +7,7 @@ import 'package:sovangels/core/constants/app_constants.dart';
 import 'package:sovangels/core/constants/app_sizer.dart';
 import 'package:sovangels/core/utils/app_button.dart';
 import 'package:sovangels/core/utils/app_textfield.dart';
+import 'package:sovangels/modules/residence/identity_form.dart';
 import 'package:sovangels/modules/residence/residence_controller.dart';
 
 import '../../core/constants/app_colors.dart';
@@ -87,6 +88,7 @@ class ResidenceScreen extends StatelessWidget {
                       return GestureDetector(
                         onTap: () {
                           residenceController.selectedIndex.value = index;
+                          residenceController.selectMethod(IdentityMethod.values[index]);
                         },
                         child: Container(
                           height: appSizer.w(80.44),
@@ -142,52 +144,16 @@ class ResidenceScreen extends StatelessWidget {
                 ),
               ),
               SizedBox(height: h(20)),
-              AppText(
-                text: AppStrings.passportNum,
-                fontSize: appSizer.w(13),
-                fontWeight: FontWeight.w600,
-                color: AppColors.shelterBlack,
-              ),
-              SizedBox(height: h(5)),
-              AppTextfield(hintText: AppStrings.eg),
-              SizedBox(height: h(10)),
-              AppText(
-                text: AppStrings.countryOfIssue,
-                fontSize: appSizer.w(13),
-                fontWeight: FontWeight.w600,
-                color: AppColors.shelterBlack,
-              ),
-              SizedBox(height: h(5)),
-              AppTextfield(
-                readOnly: true,
-                hintText: AppStrings.selectCountry,
-                suffixIcon: Icon(Icons.keyboard_arrow_down),
-              ),
-              SizedBox(height: h(10)),
-              AppText(
-                text: AppStrings.expiryDate,
-                fontSize: appSizer.w(13),
-                fontWeight: FontWeight.w600,
-                color: AppColors.shelterBlack,
-              ),
-              SizedBox(height: h(5)),
-              AppTextfield(),
-              SizedBox(height: h(10)),
-              AppText(
-                text: AppStrings.uploadPassport,
-                fontSize: appSizer.w(13),
-                fontWeight: FontWeight.w600,
-                color: AppColors.shelterBlack,
-              ),
-              SizedBox(height: h(9)),
-              GestureDetector(
-                onTap: () {},
-                child: SvgPicture.asset(
-                  AppSvgs.uploads,
-                  width: appSizer.w(362),
-                ),
-              ),
-              SizedBox(height: h(250)),
+              Obx(() {
+                switch (residenceController.selectedMethod.value) {
+                  case IdentityMethod.passport:
+                    return PassportForm();
+                  case IdentityMethod.driversLicense:
+                    return DrivingLicenseForm();
+                  case IdentityMethod.residenceId:
+                    return ResidencePermitForm();
+                }
+              }),
             ],
           ),
         ),
