@@ -10,8 +10,8 @@ import 'package:sovangels/core/utils/app_button.dart';
 import 'package:sovangels/core/utils/app_text.dart';
 import 'package:sovangels/core/utils/app_textfield.dart';
 
-class ForgotPasswordScreen extends StatelessWidget {
-  const ForgotPasswordScreen({super.key});
+class PhoneSendOtpScreen extends StatelessWidget {
+  const PhoneSendOtpScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -21,9 +21,12 @@ class ForgotPasswordScreen extends StatelessWidget {
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         automaticallyImplyLeading: false,
-        title: GestureDetector(
+        leading: GestureDetector(
           onTap: () => context.pop(),
-          child: SvgPicture.asset(AppSvgs.arrow_left),
+          child: Icon(
+            Icons.arrow_back_ios_new_rounded,
+            color: AppColors.primary,
+          ),
         ),
       ),
       body: SafeArea(
@@ -56,6 +59,7 @@ class ForgotPasswordScreen extends StatelessWidget {
                 ),
                 SizedBox(height: appSizer.h(5)),
                 AppTextfield(
+                  maxLines: 1,
                   prefixIcon: Padding(
                     padding: EdgeInsets.only(
                       top: appSizer.h(16),
@@ -72,7 +76,15 @@ class ForgotPasswordScreen extends StatelessWidget {
                 ),
                 SizedBox(height: appSizer.h(394)),
                 AppButton(
-                  onTap: () {
+                  textColor: AppColors.white,
+                  color: AppColors.goldenAmber2,
+                  borderColor: AppColors.goldenAmber2,
+                  borderRadius: 10,
+                  fontSize: appSizer.w(16),
+                  fontWeight: FontWeight.w700,
+                  height: appSizer.h(50),
+
+                  onPressed: () {
                     context.push(AppConstants.verifyOtpRoute2);
                   },
                   text: 'Send OTP',

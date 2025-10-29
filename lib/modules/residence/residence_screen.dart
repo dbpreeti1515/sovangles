@@ -25,6 +25,7 @@ class ResidenceScreen extends StatelessWidget {
     final appSizer = AppSizer(context);
     final height = MediaQuery.of(context).size.height;
     double h(double inputHeight) => height * (inputHeight / 1377);
+    final w = MediaQuery.of(context).size.width;
     return Scaffold(
       backgroundColor: AppColors.white1,
       appBar: AppBar(
@@ -88,7 +89,9 @@ class ResidenceScreen extends StatelessWidget {
                       return GestureDetector(
                         onTap: () {
                           residenceController.selectedIndex.value = index;
-                          residenceController.selectMethod(IdentityMethod.values[index]);
+                          residenceController.selectMethod(
+                            IdentityMethod.values[index],
+                          );
                         },
                         child: Container(
                           height: appSizer.w(80.44),
@@ -169,6 +172,13 @@ class ResidenceScreen extends StatelessWidget {
                 children: [
                   SizedBox(height: h(12)),
                   AppButton(
+                    borderRadius: 10,
+                    borderColor: AppColors.goldenAmber2,
+                    color: AppColors.goldenAmber2,
+                    textColor: AppColors.white,
+                    fontSize: w * 0.0348,
+                    fontWeight: FontWeight.w700,
+                    height: appSizer.h(44),
                     onPressed: () {
                       context.push(AppConstants.tabBarRoute);
                     },

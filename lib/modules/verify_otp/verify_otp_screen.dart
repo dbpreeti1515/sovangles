@@ -111,6 +111,14 @@ class VerifyOtpScreen extends StatelessWidget {
             Column(
               children: [
                 AppButton(
+                  borderRadius: 10,
+                  borderColor: AppColors.goldenAmber2,
+                  color: AppColors.goldenAmber2,
+                  textColor: AppColors.white,
+                  fontSize: w * 0.0348,
+                  fontWeight: FontWeight.w700,
+                  height: h * 0.0572,
+                  width: w,
                   onPressed: () {
                     context.push(AppConstants.residenceRoutes);
                   },

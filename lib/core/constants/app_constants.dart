@@ -6,12 +6,13 @@ class AppConstants {
   static const String verifyOtpRoute2 = '/verify-otp2';
   static const String residenceRoutes = '/residence-id';
   static const String loginRoute = '/login';
-  static const String forgotPasswordRoute = '/forgot-password';
+  static const String phoneSendOtpRoute = '/phone-send-otp';
   static const String changePasswordRoute = '/change-password';
   static const String locationAccesRoute = '/location-access';
   static const String tabBarRoute = '/tab-bar';
   static const String editProfileRoute = '/edit_profile_screen';
-  static const String changePasswordRoute = '/change_password_screen';
+  static const String forgetPasswordRoute = '/forget-password';
+
   static const String notificationRoute = '/notification_screen';
   static const String helpSupportRoute = '/help_support_screen';
   static const String termsAndConditionsRoute = '/terms_and_conditions_screen';

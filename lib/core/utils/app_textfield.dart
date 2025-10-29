@@ -13,7 +13,7 @@ class AppTextfield extends StatelessWidget {
     this.keyboardType,
     this.readOnly = false,
     this.height,
-    this.maxLines,
+    this.maxLines = 1,
   });
 
   final String hintText;
