@@ -1,0 +1,137 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:sovangels/core/constants/app_colors.dart';
+import 'package:sovangels/core/constants/app_sizer.dart';
+import 'package:sovangels/core/constants/app_strings.dart';
+import 'package:sovangels/core/utils/app_text.dart';
+import 'package:sovangels/modules/tab_bar_controller/reports/controllers/reports_controller.dart';
+
+class ReportsHeader extends StatelessWidget {
+  final ReportsController controller;
+  final AppSizer sizer;
+
+  const ReportsHeader({
+    super.key,
+    required this.controller,
+    required this.sizer,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: EdgeInsets.fromLTRB(
+        sizer.w(21),
+        sizer.h(12),
+        sizer.w(21),
+        sizer.h(12),
+      ),
+      decoration: BoxDecoration(
+        color: AppColors.white,
+        borderRadius: BorderRadius.only(
+          bottomLeft: Radius.circular(sizer.w(20)),
+          bottomRight: Radius.circular(sizer.w(20)),
+        ),
+        border: Border(
+          bottom: BorderSide(width: 1, color: AppColors.grey1.withOpacity(0.3)),
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.1),
+            blurRadius: 10,
+            offset: const Offset(0, 2),
+          ),
+        ],
+      ),
+      child: Padding(
+        padding: EdgeInsets.only(top: sizer.h(55), bottom: sizer.h(12)),
+        child: Column(
+          children: [
+            // Title
+            AppText(
+              text: AppStrings.reportSafetyIncident,
+              color: AppColors.black1,
+              fontSize: sizer.w(20),
+              fontWeight: FontWeight.w500,
+            ),
+            SizedBox(height: sizer.h(5)),
+            // Subtitle
+            AppText(
+              text: AppStrings.trackYourContributionsAndSafetyImpact,
+              color: AppColors.grey1,
+              fontSize: sizer.w(14),
+              fontWeight: FontWeight.w400,
+            ),
+            SizedBox(height: sizer.h(20)),
+            // Tab buttons
+            Obx(
+              () => Container(
+                height: sizer.h(38),
+                padding: EdgeInsets.all(sizer.w(3)),
+                decoration: BoxDecoration(
+                  color: AppColors.settingTabBarColor,
+                  borderRadius: BorderRadius.circular(sizer.w(13)),
+                ),
+                child: Row(
+                  spacing: sizer.w(20),
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Expanded(
+                      child: GestureDetector(
+                        onTap: () => controller.changeTab(0),
+                        child: Container(
+                          decoration: BoxDecoration(
+                            color: controller.selectedTab == 0
+                                ? AppColors.goldenAmber
+                                : Colors.transparent,
+                            borderRadius: BorderRadius.circular(sizer.h(13)),
+                          ),
+                          child: Center(
+                            child: AppText(
+                              text: AppStrings.generalArea,
+                              color: controller.selectedTab == 0
+                                  ? AppColors.white
+                                  : AppColors.black,
+                              fontWeight: controller.selectedTab == 0
+                                  ? FontWeight.w500
+                                  : FontWeight.w400,
+                              fontSize: sizer.w(14),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      child: GestureDetector(
+                        onTap: () => controller.changeTab(1),
+                        child: Container(
+                          decoration: BoxDecoration(
+                            color: controller.selectedTab == 1
+                                ? AppColors.goldenAmber
+                                : Colors.transparent,
+                            borderRadius: BorderRadius.circular(sizer.h(13)),
+                          ),
+                          child: Center(
+                            child: AppText(
+                              text: AppStrings.metroStation,
+                              color: controller.selectedTab == 1
+                                  ? AppColors.white
+                                  : AppColors.black1,
+                              fontWeight: controller.selectedTab == 1
+                                  ? FontWeight.w500
+                                  : FontWeight.w400,
+                              fontSize: sizer.w(14),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

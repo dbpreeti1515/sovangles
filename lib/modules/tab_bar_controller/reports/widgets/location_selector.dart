@@ -1,0 +1,101 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get/get.dart';
+import 'package:sovangels/core/constants/app_colors.dart';
+import 'package:sovangels/core/constants/app_sizer.dart';
+import 'package:sovangels/core/constants/app_strings.dart';
+import 'package:sovangels/core/constants/app_svgs.dart';
+import 'package:sovangels/core/utils/app_text.dart';
+import 'package:sovangels/modules/tab_bar_controller/reports/controllers/reports_controller.dart';
+
+class LocationSelector extends StatelessWidget {
+  final ReportsController controller;
+  final AppSizer sizer;
+
+  const LocationSelector({
+    super.key,
+    required this.controller,
+    required this.sizer,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        AppText(
+          text: AppStrings.description,
+          fontSize: sizer.w(14),
+          fontWeight: FontWeight.w500,
+          color: AppColors.shelterBlack,
+        ),
+        SizedBox(height: sizer.w(4)),
+        Container(
+          decoration: BoxDecoration(
+            color: AppColors.grey2,
+            borderRadius: BorderRadius.circular(sizer.w(12)),
+            border: Border.all(color: AppColors.white2, width: 1),
+          ),
+          child: Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal: sizer.w(20),
+              vertical: sizer.w(16),
+            ),
+            child: Row(
+              children: [
+                SvgPicture.asset(AppSvgs.locationOnIcon, width: sizer.w(24)),
+                SizedBox(width: sizer.w(8)),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Obx(() {
+                        final location = controller.location.value;
+                        return Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            AppText(
+                              text: location.isEmpty
+                                  ? AppStrings.addLocation
+                                  : location,
+                              fontSize: sizer.w(14),
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.black1,
+                            ),
+                            if (location.isEmpty)
+                              AppText(
+                                text: AppStrings.selectLocationForReport,
+                                fontSize: sizer.w(12),
+                                fontWeight: FontWeight.w400,
+                                color: AppColors.shelterGrey,
+                              ),
+                          ],
+                        );
+                      }),
+                    ],
+                  ),
+                ),
+                Container(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: sizer.w(10),
+                    vertical: sizer.h(4),
+                  ),
+                  decoration: BoxDecoration(
+                    color: AppColors.white,
+                    borderRadius: BorderRadius.circular(sizer.w(8)),
+                    border: Border.all(color: AppColors.white2, width: 1),
+                  ),
+                  child: AppText(
+                    text: AppStrings.select,
+                    fontSize: sizer.w(14),
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
