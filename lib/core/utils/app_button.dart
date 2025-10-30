@@ -39,17 +39,84 @@ class AppButton extends StatelessWidget {
         style: ElevatedButton.styleFrom(
           backgroundColor: color,
           elevation: elevation ?? 0,
-
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(borderRadius ?? 0),
           ),
           side: BorderSide(color: borderColor ?? Colors.transparent),
         ),
+
         child: AppText(
           text: text,
           fontSize: fontSize ?? 16,
           fontWeight: fontWeight ?? FontWeight.w600,
           color: textColor ?? AppColors.black,
+        ),
+      ),
+    );
+  }
+}
+
+class ReusableButton extends StatelessWidget {
+  final Function()? onTap;
+  final double height;
+  final double width;
+  final String text;
+  final Color textColor;
+  final double borderRadius;
+  final TextStyle? textStyle;
+  final bool isEnable;
+  final Widget? iconImage;
+  final double? fontSize;
+  final FontWeight? fontWeight;
+  final Color? buttonColor;
+  final Color? borderColor;
+  const ReusableButton({
+    super.key,
+    required this.onTap,
+    required this.height,
+    required this.width,
+    required this.text,
+    required this.textColor,
+    this.borderRadius = 50.0,
+    this.textStyle,
+    this.isEnable = true,
+    this.iconImage,
+    this.fontSize,
+    this.fontWeight,
+    this.buttonColor,
+    this.borderColor,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    var mq = MediaQuery.of(context).size;
+    return GestureDetector(
+      onTap: isEnable ? onTap : null,
+      child: Container(
+        alignment: Alignment.center,
+        height: height,
+        width: width,
+        decoration: BoxDecoration(
+          color: isEnable ? buttonColor : AppColors.grey2,
+          borderRadius: BorderRadius.circular(borderRadius),
+          border: Border.all(
+            color: borderColor ?? Colors.transparent,
+            width: borderColor != null ? 1 : 0,
+          ),
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            iconImage ?? SizedBox.shrink(),
+            AppText(
+              text: text,
+              fontSize: fontSize ?? mq.width * .038,
+              fontWeight: fontWeight ?? FontWeight.w600,
+              color: textColor,
+              textAlign: TextAlign.center,
+            ),
+          ],
         ),
       ),
     );

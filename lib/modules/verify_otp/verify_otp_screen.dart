@@ -18,7 +18,6 @@ class VerifyOtpScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final controller = Get.put(OtpController());
     final w = MediaQuery.of(context).size.width;
     final h = MediaQuery.of(context).size.height;
 
@@ -32,7 +31,7 @@ class VerifyOtpScreen extends StatelessWidget {
           children: [
             GestureDetector(
               onTap: () => context.pop(),
-              child: SvgPicture.asset(AppSvgs.arrow_left),
+              child: SvgPicture.asset(AppSvgs.arrowLeft),
             ),
             AppText(
               text: AppStrings.verify,

@@ -1,0 +1,459 @@
+import 'dart:async';
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
+import 'package:lottie/lottie.dart';
+import 'package:sovangels/core/constants/app_colors.dart';
+import 'package:sovangels/core/constants/app_sizer.dart';
+import 'package:sovangels/core/constants/app_strings.dart';
+import 'package:sovangels/core/constants/app_svgs.dart';
+import 'package:sovangels/core/utils/app_button.dart';
+import 'package:sovangels/core/utils/app_snackbar.dart';
+import 'package:sovangels/core/utils/app_text.dart';
+import 'package:sovangels/modules/tab_bar_controller/sos/controllers/sos_controller.dart';
+import 'package:sovangels/modules/tab_bar_controller/sos/views/widgets/custom_containers.dart';
+
+void showEmergencyAlertDialog(BuildContext context) {
+  int countdown = 10;
+  late Timer timer;
+
+  showDialog(
+    context: context,
+    barrierDismissible: false,
+    builder: (context) {
+      final RxInt secondsLeft = countdown.obs;
+      AppSizer as = AppSizer(context);
+      var mq = MediaQuery.of(context).size;
+      // Start countdown
+      timer = Timer.periodic(const Duration(seconds: 1), (t) {
+        if (secondsLeft.value > 0) {
+          secondsLeft.value--;
+        } else {
+          t.cancel();
+          context.pop();
+          sendEmergencyAlert(context);
+        }
+      });
+
+      return Dialog(
+        insetPadding: EdgeInsets.symmetric(horizontal: as.w(16)),
+        backgroundColor: AppColors.white,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(as.w(20)),
+        ),
+        child: SizedBox(
+          width: mq.width * .95,
+          child: Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal: as.h(20),
+              vertical: as.h(20),
+            ),
+            child: Obx(
+              () => Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Lottie.asset(
+                    "assets/json/emergency.json",
+                    width: as.w(70),
+                    height: as.h(70),
+                  ),
+                  SizedBox(height: as.h(10)),
+                  // Title
+                  AppText(
+                    text: AppStrings.emergencyAlertTitle,
+                    fontSize: as.w(20),
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.redAlert,
+                  ),
+
+                  SizedBox(height: as.h(8)),
+
+                  // Description
+                  AppText(
+                    text: AppStrings.emergencyAlertDescription,
+                    fontSize: as.w(14),
+                    color: AppColors.redAlertText,
+                    textAlign: TextAlign.center,
+                    fontWeight: FontWeight.w400,
+                  ),
+
+                  SizedBox(height: as.h(10)),
+
+                  // Countdown
+                  AppText(
+                    text: "${secondsLeft.value}",
+                    fontSize: as.w(40),
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.red,
+                  ),
+                  AppText(
+                    text:
+                        "${AppStrings.emergencyCountdownPrefix} ${secondsLeft.value}\n ${AppStrings.emergencyCountdownSuffix}",
+                    fontSize: as.w(13),
+                    color: AppColors.greyText,
+                    textAlign: TextAlign.center,
+                    fontWeight: FontWeight.w500,
+                    maxLines: 2,
+                  ),
+                  SizedBox(height: as.h(20)),
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: AppText(
+                      text: AppStrings.emergencyWillDo,
+                      fontSize: as.w(14),
+                      fontWeight: FontWeight.w500,
+                      color: AppColors.black1,
+                    ),
+                  ),
+                  SizedBox(height: as.h(12)),
+                  _buildAlertPoint(
+                    as: as,
+                    imageUrl: AppSvgs.groupIcon,
+                    text: AppStrings.notifyNearbyUsers,
+                  ),
+                  _buildAlertPoint(
+                    as: as,
+                    imageUrl: AppSvgs.phoneIcon,
+                    text: AppStrings.alertEmergencyContacts,
+                  ),
+                  _buildAlertPoint(
+                    as: as,
+                    imageUrl: AppSvgs.locationIcon,
+                    text: AppStrings.shareExactLocation,
+                  ),
+
+                  _buildAlertPoint(
+                    as: as,
+                    imageUrl: AppSvgs.shieldIcon,
+                    text: AppStrings.contactAuthorities,
+                  ),
+
+                  SizedBox(height: as.h(15)),
+
+                  // Buttons
+                  ReusableButton(
+                    text: 'Send Alert Now',
+                    onTap: () {
+                      timer.cancel();
+                      context.pop();
+                      sendEmergencyAlert(context);
+                    },
+                    buttonColor: AppColors.red,
+                    textColor: AppColors.white,
+                    fontSize: as.w(14),
+                    fontWeight: FontWeight.w600,
+                    borderRadius: as.w(10),
+                    height: as.h(45),
+                    width: double.infinity,
+                    iconImage: Icon(
+                      Icons.warning_amber_rounded,
+                      color: AppColors.white,
+                      size: as.w(20),
+                    ),
+                  ),
+
+                  SizedBox(height: as.h(12)),
+
+                  ReusableButton(
+                    text: 'Cancel',
+                    onTap: () {
+                      timer.cancel();
+                      context.pop();
+                    },
+                    buttonColor: AppColors.grey2,
+                    textColor: AppColors.black1,
+                    height: as.h(43),
+                    width: double.infinity,
+                    fontSize: as.w(14),
+                    fontWeight: FontWeight.w600,
+                    borderRadius: as.w(10),
+                    borderColor: AppColors.borderColor2,
+                  ),
+
+                  SizedBox(height: as.h(20)),
+
+                  // Current location
+                  Container(
+                    width: double.infinity,
+                    padding: EdgeInsets.all(as.w(12)),
+                    decoration: BoxDecoration(
+                      color: AppColors.greyContainer,
+                      borderRadius: BorderRadius.circular(as.w(10)),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        AppText(
+                          text: "Current Location",
+                          fontWeight: FontWeight.w600,
+                          fontSize: as.w(14),
+                          color: AppColors.black1,
+                        ),
+                        SizedBox(height: as.h(6)),
+                        AppText(
+                          text: "3517 W. Gray St. Utica, Pennsylvania 57867",
+                          color: AppColors.shelterGrey,
+                          fontSize: as.w(12),
+                          fontWeight: FontWeight.w400,
+                        ),
+                      ],
+                    ),
+                  ),
+                  SizedBox(height: as.h(20)),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+    },
+  ).then((_) {
+    // Ensure timer stops if dialog closed early
+    if (timer.isActive) timer.cancel();
+  });
+}
+
+// Helper widget for the list items
+Widget _buildAlertPoint({
+  required AppSizer as,
+  required String imageUrl,
+  required String text,
+}) {
+  return Padding(
+    padding: EdgeInsets.only(bottom: as.h(6)),
+    child: Row(
+      children: [
+        SvgPicture.asset(
+          imageUrl,
+          width: as.w(18),
+          height: as.h(18),
+          fit: BoxFit.scaleDown,
+        ),
+        SizedBox(width: as.w(8)),
+        Expanded(
+          child: AppText(
+            text: text,
+            fontSize: as.w(13),
+            color: AppColors.black1,
+            fontWeight: FontWeight.w400,
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
+void sendEmergencyAlert(BuildContext context) {
+  final SosController controller = Get.put(SosController());
+
+  showDialog(
+    context: context,
+    barrierDismissible: false,
+    builder: (context) {
+      AppSizer as = AppSizer(context);
+      var mq = MediaQuery.of(context).size;
+      // Start countdown
+
+      return Dialog(
+        insetPadding: EdgeInsets.symmetric(horizontal: as.w(16)),
+        backgroundColor: AppColors.white,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(as.w(20)),
+        ),
+        child: SizedBox(
+          width: mq.width * .95,
+          child: Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal: as.h(20),
+              vertical: as.h(20),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Lottie.asset(
+                  "assets/json/insurance.json",
+                  width: as.w(70),
+                  height: as.h(70),
+                ),
+                SizedBox(height: as.h(10)),
+                // Title
+                AppText(
+                  text: AppStrings.alertSentSuccessfully,
+                  fontSize: as.w(20),
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.greenText,
+                ),
+
+                SizedBox(height: as.h(8)),
+
+                // Description
+                AppText(
+                  text: AppStrings.alertSentSuccessfullyDescription,
+                  fontSize: as.w(14),
+                  color: AppColors.greenText2,
+                  textAlign: TextAlign.center,
+                  fontWeight: FontWeight.w400,
+                ),
+
+                SizedBox(height: as.h(10)),
+
+                CommonContainer(
+                  imageUrl: AppSvgs.groupIcon,
+                  title: AppStrings.nearbyUsersNotified,
+                  value: "${controller.nearbyUsersCount} users",
+                  containerColor: AppColors.greenContainer,
+                  userContainerColor: AppColors.greenText3,
+                  imageColor: AppColors.green,
+                  userContainerTextColor: AppColors.greenText,
+                ),
+                SizedBox(height: as.h(10)),
+
+                CommonContainer(
+                  imageUrl: AppSvgs.emergencyCallingIcon,
+                  title: AppStrings.emergencyContacts,
+                  value: "${controller.emergencyContactsCount} Contacted",
+                  containerColor: AppColors.blueContainer,
+                  userContainerColor: AppColors.blueText2,
+                  userContainerTextColor: AppColors.blueText,
+                ),
+                SizedBox(height: as.h(20)),
+
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: as.w(8)),
+                  child: Container(
+                    width: double.infinity,
+                    padding: EdgeInsets.symmetric(
+                      horizontal: as.w(14),
+                      vertical: as.h(14),
+                    ),
+                    decoration: BoxDecoration(
+                      color: AppColors.orangeContainer,
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(color: AppColors.orangeBorder),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Icon(
+                              Icons.circle,
+                              color: AppColors.orangeBorder,
+                              size: as.w(10),
+                            ),
+                            SizedBox(width: as.w(6)),
+                            AppText(
+                              text: "Alert Active",
+                              fontWeight: FontWeight.w500,
+                              fontSize: as.w(14),
+                              color: AppColors.brownText,
+                            ),
+                          ],
+                        ),
+                        SizedBox(width: as.w(10)),
+                        AppText(
+                          text: AppStrings.alertActiveDescription,
+                          fontSize: as.w(14),
+                          color: AppColors.brownText2,
+                          fontWeight: FontWeight.w400,
+                          maxLines: 3,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                SizedBox(height: as.h(10)),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: AppText(
+                    text: AppStrings.whileYouWait,
+                    fontSize: as.w(14),
+                    fontWeight: FontWeight.w500,
+                    color: AppColors.black1,
+                  ),
+                ),
+                SizedBox(height: as.h(5)),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: AppText(
+                    text:
+                        "• Stay in a well-lit, public area if possible\n"
+                        "• Keep your phone visible and charged\n"
+                        "• Look for approaching help\n"
+                        "• Call 911 if in immediate danger",
+                    fontSize: as.w(14),
+                    fontWeight: FontWeight.w400,
+                    color: AppColors.black1,
+                    maxLines: 4,
+                  ),
+                ),
+
+                SizedBox(height: as.h(15)),
+
+                ReusableButton(
+                  text: AppStrings.iAmSafe,
+                  onTap: () {
+                    context.pop();
+                  },
+                  buttonColor: AppColors.grey2,
+                  textColor: AppColors.black1,
+                  height: as.h(45),
+                  width: double.infinity,
+                  fontSize: as.w(14),
+                  fontWeight: FontWeight.w600,
+                  borderRadius: as.w(10),
+                  borderColor: AppColors.borderColor2,
+                ),
+
+                SizedBox(height: as.h(10)),
+                GestureDetector(
+                  onTap: () {
+                    Future.delayed(const Duration(milliseconds: 200), () {
+                      AppSnackBar.specialSnackBar(
+                        context: GoRouter.of(
+                          context,
+                        ).routerDelegate.navigatorKey.currentContext!,
+                        title: "Alert sent successfully",
+                      );
+                      context.pop();
+                    });
+                  },
+
+                  child: AppText(
+                    text: AppStrings.keepAlertActiveAndClose,
+                    fontSize: as.w(14),
+                    fontWeight: FontWeight.w500,
+                    color: AppColors.textUnderline,
+                    textDecoration: TextDecoration.underline,
+                  ),
+                ),
+                SizedBox(height: as.h(10)),
+
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(
+                      Icons.access_time,
+                      size: as.w(16),
+                      color: AppColors.greyText,
+                    ),
+                    SizedBox(width: as.w(6)),
+                    AppText(
+                      text:
+                          "Alert sent ${controller.emergencyTime} seconds ago",
+                      fontSize: as.w(13),
+                      fontWeight: FontWeight.w400,
+                      color: AppColors.greyText,
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    },
+  );
+}

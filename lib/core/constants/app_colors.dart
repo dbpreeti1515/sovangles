@@ -27,4 +27,19 @@ class AppColors {
   static const Color greenContainer = Color(0xFFF0FDF4);
   static const Color redAlert = Color(0xFF9F0712);
   static const Color redAlertText = Color(0xFFC10007);
+  static const Color borderColor2 = Color(0xFFD1D1D6);
+  static const Color greenText = Color(0xFF00A63E);
+  static const Color greenText2 = Color(0xFF008236);
+  static const Color greenText3 = Color(0xFFDCFCE7);
+  static const Color blueContainer = Color(0xFFEFF6FF);
+  static const Color blueText = Color(0xFF193CB8);
+  static const Color blueText1 = Color(0xFF155DFC);
+  static const Color blueText3 = Color(0xFF0084FF);
+  static const Color blueText2 = Color(0xFFDBEAFE);
+  static const Color orangeBorder = Color(0xFFFFD6A7);
+  static const Color orangeContainer = Color(0xFFFFF7ED);
+  static const Color brownText = Color(0xFF9F2D00);
+  static const Color brownText2 = Color(0xFFCA3500);
+  static const Color textUnderline = Color(0xFF303030);
+  static const Color blackText = Color(0xFF252525);
 }

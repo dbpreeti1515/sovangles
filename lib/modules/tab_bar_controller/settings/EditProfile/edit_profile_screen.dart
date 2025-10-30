@@ -18,7 +18,6 @@ class EditProfileScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final controller = Get.put(EditProfileController());
-    final size = MediaQuery.of(context).size;
     final appSizer = AppSizer(context);
 
     return Scaffold(
@@ -66,11 +65,12 @@ class EditProfileScreen extends StatelessWidget {
             borderColor: AppColors.goldenAmber2,
             height: appSizer.h(44),
             onPressed: () {
-              if (controller.isSaving) {
-                controller.save();
-              } else {
-                controller.save();
-              }
+              context.pop();
+              //   if (controller.isSaving) {
+              //     controller.save();
+              //   } else {
+              //     controller.save();
+              //   }
             },
           ),
         ),

@@ -1,44 +1,167 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:sovangels/core/constants/app_colors.dart';
+import 'package:sovangels/core/constants/app_sizer.dart';
+import 'package:sovangels/core/constants/app_strings.dart';
+import 'package:sovangels/core/constants/app_svgs.dart';
+import 'package:sovangels/core/utils/app_text.dart';
+import 'package:sovangels/modules/tab_bar_controller/routes/widgets/address_option_card.dart';
+import 'package:sovangels/modules/tab_bar_controller/settings/YourProfile/widgets/dashed_border.dart';
 
 class RoutesScreen extends StatelessWidget {
   const RoutesScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    AppSizer sizer = AppSizer(context);
+    var mq = MediaQuery.of(context).size;
     return Scaffold(
       backgroundColor: AppColors.white1,
-      appBar: AppBar(
-        backgroundColor: AppColors.white,
-        elevation: 0,
-        title: const Text(
-          'Routes',
-          style: TextStyle(
-            color: AppColors.primary,
-            fontSize: 24,
-            fontWeight: FontWeight.bold,
+      appBar: PreferredSize(
+        preferredSize: Size.fromHeight(sizer.h(80)),
+        child: Container(
+          padding: EdgeInsets.only(top: sizer.h(55), bottom: sizer.h(12)),
+
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: AppColors.white,
+            borderRadius: BorderRadius.only(
+              bottomLeft: Radius.circular(sizer.w(20)),
+              bottomRight: Radius.circular(sizer.w(20)),
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: AppColors.black.withAlpha((.2 * 255).round()),
+                blurRadius: 10,
+                offset: Offset(0, .5),
+              ),
+            ],
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              AppText(
+                text: AppStrings.routes,
+                fontSize: sizer.w(20),
+                fontWeight: FontWeight.w500,
+                color: AppColors.black1,
+              ),
+              SizedBox(height: sizer.h(5)),
+              // Subtitle
+              AppText(
+                text: AppStrings.trackYourContributionsAndSafetyImpact,
+                color: AppColors.grey1,
+                fontSize: sizer.w(14),
+                fontWeight: FontWeight.w400,
+              ),
+            ],
           ),
         ),
-        centerTitle: true,
       ),
-      body: const Center(
+      body: Padding(
+        padding: EdgeInsets.symmetric(horizontal: sizer.w(20)),
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisAlignment: MainAxisAlignment.start,
           children: [
-            Icon(Icons.route, size: 80, color: AppColors.shelterBlack),
-            SizedBox(height: 16),
-            Text(
-              'Routes',
-              style: TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
-                color: AppColors.primary,
+            SizedBox(height: sizer.h(16)),
+            Container(
+              width: double.infinity,
+              padding: EdgeInsets.all(sizer.w(25)),
+              decoration: BoxDecoration(
+                color: AppColors.white,
+                borderRadius: BorderRadius.circular(sizer.w(7)),
+                boxShadow: [
+                  BoxShadow(
+                    color: AppColors.black.withAlpha((.1 * 255).round()),
+                    blurRadius: sizer.w(6),
+                    offset: const Offset(0, 1),
+                  ),
+                ],
+              ),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Column(
+                    children: [
+                      Icon(
+                        Icons.radio_button_unchecked,
+                        color: AppColors.black1.withAlpha((.8 * 255).round()),
+                        size: sizer.w(20),
+                      ),
+                      // Dotted line
+                      SizedBox(
+                        height: mq.height * 0.04,
+                        child: CustomPaint(
+                          painter: DashedBorderPainter(
+                            color: AppColors.greyText,
+                            strokeWidth: mq.width * 0.005,
+                            dashWidth: mq.width * 0.012,
+                            dashSpace: mq.width * 0.025,
+                            radius: mq.width * 0.015,
+                          ),
+                        ),
+                      ),
+                      // End pin
+                      SvgPicture.asset(
+                        AppSvgs.routeLocation,
+                        width: sizer.w(20),
+                        height: sizer.h(20),
+                      ),
+                    ],
+                  ),
+                  SizedBox(width: mq.width * 0.03),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            AppText(
+                              text: "Your Location",
+                              fontSize: sizer.w(14),
+                              fontWeight: FontWeight.w500,
+                              color: AppColors.blueText3,
+                            ),
+                            const Spacer(),
+                            Icon(
+                              Icons.arrow_outward_rounded,
+                              color: Colors.grey,
+                              size: 18,
+                            ),
+                          ],
+                        ),
+                        Divider(
+                          color: Colors.grey.shade300,
+                          thickness: sizer.w(2),
+                          height: mq.height * 0.03,
+                        ),
+                        AppText(
+                          text: "Westheimer Rd. Santa Ana",
+                          fontSize: sizer.w(14),
+                          fontWeight: FontWeight.w500,
+                          color: AppColors.black1,
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
               ),
             ),
-            SizedBox(height: 8),
-            Text(
-              'Plan your safe routes',
-              style: TextStyle(fontSize: 16, color: AppColors.grey1),
+            SizedBox(height: sizer.h(16)),
+            AddressOptionCard(
+              icon: Icons.home_rounded,
+              title: "Home",
+              subtitle: "4517 Washington Ave. Manchester, Kentucky",
+              onTap: () {
+                print("Home tapped");
+              },
+            ),
+            AddressOptionCard(
+              icon: Icons.location_on_outlined,
+              title: "Choose on map",
+              onTap: () {
+                print("Choose on map tapped");
+              },
             ),
           ],
         ),

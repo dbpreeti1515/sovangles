@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:flutter_map/flutter_map.dart' as flutter_map;
 import 'package:sovangels/core/constants/app_colors.dart';
 import 'package:sovangels/core/constants/app_gifImage.dart';
+import 'package:sovangels/core/constants/app_image_png.dart';
 import 'package:sovangels/core/constants/app_sizer.dart';
 import 'package:sovangels/core/constants/app_strings.dart';
+import 'package:sovangels/core/constants/app_svgs.dart';
 import 'package:sovangels/core/utils/app_text.dart';
 import 'package:sovangels/modules/tab_bar_controller/home/controllers/map_controller.dart';
 
@@ -24,7 +27,10 @@ class HomeScreen extends StatelessWidget {
       backgroundColor: AppColors.white1,
       body: Stack(
         children: [
-          Center(child: Text('Map')),
+          SizedBox(
+            width: double.infinity,
+            child: Image.asset(AppImagesPng.mapImage, fit: BoxFit.cover),
+          ),
           // Floating controls
           _buildFloatingControls(as, mapController),
         ],
@@ -33,33 +39,10 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  // Widget _buildFullScreenMap(AppSizer as, MapController mapController) {
-  //   return flutter_map.FlutterMap(
-  //     mapController: mapController.mapController,
-  //     options: flutter_map.MapOptions(
-  //       initialCenter: mapController.initialPosition,
-  //       initialZoom: mapController.zoom,
-  //       minZoom: 3.0,
-  //       maxZoom: 18.0,
-  //       onMapReady: () {
-  //         // Map is ready
-  //       },
-  //     ),
-  //     children: [
-  //       flutter_map.TileLayer(
-  //         urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-  //         userAgentPackageName: 'com.sovangels.app',
-  //       ),
-  //       Obx(() => flutter_map.MarkerLayer(markers: mapController.markers)),
-  //     ],
-  //   );
-  // }
-
   Widget _buildFloatingControls(AppSizer as, MapController mapController) {
     return SafeArea(
       child: Column(
         children: [
-          // Top location info
           _buildLocationInfo(as, mapController),
           const Spacer(),
           // Bottom controls
@@ -79,7 +62,7 @@ class HomeScreen extends StatelessWidget {
             width: double.infinity,
             padding: EdgeInsets.all(as.w(16)),
             decoration: BoxDecoration(
-              color: AppColors.white.withAlpha((0.95  * 255).round()),
+              color: AppColors.white.withAlpha((0.95 * 255).round()),
               borderRadius: BorderRadius.circular(as.w(12)),
               boxShadow: [
                 BoxShadow(
@@ -107,7 +90,11 @@ class HomeScreen extends StatelessWidget {
                     ],
                   ),
                 ),
-                Icon(Icons.mic, color: AppColors.primary, size: as.w(25)),
+                SvgPicture.asset(
+                  AppSvgs.microphoneIcon,
+                  width: as.w(20),
+                  height: as.h(20),
+                ),
               ],
             ),
           ),

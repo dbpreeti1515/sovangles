@@ -68,10 +68,12 @@ class AppStrings {
   static const String skipForNow = 'Skip For now';
 
   static const String editProfile = 'Edit Profile';
+  static const String routes = 'Find The Safest Route';
 
   /// Settings Screen
   static const String profileInformation = 'Profile Information';
   static const String changePasswords = 'Change Passwords';
+  static const String emergencyContact = "Emergency Contact's";
   static const String helpSupport = 'Help Support';
   static const String termsAndConditionss = 'Terms and Conditions';
   static const String privacyPolicy = 'Privacy Policy';
@@ -140,4 +142,37 @@ class AppStrings {
   static const String poorLightingDarkArea = 'Poor Lighting / Dark Area';
   static const String discrimination = 'Discrimination';
   static const String stalkingFollowing = 'Stalking / Following';
+
+  // SOS screens
+  static const emergencyAlertTitle = "Emergency Alert";
+  static const emergencyAlertDescription =
+      "This will notify your nearby users and your emergency contacts";
+  static const emergencyCountdownPrefix = "Sending alert automatically in";
+  static const emergencyCountdownSuffix = "seconds";
+  static const emergencyWillDo = "This alert will:";
+  static const notifyNearbyUsers = "Notify users within 1km radius";
+  static const alertEmergencyContacts = "Alert your emergency contacts";
+  static const shareExactLocation = "Share your exact location";
+  static const contactAuthorities = "Automatically contact authorities";
+
+  static const alertSentSuccessfully = "Alert Sent Successfully";
+  static const alertSentSuccessfullyDescription =
+      "Help is on the way. Stay safe and Visible";
+  static const nearbyUsersNotified = "Nearby Users Notified";
+  static const emergencyContacts = "Emergency Contacts";
+  static const alertActive = "Alert Active";
+  static const alertActiveDescription =
+      "Your location is being shared with responders. The alert will remain active until you're safe.";
+
+  static const whileYouWait = "While you wait :";
+
+  static const whileYouWaitDescription1 =
+      "• Stay in a well-lit, public area if possible";
+  static const whileYouWaitDescription2 =
+      "• Keep your phone visible and charged";
+  static const whileYouWaitDescription3 = "• Look for approaching help";
+  static const whileYouWaitDescription4 = "• Call 911 if in immediate danger";
+
+  static const iAmSafe = "I'm Safe - Cancel Alert";
+  static const keepAlertActiveAndClose = "Keep Alert Active & Close";
 }
