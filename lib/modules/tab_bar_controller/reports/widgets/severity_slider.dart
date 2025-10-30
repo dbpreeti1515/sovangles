@@ -1,0 +1,80 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:sovangels/core/constants/app_colors.dart';
+import 'package:sovangels/core/constants/app_sizer.dart';
+import 'package:sovangels/core/utils/app_text.dart';
+import 'package:sovangels/modules/tab_bar_controller/reports/controllers/reports_controller.dart';
+
+class SeveritySlider extends StatelessWidget {
+  final ReportsController controller;
+  final AppSizer sizer;
+
+  const SeveritySlider({
+    super.key,
+    required this.controller,
+    required this.sizer,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        AppText(
+          text: 'Severity Level',
+          fontSize: sizer.w(14),
+          fontWeight: FontWeight.w500,
+        ),
+        SizedBox(height: sizer.h(12)),
+        Obx(
+          () => Column(
+            children: [
+              Slider(
+                value: controller.severityLevel.value,
+                min: 0,
+                max: 2,
+                divisions: 2,
+                activeColor: controller.severityLevel.value == 0
+                    ? AppColors.primary
+                    : controller.severityLevel.value == 1
+                    ? AppColors.goldenAmber
+                    : AppColors.red,
+                inactiveColor: AppColors.grey2,
+                onChanged: (value) => controller.setSeverityLevel(value),
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  AppText(
+                    text: 'Very Low',
+                    fontSize: sizer.w(12),
+                    fontWeight: FontWeight.w400,
+                    color: controller.severityLevel.value == 0
+                        ? AppColors.primary
+                        : AppColors.grey1,
+                  ),
+                  AppText(
+                    text: 'Normal',
+                    fontSize: sizer.w(12),
+                    fontWeight: FontWeight.w400,
+                    color: controller.severityLevel.value == 1
+                        ? AppColors.goldenAmber
+                        : AppColors.grey1,
+                  ),
+                  AppText(
+                    text: 'Critical',
+                    fontSize: sizer.w(12),
+                    fontWeight: FontWeight.w400,
+                    color: controller.severityLevel.value == 2
+                        ? AppColors.red
+                        : AppColors.grey1,
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}

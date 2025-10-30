@@ -32,5 +32,8 @@ class AppSvgs {
   static const String groupIcon = '$svgURL/group.svg';
   static const String phoneIcon = '$svgURL/alert_call.svg';
   static const String locationIcon = '$svgURL/location.svg';
+  static const String locationOnIcon = '$svgURL/locationOn.svg';
   static const String shieldIcon = '$svgURL/shield.svg';
+  static const String addPhotoIcon = '$svgURL/add_photo.svg';
+  static const String tickIcon = '$svgURL/tick.svg';
 }
