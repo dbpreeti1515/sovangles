@@ -18,144 +18,148 @@ class MetroStationIncidentForm extends StatelessWidget {
   final AppSizer sizer;
 
   const MetroStationIncidentForm({
-    Key? key,
+    super.key,
     required this.controller,
     required this.sizer,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          children: [
-            Icon(Icons.warning_amber_rounded, size: sizer.w(20)),
-            SizedBox(width: sizer.w(8)),
-            AppText(
-              text: 'Metro Station Incident',
-              fontSize: sizer.w(14),
-              fontWeight: FontWeight.w500,
-              color: AppColors.shelterBlack,
-            ),
-          ],
-        ),
-        SizedBox(height: sizer.w(13)),
-        LocationSelector(controller: controller, sizer: sizer),
-        SizedBox(height: sizer.w(13)),
-        AppText(
-          text: 'Incident Type',
-          fontSize: sizer.w(14),
-          fontWeight: FontWeight.w500,
-        ),
-        SizedBox(height: sizer.h(4)),
-        Wrap(
-          spacing: sizer.w(12),
-          runSpacing: sizer.h(12),
-          children: [
-            MetroLocationChip(
-              label: 'Platform',
-              controller: controller,
-              sizer: sizer,
-            ),
-            MetroLocationChip(
-              label: 'Entrance / Exit',
-              controller: controller,
-              sizer: sizer,
-            ),
-            MetroLocationChip(
-              label: 'Inside the Train',
-              controller: controller,
-              sizer: sizer,
-            ),
-            MetroLocationChip(
-              label: 'Stairs',
-              controller: controller,
-              sizer: sizer,
-            ),
-          ],
-        ),
-        SizedBox(height: sizer.h(13)),
-        AppText(
-          text: 'Incident Type',
-          fontSize: sizer.w(14),
-          fontWeight: FontWeight.w500,
-        ),
-        SizedBox(height: sizer.h(4)),
-        Wrap(
-          spacing: sizer.w(4),
-          runSpacing: sizer.w(4),
-          children: [
-            IncidentTypeChip(
-              label: AppStrings.harassment,
-              iconText: '😣',
-              controller: controller,
-              sizer: sizer,
-            ),
-            IncidentTypeChip(
-              label: AppStrings.theftRobbery,
-              iconText: '💰',
-              controller: controller,
-              sizer: sizer,
-            ),
-            IncidentTypeChip(
-              label: AppStrings.suspicious,
-              iconText: '🕵️‍♂️',
-              controller: controller,
-              sizer: sizer,
-            ),
-            IncidentTypeChip(
-              label: AppStrings.verbalAbuse,
-              iconText: '🗣️',
-              controller: controller,
-              sizer: sizer,
-            ),
-            IncidentTypeChip(
-              label: AppStrings.intimidation,
-              iconText: '😓',
-              controller: controller,
-              sizer: sizer,
-            ),
-            IncidentTypeChip(
-              label: AppStrings.physicalAssault,
-              iconText: '👊',
-              controller: controller,
-              sizer: sizer,
-            ),
-            IncidentTypeChip(
-              label: AppStrings.poorLightingDarkArea,
-              iconText: '🔦',
-              controller: controller,
-              sizer: sizer,
-            ),
-            IncidentTypeChip(
-              label: AppStrings.stalkingFollowing,
-              iconText: '👀',
-              controller: controller,
-              sizer: sizer,
-            ),
-          ],
-        ),
-        SizedBox(height: sizer.h(20)),
-        DescriptionField(controller: controller, sizer: sizer),
-        SizedBox(height: sizer.h(13)),
-        PhotoEvidencePicker(controller: controller, sizer: sizer),
-        SeveritySlider(controller: controller, sizer: sizer),
-        SizedBox(height: sizer.w(16)),
-        AppButton(
-          text: AppStrings.post,
-          onPressed: () {
-            controller.submitReport();
-            showReportSubmittedBottomSheet(context, sizer);
-          },
-          color: AppColors.goldenAmber,
-          textColor: AppColors.white,
-          fontSize: sizer.w(16),
-          fontWeight: FontWeight.w600,
-          height: sizer.h(42),
-          borderRadius: sizer.w(12),
-        ),
-      ],
+    return Padding(
+      padding: EdgeInsets.all(sizer.w(8)),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(Icons.warning_amber_rounded, size: sizer.w(20)),
+              SizedBox(width: sizer.w(8)),
+              AppText(
+                text: 'Metro Station Incident',
+                fontSize: sizer.w(14),
+                fontWeight: FontWeight.w500,
+                color: AppColors.shelterBlack,
+              ),
+            ],
+          ),
+          SizedBox(height: sizer.w(13)),
+          LocationSelector(controller: controller, sizer: sizer),
+          SizedBox(height: sizer.w(13)),
+          AppText(
+            text: 'Incident Type',
+            fontSize: sizer.w(14),
+            fontWeight: FontWeight.w500,
+          ),
+          SizedBox(height: sizer.h(4)),
+          Wrap(
+            spacing: sizer.w(12),
+            runSpacing: sizer.h(12),
+            children: [
+              MetroLocationChip(
+                label: 'Platform',
+                controller: controller,
+                sizer: sizer,
+              ),
+              MetroLocationChip(
+                label: 'Entrance / Exit',
+                controller: controller,
+                sizer: sizer,
+              ),
+              MetroLocationChip(
+                label: 'Inside the Train',
+                controller: controller,
+                sizer: sizer,
+              ),
+              MetroLocationChip(
+                label: 'Stairs',
+                controller: controller,
+                sizer: sizer,
+              ),
+            ],
+          ),
+          SizedBox(height: sizer.h(13)),
+          AppText(
+            text: 'Incident Type',
+            fontSize: sizer.w(14),
+            fontWeight: FontWeight.w500,
+          ),
+          SizedBox(height: sizer.h(4)),
+          Wrap(
+            spacing: sizer.w(4),
+            runSpacing: sizer.w(4),
+            children: [
+              IncidentTypeChip(
+                label: AppStrings.harassment,
+                iconText: '😣',
+                controller: controller,
+                sizer: sizer,
+              ),
+              IncidentTypeChip(
+                label: AppStrings.theftRobbery,
+                iconText: '💰',
+                controller: controller,
+                sizer: sizer,
+              ),
+              IncidentTypeChip(
+                label: AppStrings.suspicious,
+                iconText: '🕵️‍♂️',
+                controller: controller,
+                sizer: sizer,
+              ),
+              IncidentTypeChip(
+                label: AppStrings.verbalAbuse,
+                iconText: '🗣️',
+                controller: controller,
+                sizer: sizer,
+              ),
+              IncidentTypeChip(
+                label: AppStrings.intimidation,
+                iconText: '😓',
+                controller: controller,
+                sizer: sizer,
+              ),
+              IncidentTypeChip(
+                label: AppStrings.physicalAssault,
+                iconText: '👊',
+                controller: controller,
+                sizer: sizer,
+              ),
+              IncidentTypeChip(
+                label: AppStrings.poorLightingDarkArea,
+                iconText: '🔦',
+                controller: controller,
+                sizer: sizer,
+              ),
+              IncidentTypeChip(
+                label: AppStrings.stalkingFollowing,
+                iconText: '👀',
+                controller: controller,
+                sizer: sizer,
+              ),
+            ],
+          ),
+          SizedBox(height: sizer.h(20)),
+          DescriptionField(controller: controller, sizer: sizer),
+          SizedBox(height: sizer.h(13)),
+          PhotoEvidencePicker(controller: controller, sizer: sizer),
+          SizedBox(height: sizer.h(13)),
+          SeveritySlider(controller: controller, sizer: sizer),
+          SizedBox(height: sizer.w(16)),
+          AppButton(
+            text: AppStrings.post,
+            onPressed: () {
+              controller.submitReport();
+              showReportSubmittedBottomSheet(context, sizer);
+            },
+            color: AppColors.goldenAmber,
+            textColor: AppColors.white,
+            fontSize: sizer.w(16),
+            fontWeight: FontWeight.w600,
+            height: sizer.h(42),
+            borderRadius: sizer.w(12),
+          ),
+        ],
+      ),
     );
   }
 }

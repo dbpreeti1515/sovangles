@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:get/get.dart';
 import 'package:sovangels/core/constants/app_colors.dart';
 import 'package:sovangels/core/constants/app_sizer.dart';
 import 'package:sovangels/core/constants/app_strings.dart';
 import 'package:sovangels/core/constants/app_svgs.dart';
 import 'package:sovangels/core/utils/app_text.dart';
 import 'package:sovangels/modules/tab_bar_controller/reports/controllers/reports_controller.dart';
+import 'package:sovangels/modules/tab_bar_controller/settings/YourProfile/widgets/dashed_border.dart';
 
 class PhotoEvidencePicker extends StatelessWidget {
   final ReportsController controller;
@@ -20,6 +20,7 @@ class PhotoEvidencePicker extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final mq = MediaQuery.of(context).size;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -30,60 +31,45 @@ class PhotoEvidencePicker extends StatelessWidget {
           color: AppColors.black,
         ),
         SizedBox(height: sizer.w(4)),
-        Obx(() {
-          final imagePath = controller.selectedImagePath.value;
-          return GestureDetector(
-            onTap: () {
-              // TODO: Implement image picker
-            },
-            child: SvgPicture.asset(AppSvgs.addPhotoIcon, width: sizer.w(348)),
-          );
-        }),
+        // Obx(() {
+        //   final imagePath = controller.selectedImagePath.value;
+        //   return
+        GestureDetector(
+          onTap: () {},
+          child: Container(
+            height: mq.height * 0.1,
+            decoration: BoxDecoration(
+              color: AppColors.grey2,
+              borderRadius: BorderRadius.circular(sizer.w(12)),
+            ),
+            child: CustomPaint(
+              painter: DashedBorderPainter(
+                color: Colors.grey.shade400,
+                strokeWidth: mq.width * 0.005,
+                dashWidth: mq.width * 0.01,
+                dashSpace: mq.width * 0.01,
+                radius: mq.width * 0.015,
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.center,
+
+                children: [
+                  SvgPicture.asset(AppSvgs.addPhotoIcon),
+                  SizedBox(width: sizer.w(10)),
+                  AppText(
+                    text: AppStrings.addPhoto,
+                    fontSize: sizer.w(14),
+                    fontWeight: FontWeight.w500,
+                    color: AppColors.greyText,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+        // }),
       ],
     );
   }
-}
-
-class _RoundedDashedBorderPainter extends CustomPainter {
-  final Color color;
-  final double strokeWidth;
-  final double radius;
-  final double dashWidth;
-  final double dashGap;
-
-  _RoundedDashedBorderPainter({
-    required this.color,
-    required this.strokeWidth,
-    required this.radius,
-    required this.dashWidth,
-    required this.dashGap,
-  });
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final rect = RRect.fromRectAndRadius(
-      Rect.fromLTWH(0, 0, size.width, size.height),
-      Radius.circular(radius),
-    );
-    final paint = Paint()
-      ..color = color
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = strokeWidth;
-
-    final path = Path()..addRRect(rect);
-    final pathMetrics = path.computeMetrics();
-
-    for (final metric in pathMetrics) {
-      double distance = 0.0;
-      while (distance < metric.length) {
-        final next = distance + dashWidth;
-        final extractPath = metric.extractPath(distance, next);
-        canvas.drawPath(extractPath, paint);
-        distance = next + dashGap;
-      }
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }

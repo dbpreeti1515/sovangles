@@ -44,7 +44,7 @@ class ChangePasswordScreen extends StatelessWidget {
             children: [
               // Current Password Field
               _buildPasswordField(
-                label: AppStrings.accountSetting,
+                label: AppStrings.currentPassword,
                 hintText: AppStrings.enterCurrentPassword,
                 controller: controller.currentPasswordController,
                 isVisible: controller.isCurrentPasswordVisible,
@@ -107,10 +107,12 @@ class ChangePasswordScreen extends StatelessWidget {
               borderRadius: appSizer.w(10),
               borderColor: AppColors.goldenAmber2,
               height: appSizer.h(44),
-              onPressed: controller.isSubmitting
+              onPressed: 
+              controller.isSubmitting
                   ? null
                   : () {
-                      controller.submitPasswordChange();
+                    context.pop();
+                      // controller.submitPasswordChange();
                     },
             ),
           ),

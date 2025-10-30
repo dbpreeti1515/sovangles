@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:sovangels/core/constants/app_colors.dart';
 import 'package:sovangels/core/constants/app_sizer.dart';
 import 'package:sovangels/core/constants/app_strings.dart';
+import 'package:sovangels/core/utils/app_text.dart';
 import 'package:sovangels/modules/tab_bar_controller/reports/controllers/reports_controller.dart';
 
 class DescriptionField extends StatelessWidget {
@@ -15,13 +16,11 @@ class DescriptionField extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          AppStrings.description,
-          style: TextStyle(
-            fontSize: sizer.w(14),
-            fontWeight: FontWeight.w500,
-            color: AppColors.shelterBlack,
-          ),
+        AppText(
+          text: AppStrings.description,
+          fontSize: sizer.w(14),
+          fontWeight: FontWeight.w500,
+          color: AppColors.shelterBlack,
         ),
         SizedBox(height: sizer.w(4)),
         Container(

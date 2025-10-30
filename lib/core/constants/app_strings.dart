@@ -175,4 +175,7 @@ class AppStrings {
 
   static const iAmSafe = "I'm Safe - Cancel Alert";
   static const keepAlertActiveAndClose = "Keep Alert Active & Close";
+
+  /// Photo Evidence Picker
+  static const String addPhoto = 'Add Photo of incident';
 }

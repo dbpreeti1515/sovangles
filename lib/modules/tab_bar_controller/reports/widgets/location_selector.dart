@@ -38,8 +38,8 @@ class LocationSelector extends StatelessWidget {
           ),
           child: Padding(
             padding: EdgeInsets.symmetric(
-              horizontal: sizer.w(20),
-              vertical: sizer.w(16),
+              horizontal: sizer.w(15),
+              vertical: sizer.w(12),
             ),
             child: Row(
               children: [
@@ -63,11 +63,15 @@ class LocationSelector extends StatelessWidget {
                               color: AppColors.black1,
                             ),
                             if (location.isEmpty)
-                              AppText(
-                                text: AppStrings.selectLocationForReport,
-                                fontSize: sizer.w(12),
-                                fontWeight: FontWeight.w400,
-                                color: AppColors.shelterGrey,
+                              SizedBox(
+                                width: sizer.w(180),
+                                child: AppText(
+                                  text: AppStrings.selectLocationForReport,
+                                  fontSize: sizer.w(12),
+                                  fontWeight: FontWeight.w400,
+                                  color: AppColors.shelterGrey,
+                                  maxLines: 1,
+                                ),
                               ),
                           ],
                         );

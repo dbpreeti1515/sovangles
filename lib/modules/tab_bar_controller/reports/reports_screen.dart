@@ -21,7 +21,6 @@ class ReportsScreen extends StatelessWidget {
       body: Column(
         children: [
           ReportsHeader(controller: controller, sizer: sizer),
-
           // Scrollable Main Content Area
           Expanded(
             child: SingleChildScrollView(
@@ -37,9 +36,11 @@ class ReportsScreen extends StatelessWidget {
                         border: Border.all(color: AppColors.white2, width: 1),
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.black.withOpacity(0.1),
+                            color: AppColors.black.withAlpha(
+                              (0.1 * 255).round(),
+                            ),
                             blurRadius: 10,
-                            offset: const Offset(0, 2),
+                            offset: const Offset(0, 1),
                           ),
                         ],
                       ),

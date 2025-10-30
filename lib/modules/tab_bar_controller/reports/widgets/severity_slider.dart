@@ -25,22 +25,39 @@ class SeveritySlider extends StatelessWidget {
           fontSize: sizer.w(14),
           fontWeight: FontWeight.w500,
         ),
-        SizedBox(height: sizer.h(12)),
+        SizedBox(height: sizer.h(5)),
         Obx(
           () => Column(
             children: [
-              Slider(
-                value: controller.severityLevel.value,
-                min: 0,
-                max: 2,
-                divisions: 2,
-                activeColor: controller.severityLevel.value == 0
-                    ? AppColors.primary
-                    : controller.severityLevel.value == 1
-                    ? AppColors.goldenAmber
-                    : AppColors.red,
-                inactiveColor: AppColors.grey2,
-                onChanged: (value) => controller.setSeverityLevel(value),
+              SliderTheme(
+                data: SliderTheme.of(context).copyWith(
+                  trackHeight: 8,
+                  activeTrackColor: controller.severityLevel.value == 0
+                      ? AppColors.primary
+                      : controller.severityLevel.value == 1
+                      ? AppColors.goldenAmber
+                      : AppColors.red,
+                  inactiveTrackColor: Colors.grey.shade200,
+                  thumbColor: Colors.white,
+                  thumbShape: const RoundSliderThumbShape(
+                    enabledThumbRadius: 7,
+                  ),
+                  overlayShape: SliderComponentShape.noOverlay,
+                  trackShape: const RoundedRectSliderTrackShape(),
+                ),
+                child: Slider(
+                  value: controller.severityLevel.value,
+                  min: 0,
+                  max: 2,
+                  divisions: 2,
+                  activeColor: controller.severityLevel.value == 0
+                      ? AppColors.primary
+                      : controller.severityLevel.value == 1
+                      ? AppColors.goldenAmber
+                      : AppColors.red,
+                  inactiveColor: AppColors.grey2,
+                  onChanged: (value) => controller.setSeverityLevel(value),
+                ),
               ),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,

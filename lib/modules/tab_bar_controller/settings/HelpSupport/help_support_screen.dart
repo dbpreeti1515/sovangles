@@ -140,7 +140,8 @@ class HelpSupportScreen extends StatelessWidget {
               onPressed: controller.isSubmitting
                   ? null
                   : () {
-                      controller.submitQuery();
+                    context.pop();
+                      // controller.submitQuery();
                     },
             ),
           ),

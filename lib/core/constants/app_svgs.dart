@@ -38,15 +38,15 @@ class AppSvgs {
   static const String routeLocation = '$svgURL/route_location.svg';
   static const String microphoneIcon = '$svgURL/microphone.svg';
 
-  static const String profile = 'assets/svgs/profile.svg';
-  static const String helpSupport = 'assets/svgs/help_support.svg';
-  static const String notification = 'assets/svgs/notification.svg';
+  static const String profile = '$svgURL/profile.svg';
+  static const String helpSupport = '$svgURL/help_support.svg';
+  static const String notification = '$svgURL/notification.svg';
 
-  static const String changePassword = 'assets/svgs/change_password.svg';
-  static const String logout = 'assets/svgs/logout.svg';
-  static const String emergencyCall = 'assets/svgs/emergency_call.svg';
-  static const String termsAndConditions = 'assets/svgs/term_condition.svg';
-  static const String privacyPolicy = 'assets/svgs/privacy_policy.svg';
+  static const String changePassword = '$svgURL/change_password.svg';
+  static const String logout = '$svgURL/logout.svg';
+  static const String emergencyCall = '$svgURL/emergency_call.svg';
+  static const String termsAndConditions = '$svgURL/term_condition.svg';
+  static const String privacyPolicy = '$svgURL/privacy_policy.svg';
   static const String addPhotoIcon = '$svgURL/add_photo.svg';
   static const String tickIcon = '$svgURL/tick.svg';
 }
