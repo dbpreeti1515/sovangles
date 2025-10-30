@@ -2,7 +2,6 @@ class AppSvgs {
   /// Icons used in signup screen
   static const String svgURL = 'assets/svgs';
 
-  /// Icons used in residence screen
   static const String residenceId = '$svgURL/residenceid.svg';
   static const String drivingLicense = '$svgURL/license.svg';
   static const String passport = '$svgURL/passport.svg';

@@ -42,6 +42,8 @@ class AppStrings {
   static const String deleteAccountCancel = 'No, Delete Account';
   static const String overview = 'Overview';
   static const String settings = 'Settings';
+  static const String generalArea = 'General Area';
+  static const String metroStation = 'Metro Station';
   static const String nearbyAlerts = 'Nearby Alerts';
   static const String verifyDesc =
       'We sent your code to 123123123, go ahead and enter it below';
@@ -102,14 +104,40 @@ class AppStrings {
   static const String selectState = 'Select State/origin';
   static const String residenceNum = 'Residence ID Number';
 
-
   /// login screen
   static const String welcomeBack = 'Welcome Back';
   static const String loginDesc = 'Sign in to your account';
 
   /// Forgot Password
-  static const String forgotDesc = 'Enter your registered number and we’ll send you an OTP to reset your password.';
-  static const String changePasswordDesc = 'Create a strong password to secure your account. Use at least 8 characters, including uppercase letters, numbers, and special symbols.';
+  static const String forgotDesc =
+      'Enter your registered number and we’ll send you an OTP to reset your password.';
+  static const String changePasswordDesc =
+      'Create a strong password to secure your account. Use at least 8 characters, including uppercase letters, numbers, and special symbols.';
+  static const String reportSafetyIncident = 'Report Safety Incident';
+  static const String generalIncidentReport = 'General Incident Report';
+  static const String description = 'Description';
+  static const String addLocation = 'Add Location';
+  static const String selectLocationForReport =
+      'Select Location for the Report';
+  static const String select = 'Select';
+  static const String provideDetailsAboutWhatHappened =
+      'Provide Details about what happened.';
+  static const String photoEvidenceOptional = 'Photo Evidence (Optional)';
+  static const String addPhotoOfIncident = 'Add Photo of incident.';
+  static const String incidentType = 'Incident Type';
+  static const String post = 'Post';
+  static const String anonymousAndSecure = 'Anonymous & Secure';
+  static const String anonymousAndSecureDesc =
+      'Your report is anonymous and helps build safer routes for everyone. Personal information is never shared publicly.';
 
-
+  // Incident Types
+  static const String harassment = 'Harassment';
+  static const String theftRobbery = 'Theft/Robbery';
+  static const String suspicious = 'Suspicious';
+  static const String verbalAbuse = 'Verbal Abuse';
+  static const String intimidation = 'Intimidation';
+  static const String physicalAssault = 'Physical Assault';
+  static const String poorLightingDarkArea = 'Poor Lighting / Dark Area';
+  static const String discrimination = 'Discrimination';
+  static const String stalkingFollowing = 'Stalking / Following';
 }
