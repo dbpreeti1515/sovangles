@@ -63,10 +63,5 @@ class ReportsController extends GetxController {
 
   void submitReport() {
     // TODO: Implement report submission logic
-    Get.snackbar(
-      'Report Submitted',
-      'Your safety incident report has been submitted successfully.',
-      snackPosition: SnackPosition.BOTTOM,
-    );
   }
 }

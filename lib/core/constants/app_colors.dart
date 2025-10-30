@@ -2,6 +2,7 @@ import 'dart:ui';
 
 class AppColors {
   static const Color primary = Color(0xFF1A3833);
+  static const Color secondary = Color(0xFF193832);
   static const Color black = Color(0xFF000000);
   static const Color black1 = Color(0xFF0A0A0A);
   static const Color lightBlack = Color(0xFF1D1D1D);
@@ -25,6 +26,8 @@ class AppColors {
   static const Color greyBorder = Color(0xFFECECF0);
   static const Color greyContainer = Color(0xFFF9F9FB);
   static const Color greenContainer = Color(0xFFF0FDF4);
+  static const Color greenContainerText = Color(0xFF016630);
+  static const Color greenContainerBorder = Color(0xFFB9F8CF);
   static const Color redAlert = Color(0xFF9F0712);
   static const Color redAlertText = Color(0xFFC10007);
   static const Color borderColor2 = Color(0xFFD1D1D6);
@@ -42,4 +45,5 @@ class AppColors {
   static const Color brownText2 = Color(0xFFCA3500);
   static const Color textUnderline = Color(0xFF303030);
   static const Color blackText = Color(0xFF252525);
+  static const Color dottedBordergrey = Color(0xFF717182);
 }
