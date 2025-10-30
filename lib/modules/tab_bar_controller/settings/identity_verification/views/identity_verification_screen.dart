@@ -36,7 +36,7 @@ class IdentityVerificationScreen extends StatelessWidget {
           children: [
             GestureDetector(
               onTap: () => context.pop(),
-              child: SvgPicture.asset(AppSvgs.arrow_left),
+              child: SvgPicture.asset(AppSvgs.arrowLeft),
             ),
             AppText(
               text: AppStrings.verifyId,

@@ -11,7 +11,7 @@ class AppSvgs {
   static const String mailIcon = '$svgURL/mail.svg';
   static const String lockIcon = '$svgURL/lock.svg';
   static const String callIcon = '$svgURL/call.svg';
-  static const String arrow_left = '$svgURL/arrow_left.svg';
+  static const String arrowLeft = '$svgURL/arrow_left.svg';
   static const String homeIcon = '$svgURL/tb_home_select.svg';
   static const String routesIcon = '$svgURL/tb_routing_unselect.svg';
   static const String sosIcon = '$svgURL/tb_sos.svg';
@@ -34,6 +34,19 @@ class AppSvgs {
   static const String locationIcon = '$svgURL/location.svg';
   static const String locationOnIcon = '$svgURL/locationOn.svg';
   static const String shieldIcon = '$svgURL/shield.svg';
+  static const String emergencyCallingIcon = '$svgURL/emergency_calling.svg';
+  static const String routeLocation = '$svgURL/route_location.svg';
+  static const String microphoneIcon = '$svgURL/microphone.svg';
+
+  static const String profile = 'assets/svgs/profile.svg';
+  static const String helpSupport = 'assets/svgs/help_support.svg';
+  static const String notification = 'assets/svgs/notification.svg';
+
+  static const String changePassword = 'assets/svgs/change_password.svg';
+  static const String logout = 'assets/svgs/logout.svg';
+  static const String emergencyCall = 'assets/svgs/emergency_call.svg';
+  static const String termsAndConditions = 'assets/svgs/term_condition.svg';
+  static const String privacyPolicy = 'assets/svgs/privacy_policy.svg';
   static const String addPhotoIcon = '$svgURL/add_photo.svg';
   static const String tickIcon = '$svgURL/tick.svg';
 }

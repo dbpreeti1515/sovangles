@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sovangels/core/constants/app_colors.dart';
-import 'package:sovangels/core/constants/app_image_png.dart';
 import 'package:sovangels/core/constants/app_sizer.dart';
+import 'package:sovangels/core/constants/app_svgs.dart';
 import 'package:sovangels/core/utils/app_text.dart';
 import 'package:sovangels/modules/tab_bar_controller/settings/YourProfile/controllers/profile_controller.dart';
 import 'package:sovangels/modules/tab_bar_controller/settings/Logout/logout_popup.dart';
@@ -48,12 +49,15 @@ class SettingsTab extends StatelessWidget {
               borderRadius: BorderRadius.circular(6),
             ),
             child: Padding(
-              padding: EdgeInsets.all(sizer.w(12)),
+              padding: EdgeInsets.symmetric(
+                horizontal: sizer.w(12),
+                vertical: sizer.h(8),
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   _buildSettingItem(
-                    imageUrl: AppImagesPng.settingProfile,
+                    imageUrl: AppSvgs.profile,
                     title: AppStrings.profileInformation,
                     onTap: () {
                       context.push(AppConstants.editProfileRoute);
@@ -62,8 +66,17 @@ class SettingsTab extends StatelessWidget {
                   ),
 
                   _buildSettingItem(
-                    imageUrl: AppImagesPng.password,
+                    imageUrl: AppSvgs.changePassword,
                     title: AppStrings.changePasswords,
+                    onTap: () {
+                      context.push(AppConstants.changePasswordRoute);
+                    },
+                    context: context,
+                  ),
+
+                  _buildSettingItem(
+                    imageUrl: AppSvgs.emergencyCall,
+                    title: AppStrings.emergencyContact,
                     onTap: () {
                       context.push(AppConstants.changePasswordRoute);
                     },
@@ -74,7 +87,7 @@ class SettingsTab extends StatelessWidget {
             ),
           ),
 
-          const SizedBox(height: 20),
+          SizedBox(height: sizer.h(20)),
 
           // Help & Feedback Section
           Row(
@@ -82,7 +95,7 @@ class SettingsTab extends StatelessWidget {
             children: [
               AppText(
                 text: AppStrings.helpAndSupport,
-                fontSize: 14,
+                fontSize: sizer.w(14),
                 fontWeight: FontWeight.w600,
                 color: AppColors.black,
               ),
@@ -95,12 +108,15 @@ class SettingsTab extends StatelessWidget {
               borderRadius: BorderRadius.circular(6),
             ),
             child: Padding(
-              padding: EdgeInsets.all(sizer.w(12)),
+              padding: EdgeInsets.symmetric(
+                horizontal: sizer.w(12),
+                vertical: sizer.h(10),
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   _buildSettingItem(
-                    imageUrl: AppImagesPng.messageQuestion,
+                    imageUrl: AppSvgs.helpSupport,
                     title: AppStrings.helpSupport,
                     onTap: () {
                       context.push(AppConstants.helpSupportRoute);
@@ -108,7 +124,7 @@ class SettingsTab extends StatelessWidget {
                     context: context,
                   ),
                   _buildSettingItem(
-                    imageUrl: AppImagesPng.documentText,
+                    imageUrl: AppSvgs.termsAndConditions,
                     title: AppStrings.termsAndConditionss,
                     onTap: () {
                       context.push(AppConstants.termsAndConditionsRoute);
@@ -117,7 +133,7 @@ class SettingsTab extends StatelessWidget {
                   ),
 
                   _buildSettingItem(
-                    imageUrl: AppImagesPng.privacyPolicy,
+                    imageUrl: AppSvgs.privacyPolicy,
                     title: AppStrings.privacyPolicy,
                     onTap: () {
                       context.push(AppConstants.privacyPolicyRoute);
@@ -129,7 +145,7 @@ class SettingsTab extends StatelessWidget {
             ),
           ),
 
-          const SizedBox(height: 20),
+          SizedBox(height: sizer.h(20)),
 
           // Setting Section
           Row(
@@ -137,7 +153,7 @@ class SettingsTab extends StatelessWidget {
             children: [
               AppText(
                 text: AppStrings.setting,
-                fontSize: 14,
+                fontSize: sizer.w(14),
                 fontWeight: FontWeight.w600,
                 color: AppColors.black,
               ),
@@ -150,12 +166,15 @@ class SettingsTab extends StatelessWidget {
               borderRadius: BorderRadius.circular(6),
             ),
             child: Padding(
-              padding: EdgeInsets.all(sizer.w(12)),
+              padding: EdgeInsets.symmetric(
+                horizontal: sizer.w(12),
+                vertical: sizer.h(8),
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   _buildSettingItem(
-                    imageUrl: AppImagesPng.notificationStatus,
+                    imageUrl: AppSvgs.notification,
                     title: AppStrings.notification,
                     onTap: () {
                       context.push(AppConstants.notificationRoute);
@@ -164,7 +183,7 @@ class SettingsTab extends StatelessWidget {
                   ),
 
                   _buildSettingItem(
-                    imageUrl: AppImagesPng.logout,
+                    imageUrl: AppSvgs.logout,
                     title: AppStrings.logOut,
                     onTap: () {
                       Get.dialog(const LogoutPopup(), barrierDismissible: true);
@@ -177,7 +196,7 @@ class SettingsTab extends StatelessWidget {
                     children: [
                       AppText(
                         text: AppStrings.deletedAccount,
-                        fontSize: 14,
+                        fontSize: sizer.w(14),
                         fontWeight: FontWeight.w600,
                         color: AppColors.red,
                       ),
@@ -204,11 +223,15 @@ class SettingsTab extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       child: Padding(
-        padding: EdgeInsets.symmetric(vertical: sizer.h(16)),
+        padding: EdgeInsets.symmetric(vertical: sizer.h(12)),
         child: Row(
           children: [
             if (imageUrl != null) ...[
-              Image.asset(imageUrl, width: sizer.w(20), height: sizer.h(20)),
+              SvgPicture.asset(
+                imageUrl,
+                width: sizer.w(20),
+                height: sizer.h(20),
+              ),
               SizedBox(width: sizer.w(16)),
             ],
             Expanded(

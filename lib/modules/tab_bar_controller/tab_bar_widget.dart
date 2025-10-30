@@ -10,7 +10,7 @@ import 'package:sovangels/modules/tab_bar_controller/home/home_screen.dart';
 import 'package:sovangels/modules/tab_bar_controller/routes/routes_screen.dart';
 import 'package:sovangels/modules/tab_bar_controller/reports/reports_screen.dart';
 import 'package:sovangels/modules/tab_bar_controller/settings/YourProfile/settings_screen.dart';
-import 'package:sovangels/modules/tab_bar_controller/sos/sos_screen.dart';
+import 'package:sovangels/modules/tab_bar_controller/sos/views/screens/sos_screen.dart';
 
 class TabBarWidget extends StatelessWidget {
   const TabBarWidget({super.key});

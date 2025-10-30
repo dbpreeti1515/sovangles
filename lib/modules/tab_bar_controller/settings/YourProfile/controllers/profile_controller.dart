@@ -9,7 +9,7 @@ class ProfileController extends GetxController {
   final Rx<ProfileModel?> _profile = Rx<ProfileModel?>(null);
   final RxBool _isLoading = false.obs;
   final RxBool _isUpdating = false.obs;
-  final RxInt _selectedTab = 0.obs; // 0 for Overview, 1 for Settings
+  final RxInt _selectedTab = 0.obs;
   final RxBool _isEditingProfile = false.obs;
 
   // Navigation callback

@@ -19,26 +19,26 @@ class SettingsScreen extends StatelessWidget {
     AppSizer sizer = AppSizer(context);
 
     // Set up navigation callbacks
-    controller.setNavigationCallbacks(
-      onLogoutCallback: () {
-        // Handle logout navigation here
-        // For now, just show a message
-        Get.snackbar(
-          'Navigation',
-          'Logout navigation should be handled by parent widget',
-          snackPosition: SnackPosition.BOTTOM,
-        );
-      },
-      onDeleteAccountCallback: () {
-        // Handle delete account navigation here
-        // For now, just show a message
-        Get.snackbar(
-          'Navigation',
-          'Delete account navigation should be handled by parent widget',
-          snackPosition: SnackPosition.BOTTOM,
-        );
-      },
-    );
+    // controller.setNavigationCallbacks(
+    //   onLogoutCallback: () {
+    //     // Handle logout navigation here
+    //     // For now, just show a message
+    //     Get.snackbar(
+    //       'Navigation',
+    //       'Logout navigation should be handled by parent widget',
+    //       snackPosition: SnackPosition.BOTTOM,
+    //     );
+    //   },
+    //   onDeleteAccountCallback: () {
+    //     // Handle delete account navigation here
+    //     // For now, just show a message
+    //     Get.snackbar(
+    //       'Navigation',
+    //       'Delete account navigation should be handled by parent widget',
+    //       snackPosition: SnackPosition.BOTTOM,
+    //     );
+    //   },
+    // );
 
     return Scaffold(
       backgroundColor: AppColors.white1,
@@ -95,7 +95,7 @@ class SettingsScreen extends StatelessWidget {
                       fontWeight: FontWeight.w400,
                     ),
                     SizedBox(height: sizer.h(20)),
-                    // Tab buttons
+
                     Obx(
                       () => Container(
                         height: sizer.h(38),

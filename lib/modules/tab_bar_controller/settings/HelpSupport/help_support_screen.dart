@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sovangels/core/constants/app_colors.dart';
 import 'package:sovangels/core/constants/app_sizer.dart';
-import 'package:sovangels/core/constants/app_svgs.dart';
 import 'package:sovangels/core/constants/app_image_png.dart';
 import 'package:sovangels/core/utils/app_text.dart';
 import 'package:sovangels/core/utils/app_textfield.dart';

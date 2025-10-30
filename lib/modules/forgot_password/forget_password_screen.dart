@@ -28,7 +28,7 @@ class ForgetPasswordScreen extends StatelessWidget {
         automaticallyImplyLeading: false,
         title: GestureDetector(
           onTap: () => context.pop(),
-          child: SvgPicture.asset(AppSvgs.arrow_left),
+          child: SvgPicture.asset(AppSvgs.arrowLeft),
         ),
       ),
       body: SafeArea(
