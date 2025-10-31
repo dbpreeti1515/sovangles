@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sovangels/utils/routes/app_constants.dart';
 import 'package:sovangels/features/authentication/views/screens/create_password_screen.dart';
@@ -17,90 +18,130 @@ import 'package:sovangels/features/profile_section/setting_section/views/screens
 import 'package:sovangels/features/profile_section/setting_section/views/screens/privacy_policy_screen.dart';
 
 class AppRoutes {
+  static Page _buildTransitionPage(
+    BuildContext context,
+    GoRouterState state,
+    Widget child,
+  ) {
+    return CustomTransitionPage(
+      key: state.pageKey,
+      child: child,
+      transitionsBuilder: (context, animation, secondaryAnimation, child) {
+        return FadeTransition(opacity: animation, child: child);
+      },
+    );
+  }
+
   static final router = GoRouter(
     initialLocation: AppConstants.loginRoute,
     routes: [
-      // Sign up route
+      // GoRoute(
+      //   path: AppConstants.initialRoutes,
+      //   pageBuilder: (context, state) =>
+      //       _buildTransitionPage(context, state, SplashScreen()),
+      // ),
       GoRoute(
         path: AppConstants.signupRoute,
-        builder: (context, state) => SignUpScreen(),
+        pageBuilder: (context, state) =>
+            _buildTransitionPage(context, state, SignUpScreen()),
       ),
       // Verify OTP route
       GoRoute(
         path: AppConstants.verifyOtpRoute1,
-        builder: (context, state) =>
-            VerifyOtpScreen(nextRoute: AppConstants.residenceRoutes),
+        // builder: (context, state) =>
+        //     VerifyOtpScreen(nextRoute: AppConstants.residenceRoutes),
+        pageBuilder: (context, state) => _buildTransitionPage(
+          context,
+          state,
+          VerifyOtpScreen(nextRoute: AppConstants.residenceRoutes),
+        ),
       ),
       GoRoute(
         path: AppConstants.verifyOtpRoute2,
-        builder: (context, state) =>
-            VerifyOtpScreen(nextRoute: AppConstants.changePasswordRoute),
+        // builder: (context, state) =>
+        //     VerifyOtpScreen(nextRoute: AppConstants.changePasswordRoute),
+        pageBuilder: (context, state) => _buildTransitionPage(
+          context,
+          state,
+          VerifyOtpScreen(nextRoute: AppConstants.changePasswordRoute),
+        ),
       ),
-
       // Residence route
       GoRoute(
         path: AppConstants.residenceRoutes,
-        builder: (context, state) => ResidenceScreen(),
+        pageBuilder: (context, state) =>
+            _buildTransitionPage(context, state, ResidenceScreen()),
       ),
       // Login route
       GoRoute(
         path: AppConstants.loginRoute,
-        builder: (context, state) => LoginScreen(),
+        pageBuilder: (context, state) =>
+            _buildTransitionPage(context, state, LoginScreen()),
       ),
       // Forgot Password route
       GoRoute(
         path: AppConstants.forgotPassword,
-        builder: (context, state) => const ForgotPasswordScreen(),
+        pageBuilder: (context, state) =>
+            _buildTransitionPage(context, state, ForgotPasswordScreen()),
       ),
       // Change Password route
       GoRoute(
         path: AppConstants.forgetPasswordRoute,
-        builder: (context, state) => CreatePasswordScreen(),
+        pageBuilder: (context, state) =>
+            _buildTransitionPage(context, state, CreatePasswordScreen()),
       ),
       // Location Access route
       GoRoute(
         path: AppConstants.locationAccesRoute,
-        builder: (context, state) => LocationAccessScreen(),
+        pageBuilder: (context, state) =>
+            _buildTransitionPage(context, state, LocationAccessScreen()),
       ),
       // Tab Bar route
       GoRoute(
         path: AppConstants.tabBarRoute,
-        builder: (context, state) => const BottomBarScreen(),
+        pageBuilder: (context, state) =>
+            _buildTransitionPage(context, state, BottomBarScreen()),
       ),
-
       // Edit Profile route
       GoRoute(
         path: AppConstants.editProfileRoute,
-        builder: (context, state) => const EditProfileScreen(),
+        pageBuilder: (context, state) =>
+            _buildTransitionPage(context, state, EditProfileScreen()),
       ),
       // Change Password route
       GoRoute(
         path: AppConstants.changePasswordRoute,
-        builder: (context, state) => const ChangePasswordScreen(),
+        pageBuilder: (context, state) =>
+            _buildTransitionPage(context, state, ChangePasswordScreen()),
       ),
       // Notification route
       GoRoute(
         path: AppConstants.notificationRoute,
-        builder: (context, state) => const NotificationScreen(),
+        pageBuilder: (context, state) =>
+            _buildTransitionPage(context, state, NotificationScreen()),
       ),
       // Help Support route
       GoRoute(
         path: AppConstants.helpSupportRoute,
-        builder: (context, state) => const HelpSupportScreen(),
+        pageBuilder: (context, state) =>
+            _buildTransitionPage(context, state, HelpSupportScreen()),
       ),
       // Terms and Conditions route
       GoRoute(
         path: AppConstants.termsAndConditionsRoute,
-        builder: (context, state) => const TermsAndConditionsScreen(),
+        pageBuilder: (context, state) =>
+            _buildTransitionPage(context, state, TermsAndConditionsScreen()),
       ),
       // Privacy Policy route
       GoRoute(
         path: AppConstants.privacyPolicyRoute,
-        builder: (context, state) => const PrivacyPolicyScreen(),
+        pageBuilder: (context, state) =>
+            _buildTransitionPage(context, state, PrivacyPolicyScreen()),
       ),
       GoRoute(
         path: AppConstants.identityVerificationRoute,
-        builder: (context, state) => IdentityVerificationScreen(),
+        pageBuilder: (context, state) =>
+            _buildTransitionPage(context, state, IdentityVerificationScreen()),
       ),
     ],
   );

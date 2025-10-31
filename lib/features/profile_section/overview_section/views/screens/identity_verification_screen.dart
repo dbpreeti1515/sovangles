@@ -166,7 +166,7 @@ class IdentityVerificationScreen extends StatelessWidget {
           child: Obx(() {
             final isLoading = profileController.isUpdating;
             return AppButton(
-              text: isLoading ? 'Verifying...' : 'Verify',
+              text: 'Verify',
               onPressed: isLoading
                   ? null
                   : () async {

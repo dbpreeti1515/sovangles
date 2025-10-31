@@ -1,6 +1,6 @@
 class AppConstants {
   /// Routes
-  static const String splashRoute = '/';
+  static const String initialRoutes = '/';
   static const String signupRoute = '/signup';
   static const String verifyOtpRoute1 = '/verify-otp1';
   static const String verifyOtpRoute2 = '/verify-otp2';
