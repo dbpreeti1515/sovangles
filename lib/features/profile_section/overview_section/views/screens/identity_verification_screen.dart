@@ -9,7 +9,7 @@ import 'package:sovangels/utils/constants/app_strings.dart';
 import 'package:sovangels/utils/constants/app_svgs.dart';
 import 'package:sovangels/utils/components/buttons/app_button.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
-import 'package:sovangels/features/residence/identity_form.dart';
+import 'package:sovangels/features/authentication/views/widgets/identity_form.dart';
 import 'package:sovangels/features/profile_section/common_controller/profile_controller.dart';
 import 'package:sovangels/features/profile_section/overview_section/controllers/identity_verification_controller.dart';
 
@@ -162,7 +162,7 @@ class IdentityVerificationScreen extends StatelessWidget {
       ),
       bottomNavigationBar: SafeArea(
         child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: appSizer.w(20)),
+          padding: EdgeInsets.symmetric(horizontal: appSizer.w(20) , vertical: appSizer.h(30)),
           child: Obx(() {
             final isLoading = profileController.isUpdating;
             return AppButton(

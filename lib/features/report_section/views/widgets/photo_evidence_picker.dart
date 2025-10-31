@@ -5,18 +5,12 @@ import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
 import 'package:sovangels/utils/constants/app_svgs.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
-import 'package:sovangels/features/report_section/controller/reports_controller.dart';
 import 'package:sovangels/utils/components/dashed_border/dashed_border.dart';
 
 class PhotoEvidencePicker extends StatelessWidget {
-  final ReportsController controller;
   final AppSizer sizer;
 
-  const PhotoEvidencePicker({
-    super.key,
-    required this.controller,
-    required this.sizer,
-  });
+  const PhotoEvidencePicker({super.key, required this.sizer});
 
   @override
   Widget build(BuildContext context) {

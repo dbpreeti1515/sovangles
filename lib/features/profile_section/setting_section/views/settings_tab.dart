@@ -167,7 +167,7 @@ class SettingsTab extends StatelessWidget {
             child: Padding(
               padding: EdgeInsets.symmetric(
                 horizontal: sizer.w(12),
-                vertical: sizer.h(8),
+                vertical: sizer.h(12),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

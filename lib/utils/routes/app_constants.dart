@@ -1,6 +1,6 @@
 class AppConstants {
   /// Routes
-  static const String splashRoute = '/';
+  static const String initialRoutes = '/';
   static const String signupRoute = '/signup';
   static const String verifyOtpRoute1 = '/verify-otp1';
   static const String verifyOtpRoute2 = '/verify-otp2';
@@ -11,7 +11,7 @@ class AppConstants {
   static const String locationAccesRoute = '/location-access';
   static const String tabBarRoute = '/tab-bar';
   static const String editProfileRoute = '/edit_profile_screen';
-  static const String forgetPasswordRoute = '/forget-password';
+  static const String createPasswordRoute = '/create-password';
 
   static const String notificationRoute = '/notification_screen';
   static const String helpSupportRoute = '/help_support_screen';

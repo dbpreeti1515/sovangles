@@ -1,12 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
+import 'package:sovangels/utils/components/containers/doc_upload_container.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
-
-import '../../utils/constants/app_colors.dart';
-import '../../utils/constants/app_strings.dart';
-import '../../utils/constants/app_svgs.dart';
-import '../../utils/components/text/app_text.dart';
-import '../../utils/components/textfields/app_textfield.dart';
+import '../../../../utils/constants/app_colors.dart';
+import '../../../../utils/constants/app_strings.dart';
+import '../../../../utils/components/text/app_text.dart';
+import '../../../../utils/components/textfields/app_textfield.dart';
 
 class PassportForm extends StatelessWidget {
   const PassportForm({super.key});
@@ -21,8 +19,8 @@ class PassportForm extends StatelessWidget {
       children: [
         AppText(
           text: AppStrings.passportNum,
-          fontSize: appSizer.w(13),
-          fontWeight: FontWeight.w600,
+          fontSize: appSizer.w(14),
+          fontWeight: FontWeight.w500,
           color: AppColors.shelterBlack,
         ),
         SizedBox(height: h(5)),
@@ -30,8 +28,8 @@ class PassportForm extends StatelessWidget {
         SizedBox(height: h(10)),
         AppText(
           text: AppStrings.countryOfIssue,
-          fontSize: appSizer.w(13),
-          fontWeight: FontWeight.w600,
+          fontSize: appSizer.w(14),
+          fontWeight: FontWeight.w500,
           color: AppColors.shelterBlack,
         ),
         SizedBox(height: h(5)),
@@ -43,25 +41,14 @@ class PassportForm extends StatelessWidget {
         SizedBox(height: h(10)),
         AppText(
           text: AppStrings.expiryDate,
-          fontSize: appSizer.w(13),
-          fontWeight: FontWeight.w600,
+          fontSize: appSizer.w(14),
+          fontWeight: FontWeight.w500,
           color: AppColors.shelterBlack,
         ),
         SizedBox(height: h(5)),
         AppTextfield(),
-        SizedBox(height: h(10)),
-        AppText(
-          text: AppStrings.uploadPassport,
-          fontSize: appSizer.w(13),
-          fontWeight: FontWeight.w600,
-          color: AppColors.shelterBlack,
-        ),
         SizedBox(height: h(9)),
-        GestureDetector(
-          onTap: () {},
-          child: SvgPicture.asset(AppSvgs.uploads, width: appSizer.w(362)),
-        ),
-        SizedBox(height: h(250)),
+        DocUploadContainer(title: AppStrings.uploadPassport, sizer: appSizer),
       ],
     );
   }
@@ -80,8 +67,8 @@ class DrivingLicenseForm extends StatelessWidget {
       children: [
         AppText(
           text: AppStrings.licenseNum,
-          fontSize: appSizer.w(13),
-          fontWeight: FontWeight.w600,
+          fontSize: appSizer.w(14),
+          fontWeight: FontWeight.w500,
           color: AppColors.shelterBlack,
         ),
         SizedBox(height: h(5)),
@@ -89,8 +76,8 @@ class DrivingLicenseForm extends StatelessWidget {
         SizedBox(height: h(10)),
         AppText(
           text: AppStrings.stateOfIssue,
-          fontSize: appSizer.w(13),
-          fontWeight: FontWeight.w600,
+          fontSize: appSizer.w(14),
+          fontWeight: FontWeight.w500,
           color: AppColors.shelterBlack,
         ),
         SizedBox(height: h(5)),
@@ -102,37 +89,18 @@ class DrivingLicenseForm extends StatelessWidget {
         SizedBox(height: h(10)),
         AppText(
           text: AppStrings.expiryDate,
-          fontSize: appSizer.w(13),
-          fontWeight: FontWeight.w600,
+          fontSize: appSizer.w(14),
+          fontWeight: FontWeight.w500,
           color: AppColors.shelterBlack,
         ),
         SizedBox(height: h(5)),
         AppTextfield(),
+        SizedBox(height: h(12)),
+
+        DocUploadContainer(title: AppStrings.uploadFront, sizer: appSizer),
+
         SizedBox(height: h(10)),
-        AppText(
-          text: AppStrings.uploadFront,
-          fontSize: appSizer.w(13),
-          fontWeight: FontWeight.w600,
-          color: AppColors.shelterBlack,
-        ),
-        SizedBox(height: h(9)),
-        GestureDetector(
-          onTap: () {},
-          child: SvgPicture.asset(AppSvgs.uploads, width: appSizer.w(362)),
-        ),
-        SizedBox(height: h(10)),
-        AppText(
-          text: AppStrings.uploadFront,
-          fontSize: appSizer.w(13),
-          fontWeight: FontWeight.w600,
-          color: AppColors.shelterBlack,
-        ),
-        SizedBox(height: h(9)),
-        GestureDetector(
-          onTap: () {},
-          child: SvgPicture.asset(AppSvgs.uploads, width: appSizer.w(362)),
-        ),
-        SizedBox(height: h(250)),
+        DocUploadContainer(title: AppStrings.uploadBack, sizer: appSizer),
       ],
     );
   }
@@ -151,8 +119,8 @@ class ResidencePermitForm extends StatelessWidget {
       children: [
         AppText(
           text: AppStrings.residenceNum,
-          fontSize: appSizer.w(13),
-          fontWeight: FontWeight.w600,
+          fontSize: appSizer.w(14),
+          fontWeight: FontWeight.w500,
           color: AppColors.shelterBlack,
         ),
         SizedBox(height: h(5)),
@@ -160,8 +128,8 @@ class ResidencePermitForm extends StatelessWidget {
         SizedBox(height: h(10)),
         AppText(
           text: AppStrings.countryOfIssue,
-          fontSize: appSizer.w(13),
-          fontWeight: FontWeight.w600,
+          fontSize: appSizer.w(14),
+          fontWeight: FontWeight.w500,
           color: AppColors.shelterBlack,
         ),
         SizedBox(height: h(5)),
@@ -173,37 +141,19 @@ class ResidencePermitForm extends StatelessWidget {
         SizedBox(height: h(10)),
         AppText(
           text: AppStrings.expiryDate,
-          fontSize: appSizer.w(13),
-          fontWeight: FontWeight.w600,
+          fontSize: appSizer.w(14),
+          fontWeight: FontWeight.w500,
           color: AppColors.shelterBlack,
         ),
         SizedBox(height: h(5)),
         AppTextfield(),
+        SizedBox(height: h(12)),
+
+        DocUploadContainer(title: AppStrings.uploadFront, sizer: appSizer),
+
         SizedBox(height: h(10)),
-        AppText(
-          text: AppStrings.uploadFront,
-          fontSize: appSizer.w(13),
-          fontWeight: FontWeight.w600,
-          color: AppColors.shelterBlack,
-        ),
-        SizedBox(height: h(9)),
-        GestureDetector(
-          onTap: () {},
-          child: SvgPicture.asset(AppSvgs.uploads, width: appSizer.w(362)),
-        ),
-        SizedBox(height: h(10)),
-        AppText(
-          text: AppStrings.uploadBack,
-          fontSize: appSizer.w(13),
-          fontWeight: FontWeight.w600,
-          color: AppColors.shelterBlack,
-        ),
-        SizedBox(height: h(9)),
-        GestureDetector(
-          onTap: () {},
-          child: SvgPicture.asset(AppSvgs.uploads, width: appSizer.w(362)),
-        ),
-        SizedBox(height: h(250)),
+
+        DocUploadContainer(title: AppStrings.uploadBack, sizer: appSizer),
       ],
     );
   }

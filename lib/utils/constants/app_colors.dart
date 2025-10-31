@@ -45,4 +45,5 @@ class AppColors {
   static const Color brownText2 = Color(0xFFCA3500);
   static const Color textUnderline = Color(0xFF303030);
   static const Color blackText = Color(0xFF252525);
+  static const Color greyText4 = Color(0xFFB1B1B1);
 }
