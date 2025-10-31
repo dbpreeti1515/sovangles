@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:sovangels/utils/components/buttons/app_button.dart';
 import 'package:sovangels/features/profile_section/setting_section/controllers/logout_controller.dart';
+import 'package:sovangels/utils/routes/app_constants.dart';
 
 class LogoutPopup extends StatelessWidget {
   const LogoutPopup({super.key});
@@ -92,7 +94,9 @@ class LogoutPopup extends StatelessWidget {
                       height: sizer.h(44),
                       onPressed: controller.isLoggingOut
                           ? null
-                          : controller.logout,
+                          : () {
+                              context.go(AppConstants.loginRoute);
+                            },
                     ),
                   ),
                 ),

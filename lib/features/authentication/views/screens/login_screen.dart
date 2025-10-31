@@ -51,11 +51,7 @@ class LoginScreen extends StatelessWidget {
                 child: Column(
                   children: [
                     Padding(
-                      padding: EdgeInsets.only(
-                        top: w * 0.07,
-                        left: w * 0.07,
-                        right: w * 0.07,
-                      ),
+                      padding: EdgeInsets.all(w * 0.07),
                       child: Column(
                         children: [
                           AppText(
@@ -153,7 +149,7 @@ class LoginScreen extends StatelessWidget {
                               SizedBox(),
                               GestureDetector(
                                 onTap: () {
-                                  context.push(AppConstants.phoneSendOtpRoute);
+                                  context.push(AppConstants.forgotPassword);
                                 },
                                 child: AppText(
                                   text: 'Forgot Password?',
@@ -188,7 +184,7 @@ class LoginScreen extends StatelessWidget {
                               ),
                               GestureDetector(
                                 onTap: () {
-                                  context.push(AppConstants.signupRoute);
+                                  context.go(AppConstants.signupRoute);
                                 },
                                 child: AppText(
                                   text: AppStrings.signup,
@@ -199,7 +195,6 @@ class LoginScreen extends StatelessWidget {
                               ),
                             ],
                           ),
-                          SizedBox(height: appSizer.h(35)),
                         ],
                       ),
                     ),

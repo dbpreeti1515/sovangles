@@ -49,7 +49,7 @@ class AppRoutes {
       ),
       // Forgot Password route
       GoRoute(
-        path: AppConstants.phoneSendOtpRoute,
+        path: AppConstants.forgotPassword,
         builder: (context, state) => const ForgotPasswordScreen(),
       ),
       // Change Password route

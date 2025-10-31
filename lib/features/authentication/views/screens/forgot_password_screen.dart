@@ -32,7 +32,7 @@ class ForgotPasswordScreen extends StatelessWidget {
       body: SafeArea(
         child: SingleChildScrollView(
           child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: appSizer.w(20)),
+            padding: EdgeInsets.symmetric(horizontal: appSizer.w(25)),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -50,14 +50,14 @@ class ForgotPasswordScreen extends StatelessWidget {
                   fontWeight: FontWeight.w500,
                   color: AppColors.grey1,
                 ),
-                SizedBox(height: appSizer.h(15)),
+                SizedBox(height: appSizer.h(25)),
                 AppText(
                   text: 'Enter Registered Phone Number',
                   fontSize: appSizer.w(13),
                   fontWeight: FontWeight.w600,
                   color: AppColors.shelterBlack,
                 ),
-                SizedBox(height: appSizer.h(5)),
+                SizedBox(height: appSizer.h(10)),
                 AppTextfield(
                   maxLines: 1,
                   prefixIcon: Padding(
@@ -74,25 +74,26 @@ class ForgotPasswordScreen extends StatelessWidget {
                   ),
                   hintText: 'Enter Phone Number',
                 ),
-                SizedBox(height: appSizer.h(394)),
-                AppButton(
-                  textColor: AppColors.white,
-                  color: AppColors.goldenAmber2,
-                  borderColor: AppColors.goldenAmber2,
-                  borderRadius: 10,
-                  fontSize: appSizer.w(16),
-                  fontWeight: FontWeight.w700,
-                  height: appSizer.h(50),
 
-                  onPressed: () {
-                    context.push(AppConstants.verifyOtpRoute2);
-                  },
-                  text: 'Send OTP',
-                ),
+                // SizedBox(height: appSizer.h(394)),
               ],
             ),
           ),
         ),
+      ),
+      bottomNavigationBar: AppButton(
+        textColor: AppColors.white,
+        color: AppColors.goldenAmber2,
+        borderColor: AppColors.goldenAmber2,
+        borderRadius: 10,
+        fontSize: appSizer.w(16),
+        fontWeight: FontWeight.w700,
+        height: appSizer.h(50),
+
+        onPressed: () {
+          context.push(AppConstants.verifyOtpRoute2);
+        },
+        text: 'Send OTP',
       ),
     );
   }
