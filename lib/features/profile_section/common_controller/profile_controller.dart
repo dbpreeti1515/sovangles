@@ -47,6 +47,12 @@ class ProfileController extends GetxController {
     }
   }
 
+  @override
+  void onInit() {
+    super.onInit();
+    refreshProfile();
+  }
+
   // ------------------------- Helper Functions-------------------------------
 
   // Change tab

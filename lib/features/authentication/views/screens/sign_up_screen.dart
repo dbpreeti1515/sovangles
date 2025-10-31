@@ -59,6 +59,7 @@ class SignUpScreen extends StatelessWidget {
                         top: w * 0.04,
                         left: w * 0.07,
                         right: w * 0.07,
+                        bottom: w * 0.03,
                       ),
                       child: Column(
                         children: [
@@ -250,7 +251,7 @@ class SignUpScreen extends StatelessWidget {
                               ),
                               GestureDetector(
                                 onTap: () {
-                                  context.push(AppConstants.loginRoute);
+                                  context.go(AppConstants.loginRoute);
                                 },
                                 child: AppText(
                                   text: AppStrings.login,
@@ -261,7 +262,6 @@ class SignUpScreen extends StatelessWidget {
                               ),
                             ],
                           ),
-                          SizedBox(height: h * 0.04),
                         ],
                       ),
                     ),

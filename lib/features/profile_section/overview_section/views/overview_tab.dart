@@ -184,7 +184,7 @@ class OverviewTab extends StatelessWidget {
                         ),
                         Spacer(),
                         AppText(
-                          text: '${controller.trustScore}/100',
+                          text: '${controller.profile?.trustScore}/100',
                           fontSize: mq.width * 0.032,
                           fontWeight: FontWeight.w400,
                           color: AppColors.green,
