@@ -1,0 +1,150 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:get/get.dart';
+import 'package:sovangels/utils/constants/app_colors.dart';
+import 'package:sovangels/utils/constants/app_sizer.dart';
+import 'package:sovangels/utils/constants/app_svgs.dart';
+import 'package:sovangels/utils/components/text/app_text.dart';
+import 'package:sovangels/features/bottom_bar/controllers/bottom_bar_controller.dart';
+import 'package:sovangels/features/home_section/views/screens/home_screen.dart';
+import 'package:sovangels/features/routes_section/views/screens/routes_screen.dart';
+import 'package:sovangels/features/report_section/views/screens/reports_screen.dart';
+import 'package:sovangels/features/profile_section/common_screen/views/settings_screen.dart';
+import 'package:sovangels/features/sos_section/views/screens/sos_screen.dart';
+
+class BottomBarScreen extends StatelessWidget {
+  const BottomBarScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final BottomBarController controller = Get.put(BottomBarController());
+
+    // Removed SosScreen from the list
+    final List<Widget> screens = [
+      const HomeScreen(),
+      const RoutesScreen(),
+      const ReportsScreen(),
+      const SettingsScreen(),
+    ];
+    AppSizer as = AppSizer(context);
+
+    return Scaffold(
+      body: Obx(() {
+        // Adjust the index since we removed SOS
+        int index = controller.currentIndex > 2
+            ? controller.currentIndex - 1
+            : controller.currentIndex;
+        return screens[index];
+      }),
+      bottomNavigationBar: Container(
+        decoration: BoxDecoration(
+          color: AppColors.white,
+          borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(as.w(20)),
+            topRight: Radius.circular(as.w(20)),
+          ),
+          boxShadow: const [
+            BoxShadow(
+              color: Colors.black12,
+              offset: Offset(0, -1),
+              blurRadius: 4,
+            ),
+          ],
+        ),
+        child: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [
+                _buildTabItem(
+                  controller,
+                  0,
+                  AppSvgs.homeIcon,
+                  'HOME',
+                  AppColors.goldenAmber,
+                  context,
+                ),
+                _buildTabItem(
+                  controller,
+                  1,
+                  AppSvgs.routesIcon,
+                  'ROUTES',
+                  AppColors.goldenAmber,
+                  context,
+                ),
+                _buildSosButton(context, as),
+                _buildTabItem(
+                  controller,
+                  2,
+                  AppSvgs.reportIcon,
+                  'REPORT',
+                  AppColors.goldenAmber,
+                  context,
+                ),
+                _buildTabItem(
+                  controller,
+                  3,
+                  AppSvgs.profileIcon,
+                  'PROFILE',
+                  AppColors.goldenAmber,
+                  context,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildSosButton(BuildContext context, AppSizer as) {
+    return GestureDetector(
+      onTap: () {
+        showEmergencyAlertDialog(context);
+      },
+      child: SvgPicture.asset(
+        AppSvgs.sosIcon,
+        width: as.w(70),
+        height: as.h(70),
+      ),
+    );
+  }
+
+  Widget _buildTabItem(
+    BottomBarController controller,
+    int index,
+    String icon,
+    String label,
+    Color color,
+    BuildContext context,
+  ) {
+    return Obx(() {
+      final isSelected = controller.isTabSelected(
+        index >= 2 ? index + 1 : index,
+      );
+      AppSizer as = AppSizer(context);
+      return GestureDetector(
+        onTap: () => controller.changeTab(index >= 2 ? index + 1 : index),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            SvgPicture.asset(
+              icon,
+              width: as.w(30),
+              height: as.h(30),
+              color: isSelected ? color : AppColors.shelterGrey2,
+            ),
+            SizedBox(height: as.w(4)),
+            AppText(
+              text: label,
+              fontSize: as.w(12),
+              fontWeight: FontWeight.w600,
+              color: isSelected ? color : AppColors.shelterGrey2,
+            ),
+          ],
+        ),
+      );
+    });
+  }
+}

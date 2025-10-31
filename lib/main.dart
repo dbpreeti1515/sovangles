@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:sovangels/app/app_routes.dart';
-import 'package:sovangels/core/constants/app_strings.dart';
+import 'package:sovangels/utils/routes/app_routes.dart';
+import 'package:sovangels/utils/constants/app_strings.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
