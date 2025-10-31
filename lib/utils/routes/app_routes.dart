@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sovangels/features/splash_screen/views/splash_screen.dart';
 import 'package:sovangels/utils/routes/app_constants.dart';
 import 'package:sovangels/features/authentication/views/screens/create_password_screen.dart';
 import 'package:sovangels/features/authentication/views/screens/forgot_password_screen.dart';
 import 'package:sovangels/features/authentication/views/screens/location_access_screen.dart';
 import 'package:sovangels/features/authentication/views/screens/login_screen.dart';
-import 'package:sovangels/features/residence/residence_screen.dart';
+import 'package:sovangels/features/authentication/views/screens/residence_screen.dart';
 import 'package:sovangels/features/authentication/views/screens/sign_up_screen.dart';
 import 'package:sovangels/features/profile_section/overview_section/views/screens/identity_verification_screen.dart';
 import 'package:sovangels/features/authentication/views/screens/verify_otp_screen.dart';
@@ -33,13 +34,13 @@ class AppRoutes {
   }
 
   static final router = GoRouter(
-    initialLocation: AppConstants.loginRoute,
     routes: [
-      // GoRoute(
-      //   path: AppConstants.initialRoutes,
-      //   pageBuilder: (context, state) =>
-      //       _buildTransitionPage(context, state, SplashScreen()),
-      // ),
+      GoRoute(
+        path: AppConstants.initialRoutes,
+        pageBuilder: (context, state) =>
+            _buildTransitionPage(context, state, SplashScreen()),
+      ),
+
       GoRoute(
         path: AppConstants.signupRoute,
         pageBuilder: (context, state) =>
@@ -48,8 +49,6 @@ class AppRoutes {
       // Verify OTP route
       GoRoute(
         path: AppConstants.verifyOtpRoute1,
-        // builder: (context, state) =>
-        //     VerifyOtpScreen(nextRoute: AppConstants.residenceRoutes),
         pageBuilder: (context, state) => _buildTransitionPage(
           context,
           state,
@@ -58,14 +57,13 @@ class AppRoutes {
       ),
       GoRoute(
         path: AppConstants.verifyOtpRoute2,
-        // builder: (context, state) =>
-        //     VerifyOtpScreen(nextRoute: AppConstants.changePasswordRoute),
         pageBuilder: (context, state) => _buildTransitionPage(
           context,
           state,
-          VerifyOtpScreen(nextRoute: AppConstants.changePasswordRoute),
+          VerifyOtpScreen(nextRoute: AppConstants.createPasswordRoute),
         ),
       ),
+
       // Residence route
       GoRoute(
         path: AppConstants.residenceRoutes,
@@ -86,7 +84,7 @@ class AppRoutes {
       ),
       // Change Password route
       GoRoute(
-        path: AppConstants.forgetPasswordRoute,
+        path: AppConstants.createPasswordRoute,
         pageBuilder: (context, state) =>
             _buildTransitionPage(context, state, CreatePasswordScreen()),
       ),
@@ -102,6 +100,7 @@ class AppRoutes {
         pageBuilder: (context, state) =>
             _buildTransitionPage(context, state, BottomBarScreen()),
       ),
+
       // Edit Profile route
       GoRoute(
         path: AppConstants.editProfileRoute,

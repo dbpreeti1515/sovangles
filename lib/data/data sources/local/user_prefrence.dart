@@ -1,11 +1,9 @@
-import 'dart:developer';
-
-import 'package:shared_preferences/shared_preferences.dart';
-
 import 'storage_utility.dart';
 
 class UserPreferences {
   final AppLocalStorage _storage = AppLocalStorage.instance();
+
+  //------------------------------------ First-Time App Open ------------------------------------//
 
   // -- Set isFirstTime
   Future<void> setIsFirstTime(bool isFirstTime) async {
@@ -22,14 +20,35 @@ class UserPreferences {
     return _storage.readData<bool>('isFirstTime') ?? true;
   }
 
+  // -- Set isFirstTime to false after onboarding
+  Future<void> setIsFirstTimeFalse() async {
+    await _storage.writeData('isFirstTime', false);
+  }
+
+  //------------------------------------ Login Status Management ------------------------------------//
+
+  // -- Set login status
+  Future<void> setIsLoggedIn(bool isLoggedIn) async {
+    await _storage.writeData('isLoggedIn', isLoggedIn);
+  }
+
+  // -- Get login status
+  Future<bool> getIsLoggedIn() async {
+    return _storage.readData<bool>('isLoggedIn') ?? false;
+  }
+
+  // -- Remove login status (logout)
+  Future<void> removeIsLoggedIn() async {
+    await _storage.removeData('isLoggedIn');
+    print("Login Status Removed");
+  }
+
+  //------------------------------------ Token Management ------------------------------------//
+
   // -- Set token (auth token)
   Future<void> setToken(String authToken) async {
-    try {
-      await _storage.writeData('x-auth-token', authToken);
-      log("Token Saved --> $authToken");
-    } catch (error) {
-      log("Error saving token: $error");
-    }
+    await _storage.writeData('x-auth-token', authToken);
+    print("--> $authToken Token Saved");
   }
 
   // -- Get token (auth token)
@@ -49,39 +68,24 @@ class UserPreferences {
       print("Token: $token");
     }
   }
+  //------------------------------------ User ID Management ------------------------------------//
 
   // -- Set user-id
   Future<void> setUserId(String id) async {
     await _storage.writeData("user_id", id);
   }
 
-  // -- Get user-id
-  Future<String> getUserId() async {
-    return _storage.readData<String>("user_id") ?? "";
-  }
+  //------------------------------------ Device Token Management ------------------------------------//
 
-  /// Stores full user data
-  Future<void> setUserData(Map<String, dynamic> userData) async {
-    await _storage.writeData('user_data', userData);
-  }
-
-  /// Retrieves full user data
-  Future<Map<String, dynamic>?> getUserData() async {
-    return _storage.readData<Map<String, dynamic>>('user_data');
-  }
-
-  //shelter detail
-
-  // -- Set device token
-  // Set device token (List<String>)
-  Future<void> setDeviceToken(List<String> deviceToken) async {
+  // -- set device token
+  Future<void> setDeviceToken(String deviceToken) async {
     await _storage.writeData('device_token', deviceToken);
-    log("Device Token Saved --> $deviceToken");
+    print("--> $deviceToken DeviceToken Saved");
   }
 
-  // Get device token as List<String>?
-  Future<List<String>?> getDeviceToken() async {
-    return _storage.readData<List<dynamic>>('device_token')?.cast<String>();
+  // -- Get device token
+  Future<String?> getDeviceToken() async {
+    return _storage.readData<String>('device_token');
   }
 
   // -- Remove device token
@@ -97,17 +101,9 @@ class UserPreferences {
     }
   }
 
-  // -- Get header
-  Future<Map<String, String>> getHeader() async {
-    final String? token = await getToken();
-    if (token == null) return <String, String>{};
-    return {
-      'Authorization': 'Bearer $token',
-      'Content-Type': 'application/json',
-      "Accept": "application/json",
-    };
-  }
+  //------------------------------------ Header Management ------------------------------------//
 
+  // -- Get header
   Future<Map<String, String>> getHeader1(bool useToken) async {
     final String? token = await getToken();
     return {
@@ -117,75 +113,38 @@ class UserPreferences {
     };
   }
 
-  //shelter id set and get
-  Future<String> getShelterId() async {
-    return _storage.readData<String>('shelter_id') ?? "";
+  Future<Map<String, String>> getHeader() async {
+    final String? token = await getToken();
+    // final String? token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODhjNjY1OGRiNDM1OWEyNzUwMjdkODciLCJlbWFpbCI6ImpvZmFrODUwMzBAZGV2ZGlncy5jb20iLCJpYXQiOjE3NTQwMzE3MzYsImV4cCI6MTc1NjYyMzczNn0.3kKDkBxQAM0-FlNawlIAiz1ZEo_NZa8kuCuScAlFbFM";
+    return {
+      // if(useToken)
+      'Authorization': 'Bearer $token',
+      'Content-Type': 'application/json',
+      "Accept": "application/json",
+    };
   }
+  //------------------------------------ Clear All Data (Logout) ------------------------------------//
 
-  Future<void> setShelterId(String id) async {
-    await _storage.writeData('shelter_id', id);
-  }
-
-  Future<void> setUserRole(String role) async {
-    await _storage.writeData('role', role);
-  }
-
-  Future<String?> getUserRole() async {
-    return _storage.readData<String>('role');
-  }
-
-  Future<void> setShelterName(String name) async {
-    await _storage.writeData('shelter_name', name);
-  }
-
-  Future<String?> getShelterName() async {
-    return _storage.readData<String>('shelter_name');
-  }
-
-  Future<void> clearSelectedShelter() async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.remove("shelterName");
-    await prefs.remove("shelterId");
-  }
-
-  // -- Clear all data
   Future<void> clearAll() async {
     final bool isFirstTime = await getIsFirstTime();
-    await _storage.removeData('shelterId');
-    await _storage.removeData('shelterName');
-    await _storage.removeData('shelterRole');
-
     await _storage.clearAll();
     setIsFirstTime(isFirstTime);
-    removeShelterId();
-    removeShelterName();
-    removeUserId();
-    removeToken();
-    removeDeviceToken();
   }
 
-  // Remove user ID
-  Future<void> removeUserId() async {
-    await _storage.removeData('user_id');
+  //------------------------------------ Full User Data Management ------------------------------------//
+
+  /// Stores full user data
+  Future<void> setUserData(Map<String, dynamic> userData) async {
+    await _storage.writeData('user_data', userData);
   }
 
-  // Remove shelter name
-  Future<void> removeShelterName() async {
-    await _storage.removeData('shelter_name');
+  /// Retrieves full user data
+  Future<Map<String, dynamic>?> getUserData() async {
+    return _storage.readData<Map<String, dynamic>>('user_data');
   }
 
-  // Remove shelter ID
-  Future<void> removeShelterId() async {
-    await _storage.removeData('shelter_id');
-  }
-
-  // Optionally, a method to remove all user-related data individually:
-  Future<void> clearUserRelatedData() async {
-    await removeUserId();
-    await removeShelterName();
-    await removeShelterId();
-    await removeToken();
-    await removeDeviceToken();
+  /// Removes full user data
+  Future<void> removeUserData() async {
     await _storage.removeData('user_data');
   }
 }

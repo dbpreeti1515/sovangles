@@ -16,6 +16,8 @@ class CreatePasswordScreen extends StatelessWidget {
   CreatePasswordScreen({super.key});
 
   final TextEditingController passwordController = TextEditingController();
+  final TextEditingController confirmPasswordController =
+      TextEditingController();
   final SignUpController signUpController = Get.find<SignUpController>();
 
   @override
@@ -63,7 +65,7 @@ class CreatePasswordScreen extends StatelessWidget {
                 SizedBox(height: appSizer.h(5)),
                 Obx(
                   () => AppTextfield(
-                    controller: passwordController,
+                    controller: confirmPasswordController,
                     hintText: 'Create New Password',
                     keyboardType: TextInputType.visiblePassword,
                     obscureText: signUpController.obscurePassword.value,
@@ -129,6 +131,11 @@ class CreatePasswordScreen extends StatelessWidget {
                 ),
                 SizedBox(height: appSizer.h(302)),
                 AppButton(
+                  borderRadius: appSizer.w(10),
+                  color: AppColors.goldenAmber2,
+                  textColor: AppColors.white,
+                  fontWeight: FontWeight.w700,
+                  height: appSizer.h(44),
                   onPressed: () {
                     context.go(AppConstants.locationAccesRoute);
                   },

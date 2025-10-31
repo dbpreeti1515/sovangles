@@ -105,6 +105,7 @@ class AppStrings {
   static const String uploadBack = 'Upload Back Side';
   static const String selectState = 'Select State/origin';
   static const String residenceNum = 'Residence ID Number';
+  static const String uploadPhotoOfId = 'Upload Photo of your ID';
 
   /// login screen
   static const String welcomeBack = 'Welcome Back';
@@ -131,6 +132,9 @@ class AppStrings {
   static const String anonymousAndSecure = 'Anonymous & Secure';
   static const String anonymousAndSecureDesc =
       'Your report is anonymous and helps build safer routes for everyone. Personal information is never shared publicly.';
+  static const String acceptedFormat = 'Accepted format: PNG,JPG,SVG';
+
+  static const String maxSize = 'Max Size: 10MB';
 
   // Incident Types
   static const String harassment = 'Harassment';

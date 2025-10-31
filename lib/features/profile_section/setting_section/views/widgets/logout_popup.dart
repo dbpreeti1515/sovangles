@@ -95,6 +95,7 @@ class LogoutPopup extends StatelessWidget {
                       onPressed: controller.isLoggingOut
                           ? null
                           : () {
+                              Get.deleteAll();
                               context.go(AppConstants.loginRoute);
                             },
                     ),

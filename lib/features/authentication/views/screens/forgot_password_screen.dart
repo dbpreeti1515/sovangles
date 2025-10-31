@@ -81,19 +81,27 @@ class ForgotPasswordScreen extends StatelessWidget {
           ),
         ),
       ),
-      bottomNavigationBar: AppButton(
-        textColor: AppColors.white,
-        color: AppColors.goldenAmber2,
-        borderColor: AppColors.goldenAmber2,
-        borderRadius: 10,
-        fontSize: appSizer.w(16),
-        fontWeight: FontWeight.w700,
-        height: appSizer.h(50),
-
-        onPressed: () {
-          context.push(AppConstants.verifyOtpRoute2);
-        },
-        text: 'Send OTP',
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: EdgeInsets.symmetric(
+            horizontal: appSizer.w(25),
+            vertical: appSizer.h(25),
+          ),
+          child: AppButton(
+            textColor: AppColors.white,
+            color: AppColors.goldenAmber2,
+            borderColor: AppColors.goldenAmber2,
+            borderRadius: 10,
+            fontSize: appSizer.w(16),
+            fontWeight: FontWeight.w700,
+            height: appSizer.h(50),
+        
+            onPressed: () {
+              context.push(AppConstants.verifyOtpRoute2);
+            },
+            text: 'Send OTP',
+          ),
+        ),
       ),
     );
   }

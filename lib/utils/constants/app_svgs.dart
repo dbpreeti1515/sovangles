@@ -49,4 +49,5 @@ class AppSvgs {
   static const String privacyPolicy = '$svgURL/privacy_policy.svg';
   static const String addPhotoIcon = '$svgURL/add_photo.svg';
   static const String tickIcon = '$svgURL/tick.svg';
+  static const String uploadDoc = '$svgURL/upload_doc.svg';
 }

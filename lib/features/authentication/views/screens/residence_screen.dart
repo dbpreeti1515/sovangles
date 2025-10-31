@@ -6,13 +6,13 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:sovangels/utils/routes/app_constants.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/components/buttons/app_button.dart';
-import 'package:sovangels/features/residence/identity_form.dart';
-import 'package:sovangels/features/residence/residence_controller.dart';
+import 'package:sovangels/features/authentication/views/widgets/identity_form.dart';
+import 'package:sovangels/features/authentication/controllers/residence_controller.dart';
 
-import '../../utils/constants/app_colors.dart';
-import '../../utils/constants/app_strings.dart';
-import '../../utils/constants/app_svgs.dart';
-import '../../utils/components/text/app_text.dart';
+import '../../../../utils/constants/app_colors.dart';
+import '../../../../utils/constants/app_strings.dart';
+import '../../../../utils/constants/app_svgs.dart';
+import '../../../../utils/components/text/app_text.dart';
 
 class ResidenceScreen extends StatelessWidget {
   ResidenceScreen({super.key});
@@ -28,8 +28,8 @@ class ResidenceScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppColors.white1,
       appBar: AppBar(
-        backgroundColor: Colors.transparent,
         automaticallyImplyLeading: false,
+        forceMaterialTransparency: true,
         title: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
@@ -165,38 +165,50 @@ class ResidenceScreen extends StatelessWidget {
           ),
         ),
       ),
-      bottomSheet: BottomSheet(
-        onClosing: () {},
-        builder: (context) => SizedBox(
-          height: appSizer.h(131),
-          child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: appSizer.w(22)),
-            child: Center(
-              child: Column(
-                children: [
-                  SizedBox(height: h(12)),
-                  AppButton(
-                    borderRadius: 10,
-                    borderColor: AppColors.goldenAmber2,
-                    color: AppColors.goldenAmber2,
-                    textColor: AppColors.white,
-                    fontSize: w * 0.0348,
-                    fontWeight: FontWeight.w700,
-                    height: appSizer.h(44),
-                    onPressed: () {
-                      context.push(AppConstants.tabBarRoute);
-                    },
-                    text: AppStrings.verify,
-                  ),
-                  SizedBox(height: h(12)),
-                  AppText(
-                    text: AppStrings.skipForNow,
-                    color: AppColors.goldenAmber,
-                    fontWeight: FontWeight.w600,
-                    fontSize: appSizer.w(14),
-                  ),
-                ],
-              ),
+      bottomNavigationBar: Container(
+        height: appSizer.h(131),
+        decoration: BoxDecoration(
+          color: AppColors.white,
+          borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(appSizer.w(20)),
+            topRight: Radius.circular(appSizer.w(20)),
+          ),
+          boxShadow: [
+            BoxShadow(
+              color: AppColors.black.withAlpha((0.1 * 255).round()),
+              blurRadius: 10,
+              offset: Offset(0, 1),
+            ),
+          ],
+        ),
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: appSizer.w(22)),
+          child: Center(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                SizedBox(height: h(12)),
+                AppButton(
+                  borderRadius: 10,
+                  borderColor: AppColors.goldenAmber2,
+                  color: AppColors.goldenAmber2,
+                  textColor: AppColors.white,
+                  fontSize: w * 0.0348,
+                  fontWeight: FontWeight.w700,
+                  height: appSizer.h(44),
+                  onPressed: () {
+                    context.push(AppConstants.locationAccesRoute);
+                  },
+                  text: AppStrings.verify,
+                ),
+                SizedBox(height: h(12)),
+                AppText(
+                  text: AppStrings.skipForNow,
+                  color: AppColors.goldenAmber,
+                  fontWeight: FontWeight.w600,
+                  fontSize: appSizer.w(14),
+                ),
+              ],
             ),
           ),
         ),

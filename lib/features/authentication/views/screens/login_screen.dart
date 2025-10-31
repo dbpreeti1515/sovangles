@@ -25,70 +25,99 @@ class LoginScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final appSizer = AppSizer(context);
     final w = MediaQuery.of(context).size.width;
+    final h = MediaQuery.of(context).size.height;
     return Scaffold(
       backgroundColor: AppColors.primary,
       resizeToAvoidBottomInset: true,
-      body: SafeArea(
-        bottom: false,
-        child: SingleChildScrollView(
-          child: Column(
-            children: [
-              SizedBox(height: appSizer.h(71)),
-              Align(
-                alignment: Alignment.topCenter,
-                child: Image.asset(AppImagesPng.logo, width: w * 0.27),
-              ),
-              SizedBox(height: appSizer.h(7)),
-              Container(
-                width: w,
-                decoration: BoxDecoration(
-                  color: AppColors.white1,
-                  borderRadius: BorderRadius.only(
-                    topLeft: Radius.circular(20),
-                    topRight: Radius.circular(20),
-                  ),
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            SizedBox(height: appSizer.h(71)),
+            Align(
+              alignment: Alignment.topCenter,
+              child: Image.asset(AppImagesPng.logo, width: w * 0.27),
+            ),
+            SizedBox(height: appSizer.h(7)),
+            Container(
+              width: w,
+              height: h * 0.8,
+              decoration: BoxDecoration(
+                color: AppColors.white1,
+                borderRadius: BorderRadius.only(
+                  topLeft: Radius.circular(20),
+                  topRight: Radius.circular(20),
                 ),
-                child: Column(
-                  children: [
-                    Padding(
-                      padding: EdgeInsets.all(w * 0.07),
-                      child: Column(
-                        children: [
-                          AppText(
-                            textAlign: TextAlign.center,
-                            text: AppStrings.welcomeBack,
-                            fontSize: w * 0.059,
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.primary,
-                          ),
-                          SizedBox(height: appSizer.h(5)),
-                          AppText(
-                            text: AppStrings.loginDesc,
-                            textAlign: TextAlign.center,
-                            fontSize: w * 0.0348,
-                            fontWeight: FontWeight.w500,
-                            color: AppColors.grey1,
-                          ),
-                        ],
-                      ),
+              ),
+              child: Column(
+                children: [
+                  Padding(
+                    padding: EdgeInsets.all(w * 0.07),
+                    child: Column(
+                      children: [
+                        AppText(
+                          textAlign: TextAlign.center,
+                          text: AppStrings.welcomeBack,
+                          fontSize: w * 0.059,
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.primary,
+                        ),
+                        SizedBox(height: appSizer.h(5)),
+                        AppText(
+                          text: AppStrings.loginDesc,
+                          textAlign: TextAlign.center,
+                          fontSize: w * 0.0348,
+                          fontWeight: FontWeight.w500,
+                          color: AppColors.grey1,
+                        ),
+                      ],
                     ),
-                    Padding(
-                      padding: EdgeInsets.all(w * 0.049),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          AppText(
-                            text: AppStrings.phoneNum,
-                            fontSize: w * 0.032,
-                            fontWeight: FontWeight.w600,
-                            color: AppColors.shelterBlack,
+                  ),
+                  Padding(
+                    padding: EdgeInsets.all(w * 0.049),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        AppText(
+                          text: AppStrings.phoneNum,
+                          fontSize: w * 0.032,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.shelterBlack,
+                        ),
+                        SizedBox(height: 5),
+                        AppTextfield(
+                          keyboardType: TextInputType.phone,
+                          controller: phoneController,
+                          maxLines: 1,
+                          hintText: AppStrings.enterPhoneNum,
+                          prefixIcon: Padding(
+                            padding: EdgeInsets.only(
+                              top: appSizer.h(16),
+                              bottom: appSizer.h(16),
+                              left: w * 0.0497,
+                              right: w * 0.02985,
+                            ),
+                            child: SvgPicture.asset(
+                              AppSvgs.callIcon,
+                              width: w * 0.0497,
+                            ),
                           ),
-                          SizedBox(height: 5),
-                          AppTextfield(
-                            keyboardType: TextInputType.phone,
-                            controller: phoneController,
+                        ),
+                        SizedBox(height: appSizer.h(8)),
+                        AppText(
+                          text: AppStrings.password,
+                          fontSize: w * 0.032,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.shelterBlack,
+                        ),
+                        SizedBox(height: appSizer.h(5)),
+                        Obx(
+                          () => AppTextfield(
                             maxLines: 1,
-                            hintText: AppStrings.enterPhoneNum,
+                            controller: passwordController,
+                            hintText: AppStrings.enterPassword,
+                            keyboardType: TextInputType.visiblePassword,
+                            obscureText:
+                                signUpController.obscurePassword.value,
                             prefixIcon: Padding(
                               padding: EdgeInsets.only(
                                 top: appSizer.h(16),
@@ -97,112 +126,82 @@ class LoginScreen extends StatelessWidget {
                                 right: w * 0.02985,
                               ),
                               child: SvgPicture.asset(
-                                AppSvgs.callIcon,
+                                AppSvgs.lockIcon,
                                 width: w * 0.0497,
                               ),
                             ),
-                          ),
-                          SizedBox(height: 8),
-                          AppText(
-                            text: AppStrings.password,
-                            fontSize: w * 0.032,
-                            fontWeight: FontWeight.w600,
-                            color: AppColors.shelterBlack,
-                          ),
-                          SizedBox(height: 5),
-                          Obx(
-                            () => AppTextfield(
-                              maxLines: 1,
-                              controller: passwordController,
-                              hintText: AppStrings.enterPassword,
-                              keyboardType: TextInputType.visiblePassword,
-                              obscureText:
-                                  signUpController.obscurePassword.value,
-                              prefixIcon: Padding(
-                                padding: EdgeInsets.only(
-                                  top: appSizer.h(16),
-                                  bottom: appSizer.h(16),
-                                  left: w * 0.0497,
-                                  right: w * 0.02985,
-                                ),
-                                child: SvgPicture.asset(
-                                  AppSvgs.lockIcon,
-                                  width: w * 0.0497,
-                                ),
-                              ),
-                              suffixIcon: GestureDetector(
-                                onTap: () =>
-                                    signUpController.togglePasswordVisibility(),
-                                child: Icon(
-                                  signUpController.obscurePassword.value
-                                      ? Icons.visibility_off_outlined
-                                      : Icons.visibility_outlined,
-                                  color: AppColors.grey1,
-                                ),
+                            suffixIcon: GestureDetector(
+                              onTap: () =>
+                                  signUpController.togglePasswordVisibility(),
+                              child: Icon(
+                                signUpController.obscurePassword.value
+                                    ? Icons.visibility_off_outlined
+                                    : Icons.visibility_outlined,
+                                color: AppColors.grey1,
                               ),
                             ),
                           ),
-                          SizedBox(height: appSizer.h(5)),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              SizedBox(),
-                              GestureDetector(
-                                onTap: () {
-                                  context.push(AppConstants.forgotPassword);
-                                },
-                                child: AppText(
-                                  text: 'Forgot Password?',
-                                  fontSize: appSizer.w(14),
-                                  fontWeight: FontWeight.w400,
-                                ),
+                        ),
+                        SizedBox(height: appSizer.h(5)),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            SizedBox(),
+                            GestureDetector(
+                              onTap: () {
+                                context.push(AppConstants.forgotPassword);
+                              },
+                              child: AppText(
+                                text: 'Forgot Password?',
+                                fontSize: appSizer.w(14),
+                                fontWeight: FontWeight.w400,
                               ),
-                            ],
-                          ),
-                          SizedBox(height: appSizer.h(236)),
-                          AppButton(
-                            text: AppStrings.login,
-                            borderRadius: w * 0.035,
-                            color: AppColors.goldenAmber2,
-                            textColor: AppColors.white,
-                            fontWeight: FontWeight.w700,
-                            height: w * 0.13,
-                            width: w,
-                            onPressed: () {
-                              context.push(AppConstants.tabBarRoute);
-                            },
-                          ),
-                          SizedBox(height: 12),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              AppText(
-                                text: "Don't ${AppStrings.haveAnAccount}",
+                            ),
+                          ],
+                        ),
+                        SizedBox(height: appSizer.h(236)),
+                        AppButton(
+                          text: AppStrings.login,
+                          borderRadius: w * 0.035,
+                          color: AppColors.goldenAmber2,
+                          textColor: AppColors.white,
+                          fontWeight: FontWeight.w700,
+                          height: w * 0.13,
+                          width: w,
+                          onPressed: () {
+                            context.push(AppConstants.locationAccesRoute);
+                          },
+                        ),
+                        SizedBox(height: 12),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            AppText(
+                              text: "Don't ${AppStrings.haveAnAccount}",
+                              fontWeight: FontWeight.w500,
+                              fontSize: w * 0.0348,
+                              color: AppColors.grey1,
+                            ),
+                            GestureDetector(
+                              onTap: () {
+                                context.go(AppConstants.signupRoute);
+                              },
+                              child: AppText(
+                                text: AppStrings.signup,
                                 fontWeight: FontWeight.w500,
                                 fontSize: w * 0.0348,
-                                color: AppColors.grey1,
+                                color: AppColors.goldenAmber,
                               ),
-                              GestureDetector(
-                                onTap: () {
-                                  context.go(AppConstants.signupRoute);
-                                },
-                                child: AppText(
-                                  text: AppStrings.signup,
-                                  fontWeight: FontWeight.w500,
-                                  fontSize: w * 0.0348,
-                                  color: AppColors.goldenAmber,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
+                            ),
+                          ],
+                        ),
+                      ],
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
