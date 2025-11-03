@@ -19,4 +19,5 @@ class AppConstants {
   static const String privacyPolicyRoute = '/privacy_policy_screen';
   static const String identityVerificationRoute =
       '/identity_verification_screen';
+  static const String emergencyContactRoute = '/emergency_contact_screen';
 }

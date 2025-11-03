@@ -14,6 +14,8 @@ class AppTextfield extends StatelessWidget {
     this.readOnly = false,
     this.height,
     this.maxLines = 1,
+    this.validator,
+    this.borderColor,
   });
 
   final String hintText;
@@ -25,15 +27,17 @@ class AppTextfield extends StatelessWidget {
   final bool readOnly;
   final double? height;
   final int? maxLines;
+  final FormFieldValidator<String>? validator;
+  final Color? borderColor;
   @override
   Widget build(BuildContext context) {
     final w = MediaQuery.of(context).size.width;
-
     return SizedBox(
       height: height,
       child: TextFormField(
         readOnly: readOnly,
         controller: controller,
+        validator: validator,
         keyboardType: keyboardType,
         obscureText: obscureText,
         style: TextStyle(
@@ -61,11 +65,19 @@ class AppTextfield extends StatelessWidget {
           ),
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(10),
-            borderSide: BorderSide(color: AppColors.white2),
+            borderSide: BorderSide(color: AppColors.greyBorder),
           ),
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(10),
             borderSide: BorderSide(color: AppColors.white2),
+          ),
+          errorBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(10),
+            borderSide: BorderSide(color: AppColors.red),
+          ),
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(10),
+            borderSide: BorderSide(color: AppColors.greyBorder),
           ),
         ),
       ),
