@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sovangels/utils/components/textfields/app_password_field.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/routes/app_constants.dart';
 import 'package:sovangels/utils/constants/app_image_png.dart';
@@ -163,52 +164,46 @@ class SignUpScreen extends StatelessWidget {
                           ),
                         ),
                         SizedBox(height: 8),
-                        AppText(
-                          textAlign: TextAlign.start,
-                          text: AppStrings.password,
-                          fontSize: w * 0.032,
-                          fontWeight: FontWeight.w600,
-                          color: AppColors.shelterBlack,
-                        ),
-                        SizedBox(height: 5),
+
                         Obx(
-                          () => AppTextfield(
-                            controller: passwordController,
+                          () => AppPasswordField(
+                            label: AppStrings.password,
                             hintText: AppStrings.enterPassword,
-                            keyboardType: TextInputType.visiblePassword,
-                            obscureText: signUpController.obscurePassword.value,
-                            prefixIcon: Padding(
-                              padding: EdgeInsets.only(
-                                top: h * 0.0183,
-                                bottom: h * 0.0183,
-                                left: w * 0.0497,
-                                right: w * 0.02985,
-                              ),
-                              child: SvgPicture.asset(
-                                AppSvgs.lockIcon,
-                                width: w * 0.0497,
-                              ),
-                            ),
-                            suffixIcon: GestureDetector(
-                              onTap: () =>
-                                  signUpController.togglePasswordVisibility(),
-                              child: Icon(
-                                signUpController.obscurePassword.value
-                                    ? Icons.visibility_off_outlined
-                                    : Icons.visibility_outlined,
-                                color: AppColors.grey1,
-                              ),
-                            ),
+                            controller: passwordController,
+                            isVisible: signUpController.obscurePassword.value,
+                            onToggleVisibility:
+                                signUpController.togglePasswordVisibility,
+                            appSizer: appSizer,
                           ),
                         ),
-                        SizedBox(height: 12),
+                        SizedBox(height: appSizer.h(12)),
                         Row(
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
-                            Checkbox(
-                              value: false,
-                              onChanged: (value) {},
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(6),
+                            Obx(
+                              () => Theme(
+                                data: Theme.of(context).copyWith(
+                                  checkboxTheme: CheckboxThemeData(
+                                    side: BorderSide(
+                                      color: AppColors.white2,
+                                      width: appSizer.w(2),
+                                    ),
+                                  ),
+                                ),
+                                child: Checkbox(
+                                  activeColor: AppColors.goldenAmber,
+                                  checkColor: AppColors.white,
+                                  value: signUpController.checkBox.value,
+                                  onChanged: (value) {
+                                    signUpController.checkBox.value = value!;
+                                  },
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(
+                                      appSizer.h(4),
+                                    ),
+                                  ),
+                                ),
                               ),
                             ),
                             AppText(
@@ -217,12 +212,20 @@ class SignUpScreen extends StatelessWidget {
                               fontSize: w * 0.02985,
                               color: AppColors.grey1,
                             ),
-                            AppText(
-                              text: AppStrings.termsAndConditions,
-                              fontWeight: FontWeight.w500,
-                              fontSize: w * 0.02985,
-                              color: AppColors.shelterBlack,
-                              textDecoration: TextDecoration.underline,
+                            GestureDetector(
+                              onTap: () {
+                                // make a logic to navigate to terms and conditions screen
+                                context.push(
+                                  AppConstants.termsAndConditionsRoute,
+                                );
+                              },
+                              child: AppText(
+                                text: AppStrings.termsAndConditions,
+                                fontWeight: FontWeight.w500,
+                                fontSize: w * 0.02985,
+                                color: AppColors.shelterBlack,
+                                textDecoration: TextDecoration.underline,
+                              ),
                             ),
                           ],
                         ),
