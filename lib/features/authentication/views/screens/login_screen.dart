@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sovangels/utils/components/textfields/app_password_field.dart';
 import 'package:sovangels/utils/constants/app_image_png.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/features/authentication/controllers/signup_controller.dart';
@@ -103,43 +104,15 @@ class LoginScreen extends StatelessWidget {
                           ),
                         ),
                         SizedBox(height: appSizer.h(8)),
-                        AppText(
-                          text: AppStrings.password,
-                          fontSize: w * 0.032,
-                          fontWeight: FontWeight.w600,
-                          color: AppColors.shelterBlack,
-                        ),
-                        SizedBox(height: appSizer.h(5)),
                         Obx(
-                          () => AppTextfield(
-                            maxLines: 1,
-                            controller: passwordController,
+                          () => AppPasswordField(
+                            label: AppStrings.password,
                             hintText: AppStrings.enterPassword,
-                            keyboardType: TextInputType.visiblePassword,
-                            obscureText:
-                                signUpController.obscurePassword.value,
-                            prefixIcon: Padding(
-                              padding: EdgeInsets.only(
-                                top: appSizer.h(16),
-                                bottom: appSizer.h(16),
-                                left: w * 0.0497,
-                                right: w * 0.02985,
-                              ),
-                              child: SvgPicture.asset(
-                                AppSvgs.lockIcon,
-                                width: w * 0.0497,
-                              ),
-                            ),
-                            suffixIcon: GestureDetector(
-                              onTap: () =>
-                                  signUpController.togglePasswordVisibility(),
-                              child: Icon(
-                                signUpController.obscurePassword.value
-                                    ? Icons.visibility_off_outlined
-                                    : Icons.visibility_outlined,
-                                color: AppColors.grey1,
-                              ),
-                            ),
+                            controller: passwordController,
+                            isVisible: signUpController.obscurePassword.value,
+                            onToggleVisibility:
+                                signUpController.togglePasswordVisibility,
+                            appSizer: appSizer,
                           ),
                         ),
                         SizedBox(height: appSizer.h(5)),
