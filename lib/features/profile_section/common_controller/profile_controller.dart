@@ -53,11 +53,8 @@ class ProfileController extends GetxController {
       final profile = await ProfileService.fetchProfile('1');
       _profile.value = profile;
     } catch (e) {
-      Get.snackbar(
-        'Error',
-        'Failed to load profile: $e',
-        snackPosition: SnackPosition.BOTTOM,
-      );
+      // print error
+      print('Failed to load profile: $e');
     } finally {
       _isLoading.value = false;
     }
@@ -71,11 +68,8 @@ class ProfileController extends GetxController {
     String? bio,
   }) async {
     if (_profile.value == null) {
-      Get.snackbar(
-        'Error',
-        'Profile not loaded. Please try again.',
-        snackPosition: SnackPosition.BOTTOM,
-      );
+      // print error
+      print('Profile not loaded');
       return;
     }
 
@@ -91,20 +85,11 @@ class ProfileController extends GetxController {
 
       await ProfileService.updateProfile(updatedProfile);
       _profile.value = updatedProfile;
-
-      Get.snackbar(
-        'Success',
-        'Profile updated successfully!',
-        snackPosition: SnackPosition.BOTTOM,
-        backgroundColor: Get.theme.primaryColor,
-        colorText: Get.theme.colorScheme.onPrimary,
-      );
+      // print success
+      print('Profile updated successfully');
     } catch (e) {
-      Get.snackbar(
-        'Error',
-        'Failed to update profile: $e',
-        snackPosition: SnackPosition.BOTTOM,
-      );
+      // print error
+      print(e);
     } finally {
       _isUpdating.value = false;
     }
@@ -113,11 +98,8 @@ class ProfileController extends GetxController {
   // Verify ID
   Future<void> verifyId() async {
     if (_profile.value == null) {
-      Get.snackbar(
-        'Error',
-        'Profile not loaded. Please try again.',
-        snackPosition: SnackPosition.BOTTOM,
-      );
+      // print error
+      print('Profile not loaded');
       return;
     }
 
@@ -131,11 +113,8 @@ class ProfileController extends GetxController {
         Fluttertoast.showToast(msg: 'ID verification completed!');
       }
     } catch (e) {
-      Get.snackbar(
-        'Error',
-        'ID verification failed: $e',
-        snackPosition: SnackPosition.BOTTOM,
-      );
+      // print error
+      print(e);
     } finally {
       _isUpdating.value = false;
     }
