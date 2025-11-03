@@ -26,7 +26,7 @@ class BottomBarScreen extends StatelessWidget {
       const ReportsScreen(),
       const SettingsScreen(),
     ];
-    AppSizer as = AppSizer(context);
+    AppSizer sizer = AppSizer(context);
 
     return Scaffold(
       body: Obx(() {
@@ -40,8 +40,8 @@ class BottomBarScreen extends StatelessWidget {
         decoration: BoxDecoration(
           color: AppColors.white,
           borderRadius: BorderRadius.only(
-            topLeft: Radius.circular(as.w(20)),
-            topRight: Radius.circular(as.w(20)),
+            topLeft: Radius.circular(sizer.w(20)),
+            topRight: Radius.circular(sizer.w(20)),
           ),
           boxShadow: const [
             BoxShadow(
@@ -73,7 +73,7 @@ class BottomBarScreen extends StatelessWidget {
                   AppColors.goldenAmber,
                   context,
                 ),
-                _buildSosButton(context, as),
+                _buildSosButton(context, sizer),
                 _buildTabItem(
                   controller,
                   2,
@@ -98,15 +98,15 @@ class BottomBarScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildSosButton(BuildContext context, AppSizer as) {
+  Widget _buildSosButton(BuildContext context, AppSizer sizer) {
     return GestureDetector(
       onTap: () {
         showEmergencyAlertDialog(context);
       },
       child: SvgPicture.asset(
         AppSvgs.sosIcon,
-        width: as.w(70),
-        height: as.h(70),
+        width: sizer.w(70),
+        height: sizer.h(70),
       ),
     );
   }
@@ -123,7 +123,7 @@ class BottomBarScreen extends StatelessWidget {
       final isSelected = controller.isTabSelected(
         index >= 2 ? index + 1 : index,
       );
-      AppSizer as = AppSizer(context);
+      AppSizer sizer = AppSizer(context);
       return GestureDetector(
         onTap: () => controller.changeTab(index >= 2 ? index + 1 : index),
         child: Column(
@@ -131,14 +131,14 @@ class BottomBarScreen extends StatelessWidget {
           children: [
             SvgPicture.asset(
               icon,
-              width: as.w(30),
-              height: as.h(30),
+              width: sizer.w(30),
+              height: sizer.h(30),
               color: isSelected ? color : AppColors.shelterGrey2,
             ),
-            SizedBox(height: as.w(4)),
+            SizedBox(height: sizer.w(4)),
             AppText(
               text: label,
-              fontSize: as.w(12),
+              fontSize: sizer.w(12),
               fontWeight: FontWeight.w600,
               color: isSelected ? color : AppColors.shelterGrey2,
             ),
