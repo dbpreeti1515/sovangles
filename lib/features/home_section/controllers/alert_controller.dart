@@ -1,0 +1,28 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:sovangels/utils/constants/app_colors.dart';
+
+class AlertController extends GetxController {
+  // Track which alert buttons have been tapped by alert index
+  final RxMap<int, bool> buttonTappedStates = <int, bool>{}.obs;
+
+  // Get button state for a specific alert
+  bool isButtonTapped(int alertIndex) {
+    return buttonTappedStates[alertIndex] ?? false;
+  }
+
+  // Toggle button state for a specific alert
+  void toggleButtonState(int alertIndex) {
+    buttonTappedStates[alertIndex] = !(buttonTappedStates[alertIndex] ?? false);
+  }
+
+  // Get button text for a specific alert
+  String getButtonText(int alertIndex) {
+    return isButtonTapped(alertIndex) ? '  Navigate' : '  I Can Help';
+  }
+
+  // Get button color for a specific alert
+  Color getButtonColor(int alertIndex) {
+    return isButtonTapped(alertIndex) ? Colors.white : AppColors.red;
+  }
+}
