@@ -26,7 +26,6 @@ class SignUpScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppColors.primary,
       body: SafeArea(
-        bottom: false,
         child: SingleChildScrollView(
           child: Column(
             children: [
@@ -40,7 +39,7 @@ class SignUpScreen extends StatelessWidget {
                 ),
               ),
               Container(
-                height: sizer.h(690),
+                height: sizer.h(700),
                 decoration: BoxDecoration(
                   color: AppColors.white1,
                   borderRadius: BorderRadius.only(
