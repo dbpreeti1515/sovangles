@@ -22,9 +22,6 @@ class ResidenceScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final appSizer = AppSizer(context);
-    final height = MediaQuery.of(context).size.height;
-    double h(double inputHeight) => height * (inputHeight / 1377);
-    final w = MediaQuery.of(context).size.width;
     return Scaffold(
       backgroundColor: AppColors.white1,
       appBar: AppBar(
@@ -59,25 +56,26 @@ class ResidenceScreen extends StatelessWidget {
                 fontSize: appSizer.w(20),
                 color: AppColors.primary,
               ),
-              SizedBox(height: h(5)),
+              SizedBox(height: appSizer.h(5)),
               AppText(
                 text: AppStrings.residenceDesc,
                 fontSize: appSizer.w(14),
                 fontWeight: FontWeight.w500,
                 color: AppColors.grey1,
               ),
-              SizedBox(height: h(24)),
+              SizedBox(height: appSizer.h(24)),
               AppText(
                 text: AppStrings.whatMethod,
                 fontSize: appSizer.w(14),
                 fontWeight: FontWeight.w500,
                 color: AppColors.lightBlack,
               ),
-              SizedBox(height: h(12)),
+              SizedBox(height: appSizer.h(12)),
               SizedBox(
                 height: appSizer.w(273.33),
                 child: ListView.separated(
-                  separatorBuilder: (context, index) => SizedBox(height: h(16)),
+                  separatorBuilder: (context, index) =>
+                      SizedBox(height: appSizer.h(16)),
                   physics: const NeverScrollableScrollPhysics(),
                   itemCount: residenceController.iconList.length,
                   itemBuilder: (context, index) {
@@ -116,13 +114,13 @@ class ResidenceScreen extends StatelessWidget {
                                     ),
                                     SizedBox(width: appSizer.w(16)),
                                     SizedBox(
-                                      width: w * 0.58,
+                                      width: appSizer.w(233),
                                       child: Text(
                                         residenceController.nameList[index],
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
                                         style: GoogleFonts.roboto(
-                                          fontSize: w * 0.037,
+                                          fontSize: appSizer.w(15),
                                           fontWeight: FontWeight.w600,
                                           color: AppColors.primary,
                                         ),
@@ -150,7 +148,7 @@ class ResidenceScreen extends StatelessWidget {
                   },
                 ),
               ),
-              SizedBox(height: h(20)),
+              SizedBox(height: appSizer.h(20)),
               Obx(() {
                 switch (residenceController.selectedMethod.value) {
                   case IdentityMethod.passport:
@@ -187,13 +185,13 @@ class ResidenceScreen extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                SizedBox(height: h(12)),
+                SizedBox(height: appSizer.h(12)),
                 AppButton(
                   borderRadius: 10,
                   borderColor: AppColors.goldenAmber2,
                   color: AppColors.goldenAmber2,
                   textColor: AppColors.white,
-                  fontSize: w * 0.0348,
+                  fontSize: appSizer.w(14),
                   fontWeight: FontWeight.w700,
                   height: appSizer.h(44),
                   onPressed: () {
@@ -201,7 +199,7 @@ class ResidenceScreen extends StatelessWidget {
                   },
                   text: AppStrings.verify,
                 ),
-                SizedBox(height: h(12)),
+                SizedBox(height: appSizer.h(12)),
                 AppText(
                   text: AppStrings.skipForNow,
                   color: AppColors.goldenAmber,

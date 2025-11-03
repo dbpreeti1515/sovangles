@@ -24,24 +24,22 @@ class LoginScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final appSizer = AppSizer(context);
-    final w = MediaQuery.of(context).size.width;
-    final h = MediaQuery.of(context).size.height;
+    final sizer = AppSizer(context);
     return Scaffold(
       backgroundColor: AppColors.primary,
       resizeToAvoidBottomInset: true,
       body: SingleChildScrollView(
         child: Column(
           children: [
-            SizedBox(height: appSizer.h(71)),
+            SizedBox(height: sizer.h(71)),
             Align(
               alignment: Alignment.topCenter,
-              child: Image.asset(AppImagesPng.logo, width: w * 0.27),
+              child: Image.asset(AppImagesPng.logo, width: sizer.w(112)),
             ),
-            SizedBox(height: appSizer.h(7)),
+            SizedBox(height: sizer.h(7)),
             Container(
-              width: w,
-              height: h * 0.8,
+              // width: w,
+              height: sizer.h(690),
               decoration: BoxDecoration(
                 color: AppColors.white1,
                 borderRadius: BorderRadius.only(
@@ -52,21 +50,21 @@ class LoginScreen extends StatelessWidget {
               child: Column(
                 children: [
                   Padding(
-                    padding: EdgeInsets.all(w * 0.07),
+                    padding: EdgeInsets.only(top: sizer.h(30)),
                     child: Column(
                       children: [
                         AppText(
                           textAlign: TextAlign.center,
                           text: AppStrings.welcomeBack,
-                          fontSize: w * 0.059,
+                          fontSize: sizer.w(24),
                           fontWeight: FontWeight.w700,
                           color: AppColors.primary,
                         ),
-                        SizedBox(height: appSizer.h(5)),
+                        SizedBox(height: sizer.h(5)),
                         AppText(
                           text: AppStrings.loginDesc,
                           textAlign: TextAlign.center,
-                          fontSize: w * 0.0348,
+                          fontSize: sizer.w(14),
                           fontWeight: FontWeight.w500,
                           color: AppColors.grey1,
                         ),
@@ -74,13 +72,13 @@ class LoginScreen extends StatelessWidget {
                     ),
                   ),
                   Padding(
-                    padding: EdgeInsets.all(w * 0.049),
+                    padding: EdgeInsets.all(sizer.w(20)),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         AppText(
                           text: AppStrings.phoneNum,
-                          fontSize: w * 0.032,
+                          fontSize: sizer.w(13),
                           fontWeight: FontWeight.w600,
                           color: AppColors.shelterBlack,
                         ),
@@ -92,18 +90,18 @@ class LoginScreen extends StatelessWidget {
                           hintText: AppStrings.enterPhoneNum,
                           prefixIcon: Padding(
                             padding: EdgeInsets.only(
-                              top: appSizer.h(16),
-                              bottom: appSizer.h(16),
-                              left: w * 0.0497,
-                              right: w * 0.02985,
+                              top: sizer.h(16),
+                              bottom: sizer.h(16),
+                              left: sizer.w(20),
+                              right: sizer.w(12),
                             ),
                             child: SvgPicture.asset(
                               AppSvgs.callIcon,
-                              width: w * 0.0497,
+                              width: sizer.w(20),
                             ),
                           ),
                         ),
-                        SizedBox(height: appSizer.h(8)),
+
                         Obx(
                           () => AppPasswordField(
                             label: AppStrings.password,
@@ -115,7 +113,7 @@ class LoginScreen extends StatelessWidget {
                             appSizer: appSizer,
                           ),
                         ),
-                        SizedBox(height: appSizer.h(5)),
+                        SizedBox(height: sizer.h(5)),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
@@ -126,33 +124,32 @@ class LoginScreen extends StatelessWidget {
                               },
                               child: AppText(
                                 text: 'Forgot Password?',
-                                fontSize: appSizer.w(14),
+                                fontSize: sizer.w(14),
                                 fontWeight: FontWeight.w400,
                               ),
                             ),
                           ],
                         ),
-                        SizedBox(height: appSizer.h(236)),
+                        SizedBox(height: sizer.h(236)),
                         AppButton(
                           text: AppStrings.login,
-                          borderRadius: w * 0.035,
+                          borderRadius: sizer.w(8),
                           color: AppColors.goldenAmber2,
                           textColor: AppColors.white,
                           fontWeight: FontWeight.w700,
-                          height: w * 0.13,
-                          width: w,
+                          height: sizer.h(44),
                           onPressed: () {
                             context.push(AppConstants.locationAccesRoute);
                           },
                         ),
-                        SizedBox(height: 12),
+                        SizedBox(height: sizer.h(12)),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             AppText(
                               text: "Don't ${AppStrings.haveAnAccount}",
                               fontWeight: FontWeight.w500,
-                              fontSize: w * 0.0348,
+                              fontSize: sizer.w(14),
                               color: AppColors.grey1,
                             ),
                             GestureDetector(
@@ -162,7 +159,7 @@ class LoginScreen extends StatelessWidget {
                               child: AppText(
                                 text: AppStrings.signup,
                                 fontWeight: FontWeight.w500,
-                                fontSize: w * 0.0348,
+                                fontSize: sizer.w(14),
                                 color: AppColors.goldenAmber,
                               ),
                             ),

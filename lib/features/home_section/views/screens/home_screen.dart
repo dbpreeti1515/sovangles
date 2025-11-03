@@ -17,7 +17,7 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final MapController mapController = Get.put(MapController());
-    AppSizer as = AppSizer(context);
+    AppSizer sizer = AppSizer(context);
 
     if (mapController.mapController == null) {
       mapController.setMapController(flutter_map.MapController());
@@ -32,38 +32,38 @@ class HomeScreen extends StatelessWidget {
             child: Image.asset(AppImagesPng.mapImage, fit: BoxFit.cover),
           ),
           // Floating controls
-          _buildFloatingControls(as, mapController),
+          _buildFloatingControls(sizer, mapController),
         ],
       ),
       // ),
     );
   }
 
-  Widget _buildFloatingControls(AppSizer as, MapController mapController) {
+  Widget _buildFloatingControls(AppSizer sizer, MapController mapController) {
     return SafeArea(
       child: Column(
         children: [
-          _buildLocationInfo(as, mapController),
+          _buildLocationInfo(sizer, mapController),
           const Spacer(),
           // Bottom controls
-          _buildBottomControls(as, mapController),
+          _buildBottomControls(sizer, mapController),
         ],
       ),
     );
   }
 
-  Widget _buildLocationInfo(AppSizer as, MapController mapController) {
+  Widget _buildLocationInfo(AppSizer sizer, MapController mapController) {
     return Padding(
-      padding: EdgeInsets.all(as.w(16)),
+      padding: EdgeInsets.all(sizer.w(16)),
       child: Column(
-        spacing: as.h(16),
+        spacing: sizer.h(16),
         children: [
           Container(
             width: double.infinity,
-            padding: EdgeInsets.all(as.w(16)),
+            padding: EdgeInsets.all(sizer.w(16)),
             decoration: BoxDecoration(
               color: AppColors.white.withAlpha((0.95 * 255).round()),
-              borderRadius: BorderRadius.circular(as.w(12)),
+              borderRadius: BorderRadius.circular(sizer.w(12)),
               boxShadow: [
                 BoxShadow(
                   color: AppColors.black.withAlpha((0.1 * 255).round()),
@@ -75,15 +75,15 @@ class HomeScreen extends StatelessWidget {
             ),
             child: Row(
               children: [
-                Icon(Icons.search, color: AppColors.primary, size: as.w(20)),
-                SizedBox(width: as.w(12)),
+                Icon(Icons.search, color: AppColors.primary, size: sizer.w(20)),
+                SizedBox(width: sizer.w(12)),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       AppText(
                         text: 'Where to?',
-                        fontSize: as.w(14),
+                        fontSize: sizer.w(14),
                         fontWeight: FontWeight.w500,
                         color: AppColors.primary,
                       ),
@@ -92,38 +92,38 @@ class HomeScreen extends StatelessWidget {
                 ),
                 SvgPicture.asset(
                   AppSvgs.microphoneIcon,
-                  width: as.w(20),
-                  height: as.h(20),
+                  width: sizer.w(20),
+                  height: sizer.h(20),
                 ),
               ],
             ),
           ),
           Row(
             mainAxisAlignment: MainAxisAlignment.end,
-            children: [_buildEmergencyButton(as)],
+            children: [_buildEmergencyButton(sizer)],
           ),
         ],
       ),
     );
   }
 
-  Widget _buildBottomControls(AppSizer as, MapController mapController) {
+  Widget _buildBottomControls(AppSizer sizer, MapController mapController) {
     return Padding(
-      padding: EdgeInsets.all(as.w(16)),
+      padding: EdgeInsets.all(sizer.w(16)),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Row(
             children: [
               _buildMapControlButton(
-                as,
+                sizer,
                 Icons.my_location,
                 'My Location',
                 () => mapController.animateToUserLocation(),
               ),
-              SizedBox(width: as.w(12)),
+              SizedBox(width: sizer.w(12)),
               _buildMapControlButton(
-                as,
+                sizer,
                 Icons.refresh,
                 'Refresh',
                 () => mapController.refreshLocation(),
@@ -135,17 +135,17 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildEmergencyButton(AppSizer as) {
+  Widget _buildEmergencyButton(AppSizer sizer) {
     return GestureDetector(
       onTap: () {
         // Navigate to SOS screen
         //Get.toNamed('/sos');
       },
       child: Container(
-        padding: EdgeInsets.symmetric(horizontal: as.w(5), vertical: as.h(4)),
+        padding: EdgeInsets.symmetric(horizontal: sizer.w(5), vertical: sizer.h(4)),
         decoration: BoxDecoration(
           color: AppColors.red,
-          borderRadius: BorderRadius.circular(as.w(5)),
+          borderRadius: BorderRadius.circular(sizer.w(5)),
           boxShadow: [
             BoxShadow(
               color: AppColors.red.withValues(alpha: 0.7),
@@ -160,17 +160,17 @@ class HomeScreen extends StatelessWidget {
           children: [
             Image.asset(
               AppGifImage.nearbyAlerts,
-              width: as.w(34),
-              height: as.h(34),
+              width: sizer.w(34),
+              height: sizer.h(34),
               fit: BoxFit.contain,
               gaplessPlayback: true,
               repeat: ImageRepeat.repeat,
               isAntiAlias: true,
             ),
-            SizedBox(width: as.w(8)),
+            SizedBox(width: sizer.w(8)),
             AppText(
               text: AppStrings.nearbyAlerts,
-              fontSize: as.w(14),
+              fontSize: sizer.w(14),
               fontWeight: FontWeight.w600,
               color: AppColors.white,
             ),
@@ -181,7 +181,7 @@ class HomeScreen extends StatelessWidget {
   }
 
   Widget _buildMapControlButton(
-    AppSizer as,
+    AppSizer sizer,
     IconData icon,
     String tooltip,
     VoidCallback onTap,
@@ -189,11 +189,11 @@ class HomeScreen extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        width: as.w(40),
-        height: as.h(40),
+        width: sizer.w(40),
+        height: sizer.h(40),
         decoration: BoxDecoration(
           color: AppColors.white,
-          borderRadius: BorderRadius.circular(as.w(8)),
+          borderRadius: BorderRadius.circular(sizer.w(8)),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withOpacity(0.1),
@@ -202,7 +202,7 @@ class HomeScreen extends StatelessWidget {
             ),
           ],
         ),
-        child: Icon(icon, color: AppColors.primary, size: as.w(20)),
+        child: Icon(icon, color: AppColors.primary, size: sizer.w(20)),
       ),
     );
   }
