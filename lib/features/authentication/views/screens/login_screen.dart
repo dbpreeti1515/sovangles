@@ -110,7 +110,7 @@ class LoginScreen extends StatelessWidget {
                             isVisible: signUpController.obscurePassword.value,
                             onToggleVisibility:
                                 signUpController.togglePasswordVisibility,
-                            appSizer: appSizer,
+                            appSizer: sizer,
                           ),
                         ),
                         SizedBox(height: sizer.h(5)),
