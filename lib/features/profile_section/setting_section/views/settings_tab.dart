@@ -75,9 +75,9 @@ class SettingsTab extends StatelessWidget {
 
                   _buildSettingItem(
                     imageUrl: AppSvgs.emergencyCall,
-                    title: AppStrings.emergencyContact,
+                    title: AppStrings.emergencyContacts,
                     onTap: () {
-                      context.push(AppConstants.changePasswordRoute);
+                      context.push(AppConstants.emergencyContactRoute);
                     },
                     context: context,
                   ),

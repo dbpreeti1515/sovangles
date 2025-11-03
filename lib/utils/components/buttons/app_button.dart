@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
+import 'package:sovangels/utils/constants/app_sizer.dart';
 
 class AppButton extends StatelessWidget {
   final String text;
@@ -89,7 +90,7 @@ class ReusableButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var mq = MediaQuery.of(context).size;
+    final sizer = AppSizer(context);
     return GestureDetector(
       onTap: isEnable ? onTap : null,
       child: Container(
@@ -104,19 +105,25 @@ class ReusableButton extends StatelessWidget {
             width: borderColor != null ? 1 : 0,
           ),
         ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            iconImage ?? SizedBox.shrink(),
-            AppText(
-              text: text,
-              fontSize: fontSize ?? mq.width * .038,
-              fontWeight: fontWeight ?? FontWeight.w600,
-              color: textColor,
-              textAlign: TextAlign.center,
-            ),
-          ],
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: sizer.w(10)),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              iconImage ?? SizedBox.shrink(),
+              iconImage != null
+                  ? SizedBox(width: sizer.w(10))
+                  : SizedBox.shrink(),
+              AppText(
+                text: text,
+                fontSize: fontSize ?? sizer.w(16),
+                fontWeight: fontWeight ?? FontWeight.w600,
+                color: textColor,
+                textAlign: TextAlign.center,
+              ),
+            ],
+          ),
         ),
       ),
     );

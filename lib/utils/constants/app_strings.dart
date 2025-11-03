@@ -73,7 +73,7 @@ class AppStrings {
   /// Settings Screen
   static const String profileInformation = 'Profile Information';
   static const String changePasswords = 'Change Passwords';
-  static const String emergencyContact = "Emergency Contact's";
+  static const String emergencyContact = "Emergency Contact";
   static const String helpSupport = 'Help Support';
   static const String termsAndConditionss = 'Terms and Conditions';
   static const String privacyPolicy = 'Privacy Policy';
@@ -163,7 +163,7 @@ class AppStrings {
   static const alertSentSuccessfullyDescription =
       "Help is on the way. Stay safe and Visible";
   static const nearbyUsersNotified = "Nearby Users Notified";
-  static const emergencyContacts = "Emergency Contacts";
+  static const emergencyContacts = "Emergency Contact's";
   static const alertActive = "Alert Active";
   static const alertActiveDescription =
       "Your location is being shared with responders. The alert will remain active until you're safe.";
@@ -182,4 +182,26 @@ class AppStrings {
 
   /// Photo Evidence Picker
   static const String addPhoto = 'Add Photo of incident';
+
+  /// Emergency Contact Screen
+  static const String emergencyContactDescription =
+      "Receive notifications when a new message arrives.";
+  static const String howEmergencyContactsWork = "How Emergency Contacts Work";
+  static const String instantlyNotified =
+      "• Instantly notified when you send an emergency alert.";
+  static const String receiveYourRealTimeLocation =
+      "• Receive Your Real-time Location.";
+
+  static const String noEmergencyContactsAdded = "No Emergency Contacts added";
+  static const String addUpTo3TrustedContactsForEmergencies =
+      "Add up to 3 Trusted contacts for emergencies";
+  static const String addContacts = "Add Contact's";
+  static const String addContact = "Add Contact";
+  static const String addEmergencyContact = "Add Emergency Contact's";
+
+  static const String addTrustedContact =
+      "Add a trusted contact who will be notified in emergencies";
+
+  static const String relationship = 'Relationship';
+  static const String cancel = 'Cancel';
 }

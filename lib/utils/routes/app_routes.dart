@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sovangels/features/profile_section/setting_section/views/screens/emergency_contact_screen.dart';
 import 'package:sovangels/features/splash_screen/views/splash_screen.dart';
 import 'package:sovangels/utils/routes/app_constants.dart';
 import 'package:sovangels/features/authentication/views/screens/create_password_screen.dart';
@@ -141,6 +142,11 @@ class AppRoutes {
         path: AppConstants.identityVerificationRoute,
         pageBuilder: (context, state) =>
             _buildTransitionPage(context, state, IdentityVerificationScreen()),
+      ),
+      GoRoute(
+        path: AppConstants.emergencyContactRoute,
+        pageBuilder: (context, state) =>
+            _buildTransitionPage(context, state, EmergencyContactScreen()),
       ),
     ],
   );
