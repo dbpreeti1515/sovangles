@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:flutter_map/flutter_map.dart' as flutter_map;
+import 'package:sovangels/features/home_section/widgets/alert_bottomsheet.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_gifImage.dart';
 import 'package:sovangels/utils/constants/app_image_png.dart';
@@ -32,18 +33,22 @@ class HomeScreen extends StatelessWidget {
             child: Image.asset(AppImagesPng.mapImage, fit: BoxFit.cover),
           ),
           // Floating controls
-          _buildFloatingControls(sizer, mapController),
+          _buildFloatingControls(sizer, mapController, context),
         ],
       ),
       // ),
     );
   }
 
-  Widget _buildFloatingControls(AppSizer sizer, MapController mapController) {
+  Widget _buildFloatingControls(
+    AppSizer sizer,
+    MapController mapController,
+    BuildContext context,
+  ) {
     return SafeArea(
       child: Column(
         children: [
-          _buildLocationInfo(sizer, mapController),
+          _buildLocationInfo(sizer, mapController, context),
           const Spacer(),
           // Bottom controls
           _buildBottomControls(sizer, mapController),
@@ -52,7 +57,11 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildLocationInfo(AppSizer sizer, MapController mapController) {
+  Widget _buildLocationInfo(
+    AppSizer sizer,
+    MapController mapController,
+    BuildContext context,
+  ) {
     return Padding(
       padding: EdgeInsets.all(sizer.w(16)),
       child: Column(
@@ -100,7 +109,7 @@ class HomeScreen extends StatelessWidget {
           ),
           Row(
             mainAxisAlignment: MainAxisAlignment.end,
-            children: [_buildEmergencyButton(sizer)],
+            children: [_buildEmergencyButton(sizer, context)],
           ),
         ],
       ),
@@ -135,14 +144,21 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildEmergencyButton(AppSizer sizer) {
+  Widget _buildEmergencyButton(AppSizer sizer, BuildContext context) {
     return GestureDetector(
       onTap: () {
-        // Navigate to SOS screen
-        //Get.toNamed('/sos');
+        showModalBottomSheet(
+          context: context,
+          isScrollControlled: true,
+          backgroundColor: Colors.transparent,
+          builder: (context) => alertBottomsheet(context),
+        );
       },
       child: Container(
-        padding: EdgeInsets.symmetric(horizontal: sizer.w(5), vertical: sizer.h(4)),
+        padding: EdgeInsets.symmetric(
+          horizontal: sizer.w(5),
+          vertical: sizer.h(4),
+        ),
         decoration: BoxDecoration(
           color: AppColors.red,
           borderRadius: BorderRadius.circular(sizer.w(5)),

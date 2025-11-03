@@ -136,6 +136,12 @@ class MetroStationIncidentForm extends StatelessWidget {
                 controller: controller,
                 sizer: sizer,
               ),
+              IncidentTypeChip(
+                label: AppStrings.other,
+                iconText: '❓',
+                controller: controller,
+                sizer: sizer,
+              ),
             ],
           ),
           SizedBox(height: sizer.h(20)),

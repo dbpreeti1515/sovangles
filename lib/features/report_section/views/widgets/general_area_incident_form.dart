@@ -107,6 +107,12 @@ class GeneralAreaIncidentForm extends StatelessWidget {
                 controller: controller,
                 sizer: sizer,
               ),
+              IncidentTypeChip(
+                label: AppStrings.other,
+                iconText: '❓',
+                controller: controller,
+                sizer: sizer,
+              ),
             ],
           ),
           SizedBox(height: sizer.w(16)),
