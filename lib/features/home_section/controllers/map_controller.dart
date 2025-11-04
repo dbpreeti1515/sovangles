@@ -18,6 +18,8 @@ class MapController extends GetxController {
   final RxString _currentLocation = ''.obs;
   final Rx<LatLng?> _userLocation = Rx<LatLng?>(null);
 
+  final RxBool isSearchLocation = false.obs;
+
   // Getters
   flutter_map.MapController? get mapController => _flutterMapController.value;
   LatLng get initialPosition => _initialPosition.value;
@@ -38,13 +40,7 @@ class MapController extends GetxController {
     final status = await Permission.location.request();
     if (status.isGranted) {
       _getCurrentLocation();
-    } else {
-      // Get.snackbar(
-      //   'Permission Required',
-      //   'Location permission is needed to show your current location on the map.',
-      //   snackPosition: SnackPosition.TOP,
-      // );
-    }
+    } else {}
   }
 
   // Get current location
