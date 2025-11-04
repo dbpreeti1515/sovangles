@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sovangels/utils/components/textfields/app_password_field.dart';
@@ -83,7 +82,7 @@ class LoginScreen extends StatelessWidget {
                     ),
                     child: Form(
                       autovalidateMode: AutovalidateMode.onUnfocus,
-                      key: signUpController.formKey,
+                      key: signUpController.loginFormKey,
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -152,13 +151,9 @@ class LoginScreen extends StatelessWidget {
                             fontWeight: FontWeight.w700,
                             height: sizer.h(44),
                             onPressed: () {
-                              if (signUpController.formKey.currentState!
+                              if (signUpController.loginFormKey.currentState!
                                   .validate()) {
                                 context.push(AppConstants.locationAccesRoute);
-                              } else {
-                                Fluttertoast.showToast(
-                                  msg: 'Please fill all the required fields',
-                                );
                               }
                             },
                           ),

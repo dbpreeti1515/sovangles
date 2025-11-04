@@ -7,11 +7,14 @@ class SignUpController extends GetxController {
   final TextEditingController phoneController = TextEditingController();
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
-  final formKey = GlobalKey<FormState>();
+
+  // ------------------------------- Form Keys -------------------------------
+  final signUpFormKey = GlobalKey<FormState>();
+  final loginFormKey = GlobalKey<FormState>();
 
   // ---------------------Variables---------------------
-  var obscurePassword = true.obs;
-  var obscureConfirmPassword = true.obs;
+  final RxBool obscurePassword = true.obs;
+  final RxBool obscureConfirmPassword = true.obs;
   final RxBool checkBox = false.obs;
 
   // ----------------------Helper Methods----------------------
