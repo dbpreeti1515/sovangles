@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:flutter_map/flutter_map.dart' as flutter_map;
+import 'package:lottie/lottie.dart';
 import 'package:sovangels/features/home_section/widgets/alert_bottomsheet.dart';
+import 'package:sovangels/features/sos_section/controllers/sos_controller.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
-import 'package:sovangels/utils/constants/app_gifImage.dart';
 import 'package:sovangels/utils/constants/app_image_png.dart';
+import 'package:sovangels/utils/constants/app_json_image.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
 import 'package:sovangels/utils/constants/app_svgs.dart';
@@ -18,6 +20,7 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final MapController mapController = Get.put(MapController());
+    final SosController sosController = Get.put(SosController());
     AppSizer sizer = AppSizer(context);
 
     if (mapController.mapController == null) {
@@ -33,7 +36,7 @@ class HomeScreen extends StatelessWidget {
             child: Image.asset(AppImagesPng.mapImage, fit: BoxFit.cover),
           ),
           // Floating controls
-          _buildFloatingControls(sizer, mapController, context),
+          _buildFloatingControls(sizer, mapController, context, sosController),
         ],
       ),
       // ),
@@ -44,11 +47,12 @@ class HomeScreen extends StatelessWidget {
     AppSizer sizer,
     MapController mapController,
     BuildContext context,
+    SosController sosController,
   ) {
     return SafeArea(
       child: Column(
         children: [
-          _buildLocationInfo(sizer, mapController, context),
+          _buildLocationInfo(sizer, mapController, context, sosController),
           const Spacer(),
           // Bottom controls
           _buildBottomControls(sizer, mapController),
@@ -61,6 +65,7 @@ class HomeScreen extends StatelessWidget {
     AppSizer sizer,
     MapController mapController,
     BuildContext context,
+    SosController sosController,
   ) {
     return Padding(
       padding: EdgeInsets.all(sizer.w(16)),
@@ -107,9 +112,15 @@ class HomeScreen extends StatelessWidget {
               ],
             ),
           ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.end,
-            children: [_buildEmergencyButton(sizer, context)],
+          Obx(
+            () => Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                sosController.isSnackBarActive.value
+                    ? const SizedBox.shrink()
+                    : _buildEmergencyButton(sizer, context),
+              ],
+            ),
           ),
         ],
       ),
@@ -156,8 +167,8 @@ class HomeScreen extends StatelessWidget {
       },
       child: Container(
         padding: EdgeInsets.symmetric(
-          horizontal: sizer.w(5),
-          vertical: sizer.h(4),
+          horizontal: sizer.w(8),
+          vertical: sizer.h(5),
         ),
         decoration: BoxDecoration(
           color: AppColors.red,
@@ -167,21 +178,28 @@ class HomeScreen extends StatelessWidget {
               color: AppColors.red.withValues(alpha: 0.7),
               blurRadius: 10,
               spreadRadius: 2,
-              offset: const Offset(0, 4),
+              offset: const Offset(0, 1),
             ),
           ],
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Image.asset(
-              AppGifImage.nearbyAlerts,
-              width: sizer.w(34),
-              height: sizer.h(34),
-              fit: BoxFit.contain,
-              gaplessPlayback: true,
-              repeat: ImageRepeat.repeat,
-              isAntiAlias: true,
+            Container(
+              padding: EdgeInsets.symmetric(
+                horizontal: sizer.w(2),
+                vertical: sizer.h(2),
+              ),
+              decoration: BoxDecoration(
+                color: AppColors.white,
+                borderRadius: BorderRadius.circular(sizer.w(5)),
+              ),
+              child: Lottie.asset(
+                AppJsonImage.nearbyAlerts,
+                width: sizer.w(30),
+                height: sizer.h(30),
+                fit: BoxFit.contain,
+              ),
             ),
             SizedBox(width: sizer.w(8)),
             AppText(

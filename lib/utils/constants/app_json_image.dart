@@ -1,0 +1,8 @@
+class AppJsonImage {
+  /// Icons used in signup screen
+  static const String jsonURL = 'assets/json';
+  static const String splash = '$jsonURL/splash.json';
+  static const String nearbyAlerts = '$jsonURL/alert.json';
+  static const String emergency = '$jsonURL/emergency.json';
+  static const String insurance = '$jsonURL/insurance.json';
+}
