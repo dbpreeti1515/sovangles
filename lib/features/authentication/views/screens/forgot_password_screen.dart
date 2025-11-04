@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sovangels/features/authentication/controllers/signup_controller.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/routes/app_constants.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
@@ -9,9 +11,12 @@ import 'package:sovangels/utils/constants/app_svgs.dart';
 import 'package:sovangels/utils/components/buttons/app_button.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:sovangels/utils/components/textfields/app_textfield.dart';
+import 'package:sovangels/utils/validators/validators.dart';
 
 class ForgotPasswordScreen extends StatelessWidget {
-  const ForgotPasswordScreen({super.key});
+  ForgotPasswordScreen({super.key});
+
+  final SignUpController signUpController = Get.put(SignUpController());
 
   @override
   Widget build(BuildContext context) {
@@ -59,6 +64,7 @@ class ForgotPasswordScreen extends StatelessWidget {
                 ),
                 SizedBox(height: appSizer.h(10)),
                 AppTextfield(
+                  validator: Validator.validateContactNo,
                   maxLines: 1,
                   prefixIcon: Padding(
                     padding: EdgeInsets.only(
@@ -95,7 +101,7 @@ class ForgotPasswordScreen extends StatelessWidget {
             fontSize: appSizer.w(16),
             fontWeight: FontWeight.w700,
             height: appSizer.h(50),
-        
+
             onPressed: () {
               context.push(AppConstants.verifyOtpRoute2);
             },
