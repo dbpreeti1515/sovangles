@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:flutter_map/flutter_map.dart' as flutter_map;
 import 'package:lottie/lottie.dart';
 import 'package:sovangels/features/home_section/widgets/alert_bottomsheet.dart';
+import 'package:sovangels/features/home_section/widgets/incident_sheet.dart';
 import 'package:sovangels/features/sos_section/controllers/sos_controller.dart';
 import 'package:sovangels/utils/components/dashed_border/dashed_border.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
@@ -74,7 +75,13 @@ class HomeScreen extends StatelessWidget {
                 ? GestureDetector(
                     onTap: () {
                       mapController.isSearchLocation.value = false;
-                    }, 
+                      showModalBottomSheet(
+                        context: context,
+                        isScrollControlled: true,
+                        backgroundColor: Colors.transparent,
+                        builder: (context) => incidentSheet(context),
+                      );
+                    },
                     child: Container(
                       width: double.infinity,
                       alignment: Alignment.center,
