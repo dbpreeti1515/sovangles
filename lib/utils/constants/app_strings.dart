@@ -153,8 +153,7 @@ class AppStrings {
   static const emergencyAlertTitle = "Emergency Alert";
   static const emergencyAlertDescription =
       "This will notify your nearby users and your emergency contacts";
-  static const emergencyCountdownPrefix = "Sending alert automatically in";
-  static const emergencyCountdownSuffix = "seconds";
+  static const emergencyCountdown = "Sending alert automatically in 10\n seconds";
   static const emergencyWillDo = "This alert will:";
   static const notifyNearbyUsers = "Notify users within 1km radius";
   static const alertEmergencyContacts = "Alert your emergency contacts";

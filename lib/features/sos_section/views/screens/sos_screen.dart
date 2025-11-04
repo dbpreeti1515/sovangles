@@ -4,12 +4,13 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lottie/lottie.dart';
+import 'package:sovangels/features/sos_section/views/widgets/emergency_snackbar.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
+import 'package:sovangels/utils/constants/app_json_image.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
 import 'package:sovangels/utils/constants/app_svgs.dart';
 import 'package:sovangels/utils/components/buttons/app_button.dart';
-import 'package:sovangels/utils/components/snackbar/app_snackbar.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:sovangels/features/sos_section/controllers/sos_controller.dart';
 import 'package:sovangels/features/sos_section/views/widgets/custom_containers.dart';
@@ -32,7 +33,7 @@ void showEmergencyAlertDialog(BuildContext context) {
         } else {
           t.cancel();
           context.pop();
-          
+
           sendEmergencyAlert(context);
         }
       });
@@ -55,7 +56,7 @@ void showEmergencyAlertDialog(BuildContext context) {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Lottie.asset(
-                    "assets/json/emergency.json",
+                    AppJsonImage.emergency,
                     width: as.w(70),
                     height: as.h(70),
                   ),
@@ -89,8 +90,7 @@ void showEmergencyAlertDialog(BuildContext context) {
                     color: AppColors.red,
                   ),
                   AppText(
-                    text:
-                        "${AppStrings.emergencyCountdownPrefix} ${secondsLeft.value}\n ${AppStrings.emergencyCountdownSuffix}",
+                    text: AppStrings.emergencyCountdown,
                     fontSize: as.w(13),
                     color: AppColors.greyText,
                     textAlign: TextAlign.center,
@@ -274,7 +274,7 @@ void sendEmergencyAlert(BuildContext context) {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Lottie.asset(
-                  "assets/json/insurance.json",
+                  AppJsonImage.insurance,
                   width: as.w(70),
                   height: as.h(70),
                 ),
@@ -396,6 +396,8 @@ void sendEmergencyAlert(BuildContext context) {
                 ReusableButton(
                   text: AppStrings.iAmSafe,
                   onTap: () {
+                    ScaffoldMessenger.of(context).hideCurrentSnackBar();
+                    controller.isSnackBarActive.value = false;
                     context.pop();
                   },
                   buttonColor: AppColors.grey2,
@@ -412,7 +414,7 @@ void sendEmergencyAlert(BuildContext context) {
                 GestureDetector(
                   onTap: () {
                     Future.delayed(const Duration(milliseconds: 200), () {
-                      AppSnackBar.specialSnackBar(
+                      emergencySnackBar(
                         context: GoRouter.of(
                           context,
                         ).routerDelegate.navigatorKey.currentContext!,

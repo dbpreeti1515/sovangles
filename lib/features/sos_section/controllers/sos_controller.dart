@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 class SosController extends GetxController {
   // Observable variable for SOS button state
   final RxBool _isSosActive = false.obs;
+  final isSnackBarActive = false.obs;
 
   // Observable variable for emergency count
   final RxInt _emergencyCount = 0.obs;
