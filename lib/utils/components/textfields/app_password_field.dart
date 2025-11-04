@@ -15,6 +15,7 @@ class AppPasswordField extends StatelessWidget {
     required this.isVisible,
     required this.onToggleVisibility,
     required this.appSizer,
+    this.validator,
   });
   final String label;
   final String hintText;
@@ -22,7 +23,7 @@ class AppPasswordField extends StatelessWidget {
   final bool isVisible;
   final VoidCallback onToggleVisibility;
   final AppSizer appSizer;
-
+  final FormFieldValidator<String>? validator;
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -36,8 +37,8 @@ class AppPasswordField extends StatelessWidget {
         ),
         SizedBox(height: appSizer.h(5)),
         AppTextfield(
+          validator: validator,
           hintText: hintText,
-          height: appSizer.h(52),
           obscureText: !isVisible,
           maxLines: 1,
           controller: controller,

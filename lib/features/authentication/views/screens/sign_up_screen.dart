@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sovangels/utils/components/snackbar/app_snackbar.dart';
 import 'package:sovangels/utils/components/textfields/app_password_field.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/routes/app_constants.dart';
@@ -12,6 +14,7 @@ import 'package:sovangels/utils/components/buttons/app_button.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:sovangels/utils/components/textfields/app_textfield.dart';
 import 'package:sovangels/features/authentication/controllers/signup_controller.dart';
+import 'package:sovangels/utils/validators/validators.dart';
 
 import '../../../../utils/constants/app_sizer.dart';
 
@@ -35,7 +38,7 @@ class SignUpScreen extends StatelessWidget {
             ),
             SizedBox(height: sizer.h(7)),
             Container(
-              height: sizer.h(690),
+              constraints: BoxConstraints(minHeight: sizer.h(710)),
               decoration: BoxDecoration(
                 color: AppColors.white1,
                 borderRadius: BorderRadius.only(
@@ -73,185 +76,212 @@ class SignUpScreen extends StatelessWidget {
                     ),
                   ),
                   Padding(
-                    padding: EdgeInsets.all(sizer.w(20)),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        AppText(
-                          textAlign: TextAlign.start,
-                          text: AppStrings.fullName,
-                          fontSize: sizer.w(13),
-                          fontWeight: FontWeight.w600,
-                          color: AppColors.shelterBlack,
-                        ),
-                        SizedBox(height: sizer.h(5)),
-                        AppTextfield(
-                          keyboardType: TextInputType.name,
-                          controller: signUpController.nameController,
-                          hintText: AppStrings.enterFullName,
-                          prefixIcon: Padding(
-                            padding: EdgeInsets.only(
-                              top: sizer.h(16),
-                              bottom: sizer.h(16),
-                              left: sizer.w(20),
-                              right: sizer.w(12),
-                            ),
-                            child: SvgPicture.asset(
-                              AppSvgs.userIcon,
-                              width: sizer.w(20),
+                    padding: EdgeInsets.fromLTRB(
+                      sizer.w(20),
+                      sizer.w(20),
+                      sizer.w(20),
+                      sizer.h(30),
+                    ),
+                    child: Form(
+                      autovalidateMode: AutovalidateMode.onUnfocus,
+                      key: signUpController.formKey,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          AppText(
+                            textAlign: TextAlign.start,
+                            text: AppStrings.fullName,
+                            fontSize: sizer.w(13),
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.shelterBlack,
+                          ),
+                          SizedBox(height: sizer.h(5)),
+                          AppTextfield(
+                            validator: Validator.validateName,
+                            keyboardType: TextInputType.name,
+                            controller: signUpController.nameController,
+                            hintText: AppStrings.enterFullName,
+                            prefixIcon: Padding(
+                              padding: EdgeInsets.only(
+                                top: sizer.h(16),
+                                bottom: sizer.h(16),
+                                left: sizer.w(20),
+                                right: sizer.w(12),
+                              ),
+                              child: SvgPicture.asset(
+                                AppSvgs.userIcon,
+                                width: sizer.w(20),
+                              ),
                             ),
                           ),
-                        ),
-                        SizedBox(height: sizer.h(8)),
-                        AppText(
-                          textAlign: TextAlign.start,
-                          text: AppStrings.phoneNum,
-                          fontSize: sizer.w(13),
-                          fontWeight: FontWeight.w600,
-                          color: AppColors.shelterBlack,
-                        ),
-                        SizedBox(height: sizer.h(5)),
-                        AppTextfield(
-                          keyboardType: TextInputType.phone,
-                          controller: signUpController.phoneController,
-                          hintText: AppStrings.enterPhoneNum,
-                          prefixIcon: Padding(
-                            padding: EdgeInsets.only(
-                              top: sizer.h(16),
-                              bottom: sizer.h(16),
-                              left: sizer.w(20),
-                              right: sizer.w(12),
-                            ),
-                            child: SvgPicture.asset(
-                              AppSvgs.callIcon,
-                              width: sizer.w(20),
+                          SizedBox(height: sizer.h(8)),
+                          AppText(
+                            textAlign: TextAlign.start,
+                            text: AppStrings.phoneNum,
+                            fontSize: sizer.w(13),
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.shelterBlack,
+                          ),
+                          SizedBox(height: sizer.h(5)),
+                          AppTextfield(
+                            validator: Validator.validateContactNo,
+                            keyboardType: TextInputType.phone,
+                            controller: signUpController.phoneController,
+                            hintText: AppStrings.enterPhoneNum,
+                            prefixIcon: Padding(
+                              padding: EdgeInsets.only(
+                                top: sizer.h(16),
+                                bottom: sizer.h(16),
+                                left: sizer.w(20),
+                                right: sizer.w(12),
+                              ),
+                              child: SvgPicture.asset(
+                                AppSvgs.callIcon,
+                                width: sizer.w(20),
+                              ),
                             ),
                           ),
-                        ),
-                        SizedBox(height: sizer.h(8)),
-                        AppText(
-                          textAlign: TextAlign.start,
-                          text: AppStrings.email,
-                          fontSize: sizer.w(13),
-                          fontWeight: FontWeight.w600,
-                          color: AppColors.shelterBlack,
-                        ),
-                        SizedBox(height: sizer.h(5)),
-                        AppTextfield(
-                          keyboardType: TextInputType.emailAddress,
-                          controller: signUpController.emailController,
-                          hintText: AppStrings.enterEmail,
-                          prefixIcon: Padding(
-                            padding: EdgeInsets.only(
-                              top: sizer.h(16),
-                              bottom: sizer.h(16),
-                              left: sizer.w(20),
-                              right: sizer.w(12),
-                            ),
-                            child: SvgPicture.asset(
-                              AppSvgs.mailIcon,
-                              width: sizer.w(20),
+                          SizedBox(height: sizer.h(8)),
+                          AppText(
+                            textAlign: TextAlign.start,
+                            text: AppStrings.email,
+                            fontSize: sizer.w(13),
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.shelterBlack,
+                          ),
+                          SizedBox(height: sizer.h(5)),
+                          AppTextfield(
+                            validator: Validator.validateEmail,
+                            keyboardType: TextInputType.emailAddress,
+                            controller: signUpController.emailController,
+                            hintText: AppStrings.enterEmail,
+                            prefixIcon: Padding(
+                              padding: EdgeInsets.only(
+                                top: sizer.h(16),
+                                bottom: sizer.h(16),
+                                left: sizer.w(20),
+                                right: sizer.w(12),
+                              ),
+                              child: SvgPicture.asset(
+                                AppSvgs.mailIcon,
+                                width: sizer.w(20),
+                              ),
                             ),
                           ),
-                        ),
-                        SizedBox(height: sizer.h(8)),
+                          SizedBox(height: sizer.h(8)),
 
-                        Obx(
-                          () => AppPasswordField(
-                            label: AppStrings.password,
-                            hintText: AppStrings.enterPassword,
-                            controller: signUpController.passwordController,
-                            isVisible: signUpController.obscurePassword.value,
-                            onToggleVisibility:
-                                signUpController.togglePasswordVisibility,
-                            appSizer: sizer,
+                          Obx(
+                            () => AppPasswordField(
+                              validator: Validator.validatePassword,
+                              label: AppStrings.password,
+                              hintText: AppStrings.enterPassword,
+                              controller: signUpController.passwordController,
+                              isVisible: signUpController.obscurePassword.value,
+                              onToggleVisibility:
+                                  signUpController.togglePasswordVisibility,
+                              appSizer: sizer,
+                            ),
                           ),
-                        ),
-                        SizedBox(height: sizer.h(12)),
-                        Row(
-                          children: [
-                            Obx(
-                              () => Theme(
-                                data: Theme.of(context).copyWith(
-                                  checkboxTheme: CheckboxThemeData(
-                                    side: BorderSide(
-                                      color: AppColors.white2,
-                                      width: sizer.w(2),
+                          SizedBox(height: sizer.h(12)),
+                          Row(
+                            children: [
+                              Obx(
+                                () => Theme(
+                                  data: Theme.of(context).copyWith(
+                                    checkboxTheme: CheckboxThemeData(
+                                      side: BorderSide(
+                                        color: AppColors.white2,
+                                        width: sizer.w(2),
+                                      ),
                                     ),
                                   ),
-                                ),
-                                child: Checkbox(
-                                  activeColor: AppColors.goldenAmber,
-                                  checkColor: AppColors.white,
-                                  value: signUpController.checkBox.value,
-                                  onChanged: (value) {
-                                    signUpController.checkBox.value = value!;
-                                  },
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(
-                                      sizer.h(4),
+                                  child: Checkbox(
+                                    activeColor: AppColors.goldenAmber,
+                                    checkColor: AppColors.white,
+                                    value: signUpController.checkBox.value,
+                                    onChanged: (value) {
+                                      signUpController.checkBox.value = value!;
+                                    },
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(
+                                        sizer.h(4),
+                                      ),
                                     ),
                                   ),
                                 ),
                               ),
-                            ),
-                            AppText(
-                              text: AppStrings.agreeWith,
-                              fontWeight: FontWeight.w500,
-                              fontSize: sizer.w(12),
-                              color: AppColors.grey1,
-                            ),
-                            GestureDetector(
-                              onTap: () {
-                                context.push(
-                                  AppConstants.termsAndConditionsRoute,
-                                );
-                              },
-                              child: AppText(
-                                text: AppStrings.termsAndConditions,
+                              AppText(
+                                text: AppStrings.agreeWith,
                                 fontWeight: FontWeight.w500,
                                 fontSize: sizer.w(12),
-                                color: AppColors.shelterBlack,
-                                textDecoration: TextDecoration.underline,
+                                color: AppColors.grey1,
                               ),
-                            ),
-                          ],
-                        ),
-                        SizedBox(height: sizer.h(42)),
-                        AppButton(
-                          height: sizer.h(44),
-                          text: AppStrings.createAccount,
-                          color: AppColors.goldenAmber,
-                          textColor: AppColors.white,
-                          borderRadius: sizer.w(8),
-                          onPressed: () {
-                            context.push(AppConstants.verifyOtpRoute1);
-                          },
-                        ),
-                        SizedBox(height: sizer.h(12)),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            AppText(
-                              text: AppStrings.haveAnAccount,
-                              fontWeight: FontWeight.w500,
-                              fontSize: sizer.w(14),
-                              color: AppColors.grey1,
-                            ),
-                            GestureDetector(
-                              onTap: () {
-                                context.go(AppConstants.loginRoute);
-                              },
-                              child: AppText(
-                                text: AppStrings.login,
+                              GestureDetector(
+                                onTap: () {
+                                  context.push(
+                                    AppConstants.termsAndConditionsRoute,
+                                  );
+                                },
+                                child: AppText(
+                                  text: AppStrings.termsAndConditions,
+                                  fontWeight: FontWeight.w500,
+                                  fontSize: sizer.w(12),
+                                  color: AppColors.shelterBlack,
+                                  textDecoration: TextDecoration.underline,
+                                ),
+                              ),
+                            ],
+                          ),
+                          SizedBox(height: sizer.h(42)),
+                          AppButton(
+                            height: sizer.h(44),
+                            text: AppStrings.createAccount,
+                            color: AppColors.goldenAmber,
+                            textColor: AppColors.white,
+                            borderRadius: sizer.w(8),
+                            onPressed: () {
+                              if (signUpController.formKey.currentState!
+                                  .validate()) {
+                                if (signUpController.checkBox.value == true) {
+                                  context.push(AppConstants.verifyOtpRoute1);
+                                } else {
+                                  Fluttertoast.showToast(
+                                    msg:
+                                        'Please accept the terms and conditions',
+                                  );
+                                }
+                              } else {
+                                Fluttertoast.showToast(
+                                  msg: 'Please fill all the required fields',
+                                );
+                              }
+                            },
+                          ),
+                          SizedBox(height: sizer.h(12)),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              AppText(
+                                text: AppStrings.haveAnAccount,
                                 fontWeight: FontWeight.w500,
                                 fontSize: sizer.w(14),
-                                color: AppColors.goldenAmber,
+                                color: AppColors.grey1,
                               ),
-                            ),
-                          ],
-                        ),
-                      ],
+                              GestureDetector(
+                                onTap: () {
+                                  context.go(AppConstants.loginRoute);
+                                },
+                                child: AppText(
+                                  text: AppStrings.login,
+                                  fontWeight: FontWeight.w500,
+                                  fontSize: sizer.w(14),
+                                  color: AppColors.goldenAmber,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ],

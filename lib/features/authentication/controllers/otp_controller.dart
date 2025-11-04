@@ -8,6 +8,7 @@ class OtpController extends GetxController {
     (_) => TextEditingController(),
   );
   final List<FocusNode> focusNodes = List.generate(4, (_) => FocusNode());
+  final GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
   var otp = ''.obs;
 
