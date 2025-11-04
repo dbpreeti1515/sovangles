@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:sovangels/utils/components/bottom_sheet/app_bottom_sheet.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
@@ -11,7 +12,7 @@ import 'package:sovangels/features/report_section/views/widgets/metro_location_c
 import 'package:sovangels/features/report_section/views/widgets/description_field.dart';
 import 'package:sovangels/features/report_section/views/widgets/photo_evidence_picker.dart';
 import 'package:sovangels/features/report_section/views/widgets/severity_slider.dart';
-import 'package:sovangels/features/report_section/views/widgets/report_submitted_sheet.dart';
+import 'package:sovangels/utils/constants/app_svgs.dart';
 
 class MetroStationIncidentForm extends StatelessWidget {
   final ReportsController controller;
@@ -155,7 +156,14 @@ class MetroStationIncidentForm extends StatelessWidget {
             text: AppStrings.post,
             onPressed: () {
               controller.submitReport();
-              showReportSubmittedBottomSheet(context, sizer);
+              AppBottomSheet.showDeleteAccountBottomSheet(
+                context,
+                imageUrl: AppSvgs.tickIcon,
+                title: 'Thank you for reporting!',
+                message: 'Your input makes Sovangels stronger. Stay safe!',
+                isButtons: false,
+              );
+              // showReportSubmittedBottomSheet(context, sizer);
             },
             color: AppColors.goldenAmber,
             textColor: AppColors.white,

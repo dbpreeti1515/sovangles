@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
+import 'package:sovangels/utils/components/appbar/simple_app_bar.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
+import 'package:sovangels/utils/constants/app_strings.dart';
 
 class PrivacyPolicyScreen extends StatelessWidget {
   const PrivacyPolicyScreen({super.key});
@@ -12,22 +13,8 @@ class PrivacyPolicyScreen extends StatelessWidget {
     final sizer = AppSizer(context);
 
     return Scaffold(
-      backgroundColor: const Color(0xFFFAFAF6),
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-        elevation: 0.5,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios_new, color: AppColors.primary),
-          onPressed: () => context.pop(),
-        ),
-        centerTitle: true,
-        title: AppText(
-          text: 'Privacy Policy',
-          color: AppColors.primary,
-          fontWeight: FontWeight.w700,
-          fontSize: sizer.w(16),
-        ),
-      ),
+      backgroundColor: AppColors.white1,
+      appBar: SimpleAppBar(title: AppStrings.privacyPolicy),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: EdgeInsets.all(sizer.w(20)),
