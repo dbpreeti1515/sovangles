@@ -53,4 +53,6 @@ class AppSvgs {
   static const String infoIcon = '$svgURL/info.svg';
   static const String userAddIcon = '$svgURL/user-add.svg';
   static const String arrowDownIcon = '$svgURL/arrow_down.svg';
+  static const String editIcon = '$svgURL/edit.svg';
+  static const String deleteIcon = '$svgURL/delete.svg';
 }

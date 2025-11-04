@@ -23,6 +23,8 @@ class SimpleAppBar extends StatelessWidget implements PreferredSizeWidget {
     return AppBar(
       automaticallyImplyLeading: false,
       centerTitle: true,
+      scrolledUnderElevation: 0.0,
+      backgroundColor: AppColors.white1,
       title: AppText(
         text: title,
         fontSize: sizer.w(16),

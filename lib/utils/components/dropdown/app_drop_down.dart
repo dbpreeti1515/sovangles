@@ -140,10 +140,10 @@ class _CustomExpandedDropdownState extends State<CustomExpandedDropdown> {
             ),
             if (field.hasError) // ✅ show error message
               Padding(
-                padding: EdgeInsets.only(top: sizer.h(1), left: sizer.w(4)),
+                padding: EdgeInsets.only(top: sizer.h(2), left: sizer.w(20)),
                 child: Text(
                   field.errorText ?? '',
-                  style: TextStyle(color: AppColors.red, fontSize: sizer.w(13)),
+                  style: TextStyle(color: AppColors.redAlert, fontSize: sizer.w(12)),
                 ),
               ),
           ],

@@ -25,6 +25,8 @@ class AppColors {
   static const Color greyText = Color(0xFF717182);
   static const Color greyText2 = Color(0xFF6B6B6B);
   static const Color greyText3 = Color(0xFF8E8E8E);
+  static const Color greyText4 = Color(0xFFB1B1B1);
+  static const Color greyText5 = Color(0xFFA4A4A4);
   static const Color greyBorder = Color(0xFFECECF0);
   static const Color greyContainer = Color(0xFFF9F9FB);
   static const Color greenContainer = Color(0xFFF0FDF4);
@@ -32,6 +34,7 @@ class AppColors {
   static const Color greenContainerBorder = Color(0xFFB9F8CF);
   static const Color redAlert = Color(0xFF9F0712);
   static const Color redAlertText = Color(0xFFC10007);
+  static const Color redButton = Color(0xFFE92D1F);
   static const Color borderColor2 = Color(0xFFD1D1D6);
   static const Color greenText = Color(0xFF00A63E);
   static const Color greenText2 = Color(0xFF008236);
@@ -49,6 +52,5 @@ class AppColors {
   static const Color brownText2 = Color(0xFFCA3500);
   static const Color textUnderline = Color(0xFF303030);
   static const Color blackText = Color(0xFF252525);
-  static const Color greyText4 = Color(0xFFB1B1B1);
   static const Color lightGreen = Color(0xFF3ED57B);
 }

@@ -63,7 +63,7 @@ class AppPasswordField extends StatelessWidget {
               ),
               child: SvgPicture.asset(
                 isVisible ? AppSvgs.eyeIcon : AppSvgs.eyeOffIcon,
-                color: AppColors.grey1,
+                colorFilter: ColorFilter.mode(AppColors.grey1, BlendMode.srcIn),
                 height: appSizer.h(20),
                 width: appSizer.w(20),
               ),

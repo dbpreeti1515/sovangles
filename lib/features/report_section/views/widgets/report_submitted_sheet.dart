@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:go_router/go_router.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/constants/app_svgs.dart';
@@ -27,7 +28,7 @@ class ReportSubmittedSheet extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
                 GestureDetector(
-                  onTap: () => Navigator.pop(context),
+                  onTap: () => context.pop(),
                   child: Icon(CupertinoIcons.xmark_circle, size: sizer.w(24)),
                 ),
               ],
@@ -80,8 +81,8 @@ Future<void> showReportSubmittedBottomSheet(
   });
 
   Future.delayed(const Duration(milliseconds: 1200), () {
-    if (!didClose && Navigator.of(context).canPop()) {
-      Navigator.of(context).pop();
+    if (!didClose && context.canPop()) {
+      context.pop();
     }
   });
 

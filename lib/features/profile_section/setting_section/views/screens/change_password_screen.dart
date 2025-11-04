@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sovangels/utils/components/appbar/simple_app_bar.dart';
 import 'package:sovangels/utils/components/textfields/app_password_field.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
-import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:sovangels/utils/components/buttons/app_button.dart';
 import 'package:sovangels/features/profile_section/setting_section/controllers/change_password_controller.dart';
 
@@ -18,21 +18,10 @@ class ChangePasswordScreen extends StatelessWidget {
     final appSizer = AppSizer(context);
 
     return Scaffold(
-      backgroundColor: const Color(0xFFFAFAF6),
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-        elevation: 0.5,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios_new, color: AppColors.primary),
-          onPressed: () => context.pop(),
-        ),
-        centerTitle: true,
-        title: AppText(
-          text: 'Change Password',
-          color: AppColors.primary,
-          fontWeight: FontWeight.w600,
-          fontSize: appSizer.w(18),
-        ),
+      backgroundColor: AppColors.white1,
+      appBar: SimpleAppBar(
+        title: AppStrings.changePassword,
+        showBackButton: true,
       ),
       body: SafeArea(
         child: SingleChildScrollView(

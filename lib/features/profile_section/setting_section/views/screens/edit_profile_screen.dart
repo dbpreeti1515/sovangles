@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sovangels/utils/components/appbar/simple_app_bar.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_svgs.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
@@ -21,22 +22,8 @@ class EditProfileScreen extends StatelessWidget {
     final appSizer = AppSizer(context);
 
     return Scaffold(
-      backgroundColor: const Color(0xFFFFFDF9),
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-        elevation: 0.5,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios_new, color: AppColors.primary),
-          onPressed: () => context.pop(),
-        ),
-        centerTitle: true,
-        title: AppText(
-          text: AppStrings.editProfile,
-          color: AppColors.primary,
-          fontSize: appSizer.w(16),
-          fontWeight: FontWeight.w700,
-        ),
-      ),
+      backgroundColor: AppColors.white1,
+      appBar: SimpleAppBar(title: AppStrings.editProfile, showBackButton: true),
       bottomNavigationBar: Container(
         decoration: BoxDecoration(
           color: AppColors.white,

@@ -98,6 +98,7 @@ class AppStrings {
   static const String success = 'Success';
   static const String passwordChangedSuccessfully =
       'Password changed successfully!';
+  static const String changePassword = 'Change Password';
 
   static const String licenseNum = 'License Number';
   static const String stateOfIssue = 'State / Region of issue';
@@ -205,4 +206,8 @@ class AppStrings {
 
   static const String relationship = 'Relationship';
   static const String cancel = 'Cancel';
+
+  static const String addContactsMaximumReach = "Add contact’s Maximum Reach";
+
+  static const String areYouSureYouWantToRemoveThisContact = "Are you sure you want to Remove this Contact?";
 }

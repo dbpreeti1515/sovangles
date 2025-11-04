@@ -14,7 +14,7 @@ class EmergencyAlert {
   final String name;
   final String profileImageUrl;
   final double trustPercentage;
-  final String status; // 'Active' or 'Resolved'
+  final String status;
   final String location;
   final String distance;
   final int respondingCount;
@@ -288,7 +288,6 @@ Widget _buildAlertCard(
               width: double.infinity,
               child: ReusableButton(
                 onTap: () {
-                  // TODO: Navigate to the alert location
                   controller.toggleButtonState(alertIndex);
                 },
                 text: controller.getButtonText(alertIndex),
