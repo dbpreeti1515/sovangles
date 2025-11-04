@@ -53,4 +53,6 @@ class AppColors {
   static const Color textUnderline = Color(0xFF303030);
   static const Color blackText = Color(0xFF252525);
   static const Color lightGreen = Color(0xFF3ED57B);
+  static const Color lightWhite = Color(0xFFF5F5F5);
+  static const Color lightRed = Color(0xFF06000F);
 }

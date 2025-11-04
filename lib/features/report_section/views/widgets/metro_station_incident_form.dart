@@ -11,7 +11,6 @@ import 'package:sovangels/features/report_section/views/widgets/location_selecto
 import 'package:sovangels/features/report_section/views/widgets/metro_location_chip.dart';
 import 'package:sovangels/features/report_section/views/widgets/description_field.dart';
 import 'package:sovangels/features/report_section/views/widgets/photo_evidence_picker.dart';
-import 'package:sovangels/features/report_section/views/widgets/severity_slider.dart';
 import 'package:sovangels/utils/constants/app_svgs.dart';
 
 class MetroStationIncidentForm extends StatelessWidget {
@@ -149,8 +148,8 @@ class MetroStationIncidentForm extends StatelessWidget {
           DescriptionField(controller: controller, sizer: sizer),
           SizedBox(height: sizer.h(13)),
           PhotoEvidencePicker(sizer: sizer),
-          SizedBox(height: sizer.h(13)),
-          SeveritySlider(controller: controller, sizer: sizer),
+          // SizedBox(height: sizer.h(13)),
+          // SeveritySlider(controller: controller, sizer: sizer),
           SizedBox(height: sizer.w(16)),
           AppButton(
             text: AppStrings.post,
