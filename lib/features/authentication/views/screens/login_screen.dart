@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sovangels/utils/components/snackbar/app_snackbar.dart';
 import 'package:sovangels/utils/components/textfields/app_password_field.dart';
 import 'package:sovangels/utils/constants/app_image_png.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
@@ -151,10 +152,15 @@ class LoginScreen extends StatelessWidget {
                             fontWeight: FontWeight.w700,
                             height: sizer.h(44),
                             onPressed: () {
-                              if (signUpController.loginFormKey.currentState!
-                                  .validate()) {
-                                context.push(AppConstants.locationAccesRoute);
-                              }
+                              // if (signUpController.loginFormKey.currentState!
+                              //     .validate()) {
+                              //   // context.push(AppConstants.locationAccesRoute);
+                              // }
+                              context.push(AppConstants.locationAccesRoute);
+                              AppSnackBar.showSnackbar(
+                                context: context,
+                                message: 'Login successful',
+                              );
                             },
                           ),
                           SizedBox(height: sizer.h(12)),
