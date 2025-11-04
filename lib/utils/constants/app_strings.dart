@@ -146,6 +146,7 @@ class AppStrings {
   static const String poorLightingDarkArea = 'Poor Lighting / Dark Area';
   static const String discrimination = 'Discrimination';
   static const String stalkingFollowing = 'Stalking / Following';
+  static const String other = 'Other';
 
   // SOS screens
   static const emergencyAlertTitle = "Emergency Alert";
