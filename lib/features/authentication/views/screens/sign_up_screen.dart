@@ -3,7 +3,6 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:sovangels/utils/components/snackbar/app_snackbar.dart';
 import 'package:sovangels/utils/components/textfields/app_password_field.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/routes/app_constants.dart';
@@ -84,7 +83,7 @@ class SignUpScreen extends StatelessWidget {
                     ),
                     child: Form(
                       autovalidateMode: AutovalidateMode.onUnfocus,
-                      key: signUpController.formKey,
+                      key: signUpController.signUpFormKey,
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -240,7 +239,7 @@ class SignUpScreen extends StatelessWidget {
                             textColor: AppColors.white,
                             borderRadius: sizer.w(8),
                             onPressed: () {
-                              if (signUpController.formKey.currentState!
+                              if (signUpController.signUpFormKey.currentState!
                                   .validate()) {
                                 if (signUpController.checkBox.value == true) {
                                   context.push(AppConstants.verifyOtpRoute1);
@@ -250,10 +249,6 @@ class SignUpScreen extends StatelessWidget {
                                         'Please accept the terms and conditions',
                                   );
                                 }
-                              } else {
-                                Fluttertoast.showToast(
-                                  msg: 'Please fill all the required fields',
-                                );
                               }
                             },
                           ),
