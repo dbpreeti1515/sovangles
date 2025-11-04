@@ -5,6 +5,7 @@ import 'package:flutter_map/flutter_map.dart' as flutter_map;
 import 'package:lottie/lottie.dart';
 import 'package:sovangels/features/home_section/widgets/alert_bottomsheet.dart';
 import 'package:sovangels/features/sos_section/controllers/sos_controller.dart';
+import 'package:sovangels/utils/components/dashed_border/dashed_border.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_image_png.dart';
 import 'package:sovangels/utils/constants/app_json_image.dart';
@@ -35,11 +36,9 @@ class HomeScreen extends StatelessWidget {
             width: double.infinity,
             child: Image.asset(AppImagesPng.mapImage, fit: BoxFit.cover),
           ),
-          // Floating controls
           _buildFloatingControls(sizer, mapController, context, sosController),
         ],
       ),
-      // ),
     );
   }
 
@@ -54,7 +53,6 @@ class HomeScreen extends StatelessWidget {
         children: [
           _buildLocationInfo(sizer, mapController, context, sosController),
           const Spacer(),
-          // Bottom controls
           _buildBottomControls(sizer, mapController),
         ],
       ),
@@ -67,64 +65,178 @@ class HomeScreen extends StatelessWidget {
     BuildContext context,
     SosController sosController,
   ) {
-    return Padding(
-      padding: EdgeInsets.all(sizer.w(16)),
-      child: Column(
-        spacing: sizer.h(16),
-        children: [
-          Container(
-            width: double.infinity,
-            padding: EdgeInsets.all(sizer.w(16)),
-            decoration: BoxDecoration(
-              color: AppColors.white.withAlpha((0.95 * 255).round()),
-              borderRadius: BorderRadius.circular(sizer.w(12)),
-              boxShadow: [
-                BoxShadow(
-                  color: AppColors.black.withAlpha((0.1 * 255).round()),
-                  blurRadius: 10,
-                  spreadRadius: 2,
-                  offset: const Offset(0, 2),
-                ),
-              ],
-            ),
-            child: Row(
-              children: [
-                Icon(Icons.search, color: AppColors.primary, size: sizer.w(20)),
-                SizedBox(width: sizer.w(12)),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      AppText(
-                        text: 'Where to?',
-                        fontSize: sizer.w(14),
-                        fontWeight: FontWeight.w500,
-                        color: AppColors.primary,
+    return Obx(() {
+      return Padding(
+        padding: EdgeInsets.all(sizer.w(16)),
+        child: Column(
+          children: [
+            mapController.isSearchLocation.value
+                ? GestureDetector(
+                    onTap: () {
+                      mapController.isSearchLocation.value = false;
+                    }, 
+                    child: Container(
+                      width: double.infinity,
+                      alignment: Alignment.center,
+                      padding: EdgeInsets.all(sizer.w(25)),
+                      decoration: BoxDecoration(
+                        color: AppColors.white,
+                        borderRadius: BorderRadius.circular(sizer.w(7)),
+                        boxShadow: [
+                          BoxShadow(
+                            color: AppColors.black.withAlpha(
+                              (.1 * 255).round(),
+                            ),
+                            blurRadius: sizer.w(6),
+                            offset: const Offset(0, 1),
+                          ),
+                        ],
                       ),
-                    ],
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            children: [
+                              Icon(
+                                Icons.radio_button_unchecked,
+                                color: AppColors.black1.withAlpha(
+                                  (.8 * 255).round(),
+                                ),
+                                size: sizer.w(20),
+                              ),
+                              // Dotted line
+                              SizedBox(
+                                height: sizer.h(40),
+                                child: CustomPaint(
+                                  painter: DashedBorderPainter(
+                                    color: AppColors.greyText,
+                                    strokeWidth: sizer.w(2),
+                                    dashWidth: sizer.w(5),
+                                    dashSpace: sizer.w(5),
+                                    radius: sizer.w(5),
+                                  ),
+                                ),
+                              ),
+                              // End pin
+                              SvgPicture.asset(
+                                AppSvgs.routeLocation,
+                                width: sizer.w(20),
+                                height: sizer.h(20),
+                              ),
+                            ],
+                          ),
+                          SizedBox(width: sizer.w(3)),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  crossAxisAlignment: CrossAxisAlignment
+                                      .start, // Keep text row aligned start
+                                  children: [
+                                    AppText(
+                                      text: "Your Location",
+                                      fontSize: sizer.w(14),
+                                      fontWeight: FontWeight.w500,
+                                      color: AppColors.blueText3,
+                                    ),
+                                    const Spacer(),
+                                    Icon(
+                                      Icons.arrow_outward_rounded,
+                                      color: Colors.grey,
+                                      size: sizer.w(18),
+                                    ),
+                                  ],
+                                ),
+                                SizedBox(height: sizer.h(10)),
+                                Divider(
+                                  color: Colors.grey.shade300,
+                                  thickness: sizer.w(2),
+                                  height: sizer.h(3),
+                                ),
+                                SizedBox(height: sizer.h(10)),
+                                AppText(
+                                  text: "Westheimer Rd. Santa Ana",
+                                  fontSize: sizer.w(14),
+                                  fontWeight: FontWeight.w500,
+                                  color: AppColors.black1,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  )
+                : GestureDetector(
+                    onTap: () {
+                      mapController.isSearchLocation.value = true;
+                    },
+                    child: Container(
+                      width: double.infinity,
+                      padding: EdgeInsets.all(sizer.w(16)),
+                      decoration: BoxDecoration(
+                        color: AppColors.white.withAlpha((0.95 * 255).round()),
+                        borderRadius: BorderRadius.circular(sizer.w(12)),
+                        boxShadow: [
+                          BoxShadow(
+                            color: AppColors.black.withAlpha(
+                              (0.1 * 255).round(),
+                            ),
+                            blurRadius: 10,
+                            spreadRadius: 2,
+                            offset: const Offset(0, 2),
+                          ),
+                        ],
+                      ),
+                      child: Row(
+                        children: [
+                          Icon(
+                            Icons.search,
+                            color: AppColors.primary,
+                            size: sizer.w(20),
+                          ),
+                          SizedBox(width: sizer.w(12)),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                AppText(
+                                  text: 'Where to?',
+                                  fontSize: sizer.w(14),
+                                  fontWeight: FontWeight.w500,
+                                  color: AppColors.primary,
+                                ),
+                              ],
+                            ),
+                          ),
+                          SvgPicture.asset(
+                            AppSvgs.microphoneIcon,
+                            width: sizer.w(20),
+                            height: sizer.h(20),
+                          ),
+                        ],
+                      ),
+                    ),
                   ),
-                ),
-                SvgPicture.asset(
-                  AppSvgs.microphoneIcon,
-                  width: sizer.w(20),
-                  height: sizer.h(20),
-                ),
-              ],
+            SizedBox(height: sizer.h(16)),
+            Obx(
+              () => Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  sosController.isSnackBarActive.value ||
+                          mapController.isSearchLocation.value
+                      ? const SizedBox.shrink()
+                      : _buildEmergencyButton(sizer, context),
+                ],
+              ),
             ),
-          ),
-          Obx(
-            () => Row(
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                sosController.isSnackBarActive.value
-                    ? const SizedBox.shrink()
-                    : _buildEmergencyButton(sizer, context),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
+          ],
+        ),
+      );
+    });
   }
 
   Widget _buildBottomControls(AppSizer sizer, MapController mapController) {
