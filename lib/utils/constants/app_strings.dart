@@ -128,7 +128,7 @@ class AppStrings {
       'Select Location for the Report';
   static const String select = 'Select';
   static const String provideDetailsAboutWhatHappened =
-      'Provide Details about what happened.';
+      'Provide Details about what happened';
   static const String photoEvidenceOptional = 'Photo Evidence (Optional)';
   static const String addPhotoOfIncident = 'Add Photo of incident.';
   static const String incidentType = 'Incident Type';

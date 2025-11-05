@@ -16,6 +16,7 @@ class AppTextfield extends StatelessWidget {
     this.maxLines = 1,
     this.validator,
     this.borderColor,
+    this.hintFontSize,
   });
 
   final String hintText;
@@ -29,6 +30,7 @@ class AppTextfield extends StatelessWidget {
   final int? maxLines;
   final FormFieldValidator<String>? validator;
   final Color? borderColor;
+  final double? hintFontSize;
   @override
   Widget build(BuildContext context) {
     final w = MediaQuery.of(context).size.width;
@@ -56,7 +58,7 @@ class AppTextfield extends StatelessWidget {
           hintStyle: TextStyle(
             fontFamily: GoogleFonts.montserrat().fontFamily,
             fontWeight: FontWeight.w500,
-            fontSize: w * 0.0348,
+            fontSize: hintFontSize ?? w * 0.0348,
             color: AppColors.shelterGrey,
           ),
           contentPadding: const EdgeInsets.symmetric(

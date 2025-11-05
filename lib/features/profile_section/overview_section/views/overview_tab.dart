@@ -106,13 +106,14 @@ class OverviewTab extends StatelessWidget {
                                     text: controller.userName,
                                     fontSize: sizer.w(18),
                                     fontWeight: FontWeight.w500,
-                                    color: AppColors.black,
+                                    color: AppColors.shelterBlack,
                                   ),
 
                                   Container(
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 8,
-                                      vertical: 4,
+                                    height: sizer.h(21),
+                                    padding:  EdgeInsets.symmetric(
+                                      horizontal: sizer.w(8),
+                                      vertical: sizer.h(4),
                                     ),
                                     decoration: BoxDecoration(
                                       color: controller.isVerified
@@ -123,7 +124,7 @@ class OverviewTab extends StatelessWidget {
                                               (.1 * 255).round(),
                                             ),
                                       borderRadius: BorderRadius.circular(
-                                        mq.width * 0.015,
+                                        sizer.w(15),
                                       ),
                                     ),
                                     child: Row(
@@ -156,12 +157,12 @@ class OverviewTab extends StatelessWidget {
                                               ? AppColors.green
                                               : AppColors.goldenAmber2,
                                         ),
-                                        const SizedBox(width: 4),
                                       ],
                                     ),
                                   ),
                                 ],
                               ),
+                              SizedBox(height: sizer.h(5)),
                               AppText(
                                 text: 'Member since ${controller.memberSince}',
                                 fontSize: sizer.w(14),
@@ -299,7 +300,7 @@ class OverviewTab extends StatelessWidget {
             Padding(
               padding: EdgeInsets.symmetric(horizontal: mq.width * 0.02),
               child: AppText(
-                text: 'Your trust score affects the weight of your report',
+                text: 'Your ID is not Verified Please Verify Your ID',
                 fontSize: mq.width * 0.032,
                 fontWeight: FontWeight.w500,
                 color: AppColors.greyText,
@@ -353,7 +354,7 @@ class OverviewTab extends StatelessWidget {
             SizedBox(height: mq.height * 0.02),
             // // App Branding
             Align(
-              alignment: Alignment.bottomRight,
+              alignment: Alignment.bottomCenter,
               child: Image.asset(
                 AppImagesPng.bottomImage,
                 width: mq.width * .8,

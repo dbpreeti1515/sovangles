@@ -30,7 +30,6 @@ class BottomBarScreen extends StatelessWidget {
 
     return Scaffold(
       body: Obx(() {
-        // Adjust the index since we removed SOS
         int index = controller.currentIndex > 2
             ? controller.currentIndex - 1
             : controller.currentIndex;
@@ -58,37 +57,41 @@ class BottomBarScreen extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
                 _buildTabItem(
-                  controller,
-                  0,
-                  AppSvgs.homeIcon,
-                  'HOME',
-                  AppColors.goldenAmber,
-                  context,
+                  controller: controller,
+                  index: 0,
+                  activeIcon: AppSvgs.activeHomeIcon,
+                  unActiveIcon: AppSvgs.unActiveHomeIcon,
+                  label: 'Home',
+                  color: AppColors.goldenAmber,
+                  context: context,
                 ),
                 _buildTabItem(
-                  controller,
-                  1,
-                  AppSvgs.routesIcon,
-                  'ROUTES',
-                  AppColors.goldenAmber,
-                  context,
+                  controller: controller,
+                  index: 1,
+                  activeIcon: AppSvgs.activeRoutesIcon,
+                  unActiveIcon: AppSvgs.unActiveRoutesIcon,
+                  label: 'Routes',
+                  color: AppColors.goldenAmber,
+                  context: context,
                 ),
                 _buildSosButton(context, sizer),
                 _buildTabItem(
-                  controller,
-                  2,
-                  AppSvgs.reportIcon,
-                  'REPORT',
-                  AppColors.goldenAmber,
-                  context,
+                  controller: controller,
+                  index: 2,
+                  activeIcon: AppSvgs.selectReportIcon,
+                  unActiveIcon: AppSvgs.unSelectReportIcon,
+                  label: 'Report',
+                  color: AppColors.goldenAmber,
+                  context: context,
                 ),
                 _buildTabItem(
-                  controller,
-                  3,
-                  AppSvgs.profileIcon,
-                  'PROFILE',
-                  AppColors.goldenAmber,
-                  context,
+                  controller: controller,
+                  index: 3,
+                  activeIcon: AppSvgs.selectProfileIcon,
+                  unActiveIcon: AppSvgs.unSelectProfileIcon,
+                  label: 'Profile',
+                  color: AppColors.goldenAmber,
+                  context: context,
                 ),
               ],
             ),
@@ -111,29 +114,29 @@ class BottomBarScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildTabItem(
-    BottomBarController controller,
-    int index,
-    String icon,
-    String label,
-    Color color,
-    BuildContext context,
-  ) {
+  Widget _buildTabItem({
+    required BottomBarController controller,
+    required int index,
+    required String activeIcon,
+    required String unActiveIcon,
+    required String label,
+    required Color color,
+    required BuildContext context,
+  }) {
     return Obx(() {
       final isSelected = controller.isTabSelected(
         index >= 2 ? index + 1 : index,
       );
       AppSizer sizer = AppSizer(context);
-      return GestureDetector(
+      return InkWell(
         onTap: () => controller.changeTab(index >= 2 ? index + 1 : index),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             SvgPicture.asset(
-              icon,
+              isSelected ? activeIcon : unActiveIcon,
               width: sizer.w(30),
               height: sizer.h(30),
-              color: isSelected ? color : AppColors.shelterGrey2,
             ),
             SizedBox(height: sizer.w(4)),
             AppText(

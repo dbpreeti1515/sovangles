@@ -33,10 +33,14 @@ class LogoutPopup extends StatelessWidget {
             Container(
               padding: EdgeInsets.all(sizer.w(16)),
               decoration: BoxDecoration(
-                color: Colors.red.withOpacity(0.1),
+                color: AppColors.red.withAlpha((0.1 * 255).round()),
                 borderRadius: BorderRadius.circular(sizer.w(50)),
               ),
-              child: Icon(Icons.logout, size: sizer.w(32), color: Colors.red),
+              child: Icon(
+                Icons.logout,
+                size: sizer.w(32),
+                color: AppColors.red,
+              ),
             ),
 
             SizedBox(height: sizer.h(16)),
@@ -66,33 +70,33 @@ class LogoutPopup extends StatelessWidget {
             Row(
               children: [
                 Expanded(
-                  child: AppButton(
+                  child: ReusableButton(
                     text: 'Cancel',
-                    color: AppColors.grey1.withOpacity(0.1),
+                    buttonColor: AppColors.grey1.withAlpha((0.1 * 255).round()),
                     textColor: AppColors.grey1,
                     fontSize: sizer.w(14),
                     fontWeight: FontWeight.w600,
                     borderRadius: sizer.w(8),
-                    borderColor: AppColors.grey1.withOpacity(0.3),
+                    borderColor: AppColors.grey1.withAlpha((0.3 * 255).round()),
                     height: sizer.h(44),
-                    onPressed: controller.cancelLogout,
+                    onTap: () => context.pop(),
                   ),
                 ),
                 SizedBox(width: sizer.w(12)),
                 Expanded(
                   child: Obx(
-                    () => AppButton(
+                    () => ReusableButton(
                       text: controller.isLoggingOut
                           ? 'Logging out...'
                           : 'Logout',
-                      color: Colors.red,
+                      buttonColor: AppColors.red,
                       textColor: AppColors.white,
                       fontSize: sizer.w(14),
                       fontWeight: FontWeight.w600,
                       borderRadius: sizer.w(8),
-                      borderColor: Colors.red,
+                      borderColor: AppColors.red,
                       height: sizer.h(44),
-                      onPressed: controller.isLoggingOut
+                      onTap: controller.isLoggingOut
                           ? null
                           : () {
                               Get.deleteAll();
