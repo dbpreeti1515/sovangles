@@ -16,6 +16,7 @@ class AppColors {
   static const Color shelterGrey2 = Color(0xFF606060);
   static const Color goldenAmber = Color(0xFFCF9B44);
   static const Color goldenAmber2 = Color(0xFFCF9C42);
+  static const Color goldenAmber3 = Color(0xFFFF9D00);
   static const Color settingTabBarColor = Color(0xFFECECF0);
   static const Color green = Color(0xFF008000);
   static const Color red = Color(0xFFE7000B);
@@ -54,5 +55,5 @@ class AppColors {
   static const Color blackText = Color(0xFF252525);
   static const Color lightGreen = Color(0xFF3ED57B);
   static const Color lightWhite = Color(0xFFF5F5F5);
-  static const Color lightRed = Color(0xFF06000F);
+  static const Color lightRed = Color(0xFFF5E6E6);
 }
