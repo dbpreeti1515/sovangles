@@ -1,9 +1,16 @@
 import 'package:get/get.dart';
+import 'package:sovangels/utils/components/dropdown/app_drop_down.dart';
 import 'package:sovangels/utils/constants/app_svgs.dart';
 
 enum IdentityMethod { passport, driversLicense, residenceId }
 
 class ResidenceController extends GetxController {
+  // --------------------------- Controller ---------------------------
+  final DropdownController countryController = DropdownController();
+  final DropdownController stateController = DropdownController();
+  
+  // --------------------------- variables ---------------------------
+
   List<String> iconList = [
     AppSvgs.passport,
     AppSvgs.drivingLicense,
@@ -20,12 +27,10 @@ class ResidenceController extends GetxController {
 
   Rx<IdentityMethod> selectedMethod = IdentityMethod.passport.obs;
 
+  // --------------------------- methods ---------------------------
   void selectMethod(IdentityMethod method) {
     if (selectedMethod.value != method) {
       selectedMethod.value = method;
     }
   }
-
-
-
 }

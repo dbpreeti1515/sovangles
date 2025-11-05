@@ -9,7 +9,6 @@ import 'package:sovangels/features/authentication/views/screens/location_access_
 import 'package:sovangels/features/authentication/views/screens/login_screen.dart';
 import 'package:sovangels/features/authentication/views/screens/residence_screen.dart';
 import 'package:sovangels/features/authentication/views/screens/sign_up_screen.dart';
-import 'package:sovangels/features/profile_section/overview_section/views/screens/identity_verification_screen.dart';
 import 'package:sovangels/features/authentication/views/screens/verify_otp_screen.dart';
 import 'package:sovangels/features/bottom_bar/views/bottom_bar_screen.dart';
 import 'package:sovangels/features/profile_section/setting_section/views/screens/edit_profile_screen.dart';
@@ -49,27 +48,43 @@ class AppRoutes {
       ),
       // Verify OTP route
       GoRoute(
-        path: AppConstants.verifyOtpRoute1,
-        pageBuilder: (context, state) => _buildTransitionPage(
-          context,
-          state,
-          VerifyOtpScreen(nextRoute: AppConstants.residenceRoutes),
-        ),
+        path: AppConstants.verifyOtpRoute,
+        pageBuilder: (context, state) {
+          final data = state.extra as Map<String, dynamic>;
+          final number = data['number'] as String? ?? 'phone number';
+          final origin = data['origin'] as String;
+          return _buildTransitionPage(
+            context,
+            state,
+            VerifyOtpScreen(number: number, origin: origin),
+          );
+        },
       ),
-      GoRoute(
-        path: AppConstants.verifyOtpRoute2,
-        pageBuilder: (context, state) => _buildTransitionPage(
-          context,
-          state,
-          VerifyOtpScreen(nextRoute: AppConstants.createPasswordRoute),
-        ),
-      ),
+
+      // Verify Forgot OTP route
+      // GoRoute(
+      //   path: AppConstants.forgotVerifyRoute,
+      //   pageBuilder: (context, state) {
+      //     final number = state.extra as String? ?? 'phone number';
+      //     return _buildTransitionPage(
+      //       context,
+      //       state,
+      //       ForgotVerifyScreen(number: number),
+      //     );
+      //   },
+      // ),
 
       // Residence route
       GoRoute(
         path: AppConstants.residenceRoutes,
-        pageBuilder: (context, state) =>
-            _buildTransitionPage(context, state, ResidenceScreen()),
+        pageBuilder: (context, state) {
+          final origin = state.extra as String;
+          return _buildTransitionPage(
+            context,
+            state,
+            ResidenceScreen(origin: origin),
+          );
+        },
       ),
       // Login route
       GoRoute(
@@ -97,7 +112,7 @@ class AppRoutes {
       ),
       // Tab Bar route
       GoRoute(
-        path: AppConstants.tabBarRoute,
+        path: AppConstants.bottomBarRoute,
         pageBuilder: (context, state) =>
             _buildTransitionPage(context, state, BottomBarScreen()),
       ),
@@ -138,11 +153,11 @@ class AppRoutes {
         pageBuilder: (context, state) =>
             _buildTransitionPage(context, state, PrivacyPolicyScreen()),
       ),
-      GoRoute(
-        path: AppConstants.identityVerificationRoute,
-        pageBuilder: (context, state) =>
-            _buildTransitionPage(context, state, IdentityVerificationScreen()),
-      ),
+      // GoRoute(
+      //   path: AppConstants.identityVerificationRoute,
+      //   pageBuilder: (context, state) =>
+      //       _buildTransitionPage(context, state, IdentityVerificationScreen()),
+      // ),
       GoRoute(
         path: AppConstants.emergencyContactRoute,
         pageBuilder: (context, state) =>

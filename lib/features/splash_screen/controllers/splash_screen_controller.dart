@@ -7,7 +7,7 @@ import 'package:sovangels/utils/routes/app_constants.dart';
 
 class SplashScreenController extends GetxController {
   void startSplashTimer(BuildContext context) {
-    Timer(Duration(milliseconds: 3000), () {
+    Timer(Duration(milliseconds: 2600), () {
       context.go(AppConstants.signupRoute);
     });
   }

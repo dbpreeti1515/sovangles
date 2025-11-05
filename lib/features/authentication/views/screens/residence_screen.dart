@@ -3,6 +3,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:sovangels/utils/components/appbar/simple_app_bar.dart';
 import 'package:sovangels/utils/routes/app_constants.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/components/buttons/app_button.dart';
@@ -11,11 +12,11 @@ import 'package:sovangels/features/authentication/controllers/residence_controll
 
 import '../../../../utils/constants/app_colors.dart';
 import '../../../../utils/constants/app_strings.dart';
-import '../../../../utils/constants/app_svgs.dart';
 import '../../../../utils/components/text/app_text.dart';
 
 class ResidenceScreen extends StatelessWidget {
-  ResidenceScreen({super.key});
+  final String origin;
+  ResidenceScreen({super.key, required this.origin});
 
   final ResidenceController residenceController = ResidenceController();
 
@@ -24,25 +25,10 @@ class ResidenceScreen extends StatelessWidget {
     final appSizer = AppSizer(context);
     return Scaffold(
       backgroundColor: AppColors.white1,
-      appBar: AppBar(
-        automaticallyImplyLeading: false,
-        forceMaterialTransparency: true,
-        title: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            GestureDetector(
-              onTap: () => context.pop(),
-              child: SvgPicture.asset(AppSvgs.arrowLeft),
-            ),
-            AppText(
-              text: AppStrings.residenceId,
-              fontSize: appSizer.w(16),
-              fontWeight: FontWeight.w700,
-              color: AppColors.primary,
-            ),
-            const SizedBox(width: 24),
-          ],
-        ),
+      appBar: SimpleAppBar(
+        title: (origin == "Auth_FLow")
+            ? AppStrings.residenceId
+            : AppStrings.verifyId,
       ),
       body: SingleChildScrollView(
         child: Padding(
@@ -50,29 +36,41 @@ class ResidenceScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              AppText(
-                text: AppStrings.verifyYourIdentity,
-                fontWeight: FontWeight.w700,
-                fontSize: appSizer.w(20),
-                color: AppColors.primary,
-              ),
-              SizedBox(height: appSizer.h(5)),
-              AppText(
-                text: AppStrings.residenceDesc,
-                fontSize: appSizer.w(14),
-                fontWeight: FontWeight.w500,
-                color: AppColors.grey1,
-              ),
-              SizedBox(height: appSizer.h(24)),
-              AppText(
-                text: AppStrings.whatMethod,
-                fontSize: appSizer.w(14),
-                fontWeight: FontWeight.w500,
-                color: AppColors.lightBlack,
-              ),
+              (origin == "Auth_FLow")
+                  ? Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        AppText(
+                          text: AppStrings.verifyYourIdentity,
+                          fontWeight: FontWeight.w700,
+                          fontSize: appSizer.w(20),
+                          color: AppColors.primary,
+                        ),
+                        SizedBox(height: appSizer.h(5)),
+                        AppText(
+                          text: AppStrings.residenceDesc,
+                          fontSize: appSizer.w(14),
+                          fontWeight: FontWeight.w500,
+                          color: AppColors.grey1,
+                        ),
+                        SizedBox(height: appSizer.h(24)),
+                        AppText(
+                          text: AppStrings.whatMethod,
+                          fontSize: appSizer.w(14),
+                          fontWeight: FontWeight.w500,
+                          color: AppColors.lightBlack,
+                        ),
+                      ],
+                    )
+                  : AppText(
+                      text: AppStrings.whatMethod,
+                      fontSize: appSizer.w(14),
+                      fontWeight: FontWeight.w500,
+                      color: AppColors.lightBlack,
+                    ),
               SizedBox(height: appSizer.h(12)),
               SizedBox(
-                height: appSizer.w(273.33),
+                height: appSizer.w(275),
                 child: ListView.separated(
                   separatorBuilder: (context, index) =>
                       SizedBox(height: appSizer.h(16)),
@@ -97,7 +95,11 @@ class ResidenceScreen extends StatelessWidget {
                             borderRadius: BorderRadius.circular(
                               appSizer.w(8.11),
                             ),
-                            border: Border.all(color: AppColors.white2),
+                            border: Border.all(
+                              color: isSelected
+                                  ? AppColors.primary
+                                  : AppColors.white2,
+                            ),
                           ),
                           child: Padding(
                             padding: EdgeInsets.symmetric(
@@ -152,36 +154,44 @@ class ResidenceScreen extends StatelessWidget {
               Obx(() {
                 switch (residenceController.selectedMethod.value) {
                   case IdentityMethod.passport:
-                    return PassportForm();
+                    return PassportForm(
+                      residenceController: residenceController,
+                    );
                   case IdentityMethod.driversLicense:
-                    return DrivingLicenseForm();
+                    return DrivingLicenseForm(
+                      residenceController: residenceController,
+                    );
                   case IdentityMethod.residenceId:
-                    return ResidencePermitForm();
+                    return ResidencePermitForm(
+                      residenceController: residenceController,
+                    );
                 }
               }),
             ],
           ),
         ),
       ),
-      bottomNavigationBar: Container(
-        height: appSizer.h(131),
-        decoration: BoxDecoration(
-          color: AppColors.white,
-          borderRadius: BorderRadius.only(
-            topLeft: Radius.circular(appSizer.w(20)),
-            topRight: Radius.circular(appSizer.w(20)),
-          ),
-          boxShadow: [
-            BoxShadow(
-              color: AppColors.black.withAlpha((0.1 * 255).round()),
-              blurRadius: 10,
-              offset: Offset(0, 1),
+      bottomNavigationBar: SafeArea(
+        child: Container(
+          decoration: BoxDecoration(
+            color: AppColors.white,
+            borderRadius: BorderRadius.only(
+              topLeft: Radius.circular(appSizer.w(20)),
+              topRight: Radius.circular(appSizer.w(20)),
             ),
-          ],
-        ),
-        child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: appSizer.w(22)),
-          child: Center(
+            boxShadow: [
+              BoxShadow(
+                color: AppColors.black.withAlpha((0.1 * 255).round()),
+                blurRadius: 10,
+                offset: Offset(0, 1),
+              ),
+            ],
+          ),
+          child: Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal: appSizer.w(25),
+              vertical: appSizer.w(15),
+            ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -195,17 +205,26 @@ class ResidenceScreen extends StatelessWidget {
                   fontWeight: FontWeight.w700,
                   height: appSizer.h(44),
                   onPressed: () {
-                    context.push(AppConstants.locationAccesRoute);
+                    origin == "Auth_FLow"
+                        ? context.push(AppConstants.locationAccesRoute)
+                        : context.pop();
                   },
                   text: AppStrings.verify,
                 ),
                 SizedBox(height: appSizer.h(12)),
-                AppText(
-                  text: AppStrings.skipForNow,
-                  color: AppColors.goldenAmber,
-                  fontWeight: FontWeight.w600,
-                  fontSize: appSizer.w(14),
-                ),
+                origin == "Auth_FLow"
+                    ? GestureDetector(
+                        onTap: () {
+                          context.push(AppConstants.bottomBarRoute);
+                        },
+                        child: AppText(
+                          text: AppStrings.skipForNow,
+                          color: AppColors.goldenAmber,
+                          fontWeight: FontWeight.w600,
+                          fontSize: appSizer.w(14),
+                        ),
+                      )
+                    : SizedBox.shrink(),
               ],
             ),
           ),

@@ -1,176 +1,201 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:sovangels/features/authentication/controllers/otp_controller.dart';
+import 'package:pinput/pinput.dart';
+import 'package:sovangels/features/authentication/controllers/auth_controller.dart';
+import 'package:sovangels/utils/components/appbar/simple_app_bar.dart';
 import 'package:sovangels/utils/components/buttons/app_button.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
-import 'package:sovangels/utils/constants/app_svgs.dart';
+import 'package:sovangels/utils/routes/app_constants.dart';
+import 'package:sovangels/utils/validators/validators.dart';
 
 class VerifyOtpScreen extends StatelessWidget {
-  const VerifyOtpScreen({super.key, required this.nextRoute});
+  final String number;
+  final String origin;
 
-  final String nextRoute;
+  const VerifyOtpScreen({
+    super.key,
+    required this.number,
+    required this.origin,
+  });
 
   @override
   Widget build(BuildContext context) {
     final sizer = AppSizer(context);
+    final AuthController controller = Get.put(AuthController());
+    final formKey = GlobalKey<FormState>();
 
-    // Register controller (one instance only)
-    final OtpController controller = Get.put(OtpController());
-
-    return Scaffold(
-      backgroundColor: AppColors.white1,
-      appBar:
-          // SimpleAppBar(title: AppStrings.verify),
-          AppBar(
-            backgroundColor: AppColors.white1,
-            elevation: 0,
-            automaticallyImplyLeading: false,
-            leading: GestureDetector(
-              onTap: () => context.pop(),
-              child: Padding(
-                padding: EdgeInsets.only(left: sizer.w(20), right: sizer.w(12)),
-                child: SvgPicture.asset(AppSvgs.arrowLeft),
-              ),
+    return Form(
+      key: formKey,
+      child: Scaffold(
+        backgroundColor: AppColors.white1,
+        appBar: SimpleAppBar(title: AppStrings.verify),
+        body: SafeArea(
+          child: Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal: sizer.w(20),
+              vertical: sizer.h(25),
             ),
-            centerTitle: true,
-            title: AppText(
-              text: AppStrings.verify,
-              fontSize: sizer.w(17),
-              fontWeight: FontWeight.w700,
-              color: AppColors.primary,
-            ),
-          ),
-
-      /// ✅ Use SafeArea + Column with Expanded to prevent layout conflict
-      body: SafeArea(
-        child: Padding(
-          padding: EdgeInsets.symmetric(
-            horizontal: sizer.w(20),
-            vertical: sizer.h(25),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              /// ---- Top Section ----
-              Expanded(
-                child: SingleChildScrollView(
-                  child: Column(
-                    children: [
-                      AppText(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                origin == "SignUp"
+                    ? AppText(
                         text: AppStrings.letsVerifyPhNum,
                         fontWeight: FontWeight.w700,
                         fontSize: sizer.w(20),
                         color: AppColors.primary,
+                      )
+                    : AppText(
+                        text: AppStrings.otpVerification,
+                        fontWeight: FontWeight.w700,
+                        fontSize: sizer.w(20),
+                        color: AppColors.primary,
                       ),
-                      SizedBox(height: sizer.h(5)),
-                      AppText(
-                        text: AppStrings.verifyDesc,
-                        fontSize: sizer.w(14),
-                        fontWeight: FontWeight.w500,
-                        color: AppColors.grey1,
-                      ),
-                      SizedBox(height: sizer.h(25)),
+                SizedBox(height: sizer.h(5)),
+                AppText(
+                  text:
+                      AppStrings.verifyDesc1 + number + AppStrings.verifyDesc2,
+                  fontSize: sizer.w(14),
+                  fontWeight: FontWeight.w500,
+                  color: AppColors.grey1,
+                ),
+                SizedBox(height: sizer.h(25)),
 
-                      /// ---- OTP Boxes ----
-                      GetBuilder<OtpController>(
-                        builder: (_) {
-                          return Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                            children: List.generate(4, (index) {
-                              return SizedBox(
-                                height: sizer.h(62),
-                                width: sizer.w(62),
-                                child: TextFormField(
-                                  controller: controller.controllers[index],
-                                  focusNode: controller.focusNodes[index],
-                                  textAlign: TextAlign.center,
-                                  keyboardType: TextInputType.number,
-                                  inputFormatters: [
-                                    LengthLimitingTextInputFormatter(1),
-                                    FilteringTextInputFormatter.digitsOnly,
-                                  ],
-                                  style: TextStyle(
-                                    fontSize: sizer.w(24),
-                                    fontWeight: FontWeight.w600,
-                                    color: AppColors.primary,
-                                  ),
-                                  decoration: InputDecoration(
-                                    filled: true,
-                                    fillColor: AppColors.grey2,
-                                    border: OutlineInputBorder(
-                                      borderSide: BorderSide.none,
-                                      borderRadius: BorderRadius.circular(8),
-                                    ),
-                                    focusedBorder: OutlineInputBorder(
-                                      borderSide: BorderSide(
-                                        color: AppColors.black,
-                                      ),
-                                      borderRadius: BorderRadius.circular(8),
-                                    ),
-                                  ),
-                                  onChanged: (value) =>
-                                      controller.onChanged(value, index),
-                                ),
-                              );
-                            }),
-                          );
-                        },
+                /// ---- OTP Boxes ----
+                Center(
+                  child: Pinput(
+                    errorPinTheme: PinTheme(
+                      width: sizer.w(62),
+                      height: sizer.h(64),
+                      decoration: BoxDecoration(
+                        color: AppColors.grey2,
+                        borderRadius: BorderRadius.circular(sizer.w(8)),
+                        border: Border.all(color: AppColors.redAlert),
                       ),
-                    ],
+                    ),
+                    errorTextStyle: TextStyle(
+                      fontSize: sizer.w(12),
+                      fontWeight: FontWeight.w400,
+                      color: AppColors.redAlert,
+                    ),
+                    controller: controller.otpController,
+                    length: 4,
+                    defaultPinTheme: PinTheme(
+                      width: sizer.w(62),
+                      height: sizer.h(64),
+                      textStyle: TextStyle(
+                        fontSize: sizer.w(24),
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.primary,
+                      ),
+                      decoration: BoxDecoration(
+                        color: AppColors.grey2,
+                        borderRadius: BorderRadius.circular(sizer.w(8)),
+                      ),
+                    ),
+                    submittedPinTheme: PinTheme(
+                      width: sizer.w(62),
+                      height: sizer.h(64),
+                      textStyle: TextStyle(
+                        fontSize: sizer.w(24),
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.primary,
+                      ),
+                      decoration: BoxDecoration(
+                        color: AppColors.grey2,
+                        borderRadius: BorderRadius.circular(sizer.w(8)),
+                        border: Border.all(color: AppColors.black),
+                      ),
+                    ),
+                    separatorBuilder: (index) => SizedBox(width: sizer.w(28)),
+                    validator: Validator.validateOtp,
                   ),
                 ),
-              ),
 
-              /// ---- Bottom Section ----
-              Column(
-                children: [
-                  AppButton(
-                    borderRadius: 8,
-                    borderColor: AppColors.goldenAmber2,
-                    color: AppColors.goldenAmber2,
-                    textColor: AppColors.white,
-                    fontSize: sizer.w(16),
-                    fontWeight: FontWeight.w700,
-                    height: sizer.h(44),
-                    onPressed: () {
-                      // Example: Navigate to next route
-                      context.push(nextRoute);
-                    },
-                    text: AppStrings.verifyOTP,
-                  ),
-                  SizedBox(height: sizer.h(12)),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      AppText(
-                        text: AppStrings.iDidntReceive,
-                        fontWeight: FontWeight.w400,
-                        fontSize: sizer.w(14),
-                        color: AppColors.grey1,
-                      ),
-                      const SizedBox(width: 4),
-                      GestureDetector(
-                        onTap: () {
-                          // handle resend logic
-                        },
+                origin == "SignUp"
+                    ? SizedBox.shrink()
+                    : SizedBox(height: sizer.h(30)),
+
+                origin == "SignUp"
+                    ? SizedBox.shrink()
+                    : Align(
+                        alignment: Alignment.center,
                         child: AppText(
-                          text: AppStrings.resend,
-                          fontWeight: FontWeight.w500,
+                          text: AppStrings.youCanResendTheCodeIn30Seconds,
                           fontSize: sizer.w(14),
-                          color: AppColors.goldenAmber,
+                          fontWeight: FontWeight.w500,
+                          color: AppColors.grey1,
                         ),
                       ),
-                    ],
-                  ),
-                ],
-              ),
-            ],
+              ],
+            ),
+          ),
+        ),
+        bottomNavigationBar: SafeArea(
+          child: Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal: sizer.w(20),
+              vertical: sizer.h(25),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                AppButton(
+                  borderRadius: 8,
+                  borderColor: AppColors.goldenAmber2,
+                  color: AppColors.goldenAmber2,
+                  textColor: AppColors.white,
+                  fontSize: sizer.w(16),
+                  fontWeight: FontWeight.w700,
+                  height: sizer.h(44),
+                  onPressed: origin == "SignUp"
+                      ? () {
+                          // Sign Up Flow Navigation
+                          if (formKey.currentState!.validate()) {
+                            context.push(
+                              AppConstants.residenceRoutes,
+                              extra: "Auth_FLow",
+                            );
+                          }
+                        }
+                      : () {
+                          // Forgot Password Flow Navigation
+                          if (formKey.currentState!.validate()) {
+                            context.push(AppConstants.createPasswordRoute);
+                          }
+                        },
+                  text: AppStrings.verifyOTP,
+                ),
+                SizedBox(height: sizer.h(12)),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    AppText(
+                      text: AppStrings.iDidntReceive,
+                      fontWeight: FontWeight.w400,
+                      fontSize: sizer.w(14),
+                      color: AppColors.grey1,
+                    ),
+                    const SizedBox(width: 4),
+                    GestureDetector(
+                      onTap: () {
+                        // handle resend logic
+                      },
+                      child: AppText(
+                        text: AppStrings.resend,
+                        fontWeight: FontWeight.w500,
+                        fontSize: sizer.w(14),
+                        color: AppColors.goldenAmber,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ),
         ),
       ),

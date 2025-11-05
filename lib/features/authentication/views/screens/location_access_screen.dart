@@ -16,36 +16,40 @@ class LocationAccessScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppColors.primary,
       body: SafeArea(
-        child: Center(
-          child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: appSizer.w(20)),
-            child: Column(
-              children: [
-                SizedBox(height: appSizer.h(40.72)),
-                Image.asset(AppImagesPng.logo, width: appSizer.w(159)),
-                SizedBox(height: appSizer.h(41)),
-                AppText(
-                  text: 'Give Sovangels access to your precise location',
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: appSizer.w(20)),
+          child: Column(
+            children: [
+              SizedBox(height: appSizer.h(40.72)),
+              Image.asset(AppImagesPng.logo, width: appSizer.w(159)),
+              SizedBox(height: appSizer.h(41)),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: AppText(
+                  text: 'Give Sovangels access to your\nprecise location',
                   fontSize: appSizer.w(18),
                   fontWeight: FontWeight.w600,
                   color: AppColors.white,
                 ),
-                SizedBox(height: appSizer.h(12)),
-                AppText(
-                  text:
-                      'Sovangels needs your precise location to give you turn-by-turn directions and other useful features.',
-                  fontSize: appSizer.w(14),
-                  fontWeight: FontWeight.w400,
-                  color: AppColors.white,
-                ),
-              ],
-            ),
+              ),
+              SizedBox(height: appSizer.h(12)),
+              AppText(
+                text:
+                    'Sovangels needs your precise location to give you turn-by-turn directions and other useful features.',
+                fontSize: appSizer.w(14),
+                fontWeight: FontWeight.w300,
+                color: AppColors.white,
+              ),
+            ],
           ),
         ),
       ),
       bottomNavigationBar: SafeArea(
         child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: appSizer.w(20) , vertical: appSizer.h(30)),
+          padding: EdgeInsets.symmetric(
+            horizontal: appSizer.w(20),
+            vertical: appSizer.h(30),
+          ),
           child: AppButton(
             borderRadius: appSizer.w(10),
             color: AppColors.goldenAmber2,
@@ -53,7 +57,7 @@ class LocationAccessScreen extends StatelessWidget {
             fontWeight: FontWeight.w700,
             height: appSizer.h(50),
             onPressed: () {
-              context.go(AppConstants.tabBarRoute);
+              context.go(AppConstants.bottomBarRoute);
             },
             text: 'Continue',
           ),

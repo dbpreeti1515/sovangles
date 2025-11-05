@@ -22,6 +22,7 @@ class AppStrings {
 
   /// verify OTP Screen
   static const String verify = 'Verify';
+  static const String otpVerification = 'OTP Verification';
   static const String letsVerifyPhNum = 'Let’s Verify Your Phone Number';
   static const String weSent =
       'We sent your code to 123123123, go ahead and enter it below';
@@ -45,8 +46,10 @@ class AppStrings {
   static const String generalArea = 'General Area';
   static const String metroStation = 'Metro Station';
   static const String nearbyAlerts = 'Nearby Alerts';
-  static const String verifyDesc =
-      'We sent your code to 123123123, go ahead and enter it below';
+  static const String verifyDesc1 = 'We sent your code to ';
+  static const String verifyDesc2 = " go ahead and enter it below";
+  static const String youCanResendTheCodeIn30Seconds =
+      'You can resend the code in 30 seconds';
 
   // static const String verifyOTP = 'Verify OTP';
   // static const String iDidntReceive = 'I didn’t receive a code?';
@@ -104,7 +107,7 @@ class AppStrings {
   static const String stateOfIssue = 'State / Region of issue';
   static const String uploadFront = 'Upload Front Side';
   static const String uploadBack = 'Upload Back Side';
-  static const String selectState = 'Select State/origin';
+  static const String selectState = 'Select State/Region';
   static const String residenceNum = 'Residence ID Number';
   static const String uploadPhotoOfId = 'Upload Photo of your ID';
 
@@ -153,7 +156,8 @@ class AppStrings {
   static const emergencyAlertTitle = "Emergency Alert";
   static const emergencyAlertDescription =
       "This will notify your nearby users and your emergency contacts";
-  static const emergencyCountdown = "Sending alert automatically in 10\n seconds";
+  static const emergencyCountdown =
+      "Sending alert automatically in 10\n seconds";
   static const emergencyWillDo = "This alert will:";
   static const notifyNearbyUsers = "Notify users within 1km radius";
   static const alertEmergencyContacts = "Alert your emergency contacts";
@@ -208,5 +212,6 @@ class AppStrings {
 
   static const String addContactsMaximumReach = "Add contact’s Maximum Reach";
 
-  static const String areYouSureYouWantToRemoveThisContact = "Are you sure you want to Remove this Contact?";
+  static const String areYouSureYouWantToRemoveThisContact =
+      "Are you sure you want to Remove this Contact?";
 }

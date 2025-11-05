@@ -245,7 +245,10 @@ class OverviewTab extends StatelessWidget {
               padding: EdgeInsets.symmetric(horizontal: mq.width * 0.02),
               child: GestureDetector(
                 onTap: () {
-                  context.push(AppConstants.identityVerificationRoute);
+                  context.push(
+                    AppConstants.residenceRoutes,
+                    extra: "Profile_Flow",
+                  );
                 },
                 child: Container(
                   height: mq.height * 0.05,

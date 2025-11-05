@@ -9,8 +9,7 @@ class SignUpController extends GetxController {
   final TextEditingController passwordController = TextEditingController();
 
   // ------------------------------- Form Keys -------------------------------
-  final signUpFormKey = GlobalKey<FormState>();
-  final loginFormKey = GlobalKey<FormState>();
+  final formKey = GlobalKey<FormState>();
 
   // ---------------------Variables---------------------
   final RxBool obscurePassword = true.obs;
