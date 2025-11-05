@@ -24,8 +24,8 @@ class DocUploadContainer extends StatelessWidget {
       children: [
         AppText(
           text: title,
-          fontSize: sizer.w(14),
-          fontWeight: FontWeight.w500,
+          fontSize: sizer.w(13),
+          fontWeight: FontWeight.w600,
           color: AppColors.shelterBlack,
         ),
         SizedBox(height: sizer.w(9)),

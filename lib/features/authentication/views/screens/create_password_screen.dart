@@ -1,13 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sovangels/utils/components/appbar/simple_app_bar.dart';
 import 'package:sovangels/utils/components/textfields/app_password_field.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/routes/app_constants.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
-import 'package:sovangels/utils/constants/app_svgs.dart';
 import 'package:sovangels/utils/components/buttons/app_button.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:sovangels/features/authentication/controllers/signup_controller.dart';
@@ -25,14 +24,7 @@ class CreatePasswordScreen extends StatelessWidget {
     final appSizer = AppSizer(context);
     return Scaffold(
       backgroundColor: AppColors.white1,
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        automaticallyImplyLeading: false,
-        title: GestureDetector(
-          onTap: () => context.pop(),
-          child: SvgPicture.asset(AppSvgs.arrowLeft),
-        ),
-      ),
+      appBar: SimpleAppBar(title: ''),
       body: SafeArea(
         child: SingleChildScrollView(
           child: Padding(
@@ -89,7 +81,7 @@ class CreatePasswordScreen extends StatelessWidget {
                   fontWeight: FontWeight.w700,
                   height: appSizer.h(44),
                   onPressed: () {
-                    context.go(AppConstants.locationAccesRoute);
+                    context.go(AppConstants.loginRoute);
                   },
                   text: 'Change Password',
                 ),

@@ -25,7 +25,7 @@ class PhotoEvidencePicker extends StatefulWidget {
 
 class _PhotoEvidencePickerState extends State<PhotoEvidencePicker> {
   final ImagePicker _imagePicker = ImagePicker();
-  List<XFile> _selectedImages = [];
+  final List<XFile> _selectedImages = [];
 
   void _showImageSourceBottomSheet() {
     showModalBottomSheet(

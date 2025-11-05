@@ -8,8 +8,8 @@ class CustomExpandedDropdown extends StatefulWidget {
   final DropdownController controller;
   final String hintText;
   final String? title;
-  final double buttonWidth;
-  final double buttonHeight;
+  final double? buttonWidth;
+  final double? buttonHeight;
   final List<String> listOfItems;
   final FormFieldValidator<String>? validator;
   final ValueChanged<String>? onChanged; // <-- add this
@@ -17,8 +17,8 @@ class CustomExpandedDropdown extends StatefulWidget {
   const CustomExpandedDropdown({
     super.key,
     required this.controller,
-    required this.buttonWidth,
-    required this.buttonHeight,
+    this.buttonWidth,
+    this.buttonHeight,
     this.hintText = "Select an option",
     required this.listOfItems,
     this.title,
@@ -68,8 +68,8 @@ class _CustomExpandedDropdownState extends State<CustomExpandedDropdown> {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Container(
-                        width: widget.buttonWidth,
-                        height: widget.buttonHeight,
+                        width: widget.buttonWidth ?? sizer.w(362),
+                        height: widget.buttonHeight ?? sizer.h(52),
                         padding: EdgeInsets.symmetric(
                           vertical: sizer.h(12),
                           horizontal: sizer.w(16),
@@ -143,7 +143,10 @@ class _CustomExpandedDropdownState extends State<CustomExpandedDropdown> {
                 padding: EdgeInsets.only(top: sizer.h(2), left: sizer.w(20)),
                 child: Text(
                   field.errorText ?? '',
-                  style: TextStyle(color: AppColors.redAlert, fontSize: sizer.w(12)),
+                  style: TextStyle(
+                    color: AppColors.redAlert,
+                    fontSize: sizer.w(12),
+                  ),
                 ),
               ),
           ],

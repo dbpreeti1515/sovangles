@@ -3,6 +3,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sovangels/features/authentication/controllers/signup_controller.dart';
+import 'package:sovangels/utils/components/appbar/simple_app_bar.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/routes/app_constants.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
@@ -23,17 +24,7 @@ class ForgotPasswordScreen extends StatelessWidget {
     final appSizer = AppSizer(context);
     return Scaffold(
       backgroundColor: AppColors.white1,
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        automaticallyImplyLeading: false,
-        leading: GestureDetector(
-          onTap: () => context.pop(),
-          child: Icon(
-            Icons.arrow_back_ios_new_rounded,
-            color: AppColors.primary,
-          ),
-        ),
-      ),
+      appBar: SimpleAppBar(title: ''),
       body: SafeArea(
         child: SingleChildScrollView(
           child: Padding(
@@ -103,7 +94,13 @@ class ForgotPasswordScreen extends StatelessWidget {
             height: appSizer.h(50),
 
             onPressed: () {
-              context.push(AppConstants.verifyOtpRoute2);
+              context.push(
+                AppConstants.verifyOtpRoute,
+                extra: {
+                  'number': signUpController.phoneController.text.trim(),
+                  'origin': "ForgotPassword",
+                },
+              );
             },
             text: 'Send OTP',
           ),

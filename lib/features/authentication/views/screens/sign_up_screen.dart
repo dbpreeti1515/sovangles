@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sovangels/utils/components/textfields/app_password_field.dart';
@@ -19,9 +18,8 @@ import '../../../../utils/constants/app_sizer.dart';
 
 class SignUpScreen extends StatelessWidget {
   SignUpScreen({super.key});
-
   final SignUpController signUpController = Get.put(SignUpController());
-
+  
   @override
   Widget build(BuildContext context) {
     final sizer = AppSizer(context);
@@ -82,8 +80,7 @@ class SignUpScreen extends StatelessWidget {
                       sizer.h(30),
                     ),
                     child: Form(
-                      autovalidateMode: AutovalidateMode.onUnfocus,
-                      key: signUpController.signUpFormKey,
+                      key: signUpController.formKey,
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -239,17 +236,25 @@ class SignUpScreen extends StatelessWidget {
                             textColor: AppColors.white,
                             borderRadius: sizer.w(8),
                             onPressed: () {
-                              if (signUpController.signUpFormKey.currentState!
-                                  .validate()) {
-                                if (signUpController.checkBox.value == true) {
-                                  context.push(AppConstants.verifyOtpRoute1);
-                                } else {
-                                  Fluttertoast.showToast(
-                                    msg:
-                                        'Please accept the terms and conditions',
-                                  );
-                                }
-                              }
+                              // if (signUpController.signUpFormKey.currentState!
+                              //     .validate()) {
+                              //   if (signUpController.checkBox.value == true) {
+                              //     context.push(AppConstants.verifyOtpRoute1,  extra: signUpController.phoneController.text);
+                              //   } else {
+                              //     Fluttertoast.showToast(
+                              //       msg:
+                              //           'Please accept the terms and conditions',
+                              //     );
+                              //   }
+                              // }
+                              context.push(
+                                AppConstants.verifyOtpRoute,
+                                extra: {
+                                  'number':
+                                      signUpController.phoneController.text,
+                                  'origin': "SignUp",
+                                },
+                              );
                             },
                           ),
                           SizedBox(height: sizer.h(12)),

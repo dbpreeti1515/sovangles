@@ -32,9 +32,10 @@ class AppButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final sizer = AppSizer(context);
     return SizedBox(
-      width: width ?? double.infinity,
-      height: height ?? 60,
+      width: width ?? sizer.w(362),
+      height: height ?? sizer.h(44),
       child: ElevatedButton(
         onPressed: onPressed,
         style: ElevatedButton.styleFrom(

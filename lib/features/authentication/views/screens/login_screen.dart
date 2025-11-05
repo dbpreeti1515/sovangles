@@ -2,13 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sovangels/features/authentication/controllers/login_screen_controller.dart';
 import 'package:sovangels/utils/components/snackbar/app_snackbar.dart';
 import 'package:sovangels/utils/components/textfields/app_password_field.dart';
 import 'package:sovangels/utils/constants/app_image_png.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
-import 'package:sovangels/features/authentication/controllers/signup_controller.dart';
 import 'package:sovangels/utils/validators/validators.dart';
-
 import '../../../../utils/constants/app_colors.dart';
 import '../../../../utils/routes/app_constants.dart';
 import '../../../../utils/constants/app_strings.dart';
@@ -20,7 +19,9 @@ import '../../../../utils/components/textfields/app_textfield.dart';
 class LoginScreen extends StatelessWidget {
   LoginScreen({super.key});
 
-  final SignUpController signUpController = Get.put(SignUpController());
+  final LoginScreenController loginScreenController = Get.put(
+    LoginScreenController(),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -83,7 +84,7 @@ class LoginScreen extends StatelessWidget {
                     ),
                     child: Form(
                       autovalidateMode: AutovalidateMode.onUnfocus,
-                      key: signUpController.loginFormKey,
+                      key: loginScreenController.formKey,
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -97,7 +98,7 @@ class LoginScreen extends StatelessWidget {
                           AppTextfield(
                             validator: Validator.validateContactNo,
                             keyboardType: TextInputType.phone,
-                            controller: signUpController.phoneController,
+                            controller: loginScreenController.phoneController,
                             maxLines: 1,
                             hintText: AppStrings.enterPhoneNum,
                             prefixIcon: Padding(
@@ -119,10 +120,12 @@ class LoginScreen extends StatelessWidget {
                               validator: Validator.validatePassword,
                               label: AppStrings.password,
                               hintText: AppStrings.enterPassword,
-                              controller: signUpController.passwordController,
-                              isVisible: signUpController.obscurePassword.value,
-                              onToggleVisibility:
-                                  signUpController.togglePasswordVisibility,
+                              controller:
+                                  loginScreenController.passwordController,
+                              isVisible:
+                                  loginScreenController.obscurePassword.value,
+                              onToggleVisibility: loginScreenController
+                                  .togglePasswordVisibility,
                               appSizer: sizer,
                             ),
                           ),

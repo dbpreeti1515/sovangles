@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:sovangels/features/authentication/controllers/residence_controller.dart';
 import 'package:sovangels/utils/components/containers/doc_upload_container.dart';
+import 'package:sovangels/utils/components/dropdown/app_drop_down.dart';
+import 'package:sovangels/utils/constants/app_list.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
 import '../../../../utils/constants/app_colors.dart';
 import '../../../../utils/constants/app_strings.dart';
@@ -7,47 +10,43 @@ import '../../../../utils/components/text/app_text.dart';
 import '../../../../utils/components/textfields/app_textfield.dart';
 
 class PassportForm extends StatelessWidget {
-  const PassportForm({super.key});
+  final ResidenceController residenceController;
+  const PassportForm({super.key, required this.residenceController});
 
   @override
   Widget build(BuildContext context) {
     final appSizer = AppSizer(context);
-    final height = MediaQuery.of(context).size.height;
-    double h(double inputHeight) => height * (inputHeight / 1377);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         AppText(
           text: AppStrings.passportNum,
-          fontSize: appSizer.w(14),
-          fontWeight: FontWeight.w500,
+          fontSize: appSizer.w(13),
+          fontWeight: FontWeight.w600,
           color: AppColors.shelterBlack,
         ),
-        SizedBox(height: h(5)),
+        SizedBox(height: appSizer.h(5)),
         AppTextfield(hintText: AppStrings.eg),
-        SizedBox(height: h(10)),
-        AppText(
-          text: AppStrings.countryOfIssue,
-          fontSize: appSizer.w(14),
-          fontWeight: FontWeight.w500,
-          color: AppColors.shelterBlack,
-        ),
-        SizedBox(height: h(5)),
-        AppTextfield(
-          readOnly: true,
+
+        SizedBox(height: appSizer.h(10)),
+
+        CustomExpandedDropdown(
+          title: AppStrings.countryOfIssue,
           hintText: AppStrings.selectCountry,
-          suffixIcon: Icon(Icons.keyboard_arrow_down),
+          controller: residenceController.countryController,
+          listOfItems: AppList.countryList,
         ),
-        SizedBox(height: h(10)),
+
+        SizedBox(height: appSizer.h(10)),
         AppText(
           text: AppStrings.expiryDate,
-          fontSize: appSizer.w(14),
-          fontWeight: FontWeight.w500,
+          fontSize: appSizer.w(13),
+          fontWeight: FontWeight.w600,
           color: AppColors.shelterBlack,
         ),
-        SizedBox(height: h(5)),
+        SizedBox(height: appSizer.h(5)),
         AppTextfield(),
-        SizedBox(height: h(9)),
+        SizedBox(height: appSizer.h(10)),
         DocUploadContainer(title: AppStrings.uploadPassport, sizer: appSizer),
       ],
     );
@@ -55,51 +54,46 @@ class PassportForm extends StatelessWidget {
 }
 
 class DrivingLicenseForm extends StatelessWidget {
-  const DrivingLicenseForm({super.key});
+  final ResidenceController residenceController;
+  const DrivingLicenseForm({super.key, required this.residenceController});
 
   @override
   Widget build(BuildContext context) {
     final appSizer = AppSizer(context);
-    final height = MediaQuery.of(context).size.height;
-    double h(double inputHeight) => height * (inputHeight / 1377);
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         AppText(
           text: AppStrings.licenseNum,
-          fontSize: appSizer.w(14),
-          fontWeight: FontWeight.w500,
+          fontSize: appSizer.w(13),
+          fontWeight: FontWeight.w600,
           color: AppColors.shelterBlack,
         ),
-        SizedBox(height: h(5)),
+        SizedBox(height: appSizer.h(5)),
         AppTextfield(hintText: AppStrings.eg),
-        SizedBox(height: h(10)),
-        AppText(
-          text: AppStrings.stateOfIssue,
-          fontSize: appSizer.w(14),
-          fontWeight: FontWeight.w500,
-          color: AppColors.shelterBlack,
-        ),
-        SizedBox(height: h(5)),
-        AppTextfield(
-          readOnly: true,
+        SizedBox(height: appSizer.h(10)),
+        CustomExpandedDropdown(
+          title: AppStrings.stateOfIssue,
           hintText: AppStrings.selectState,
-          suffixIcon: Icon(Icons.keyboard_arrow_down),
+          controller: residenceController.stateController,
+          listOfItems: AppList.stateList,
         ),
-        SizedBox(height: h(10)),
+
+        SizedBox(height: appSizer.h(10)),
         AppText(
           text: AppStrings.expiryDate,
-          fontSize: appSizer.w(14),
-          fontWeight: FontWeight.w500,
+          fontSize: appSizer.w(13),
+          fontWeight: FontWeight.w600,
           color: AppColors.shelterBlack,
         ),
-        SizedBox(height: h(5)),
+        SizedBox(height: appSizer.h(5)),
         AppTextfield(),
-        SizedBox(height: h(12)),
+        SizedBox(height: appSizer.h(10)),
 
         DocUploadContainer(title: AppStrings.uploadFront, sizer: appSizer),
 
-        SizedBox(height: h(10)),
+        SizedBox(height: appSizer.h(16)),
         DocUploadContainer(title: AppStrings.uploadBack, sizer: appSizer),
       ],
     );
@@ -107,51 +101,44 @@ class DrivingLicenseForm extends StatelessWidget {
 }
 
 class ResidencePermitForm extends StatelessWidget {
-  const ResidencePermitForm({super.key});
+  final ResidenceController residenceController;
+  const ResidencePermitForm({super.key, required this.residenceController});
 
   @override
   Widget build(BuildContext context) {
     final appSizer = AppSizer(context);
-    final height = MediaQuery.of(context).size.height;
-    double h(double inputHeight) => height * (inputHeight / 1377);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         AppText(
           text: AppStrings.residenceNum,
-          fontSize: appSizer.w(14),
-          fontWeight: FontWeight.w500,
+          fontSize: appSizer.w(13),
+          fontWeight: FontWeight.w600,
           color: AppColors.shelterBlack,
         ),
-        SizedBox(height: h(5)),
+        SizedBox(height: appSizer.h(5)),
         AppTextfield(hintText: AppStrings.eg),
-        SizedBox(height: h(10)),
-        AppText(
-          text: AppStrings.countryOfIssue,
-          fontSize: appSizer.w(14),
-          fontWeight: FontWeight.w500,
-          color: AppColors.shelterBlack,
-        ),
-        SizedBox(height: h(5)),
-        AppTextfield(
-          readOnly: true,
+        SizedBox(height: appSizer.h(10)),
+        CustomExpandedDropdown(
+          title: AppStrings.countryOfIssue,
           hintText: AppStrings.selectCountry,
-          suffixIcon: Icon(Icons.keyboard_arrow_down),
+          controller: residenceController.countryController,
+          listOfItems: AppList.countryList,
         ),
-        SizedBox(height: h(10)),
+        SizedBox(height: appSizer.h(10)),
         AppText(
           text: AppStrings.expiryDate,
-          fontSize: appSizer.w(14),
-          fontWeight: FontWeight.w500,
+          fontSize: appSizer.w(13),
+          fontWeight: FontWeight.w600,
           color: AppColors.shelterBlack,
         ),
-        SizedBox(height: h(5)),
+        SizedBox(height: appSizer.h(5)),
         AppTextfield(),
-        SizedBox(height: h(12)),
+        SizedBox(height: appSizer.h(10)),
 
         DocUploadContainer(title: AppStrings.uploadFront, sizer: appSizer),
 
-        SizedBox(height: h(10)),
+        SizedBox(height: appSizer.h(16)),
 
         DocUploadContainer(title: AppStrings.uploadBack, sizer: appSizer),
       ],
