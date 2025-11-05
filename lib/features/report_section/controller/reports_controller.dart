@@ -61,7 +61,5 @@ class ReportsController extends GetxController {
     selectedImagePath.value = path ?? '';
   }
 
-  void submitReport() {
-    // TODO: Implement report submission logic
-  }
+  void submitReport() {}
 }

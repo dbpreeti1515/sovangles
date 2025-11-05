@@ -12,16 +12,25 @@ class AppSvgs {
   static const String lockIcon = '$svgURL/lock.svg';
   static const String callIcon = '$svgURL/call.svg';
   static const String arrowLeft = '$svgURL/arrow_left.svg';
-  static const String homeIcon = '$svgURL/tb_home_select.svg';
-  static const String routesIcon = '$svgURL/tb_routing_unselect.svg';
-  static const String sosIcon = '$svgURL/tb_sos.svg';
-  static const String reportIcon = '$svgURL/tb_report_unselect.svg';
-  static const String profileIcon = '$svgURL/tb_profile_unselect.svg';
   static const String profileUser = '$svgURL/profile_userpv.svg';
   static const String notVerified = '$svgURL/notVerifiy.svg';
   static const String verified = '$svgURL/verified.svg';
   static const String eyeIcon = '$svgURL/eye.svg';
   static const String eyeOffIcon = '$svgURL/eye-off.svg';
+
+  // ------------------------- Bottom Bar Icons -------------------------
+  static const String unActiveHomeIcon = 'assets/svgs/tb_home_select.svg';
+  static const String unActiveRoutesIcon =
+      'assets/svgs/tb_routing_unselect.svg';
+  static const String sosIcon = 'assets/svgs/tb_sos.svg';
+  static const String unSelectReportIcon = 'assets/svgs/tb_report_unselect.svg';
+  static const String unSelectProfileIcon =
+      'assets/svgs/tb_profile_unselect.svg';
+
+  static const String activeHomeIcon = 'assets/svgs/active_home.svg';
+  static const String activeRoutesIcon = 'assets/svgs/active_routes.svg';
+  static const String selectReportIcon = 'assets/svgs/active_report.svg';
+  static const String selectProfileIcon = 'assets/svgs/active_profile.svg';
 
   // ¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬ Prashant Dev¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬
   static const String achievementIcon = '$svgURL/achievement.svg';
@@ -55,4 +64,9 @@ class AppSvgs {
   static const String arrowDownIcon = '$svgURL/arrow_down.svg';
   static const String editIcon = '$svgURL/edit.svg';
   static const String deleteIcon = '$svgURL/delete.svg';
+
+  // -----------------------------Routes Section Icons -----------------------------
+  static const String homeRouute = 'assets/svgs/home_route.svg';
+  static const String locationRoutelack =
+      'assets/svgs/location_route_black.svg';
 }

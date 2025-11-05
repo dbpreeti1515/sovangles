@@ -1,17 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
 
 class AddressOptionCard extends StatelessWidget {
-  final IconData icon;
+  final String? image;
   final String title;
   final String? subtitle;
   final VoidCallback? onTap;
 
   const AddressOptionCard({
     super.key,
-    required this.icon,
+    this.image,
     required this.title,
     this.subtitle,
     this.onTap,
@@ -42,13 +43,19 @@ class AddressOptionCard extends StatelessWidget {
           children: [
             // Circular Icon background
             Container(
-              width: sizer.w(30),
-              height: sizer.h(30),
+              width: sizer.w(35),
+              height: sizer.h(35),
               decoration: BoxDecoration(
                 color: AppColors.greyBorder,
                 shape: BoxShape.circle,
               ),
-              child: Icon(icon, color: AppColors.black1, size: sizer.w(20)),
+              padding: EdgeInsets.all(sizer.h(6)),
+              child: SvgPicture.asset(
+                image ?? '',
+                width: sizer.w(20),
+                height: sizer.h(17),
+                fit: BoxFit.scaleDown,
+              ),
             ),
             SizedBox(width: sizer.w(16)),
             // Title and subtitle

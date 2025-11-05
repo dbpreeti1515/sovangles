@@ -78,7 +78,7 @@ class AppSnackBar {
 
     // Auto remove after 3 seconds
     Future.delayed(
-      const Duration(seconds: 3),
+      const Duration(seconds: 2),
     ).then((_) => overlayEntry.remove());
   }
 

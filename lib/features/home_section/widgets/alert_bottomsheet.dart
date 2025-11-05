@@ -242,7 +242,8 @@ Widget _buildAlertCard(
               colorFilter: ColorFilter.mode(AppColors.black1, BlendMode.srcIn),
             ),
             SizedBox(width: sizer.w(8)),
-            Expanded(
+            SizedBox(
+              width: sizer.w(215),
               child: AppText(
                 text: alert.location,
                 fontSize: sizer.w(12),
@@ -251,7 +252,7 @@ Widget _buildAlertCard(
                 maxLines: 2,
               ),
             ),
-            SizedBox(width: sizer.w(8)),
+            Spacer(),
             AppText(
               text: alert.distance,
               fontSize: sizer.w(12),

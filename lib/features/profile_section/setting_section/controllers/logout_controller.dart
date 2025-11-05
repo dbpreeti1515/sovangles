@@ -43,8 +43,4 @@ class LogoutController extends GetxController {
       _isLoggingOut.value = false;
     }
   }
-
-  void cancelLogout() {
-    Get.back();
-  }
 }

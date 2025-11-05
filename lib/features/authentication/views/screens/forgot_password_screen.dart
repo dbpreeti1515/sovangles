@@ -85,14 +85,11 @@ class ForgotPasswordScreen extends StatelessWidget {
             vertical: appSizer.h(25),
           ),
           child: AppButton(
-            textColor: AppColors.white,
+            borderRadius: appSizer.w(10),
             color: AppColors.goldenAmber2,
-            borderColor: AppColors.goldenAmber2,
-            borderRadius: 10,
-            fontSize: appSizer.w(16),
+            textColor: AppColors.white,
             fontWeight: FontWeight.w700,
-            height: appSizer.h(50),
-
+            height: appSizer.h(44),
             onPressed: () {
               context.push(
                 AppConstants.verifyOtpRoute,

@@ -73,20 +73,27 @@ class CreatePasswordScreen extends StatelessWidget {
                     appSizer: appSizer,
                   ),
                 ),
-                SizedBox(height: appSizer.h(302)),
-                AppButton(
-                  borderRadius: appSizer.w(10),
-                  color: AppColors.goldenAmber2,
-                  textColor: AppColors.white,
-                  fontWeight: FontWeight.w700,
-                  height: appSizer.h(44),
-                  onPressed: () {
-                    context.go(AppConstants.loginRoute);
-                  },
-                  text: 'Change Password',
-                ),
               ],
             ),
+          ),
+        ),
+      ),
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: EdgeInsets.symmetric(
+            horizontal: appSizer.w(20),
+            vertical: appSizer.h(25),
+          ),
+          child: AppButton(
+            borderRadius: appSizer.w(10),
+            color: AppColors.goldenAmber2,
+            textColor: AppColors.white,
+            fontWeight: FontWeight.w700,
+            height: appSizer.h(44),
+            onPressed: () {
+              context.go(AppConstants.loginRoute);
+            },
+            text: 'Change Password',
           ),
         ),
       ),

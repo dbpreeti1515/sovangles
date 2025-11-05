@@ -30,6 +30,8 @@ class BottomBarController extends GetxController {
     }
   }
 
+  
+
   // Method to check if a specific tab is selected
   bool isTabSelected(int index) {
     return _currentIndex.value == index;

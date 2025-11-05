@@ -204,11 +204,13 @@ class ResidenceScreen extends StatelessWidget {
                   fontSize: appSizer.w(14),
                   fontWeight: FontWeight.w700,
                   height: appSizer.h(44),
-                  onPressed: () {
-                    origin == "Auth_FLow"
-                        ? context.push(AppConstants.locationAccesRoute)
-                        : context.pop();
-                  },
+                  onPressed: origin == "Auth_FLow"
+                      ? () {
+                          context.push(AppConstants.locationAccesRoute);
+                        }
+                      : () async {
+                          context.pop();
+                        },
                   text: AppStrings.verify,
                 ),
                 SizedBox(height: appSizer.h(12)),

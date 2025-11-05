@@ -160,12 +160,14 @@ class VerifyOtpScreen extends StatelessWidget {
                               AppConstants.residenceRoutes,
                               extra: "Auth_FLow",
                             );
+                            controller.otpController.clear();
                           }
                         }
                       : () {
                           // Forgot Password Flow Navigation
                           if (formKey.currentState!.validate()) {
                             context.push(AppConstants.createPasswordRoute);
+                            controller.otpController.clear();
                           }
                         },
                   text: AppStrings.verifyOTP,

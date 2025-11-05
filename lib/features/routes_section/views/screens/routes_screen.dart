@@ -149,7 +149,7 @@ class RoutesScreen extends StatelessWidget {
             ),
             SizedBox(height: sizer.h(16)),
             AddressOptionCard(
-              icon: Icons.home_rounded,
+              image: AppSvgs.homeRouute,
               title: "Home",
               subtitle: "4517 Washington Ave. Manchester, Kentucky",
               onTap: () {
@@ -157,7 +157,7 @@ class RoutesScreen extends StatelessWidget {
               },
             ),
             AddressOptionCard(
-              icon: Icons.location_on_outlined,
+              image: AppSvgs.locationRoutelack,
               title: "Choose on map",
               onTap: () {
                 print("Choose on map tapped");

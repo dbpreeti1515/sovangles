@@ -61,7 +61,7 @@ class AppButton extends StatelessWidget {
 class ReusableButton extends StatelessWidget {
   final Function()? onTap;
   final double height;
-  final double width;
+  final double? width;
   final String text;
   final Color textColor;
   final double borderRadius;
@@ -76,7 +76,7 @@ class ReusableButton extends StatelessWidget {
     super.key,
     required this.onTap,
     required this.height,
-    required this.width,
+    this.width,
     required this.text,
     required this.textColor,
     this.borderRadius = 50.0,
@@ -97,7 +97,7 @@ class ReusableButton extends StatelessWidget {
       child: Container(
         alignment: Alignment.center,
         height: height,
-        width: width,
+        width: width ?? sizer.w(362),
         decoration: BoxDecoration(
           color: isEnable ? buttonColor : AppColors.grey2,
           borderRadius: BorderRadius.circular(borderRadius),
