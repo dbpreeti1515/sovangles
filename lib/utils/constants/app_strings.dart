@@ -51,9 +51,12 @@ class AppStrings {
   static const String youCanResendTheCodeIn30Seconds =
       'You can resend the code in 30 seconds';
 
-  // static const String verifyOTP = 'Verify OTP';
-  // static const String iDidntReceive = 'I didn’t receive a code?';
-  // static const String resend = 'Resend';
+  // bottom bar strings
+  static const String home = 'Home';
+  static const String routes = 'Routes';
+  static const String sos = 'SOS';
+  static const String reports = 'Reports';
+  static const String profile = 'Profile';
 
   /// Residence id Screen
   static const String residenceId = 'Residence ID';
@@ -71,7 +74,7 @@ class AppStrings {
   static const String skipForNow = 'Skip For now';
 
   static const String editProfile = 'Edit Profile';
-  static const String routes = 'Find The Safest Route';
+  static const String findTheSafestRoute = 'Find The Safest Route';
 
   /// Settings Screen
   static const String profileInformation = 'Profile Information';

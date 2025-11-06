@@ -10,62 +10,12 @@ import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/constants/app_svgs.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
 
-// Alert data model
-class EmergencyAlert {
-  final String name;
-  final String profileImageUrl;
-  final double trustPercentage;
-  final String status;
-  final String location;
-  final String distance;
-  final int respondingCount;
-
-  EmergencyAlert({
-    required this.name,
-    required this.profileImageUrl,
-    required this.trustPercentage,
-    required this.status,
-    required this.location,
-    required this.distance,
-    required this.respondingCount,
-  });
-}
-
 Widget alertBottomsheet(BuildContext context) {
   final sizer = AppSizer(context);
   // Initialize GetX controller
   final AlertController alertController = Get.put(AlertController());
 
   // Sample data - replace with your actual data source
-  final List<EmergencyAlert> alerts = [
-    EmergencyAlert(
-      name: 'Brooklyn Simmons',
-      profileImageUrl: '', // Add your image asset path here
-      trustPercentage: 87.0,
-      status: 'Active',
-      location: '8502 Preston Rd. Inglewood, Maine 98380',
-      distance: '0.3 km away',
-      respondingCount: 3,
-    ),
-    EmergencyAlert(
-      name: 'Savannah Nguyen',
-      profileImageUrl: '', // Add your image asset path here
-      trustPercentage: 17.0,
-      status: 'Active',
-      location: '1901 Thornridge Cir. Shiloh, Hawaii 81063',
-      distance: '1 km away',
-      respondingCount: 0,
-    ),
-    EmergencyAlert(
-      name: 'Savannah Nguyen',
-      profileImageUrl: '', // Add your image asset path here
-      trustPercentage: 17.0,
-      status: 'Resolved',
-      location: '1901 Thornridge Cir. Shiloh, Hawaii 81063',
-      distance: '0.3 km away',
-      respondingCount: 10,
-    ),
-  ];
 
   return DraggableScrollableSheet(
     initialChildSize: 0.75,
@@ -119,12 +69,12 @@ Widget alertBottomsheet(BuildContext context) {
               child: ListView.builder(
                 controller: scrollController,
                 padding: EdgeInsets.symmetric(horizontal: sizer.w(20)),
-                itemCount: alerts.length,
+                itemCount: alertController.alerts.length,
                 itemBuilder: (context, index) {
                   return _buildAlertCard(
                     context,
                     sizer,
-                    alerts[index],
+                    alertController.alerts[index],
                     index,
                     alertController,
                   );
@@ -243,7 +193,7 @@ Widget _buildAlertCard(
             ),
             SizedBox(width: sizer.w(8)),
             SizedBox(
-              width: sizer.w(215),
+              width: sizer.w(200),
               child: AppText(
                 text: alert.location,
                 fontSize: sizer.w(12),

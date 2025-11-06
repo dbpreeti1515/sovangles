@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart'; // Import this for SystemUiOverlayStyle
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
@@ -7,6 +8,7 @@ import 'package:sovangels/utils/components/snackbar/app_snackbar.dart';
 import 'package:sovangels/utils/components/textfields/app_password_field.dart';
 import 'package:sovangels/utils/constants/app_image_png.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
+import 'package:sovangels/utils/helper/mobile_status_bar.dart';
 import 'package:sovangels/utils/validators/validators.dart';
 import '../../../../utils/constants/app_colors.dart';
 import '../../../../utils/routes/app_constants.dart';
@@ -26,177 +28,180 @@ class LoginScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final sizer = AppSizer(context);
-    return Scaffold(
-      backgroundColor: AppColors.primary,
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            SizedBox(height: sizer.h(71)),
-            Align(
-              alignment: Alignment.topCenter,
-              child: Image.asset(AppImagesPng.logo, width: sizer.w(112)),
-            ),
-            SizedBox(height: sizer.h(7)),
-            Container(
-              constraints: BoxConstraints(minHeight: sizer.h(710)),
-              decoration: BoxDecoration(
-                color: AppColors.white1,
-                borderRadius: BorderRadius.only(
-                  topLeft: Radius.circular(sizer.w(20)),
-                  topRight: Radius.circular(sizer.w(20)),
-                ),
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: MobileStatusBar.darkBackgroundStyle,
+      child: Scaffold( 
+        backgroundColor: AppColors.primary,
+        body: SingleChildScrollView(
+          child: Column(
+            children: [
+              SizedBox(height: sizer.h(71)),
+              Align(
+                alignment: Alignment.topCenter,
+                child: Image.asset(AppImagesPng.logo, width: sizer.w(112)),
               ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Padding(
-                    padding: EdgeInsets.only(
-                      top: sizer.h(30),
-                      left: sizer.w(30),
-                      right: sizer.w(30),
-                    ),
-                    child: Column(
-                      children: [
-                        AppText(
-                          textAlign: TextAlign.center,
-                          text: AppStrings.createYourAccount,
-                          fontSize: sizer.w(24),
-                          fontWeight: FontWeight.w700,
-                          color: AppColors.primary,
-                        ),
-                        SizedBox(height: sizer.h(5)),
-                        AppText(
-                          text: AppStrings.signupDesc,
-                          textAlign: TextAlign.center,
-                          fontSize: sizer.w(14),
-                          fontWeight: FontWeight.w500,
-                          color: AppColors.grey1,
-                        ),
-                      ],
-                    ),
+              SizedBox(height: sizer.h(7)),
+              Container(
+                constraints: BoxConstraints(minHeight: sizer.h(710)),
+                decoration: BoxDecoration(
+                  color: AppColors.white1,
+                  borderRadius: BorderRadius.only(
+                    topLeft: Radius.circular(sizer.w(20)),
+                    topRight: Radius.circular(sizer.w(20)),
                   ),
-                  Padding(
-                    padding: EdgeInsets.fromLTRB(
-                      sizer.w(20),
-                      sizer.w(20),
-                      sizer.w(20),
-                      sizer.h(30),
-                    ),
-                    child: Form(
-                      autovalidateMode: AutovalidateMode.onUnfocus,
-                      key: loginScreenController.formKey,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Padding(
+                      padding: EdgeInsets.only(
+                        top: sizer.h(30),
+                        left: sizer.w(30),
+                        right: sizer.w(30),
+                      ),
                       child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           AppText(
-                            text: AppStrings.phoneNum,
-                            fontSize: sizer.w(13),
-                            fontWeight: FontWeight.w600,
-                            color: AppColors.shelterBlack,
-                          ),
-                          SizedBox(height: 5),
-                          AppTextfield(
-                            validator: Validator.validateContactNo,
-                            keyboardType: TextInputType.phone,
-                            controller: loginScreenController.phoneController,
-                            maxLines: 1,
-                            hintText: AppStrings.enterPhoneNum,
-                            prefixIcon: Padding(
-                              padding: EdgeInsets.only(
-                                top: sizer.h(16),
-                                bottom: sizer.h(16),
-                                left: sizer.w(20),
-                                right: sizer.w(12),
-                              ),
-                              child: SvgPicture.asset(
-                                AppSvgs.callIcon,
-                                width: sizer.w(20),
-                              ),
-                            ),
-                          ),
-
-                          Obx(
-                            () => AppPasswordField(
-                              validator: Validator.validatePassword,
-                              label: AppStrings.password,
-                              hintText: AppStrings.enterPassword,
-                              controller:
-                                  loginScreenController.passwordController,
-                              isVisible:
-                                  loginScreenController.obscurePassword.value,
-                              onToggleVisibility: loginScreenController
-                                  .togglePasswordVisibility,
-                              appSizer: sizer,
-                            ),
+                            textAlign: TextAlign.center,
+                            text: AppStrings.createYourAccount,
+                            fontSize: sizer.w(24),
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.primary,
                           ),
                           SizedBox(height: sizer.h(5)),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              SizedBox(),
-                              GestureDetector(
-                                onTap: () {
-                                  context.push(AppConstants.forgotPassword);
-                                },
-                                child: AppText(
-                                  text: 'Forgot Password?',
-                                  fontSize: sizer.w(14),
-                                  fontWeight: FontWeight.w400,
-                                ),
-                              ),
-                            ],
-                          ),
-                          SizedBox(height: sizer.h(236)),
-                          AppButton(
-                            text: AppStrings.login,
-                            borderRadius: sizer.w(8),
-                            color: AppColors.goldenAmber2,
-                            textColor: AppColors.white,
-                            fontWeight: FontWeight.w700,
-                            height: sizer.h(44),
-                            onPressed: () {
-                              // if (signUpController.loginFormKey.currentState!
-                              //     .validate()) {
-                              //   // context.push(AppConstants.locationAccesRoute);
-                              // }
-                              context.push(AppConstants.locationAccesRoute);
-                              AppSnackBar.showSnackbar(
-                                context: context,
-                                message: 'Login successful',
-                              );
-                            },
-                          ),
-                          SizedBox(height: sizer.h(12)),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              AppText(
-                                text: "Don't ${AppStrings.haveAnAccount}",
-                                fontWeight: FontWeight.w500,
-                                fontSize: sizer.w(14),
-                                color: AppColors.grey1,
-                              ),
-                              GestureDetector(
-                                onTap: () {
-                                  context.go(AppConstants.signupRoute);
-                                },
-                                child: AppText(
-                                  text: AppStrings.signup,
-                                  fontWeight: FontWeight.w500,
-                                  fontSize: sizer.w(14),
-                                  color: AppColors.goldenAmber,
-                                ),
-                              ),
-                            ],
+                          AppText(
+                            text: AppStrings.signupDesc,
+                            textAlign: TextAlign.center,
+                            fontSize: sizer.w(14),
+                            fontWeight: FontWeight.w500,
+                            color: AppColors.grey1,
                           ),
                         ],
                       ),
                     ),
-                  ),
-                ],
+                    Padding(
+                      padding: EdgeInsets.fromLTRB(
+                        sizer.w(20),
+                        sizer.w(20),
+                        sizer.w(20),
+                        sizer.h(30),
+                      ),
+                      child: Form(
+                        autovalidateMode: AutovalidateMode.onUnfocus,
+                        key: loginScreenController.formKey,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            AppText(
+                              text: AppStrings.phoneNum,
+                              fontSize: sizer.w(13),
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.shelterBlack,
+                            ),
+                            SizedBox(height: 5),
+                            AppTextfield(
+                              validator: Validator.validateContactNo,
+                              keyboardType: TextInputType.phone,
+                              controller: loginScreenController.phoneController,
+                              maxLines: 1,
+                              hintText: AppStrings.enterPhoneNum,
+                              prefixIcon: Padding(
+                                padding: EdgeInsets.only(
+                                  top: sizer.h(16),
+                                  bottom: sizer.h(16),
+                                  left: sizer.w(20),
+                                  right: sizer.w(12),
+                                ),
+                                child: SvgPicture.asset(
+                                  AppSvgs.callIcon,
+                                  width: sizer.w(20),
+                                ),
+                              ),
+                            ),
+
+                            Obx(
+                              () => AppPasswordField(
+                                validator: Validator.validatePassword,
+                                label: AppStrings.password,
+                                hintText: AppStrings.enterPassword,
+                                controller:
+                                    loginScreenController.passwordController,
+                                isVisible:
+                                    loginScreenController.obscurePassword.value,
+                                onToggleVisibility: loginScreenController
+                                    .togglePasswordVisibility,
+                                appSizer: sizer,
+                              ),
+                            ),
+                            SizedBox(height: sizer.h(5)),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                SizedBox(),
+                                GestureDetector(
+                                  onTap: () {
+                                    context.push(AppConstants.forgotPassword);
+                                  },
+                                  child: AppText(
+                                    text: 'Forgot Password?',
+                                    fontSize: sizer.w(14),
+                                    fontWeight: FontWeight.w400,
+                                  ),
+                                ),
+                              ],
+                            ),
+                            SizedBox(height: sizer.h(236)),
+                            AppButton(
+                              text: AppStrings.login,
+                              borderRadius: sizer.w(8),
+                              color: AppColors.goldenAmber2,
+                              textColor: AppColors.white,
+                              fontWeight: FontWeight.w700,
+                              height: sizer.h(44),
+                              onPressed: () {
+                                // if (signUpController.loginFormKey.currentState!
+                                //     .validate()) {
+                                //   // context.push(AppConstants.locationAccesRoute);
+                                // }
+                                context.push(AppConstants.locationAccesRoute);
+                                AppSnackBar.showSnackbar(
+                                  context: context,
+                                  message: 'Login successful',
+                                );
+                              },
+                            ),
+                            SizedBox(height: sizer.h(12)),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                AppText(
+                                  text: "Don't ${AppStrings.haveAnAccount}",
+                                  fontWeight: FontWeight.w500,
+                                  fontSize: sizer.w(14),
+                                  color: AppColors.grey1,
+                                ),
+                                GestureDetector(
+                                  onTap: () {
+                                    context.go(AppConstants.signupRoute);
+                                  },
+                                  child: AppText(
+                                    text: AppStrings.signup,
+                                    fontWeight: FontWeight.w500,
+                                    fontSize: sizer.w(14),
+                                    color: AppColors.goldenAmber,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
