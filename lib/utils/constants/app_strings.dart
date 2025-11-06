@@ -214,4 +214,8 @@ class AppStrings {
 
   static const String areYouSureYouWantToRemoveThisContact =
       "Are you sure you want to Remove this Contact?";
+
+  /// Routes Screen
+  static const String dragTheMap = 'Drag the map to select your location';
+  static const String chooseOnMap = 'Choose on map';
 }

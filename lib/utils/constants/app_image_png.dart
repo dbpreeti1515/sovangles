@@ -19,4 +19,5 @@ class AppImagesPng {
   // ¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬ Prashant Dev¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬
   static const String bottomImage = '$svgURL/bottom_image.png';
   static const String mapImage = '$svgURL/map.png';
+  static const String mapRouteImage = '$svgURL/map_route.png';
 }

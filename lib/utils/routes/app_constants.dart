@@ -20,4 +20,5 @@ class AppConstants {
   static const String identityVerificationRoute =
       '/identity_verification_screen';
   static const String emergencyContactRoute = '/emergency_contact_screen';
+  static const String chooseOnMapRoute = '/choose_on_map_screen';
 }

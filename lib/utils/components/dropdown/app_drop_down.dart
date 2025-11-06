@@ -100,38 +100,41 @@ class _CustomExpandedDropdownState extends State<CustomExpandedDropdown> {
                       if (widget.controller.isOpen.value)
                         Divider(height: 1, color: AppColors.greyBorder),
                       if (widget.controller.isOpen.value)
-                        ListView.separated(
-                          shrinkWrap: true,
-                          padding: EdgeInsets.zero,
-                          itemCount: widget.listOfItems.length,
-                          separatorBuilder: (_, __) =>
-                              Divider(height: 1, color: AppColors.greyBorder),
-                          itemBuilder: (context, index) {
-                            final option = widget.listOfItems[index];
-                            return InkWell(
-                              onTap: () {
-                                field.didChange(
-                                  option,
-                                ); // ✅ update FormField state
-                                widget.controller.selectOption(option);
-                                widget.controller.toggleDropdown();
-                                widget.onChanged?.call(option);
-                              },
-                              child: Container(
-                                alignment: Alignment.centerLeft,
-                                padding: EdgeInsets.symmetric(
-                                  vertical: sizer.h(10),
-                                  horizontal: sizer.w(5),
+                        SizedBox(
+                          height: sizer.h(210),
+                          child: ListView.separated(
+                            shrinkWrap: true,
+                            padding: EdgeInsets.zero,
+                            itemCount: widget.listOfItems.length,
+                            separatorBuilder: (_, __) =>
+                                Divider(height: 1, color: AppColors.greyBorder),
+                            itemBuilder: (context, index) {
+                              final option = widget.listOfItems[index];
+                              return InkWell(
+                                onTap: () {
+                                  field.didChange(
+                                    option,
+                                  ); // ✅ update FormField state
+                                  widget.controller.selectOption(option);
+                                  widget.controller.toggleDropdown();
+                                  widget.onChanged?.call(option);
+                                },
+                                child: Container(
+                                  alignment: Alignment.centerLeft,
+                                  padding: EdgeInsets.symmetric(
+                                    vertical: sizer.h(10),
+                                    horizontal: sizer.w(5),
+                                  ),
+                                  child: AppText(
+                                    text: option,
+                                    color: AppColors.greyText3,
+                                    fontSize: sizer.w(14),
+                                    fontWeight: FontWeight.w400,
+                                  ),
                                 ),
-                                child: AppText(
-                                  text: option,
-                                  color: AppColors.greyText3,
-                                  fontSize: sizer.w(14),
-                                  fontWeight: FontWeight.w400,
-                                ),
-                              ),
-                            );
-                          },
+                              );
+                            },
+                          ),
                         ),
                     ],
                   ),

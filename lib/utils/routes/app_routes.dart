@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sovangels/features/profile_section/setting_section/views/screens/emergency_contact_screen.dart';
+import 'package:sovangels/features/routes_section/views/screens/choose_on_map_screen.dart';
 import 'package:sovangels/features/splash_screen/views/splash_screen.dart';
 import 'package:sovangels/utils/routes/app_constants.dart';
 import 'package:sovangels/features/authentication/views/screens/create_password_screen.dart';
@@ -113,8 +114,16 @@ class AppRoutes {
       // Tab Bar route
       GoRoute(
         path: AppConstants.bottomBarRoute,
-        pageBuilder: (context, state) =>
-            _buildTransitionPage(context, state, BottomBarScreen()),
+        pageBuilder: (context, state) {
+          // Read index from 'extra'
+          final int index = (state.extra is int) ? state.extra as int : 0;
+
+          return _buildTransitionPage(
+            context,
+            state,
+            BottomBarScreen(initialIndex: index),
+          );
+        },
       ),
 
       // Edit Profile route
@@ -153,15 +162,23 @@ class AppRoutes {
         pageBuilder: (context, state) =>
             _buildTransitionPage(context, state, PrivacyPolicyScreen()),
       ),
+
       // GoRoute(
       //   path: AppConstants.identityVerificationRoute,
       //   pageBuilder: (context, state) =>
       //       _buildTransitionPage(context, state, IdentityVerificationScreen()),
       // ),
+      
       GoRoute(
         path: AppConstants.emergencyContactRoute,
         pageBuilder: (context, state) =>
             _buildTransitionPage(context, state, EmergencyContactScreen()),
+      ),
+
+      GoRoute(
+        path: AppConstants.chooseOnMapRoute,
+        pageBuilder: (context, state) =>
+            _buildTransitionPage(context, state, ChooseOnMapScreen()),
       ),
     ],
   );

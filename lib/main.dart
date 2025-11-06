@@ -7,6 +7,7 @@ void main() {
   runApp(const MyApp());
 }
 
+// Never navigate to the bottom bar screen with index of 2
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 

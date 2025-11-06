@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:go_router/go_router.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
@@ -7,6 +8,7 @@ import 'package:sovangels/utils/constants/app_svgs.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:sovangels/features/routes_section/views/widgets/address_option_card.dart';
 import 'package:sovangels/utils/components/dashed_border/dashed_border.dart';
+import 'package:sovangels/utils/routes/app_constants.dart';
 
 class RoutesScreen extends StatelessWidget {
   const RoutesScreen({super.key});
@@ -160,7 +162,7 @@ class RoutesScreen extends StatelessWidget {
               image: AppSvgs.locationRoutelack,
               title: "Choose on map",
               onTap: () {
-                print("Choose on map tapped");
+                context.push(AppConstants.chooseOnMapRoute);
               },
             ),
           ],

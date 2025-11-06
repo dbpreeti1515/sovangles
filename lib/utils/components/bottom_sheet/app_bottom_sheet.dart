@@ -16,15 +16,32 @@ class AppBottomSheet {
     String? alertNote,
     bool isButtons = true,
     String? imageUrl,
+    String? navigateTo,
   }) {
     final sizer = AppSizer(context);
+
     showModalBottomSheet(
       context: context,
+      isDismissible: true,
+      enableDrag: true,
       backgroundColor: AppColors.white,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(sizer.w(30))),
       ),
-      builder: (_) {
+
+      builder: (BuildContext sheetContext) {
+        if (!isButtons) {
+          Future.delayed(const Duration(seconds: 1), () {
+            if (sheetContext.mounted) {
+              if (navigateTo != null) {
+                context.go(navigateTo);
+              } else {
+                Navigator.of(sheetContext).pop();
+              }
+            }
+          });
+        }
+
         return SafeArea(
           child: Padding(
             padding: EdgeInsets.symmetric(
@@ -37,7 +54,7 @@ class AppBottomSheet {
                 Align(
                   alignment: Alignment.topRight,
                   child: GestureDetector(
-                    onTap: () => context.pop(),
+                    onTap: () => Navigator.of(sheetContext).pop(),
                     child: Icon(
                       CupertinoIcons.xmark_circle,
                       color: AppColors.black,
@@ -46,76 +63,71 @@ class AppBottomSheet {
                   ),
                 ),
                 SizedBox(height: sizer.w(10)),
-                imageUrl != null
-                    ? SvgPicture.asset(
-                        imageUrl,
-                        width: sizer.w(52),
-                        height: sizer.h(52),
-                        fit: BoxFit.scaleDown,
-                      )
-                    : SizedBox.shrink(),
-                imageUrl != null
-                    ? SizedBox(height: sizer.w(10))
-                    : SizedBox.shrink(),
-                title != null
-                    ? AppText(
-                        text: title,
-                        fontSize: sizer.w(20),
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.primary,
-                        textAlign: TextAlign.center,
-                      )
-                    : SizedBox.shrink(),
-                title != null
-                    ? SizedBox(height: sizer.w(5))
-                    : SizedBox.shrink(),
-                message != null
-                    ? AppText(
-                        text: message,
-                        fontSize: sizer.w(16),
-                        color: isButtons ? AppColors.black : AppColors.primary,
-                        fontWeight: isButtons
-                            ? FontWeight.w600
-                            : FontWeight.w400,
-                        textAlign: TextAlign.center,
-                      )
-                    : SizedBox.shrink(),
-                message != null
-                    ? SizedBox(height: sizer.w(24))
-                    : SizedBox.shrink(),
-                isButtons
-                    ? Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                        children: [
-                          Expanded(
-                            child: AppButton(
-                              text: 'Remove',
-                              onPressed: submitTap,
-                              color: AppColors.redButton,
-                              textColor: AppColors.white,
-                              borderRadius: sizer.w(8),
-                              width: sizer.w(175),
-                              height: sizer.h(48),
-                            ),
-                          ),
-                          SizedBox(width: sizer.w(12)),
-                          Expanded(
-                            child: AppButton(
-                              text: 'No',
-                              onPressed: () {
-                                context.pop();
-                              },
-                              color: AppColors.white,
-                              textColor: AppColors.shelterGrey,
-                              borderColor: AppColors.shelterGrey,
-                              borderRadius: sizer.w(8),
-                              width: sizer.w(175),
-                              height: sizer.h(48),
-                            ),
-                          ),
-                        ],
-                      )
-                    : SizedBox.shrink(),
+
+                if (imageUrl != null)
+                  SvgPicture.asset(
+                    imageUrl,
+                    width: sizer.w(52),
+                    height: sizer.h(52),
+                    fit: BoxFit.scaleDown,
+                  ),
+
+                if (imageUrl != null) SizedBox(height: sizer.w(10)),
+
+                if (title != null)
+                  AppText(
+                    text: title,
+                    fontSize: sizer.w(20),
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.primary,
+                    textAlign: TextAlign.center,
+                  ),
+
+                if (title != null) SizedBox(height: sizer.w(5)),
+
+                if (message != null)
+                  AppText(
+                    text: message,
+                    fontSize: sizer.w(16),
+                    color: isButtons ? AppColors.black : AppColors.primary,
+                    fontWeight: isButtons ? FontWeight.w600 : FontWeight.w400,
+                    textAlign: TextAlign.center,
+                  ),
+
+                if (message != null) SizedBox(height: sizer.w(24)),
+
+                if (isButtons)
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: [
+                      Expanded(
+                        child: AppButton(
+                          text: 'Remove',
+                          onPressed: submitTap,
+                          color: AppColors.redButton,
+                          textColor: AppColors.white,
+                          borderRadius: sizer.w(8),
+                          width: sizer.w(175),
+                          height: sizer.h(48),
+                        ),
+                      ),
+                      SizedBox(width: sizer.w(12)),
+                      Expanded(
+                        child: AppButton(
+                          text: 'No',
+                          // ✅ Close using sheetContext
+                          onPressed: () => Navigator.of(sheetContext).pop(),
+                          color: AppColors.white,
+                          textColor: AppColors.shelterGrey,
+                          borderColor: AppColors.shelterGrey,
+                          borderRadius: sizer.w(8),
+                          width: sizer.w(175),
+                          height: sizer.h(48),
+                        ),
+                      ),
+                    ],
+                  ),
+
                 SizedBox(height: sizer.w(.05)),
               ],
             ),
