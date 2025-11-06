@@ -25,12 +25,6 @@ class LogoutController extends GetxController {
 
       // Close the popup
       Get.back();
-
-      // Here you would typically:
-      // - Clear user session
-      // - Clear stored data
-      // - Navigate to login screen
-      // - Reset app state
     } catch (e) {
       Get.snackbar(
         'Error',

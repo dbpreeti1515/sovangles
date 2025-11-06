@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:sovangels/features/authentication/controllers/signup_controller.dart';
+import 'package:sovangels/features/authentication/controllers/auth_controller.dart';
 import 'package:sovangels/utils/components/appbar/simple_app_bar.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/routes/app_constants.dart';
@@ -17,8 +17,7 @@ import 'package:sovangels/utils/validators/validators.dart';
 class ForgotPasswordScreen extends StatelessWidget {
   ForgotPasswordScreen({super.key});
 
-  final SignUpController signUpController = Get.put(SignUpController());
-
+  final AuthController authController = Get.put(AuthController());
   @override
   Widget build(BuildContext context) {
     final appSizer = AppSizer(context);
@@ -94,7 +93,7 @@ class ForgotPasswordScreen extends StatelessWidget {
               context.push(
                 AppConstants.verifyOtpRoute,
                 extra: {
-                  'number': signUpController.phoneController.text.trim(),
+                  'number': authController.phoneController.text.trim(),
                   'origin': "ForgotPassword",
                 },
               );

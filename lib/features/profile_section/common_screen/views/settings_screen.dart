@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sovangels/features/profile_section/overview_section/views/overview_tab.dart';
+import 'package:sovangels/features/profile_section/overview_section/views/screens/overview_tab.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
