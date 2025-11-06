@@ -24,41 +24,43 @@ class EditProfileScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppColors.white1,
       appBar: SimpleAppBar(title: AppStrings.editProfile, showBackButton: true),
-      bottomNavigationBar: Container(
-        decoration: BoxDecoration(
-          color: AppColors.white,
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.1),
-              blurRadius: 10,
-              offset: const Offset(0, -2),
-            ),
-          ],
-        ),
-        child: Padding(
-          padding: EdgeInsets.only(
-            left: appSizer.w(22),
-            right: appSizer.w(22),
-            bottom: appSizer.h(22),
-            top: appSizer.h(10),
+      bottomNavigationBar: SafeArea(
+        child: Container(
+          decoration: BoxDecoration(
+            color: AppColors.white,
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: 0.1),
+                blurRadius: 10,
+                offset: const Offset(0, -2),
+              ),
+            ],
           ),
-          child: AppButton(
-            text: AppStrings.saveChanges,
-            color: AppColors.goldenAmber2,
-            textColor: AppColors.white,
-            fontSize: appSizer.w(16),
-            fontWeight: FontWeight.w600,
-            borderRadius: appSizer.w(10),
-            borderColor: AppColors.goldenAmber2,
-            height: appSizer.h(44),
-            onPressed: () {
-              context.pop();
-              //   if (controller.isSaving) {
-              //     controller.save();
-              //   } else {
-              //     controller.save();
-              //   }
-            },
+          child: Padding(
+            padding: EdgeInsets.only(
+              left: appSizer.w(22),
+              right: appSizer.w(22),
+              bottom: appSizer.h(22),
+              top: appSizer.h(10),
+            ),
+            child: AppButton(
+              text: AppStrings.saveChanges,
+              color: AppColors.goldenAmber2,
+              textColor: AppColors.white,
+              fontSize: appSizer.w(16),
+              fontWeight: FontWeight.w600,
+              borderRadius: appSizer.w(10),
+              borderColor: AppColors.goldenAmber2,
+              height: appSizer.h(44),
+              onPressed: () {
+                context.pop();
+                //   if (controller.isSaving) {
+                //     controller.save();
+                //   } else {
+                //     controller.save();
+                //   }
+              },
+            ),
           ),
         ),
       ),

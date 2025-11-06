@@ -74,29 +74,31 @@ class ChangePasswordScreen extends StatelessWidget {
           ),
         ),
       ),
-      bottomNavigationBar: Padding(
-        padding: EdgeInsets.only(
-          left: appSizer.w(22),
-          right: appSizer.w(22),
-          bottom: appSizer.h(22),
-          top: appSizer.h(10),
-        ),
-        child: Obx(
-          () => AppButton(
-            text: controller.isSubmitting ? 'Submitting...' : 'Submit',
-            color: AppColors.goldenAmber2,
-            textColor: AppColors.white,
-            fontSize: appSizer.w(16),
-            fontWeight: FontWeight.w600,
-            borderRadius: appSizer.w(10),
-            borderColor: AppColors.goldenAmber2,
-            height: appSizer.h(44),
-            onPressed: controller.isSubmitting
-                ? null
-                : () {
-                    context.pop();
-                    // controller.submitPasswordChange();
-                  },
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: EdgeInsets.only(
+            left: appSizer.w(22),
+            right: appSizer.w(22),
+            bottom: appSizer.h(22),
+            top: appSizer.h(10),
+          ),
+          child: Obx(
+            () => AppButton(
+              text: controller.isSubmitting ? 'Submitting...' : 'Submit',
+              color: AppColors.goldenAmber2,
+              textColor: AppColors.white,
+              fontSize: appSizer.w(16),
+              fontWeight: FontWeight.w600,
+              borderRadius: appSizer.w(10),
+              borderColor: AppColors.goldenAmber2,
+              height: appSizer.h(44),
+              onPressed: controller.isSubmitting
+                  ? null
+                  : () {
+                      context.pop();
+                      // controller.submitPasswordChange();
+                    },
+            ),
           ),
         ),
       ),

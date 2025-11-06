@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sovangels/features/profile_section/setting_section/views/widgets/delete_account_popup.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:sovangels/features/profile_section/common_controller/profile_controller.dart';
 import 'package:sovangels/features/profile_section/setting_section/views/widgets/logout_popup.dart';
@@ -197,11 +198,20 @@ class SettingsTab extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      AppText(
-                        text: AppStrings.deletedAccount,
-                        fontSize: sizer.w(14),
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.red,
+                      GestureDetector(
+                        onTap: () {
+                          showDialog(
+                            context: context,
+                            builder: (context) => const DeleteAccountPopup(),
+                            barrierDismissible: true,
+                          );
+                        },
+                        child: AppText(
+                          text: AppStrings.deletedAccount,
+                          fontSize: sizer.w(14),
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.red,
+                        ),
                       ),
                     ],
                   ),

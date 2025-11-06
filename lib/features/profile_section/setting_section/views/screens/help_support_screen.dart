@@ -100,40 +100,42 @@ class HelpSupportScreen extends StatelessWidget {
           ),
         ),
       ),
-      bottomNavigationBar: Container(
-        decoration: BoxDecoration(
-          color: AppColors.white,
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.1),
-              blurRadius: 10,
-              offset: const Offset(0, -2),
-            ),
-          ],
-        ),
-        child: Padding(
-          padding: EdgeInsets.only(
-            left: sizer.w(22),
-            right: sizer.w(22),
-            bottom: sizer.h(22),
-            top: sizer.h(10),
+      bottomNavigationBar: SafeArea(
+        child: Container(
+          decoration: BoxDecoration(
+            color: AppColors.white,
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: 0.1),
+                blurRadius: 10,
+                offset: const Offset(0, -2),
+              ),
+            ],
           ),
-          child: Obx(
-            () => AppButton(
-              text: controller.isSubmitting ? 'Submitting...' : 'Save',
-              color: AppColors.goldenAmber2,
-              textColor: AppColors.white,
-              fontSize: sizer.w(16),
-              fontWeight: FontWeight.w600,
-              borderRadius: sizer.w(10),
-              borderColor: AppColors.goldenAmber2,
-              height: sizer.h(44),
-              onPressed: controller.isSubmitting
-                  ? null
-                  : () {
-                      context.pop();
-                      // controller.submitQuery();
-                    },
+          child: Padding(
+            padding: EdgeInsets.only(
+              left: sizer.w(22),
+              right: sizer.w(22),
+              bottom: sizer.h(22),
+              top: sizer.h(10),
+            ),
+            child: Obx(
+              () => AppButton(
+                text: controller.isSubmitting ? 'Submitting...' : 'Save',
+                color: AppColors.goldenAmber2,
+                textColor: AppColors.white,
+                fontSize: sizer.w(16),
+                fontWeight: FontWeight.w600,
+                borderRadius: sizer.w(10),
+                borderColor: AppColors.goldenAmber2,
+                height: sizer.h(44),
+                onPressed: controller.isSubmitting
+                    ? null
+                    : () {
+                        context.pop();
+                        // controller.submitQuery();
+                      },
+              ),
             ),
           ),
         ),
