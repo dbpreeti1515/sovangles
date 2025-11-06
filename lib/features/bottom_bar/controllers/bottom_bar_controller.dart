@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:sovangels/utils/constants/app_strings.dart';
 
 class BottomBarController extends GetxController {
   // Observable variable for current tab index
@@ -18,17 +19,17 @@ class BottomBarController extends GetxController {
   String get currentTabName {
     switch (_currentIndex.value) {
       case 0:
-        return 'Home';
+        return AppStrings.home;
       case 1:
-        return 'Routes';
+        return AppStrings.routes;
       case 2:
-        return 'SOS';
+        return AppStrings.sos;
       case 3:
-        return 'Reports';
+        return AppStrings.reports;
       case 4:
-        return 'Profile';
+        return AppStrings.profile;
       default:
-        return 'Home';
+        return AppStrings.home;
     }
   }
 

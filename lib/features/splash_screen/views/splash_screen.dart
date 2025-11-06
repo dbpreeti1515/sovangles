@@ -5,6 +5,7 @@ import 'package:lottie/lottie.dart';
 import 'package:sovangels/features/splash_screen/controllers/splash_screen_controller.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_json_image.dart';
+import 'package:sovangels/utils/helper/mobile_status_bar.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -23,19 +24,14 @@ class _SplashScreenViewState extends State<SplashScreen> {
 
   @override
   Widget build(BuildContext context) {
-    // final width = MediaQuery.sizeOf(context).width;
-    //-----------this line for an appbar colour----------------
-    SystemChrome.setSystemUIOverlayStyle(
-      SystemUiOverlayStyle(
-        statusBarColor: Colors.transparent,
-        statusBarIconBrightness: Brightness.dark,
-        statusBarBrightness: Brightness.light,
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: MobileStatusBar.darkBackgroundStyle,
+      child: Scaffold(
+        backgroundColor: AppColors.primary,
+        body: Center(
+          child: Lottie.asset(AppJsonImage.splash, fit: BoxFit.cover),
+        ),
       ),
-    );
-
-    return Scaffold(
-      backgroundColor: AppColors.primary,
-      body: Center(child: Lottie.asset(AppJsonImage.splash, fit: BoxFit.cover)),
     );
   }
 }

@@ -43,7 +43,7 @@ class RoutesScreen extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               AppText(
-                text: AppStrings.routes,
+                text: AppStrings.findTheSafestRoute,
                 fontSize: sizer.w(20),
                 fontWeight: FontWeight.w500,
                 color: AppColors.black1,

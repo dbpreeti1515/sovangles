@@ -240,7 +240,7 @@ class HomeScreen extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
                     AnimatedSwitcher(
-                      duration: const Duration(milliseconds: 400),
+                      duration: const Duration(milliseconds: 200),
                       transitionBuilder:
                           (Widget child, Animation<double> animation) {
                             return SizeTransition(
@@ -258,7 +258,7 @@ class HomeScreen extends StatelessWidget {
                       child:
                           sosController.isSnackBarActive.value ||
                               mapController.isSearchLocation.value
-                          ? const SizedBox.shrink(key: ValueKey('empty'))
+                          ? const SizedBox.shrink()
                           : _buildEmergencyButton(sizer, context),
                     ),
                   ],
@@ -271,7 +271,10 @@ class HomeScreen extends StatelessWidget {
     });
   }
 
-  Widget _buildBottomControls(AppSizer sizer, HomeScreenController mapController) {
+  Widget _buildBottomControls(
+    AppSizer sizer,
+    HomeScreenController mapController,
+  ) {
     return Padding(
       padding: EdgeInsets.all(sizer.w(16)),
       child: Row(

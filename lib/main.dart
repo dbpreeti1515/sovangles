@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/routes/app_routes.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
 
@@ -13,10 +15,37 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    //-----------this line for an Device Orientation ----------------
+    SystemChrome.setPreferredOrientations([
+      DeviceOrientation.portraitUp,
+      DeviceOrientation.portraitDown,
+    ]);
+
+    //-----------this line for an appbar colour----------------
+    SystemChrome.setSystemUIOverlayStyle(
+      SystemUiOverlayStyle(
+        statusBarColor: Colors.transparent,
+        statusBarIconBrightness: Brightness.dark,
+        statusBarBrightness: Brightness.dark,
+      ),
+    );
+
     return MaterialApp.router(
       title: AppStrings.appName,
       debugShowCheckedModeBanner: false,
       routerConfig: AppRoutes.router,
+      theme: ThemeData(
+        scaffoldBackgroundColor: AppColors.white1,
+        appBarTheme: const AppBarTheme(
+          backgroundColor: AppColors.white1,
+          elevation: 0,
+          systemOverlayStyle: SystemUiOverlayStyle(
+            statusBarColor: Colors.transparent,
+            statusBarIconBrightness: Brightness.dark,
+            statusBarBrightness: Brightness.dark,
+          ),
+        ),
+      ),
     );
   }
 }
