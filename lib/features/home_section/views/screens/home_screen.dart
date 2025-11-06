@@ -14,14 +14,14 @@ import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
 import 'package:sovangels/utils/constants/app_svgs.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
-import 'package:sovangels/features/home_section/controllers/map_controller.dart';
+import 'package:sovangels/features/home_section/controllers/home_controller.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final MapController mapController = Get.put(MapController());
+    final HomeScreenController mapController = Get.put(HomeScreenController());
     final SosController sosController = Get.put(SosController());
     AppSizer sizer = AppSizer(context);
 
@@ -62,7 +62,7 @@ class HomeScreen extends StatelessWidget {
 
   Widget _buildFloatingControls(
     AppSizer sizer,
-    MapController mapController,
+    HomeScreenController mapController,
     BuildContext context,
     SosController sosController,
   ) {
@@ -79,7 +79,7 @@ class HomeScreen extends StatelessWidget {
 
   Widget _buildLocationInfo(
     AppSizer sizer,
-    MapController mapController,
+    HomeScreenController mapController,
     BuildContext context,
     SosController sosController,
   ) {
@@ -271,7 +271,7 @@ class HomeScreen extends StatelessWidget {
     });
   }
 
-  Widget _buildBottomControls(AppSizer sizer, MapController mapController) {
+  Widget _buildBottomControls(AppSizer sizer, HomeScreenController mapController) {
     return Padding(
       padding: EdgeInsets.all(sizer.w(16)),
       child: Row(

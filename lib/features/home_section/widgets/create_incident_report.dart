@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sovangels/features/home_section/controllers/incident_sheet_controller.dart';
-import 'package:sovangels/features/home_section/controllers/map_controller.dart';
+import 'package:sovangels/features/home_section/controllers/home_controller.dart';
 import 'package:sovangels/features/report_section/controller/reports_controller.dart';
 import 'package:sovangels/features/report_section/views/widgets/description_field.dart';
 import 'package:sovangels/features/report_section/views/widgets/incident_type_chip.dart';
@@ -19,7 +19,7 @@ import 'package:sovangels/utils/constants/app_svgs.dart';
 void createIncidentReport(BuildContext context) {
   final sizer = AppSizer(context);
   final ReportsController reportsController = Get.put(ReportsController());
-  final MapController mapController = Get.find<MapController>();
+  final HomeScreenController mapController = Get.find<HomeScreenController>();
   final controller = Get.put(IncidentSheetController());
 
   showModalBottomSheet(

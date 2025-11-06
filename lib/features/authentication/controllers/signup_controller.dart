@@ -13,16 +13,11 @@ class SignUpController extends GetxController {
 
   // ---------------------Variables---------------------
   final RxBool obscurePassword = true.obs;
-  final RxBool obscureConfirmPassword = true.obs;
   final RxBool checkBox = false.obs;
 
   // ----------------------Helper Methods----------------------
 
   void togglePasswordVisibility() {
     obscurePassword.value = !obscurePassword.value;
-  }
-
-  void toggleConfirmPasswordVisibility() {
-    obscureConfirmPassword.value = !obscureConfirmPassword.value;
   }
 }
