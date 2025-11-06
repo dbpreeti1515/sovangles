@@ -12,20 +12,26 @@ import 'package:sovangels/features/report_section/views/screens/reports_screen.d
 import 'package:sovangels/features/profile_section/common_screen/views/settings_screen.dart';
 import 'package:sovangels/features/sos_section/views/screens/sos_screen.dart';
 
+// context.push('${AppConstants.bottomBarRoute}?index=2'); use navigation to change the initial index
+
 class BottomBarScreen extends StatelessWidget {
-  const BottomBarScreen({super.key});
+  final int initialIndex;
+  const BottomBarScreen({super.key, this.initialIndex = 0});
 
   @override
   Widget build(BuildContext context) {
     final BottomBarController controller = Get.put(BottomBarController());
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      controller.changeTab(initialIndex);
+    });
 
-    // Removed SosScreen from the list
     final List<Widget> screens = [
       const HomeScreen(),
       const RoutesScreen(),
       const ReportsScreen(),
       const SettingsScreen(),
     ];
+
     AppSizer sizer = AppSizer(context);
 
     return Scaffold(

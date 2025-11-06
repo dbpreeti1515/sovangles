@@ -9,7 +9,9 @@ class BottomBarController extends GetxController {
 
   // Method to change tab
   void changeTab(int index) {
-    _currentIndex.value = index;
+    if (index >= 0 && index <= 4) {
+      _currentIndex.value = index;
+    }
   }
 
   // Method to get current tab name
@@ -29,8 +31,6 @@ class BottomBarController extends GetxController {
         return 'Home';
     }
   }
-
-  
 
   // Method to check if a specific tab is selected
   bool isTabSelected(int index) {

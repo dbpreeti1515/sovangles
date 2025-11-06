@@ -35,7 +35,24 @@ class HomeScreen extends StatelessWidget {
         children: [
           SizedBox(
             width: double.infinity,
-            child: Image.asset(AppImagesPng.mapImage, fit: BoxFit.cover),
+            child: Obx(() {
+              return mapController.isSearchLocation.value
+                  ? GestureDetector(
+                      onTap: () {
+                        showModalBottomSheet(
+                          context: context,
+                          isScrollControlled: true,
+                          backgroundColor: Colors.transparent,
+                          builder: (context) => incidentSheet(context),
+                        );
+                      },
+                      child: Image.asset(
+                        AppImagesPng.mapRouteImage,
+                        fit: BoxFit.cover,
+                      ),
+                    )
+                  : Image.asset(AppImagesPng.mapImage, fit: BoxFit.cover);
+            }),
           ),
           _buildFloatingControls(sizer, mapController, context, sosController),
         ],
@@ -72,109 +89,96 @@ class HomeScreen extends StatelessWidget {
         child: Column(
           children: [
             mapController.isSearchLocation.value
-                ? GestureDetector(
-                    onTap: () {
-                      mapController.isSearchLocation.value = false;
-                      showModalBottomSheet(
-                        context: context,
-                        isScrollControlled: true,
-                        backgroundColor: Colors.transparent,
-                        builder: (context) => incidentSheet(context),
-                      );
-                    },
-                    child: Container(
-                      width: double.infinity,
-                      alignment: Alignment.center,
-                      padding: EdgeInsets.all(sizer.w(25)),
-                      decoration: BoxDecoration(
-                        color: AppColors.white,
-                        borderRadius: BorderRadius.circular(sizer.w(7)),
-                        boxShadow: [
-                          BoxShadow(
-                            color: AppColors.black.withAlpha(
-                              (.1 * 255).round(),
+                ? Container(
+                    width: double.infinity,
+                    alignment: Alignment.center,
+                    padding: EdgeInsets.all(sizer.w(25)),
+                    decoration: BoxDecoration(
+                      color: AppColors.white,
+                      borderRadius: BorderRadius.circular(sizer.w(7)),
+                      boxShadow: [
+                        BoxShadow(
+                          color: AppColors.black.withAlpha((.1 * 255).round()),
+                          blurRadius: sizer.w(6),
+                          offset: const Offset(0, 1),
+                        ),
+                      ],
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            Icon(
+                              Icons.radio_button_unchecked,
+                              color: AppColors.black1.withAlpha(
+                                (.8 * 255).round(),
+                              ),
+                              size: sizer.w(20),
                             ),
-                            blurRadius: sizer.w(6),
-                            offset: const Offset(0, 1),
-                          ),
-                        ],
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.center,
+                            // Dotted line
+                            SizedBox(
+                              height: sizer.h(40),
+                              child: CustomPaint(
+                                painter: DashedBorderPainter(
+                                  color: AppColors.greyText,
+                                  strokeWidth: sizer.w(2),
+                                  dashWidth: sizer.w(5),
+                                  dashSpace: sizer.w(5),
+                                  radius: sizer.w(5),
+                                ),
+                              ),
+                            ),
+                            // End pin
+                            SvgPicture.asset(
+                              AppSvgs.routeLocation,
+                              width: sizer.w(20),
+                              height: sizer.h(20),
+                            ),
+                          ],
+                        ),
+                        SizedBox(width: sizer.w(3)),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Icon(
-                                Icons.radio_button_unchecked,
-                                color: AppColors.black1.withAlpha(
-                                  (.8 * 255).round(),
-                                ),
-                                size: sizer.w(20),
-                              ),
-                              // Dotted line
-                              SizedBox(
-                                height: sizer.h(40),
-                                child: CustomPaint(
-                                  painter: DashedBorderPainter(
-                                    color: AppColors.greyText,
-                                    strokeWidth: sizer.w(2),
-                                    dashWidth: sizer.w(5),
-                                    dashSpace: sizer.w(5),
-                                    radius: sizer.w(5),
+                              Row(
+                                crossAxisAlignment: CrossAxisAlignment
+                                    .start, // Keep text row aligned start
+                                children: [
+                                  AppText(
+                                    text: "Your Location",
+                                    fontSize: sizer.w(14),
+                                    fontWeight: FontWeight.w500,
+                                    color: AppColors.blueText3,
                                   ),
-                                ),
+                                  const Spacer(),
+                                  Icon(
+                                    Icons.arrow_outward_rounded,
+                                    color: Colors.grey,
+                                    size: sizer.w(18),
+                                  ),
+                                ],
                               ),
-                              // End pin
-                              SvgPicture.asset(
-                                AppSvgs.routeLocation,
-                                width: sizer.w(20),
-                                height: sizer.h(20),
+                              SizedBox(height: sizer.h(10)),
+                              Divider(
+                                color: Colors.grey.shade300,
+                                thickness: sizer.w(2),
+                                height: sizer.h(3),
+                              ),
+                              SizedBox(height: sizer.h(10)),
+                              AppText(
+                                text: "Westheimer Rd. Santa Ana",
+                                fontSize: sizer.w(14),
+                                fontWeight: FontWeight.w500,
+                                color: AppColors.black1,
                               ),
                             ],
                           ),
-                          SizedBox(width: sizer.w(3)),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Row(
-                                  crossAxisAlignment: CrossAxisAlignment
-                                      .start, // Keep text row aligned start
-                                  children: [
-                                    AppText(
-                                      text: "Your Location",
-                                      fontSize: sizer.w(14),
-                                      fontWeight: FontWeight.w500,
-                                      color: AppColors.blueText3,
-                                    ),
-                                    const Spacer(),
-                                    Icon(
-                                      Icons.arrow_outward_rounded,
-                                      color: Colors.grey,
-                                      size: sizer.w(18),
-                                    ),
-                                  ],
-                                ),
-                                SizedBox(height: sizer.h(10)),
-                                Divider(
-                                  color: Colors.grey.shade300,
-                                  thickness: sizer.w(2),
-                                  height: sizer.h(3),
-                                ),
-                                SizedBox(height: sizer.h(10)),
-                                AppText(
-                                  text: "Westheimer Rd. Santa Ana",
-                                  fontSize: sizer.w(14),
-                                  fontWeight: FontWeight.w500,
-                                  color: AppColors.black1,
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
                   )
                 : GestureDetector(
@@ -229,15 +233,36 @@ class HomeScreen extends StatelessWidget {
                     ),
                   ),
             SizedBox(height: sizer.h(16)),
-            Obx(
-              () => Row(
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: [
-                  sosController.isSnackBarActive.value ||
-                          mapController.isSearchLocation.value
-                      ? const SizedBox.shrink()
-                      : _buildEmergencyButton(sizer, context),
-                ],
+            Padding(
+              padding: EdgeInsets.only(bottom: sizer.h(16), right: sizer.w(16)),
+              child: Obx(
+                () => Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    AnimatedSwitcher(
+                      duration: const Duration(milliseconds: 400),
+                      transitionBuilder:
+                          (Widget child, Animation<double> animation) {
+                            return SizeTransition(
+                              sizeFactor: Tween<double>(
+                                begin: 8.0,
+                                end: 1.0,
+                              ).animate(animation),
+                              axis: Axis.vertical,
+                              child: FadeTransition(
+                                opacity: animation,
+                                child: child,
+                              ),
+                            );
+                          },
+                      child:
+                          sosController.isSnackBarActive.value ||
+                              mapController.isSearchLocation.value
+                          ? const SizedBox.shrink(key: ValueKey('empty'))
+                          : _buildEmergencyButton(sizer, context),
+                    ),
+                  ],
+                ),
               ),
             ),
           ],

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:sovangels/features/bottom_bar/controllers/bottom_bar_controller.dart';
 import 'package:sovangels/utils/components/bottom_sheet/app_bottom_sheet.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
@@ -120,7 +122,8 @@ class GeneralAreaIncidentForm extends StatelessWidget {
           AppButton(
             text: AppStrings.post,
             onPressed: () {
-              controller.submitReport();
+              final controller = Get.find<BottomBarController>();
+
               AppBottomSheet.showDeleteAccountBottomSheet(
                 context,
                 imageUrl: AppSvgs.tickIcon,
@@ -128,7 +131,10 @@ class GeneralAreaIncidentForm extends StatelessWidget {
                 message: 'Your input makes Sovangels stronger. Stay safe!',
                 isButtons: false,
               );
-              // showReportSubmittedBottomSheet(context, sizer);
+
+              Future.delayed(const Duration(seconds: 1), () {
+                controller.changeTab(0);
+              });
             },
             color: AppColors.goldenAmber,
             textColor: AppColors.white,
