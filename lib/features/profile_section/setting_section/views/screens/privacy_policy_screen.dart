@@ -23,7 +23,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
             children: [
               // Header
               AppText(
-                text: 'Privacy Policy',
+                text: AppStrings.privacyPolicy,
                 fontWeight: FontWeight.w700,
                 color: AppColors.black,
                 fontSize: sizer.w(24),

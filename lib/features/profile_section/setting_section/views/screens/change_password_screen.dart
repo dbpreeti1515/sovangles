@@ -84,7 +84,9 @@ class ChangePasswordScreen extends StatelessWidget {
           ),
           child: Obx(
             () => AppButton(
-              text: controller.isSubmitting ? 'Submitting...' : 'Submit',
+              text: controller.isSubmitting
+                  ? AppStrings.submitting
+                  : AppStrings.submit,
               color: AppColors.goldenAmber2,
               textColor: AppColors.white,
               fontSize: appSizer.w(16),

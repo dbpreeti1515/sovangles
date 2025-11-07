@@ -149,7 +149,7 @@ class HomeScreen extends StatelessWidget {
                                     .start, // Keep text row aligned start
                                 children: [
                                   AppText(
-                                    text: "Your Location",
+                                    text: AppStrings.yourLocation,
                                     fontSize: sizer.w(14),
                                     fontWeight: FontWeight.w500,
                                     color: AppColors.blueText3,
@@ -285,7 +285,7 @@ class HomeScreen extends StatelessWidget {
               _buildMapControlButton(
                 sizer,
                 Icons.my_location,
-                'My Location',
+                AppStrings.myLocation,
                 () => mapController.animateToUserLocation(),
               ),
               SizedBox(width: sizer.w(12)),

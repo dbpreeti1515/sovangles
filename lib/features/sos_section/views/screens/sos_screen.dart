@@ -134,7 +134,7 @@ void showEmergencyAlertDialog(BuildContext context) {
 
                   // Buttons
                   ReusableButton(
-                    text: 'Send Alert Now',
+                    text: AppStrings.sendAlertNow,
                     onTap: () {
                       timer.cancel();
                       context.pop();
@@ -157,7 +157,7 @@ void showEmergencyAlertDialog(BuildContext context) {
                   SizedBox(height: as.h(12)),
 
                   ReusableButton(
-                    text: 'Cancel',
+                    text: AppStrings.cancel,
                     onTap: () {
                       timer.cancel();
                       context.pop();
@@ -187,7 +187,7 @@ void showEmergencyAlertDialog(BuildContext context) {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         AppText(
-                          text: "Current Location",
+                          text: AppStrings.currentLocation,
                           fontWeight: FontWeight.w600,
                           fontSize: as.w(14),
                           color: AppColors.black1,
@@ -346,7 +346,7 @@ void sendEmergencyAlert(BuildContext context) {
                             ),
                             SizedBox(width: as.w(6)),
                             AppText(
-                              text: "Alert Active",
+                              text: AppStrings.alertActive,
                               fontWeight: FontWeight.w500,
                               fontSize: as.w(14),
                               color: AppColors.brownText,
@@ -379,11 +379,11 @@ void sendEmergencyAlert(BuildContext context) {
                 Align(
                   alignment: Alignment.centerLeft,
                   child: AppText(
-                    text:
-                        "• Stay in a well-lit, public area if possible\n"
-                        "• Keep your phone visible and charged\n"
-                        "• Look for approaching help\n"
-                        "• Call 911 if in immediate danger",
+                      text:
+                          "• Stay in a well-lit, public area if possible\n"
+                          "• Keep your phone visible and charged\n"
+                          "• Look for approaching help\n"
+                          "• Call 911 if in immediate danger",
                     fontSize: as.w(14),
                     fontWeight: FontWeight.w400,
                     color: AppColors.black1,
@@ -418,7 +418,7 @@ void sendEmergencyAlert(BuildContext context) {
                         context: GoRouter.of(
                           context,
                         ).routerDelegate.navigatorKey.currentContext!,
-                        title: "Alert sent successfully",
+                        title: AppStrings.alertSentSuccessfully,
                       );
                       context.pop();
                     });

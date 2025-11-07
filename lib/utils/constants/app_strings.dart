@@ -17,6 +17,7 @@ class AppStrings {
   static const String termsAndConditions = 'Terms & Condition';
   static const String createAccount = 'Create Account';
   static const String haveAnAccount = 'Have an account? ';
+  static const String dontHaveAnAccount = "Don't Have an account?";
   static const String login = 'Login';
   static const String signup = 'Signup';
 
@@ -92,8 +93,11 @@ class AppStrings {
   static const String saveChanges = 'Save';
 
   /// Change Password Screen
+  static const String createPassword = 'Create Password';
   static const String currentPassword = 'Current Password';
+  static const String confirmPassword = 'Confirm Password';
   static const String newPassword = 'New Password';
+  static const String createNewPassword = 'Create New Password';
   static const String confirmNewPassword = 'Confirm New Password';
   static const String enterCurrentPassword = 'Enter your current password';
   static const String enterNewPassword = 'Enter your new password';
@@ -119,6 +123,11 @@ class AppStrings {
   static const String loginDesc = 'Sign in to your account';
 
   /// Forgot Password
+  static const String forgotPassword = 'Forgot Password';
+  static const String enterRegisteredPhoneNumber =
+      'Enter Registered Phone Number';
+  static const String enterPhoneNumber = 'Enter Phone Number';
+  static const String sendOtp = 'Send OTP';
   static const String forgotDesc =
       'Enter your registered number and we’ll send you an OTP to reset your password.';
   static const String changePasswordDesc =
@@ -221,4 +230,34 @@ class AppStrings {
   /// Routes Screen
   static const String dragTheMap = 'Drag the map to select your location';
   static const String chooseOnMap = 'Choose on map';
+  static const String myLocation = 'My Location';
+  static const String yourLocation = 'Your Location';
+  static const String createReport = 'Create Report';
+  static const String thankYouForReporting = 'Thank you for reporting!';
+  static const String yourInputMakesSovangelsStrongerStaySafe =
+      'Your input makes Sovangels stronger. Stay safe!';
+  static const String createIncidentReport = 'Create Incident Report';
+  static const String idNotVerifiedPleaseVerifyFirst =
+      'ID not verified. Please verify first. ';
+  static const String verified = 'Verified';
+  static const String notVerified = 'Not Verified';
+  static const String userLevel = 'User Level';
+  static const String yourTrustScoreAffectsTheWeightOfYourReportsAndReviews =
+      'Your trust score affects the weight of your reports and reviews';
+  static const String yourIdIsNotVerifiedPleaseVerifyYourId =
+      'Your ID is not Verified Please Verify Your ID';
+  static const String helpfulVotes = 'Helpful Votes';
+  static const String achievement = 'Achievement';
+  static const String howCanWeHelpYou = 'How can we help you?';
+  static const String nearbyIncidents = 'Nearby Incidents';
+  static const String receiveNotificationsWhenANewMessageArrives =
+      'Receive notifications when a new message arrives.';
+  static const String trustScoreChanges = 'Trust Score Changes';
+  static const String notificationWhenYourTrustScoreChanges =
+      'Notification when your trust score changes';
+  static const String camera = 'Camera';
+  static const String gallery = 'Gallery';
+  static const String addMore = 'Add more';
+  static const String sendAlertNow = 'Send Alert Now';
+  static const String currentLocation = 'Current Location';
 }

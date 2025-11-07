@@ -119,7 +119,7 @@ class RoutesScreen extends StatelessWidget {
                         Row(
                           children: [
                             AppText(
-                              text: "Your Location",
+                              text: AppStrings.yourLocation,
                               fontSize: sizer.w(14),
                               fontWeight: FontWeight.w500,
                               color: AppColors.blueText3,
@@ -152,7 +152,7 @@ class RoutesScreen extends StatelessWidget {
             SizedBox(height: sizer.h(16)),
             AddressOptionCard(
               image: AppSvgs.homeRouute,
-              title: "Home",
+              title: AppStrings.home,
               subtitle: "4517 Washington Ave. Manchester, Kentucky",
               onTap: () {
                 print("Home tapped");

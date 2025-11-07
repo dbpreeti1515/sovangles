@@ -33,7 +33,7 @@ class HelpSupportScreen extends StatelessWidget {
             children: [
               // Illustration Section
               Center(
-                child: Container(
+                child: SizedBox(
                   height: sizer.h(280),
                   child: Image.asset(AppImagesPng.helpSupport),
                 ),
@@ -44,7 +44,7 @@ class HelpSupportScreen extends StatelessWidget {
               // How can we help you section
               Center(
                 child: AppText(
-                  text: 'How can we help you?',
+                  text: AppStrings.howCanWeHelpYou,
                   fontWeight: FontWeight.w700,
                   color: AppColors.black,
                   fontSize: sizer.w(18),
@@ -121,7 +121,9 @@ class HelpSupportScreen extends StatelessWidget {
             ),
             child: Obx(
               () => AppButton(
-                text: controller.isSubmitting ? 'Submitting...' : 'Save',
+                text: controller.isSubmitting
+                    ? AppStrings.submitting
+                    : AppStrings.saveChanges,
                 color: AppColors.goldenAmber2,
                 textColor: AppColors.white,
                 fontSize: sizer.w(16),
