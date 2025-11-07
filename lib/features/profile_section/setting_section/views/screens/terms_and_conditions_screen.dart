@@ -26,7 +26,7 @@ class TermsAndConditionsScreen extends StatelessWidget {
             children: [
               // Header
               AppText(
-                text: 'Terms and Conditions',
+                text: AppStrings.termsAndConditions,
                 fontWeight: FontWeight.w700,
                 color: AppColors.black,
                 fontSize: sizer.w(24),

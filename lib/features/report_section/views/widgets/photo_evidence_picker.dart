@@ -46,7 +46,7 @@ class _PhotoEvidencePickerState extends State<PhotoEvidencePicker> {
                 ListTile(
                   leading: const Icon(Icons.camera_alt),
                   title: AppText(
-                    text: 'Camera',
+                    text: AppStrings.camera,
                     fontSize: widget.sizer.w(16),
                     fontWeight: FontWeight.w500,
                   ),
@@ -58,7 +58,7 @@ class _PhotoEvidencePickerState extends State<PhotoEvidencePicker> {
                 ListTile(
                   leading: const Icon(Icons.photo_library),
                   title: AppText(
-                    text: 'Gallery',
+                    text: AppStrings.gallery,
                     fontSize: widget.sizer.w(16),
                     fontWeight: FontWeight.w500,
                   ),
@@ -138,7 +138,7 @@ class _PhotoEvidencePickerState extends State<PhotoEvidencePicker> {
                             SvgPicture.asset(AppSvgs.addPhotoIcon),
                             SizedBox(height: widget.sizer.h(6)),
                             AppText(
-                              text: 'Add more',
+                              text: AppStrings.addMore,
                               fontSize: widget.sizer.w(12),
                               fontWeight: FontWeight.w500,
                               color: AppColors.greyText,

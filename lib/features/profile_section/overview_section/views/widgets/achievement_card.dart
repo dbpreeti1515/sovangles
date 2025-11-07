@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
+import 'package:sovangels/utils/constants/app_strings.dart';
 import 'package:sovangels/utils/constants/app_svgs.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
 
@@ -42,7 +43,7 @@ class AchievementCard extends StatelessWidget {
               ),
               SizedBox(width: mq.width * 0.02),
               AppText(
-                text: 'Achievement',
+                text: AppStrings.achievement,
                 fontSize: mq.width * 0.032,
                 fontWeight: FontWeight.w600,
                 color: AppColors.black,
@@ -129,7 +130,7 @@ class _AchievementTile extends StatelessWidget {
                   AppText(
                     text: item.subtitle,
                     fontSize: mq.width * 0.029,
-                    
+
                     fontWeight: FontWeight.w400,
                     color: item.isEarned ? AppColors.green : AppColors.greyText,
                     maxLines: 2,

@@ -8,6 +8,7 @@ import 'package:sovangels/utils/components/buttons/app_button.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
+import 'package:sovangels/utils/constants/app_strings.dart';
 
 // Incident data model
 class IncidentReport {
@@ -188,7 +189,7 @@ Widget incidentSheet(BuildContext context) {
                       },
                       width: double.infinity,
                       height: sizer.h(48),
-                      text: 'Create incident report',
+                      text: AppStrings.createIncidentReport,
                       textColor: AppColors.white,
                       color: AppColors.goldenAmber,
                       borderRadius: sizer.w(12),
@@ -198,7 +199,7 @@ Widget incidentSheet(BuildContext context) {
                       onTap: () {},
                       height: sizer.h(24),
                       width: sizer.w(240),
-                      text: 'ID not verified. Please verify first. ',
+                      text: AppStrings.idNotVerifiedPleaseVerifyFirst,
                       textColor: AppColors.goldenAmber3,
                       fontSize: sizer.w(12),
                       buttonColor: AppColors.goldenAmber3.withValues(

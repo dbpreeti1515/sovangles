@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
+import 'package:sovangels/utils/constants/app_strings.dart';
 import 'package:sovangels/utils/routes/app_constants.dart';
 import 'package:sovangels/utils/constants/app_image_png.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
@@ -149,8 +150,8 @@ class OverviewTab extends StatelessWidget {
                                               ),
                                         AppText(
                                           text: controller.isVerified
-                                              ? 'Verified'
-                                              : 'Not Verified',
+                                              ? AppStrings.verified
+                                              : AppStrings.notVerified,
                                           fontSize: sizer.w(12),
                                           fontWeight: FontWeight.w400,
                                           color: controller.isVerified
@@ -178,7 +179,7 @@ class OverviewTab extends StatelessWidget {
                     Row(
                       children: [
                         AppText(
-                          text: 'User Level',
+                          text: AppStrings.userLevel,
                           fontSize: mq.width * 0.032,
                           fontWeight: FontWeight.w500,
                           color: AppColors.black1,
@@ -230,7 +231,7 @@ class OverviewTab extends StatelessWidget {
                     SizedBox(height: mq.height * 0.02),
                     AppText(
                       text:
-                          'Your trust score affects the weight of your reports and reviews',
+                          AppStrings.yourTrustScoreAffectsTheWeightOfYourReportsAndReviews,
                       fontSize: mq.width * 0.032,
                       fontWeight: FontWeight.w400,
                       color: AppColors.grey1,
@@ -300,7 +301,7 @@ class OverviewTab extends StatelessWidget {
             Padding(
               padding: EdgeInsets.symmetric(horizontal: mq.width * 0.02),
               child: AppText(
-                text: 'Your ID is not Verified Please Verify Your ID',
+                text: AppStrings.yourIdIsNotVerifiedPleaseVerifyYourId,
                 fontSize: mq.width * 0.032,
                 fontWeight: FontWeight.w500,
                 color: AppColors.greyText,
@@ -316,7 +317,7 @@ class OverviewTab extends StatelessWidget {
                 ReportsContainer(
                   icon: Icons.thumb_up_alt_outlined,
                   iconColor: Colors.green,
-                  title: 'Helpful Votes',
+                  title: AppStrings.helpfulVotes,
                   value: '${controller.helpfulVotes}',
                   description: 'From community',
                 ),
@@ -331,7 +332,7 @@ class OverviewTab extends StatelessWidget {
             ),
             SizedBox(height: mq.height * 0.02),
             AchievementCard(
-              title: 'Achievement',
+              title: AppStrings.achievement,
               achievements: [
                 AchievementItem(
                   title: 'First Report',

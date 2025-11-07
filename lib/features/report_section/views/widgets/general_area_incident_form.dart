@@ -127,8 +127,8 @@ class GeneralAreaIncidentForm extends StatelessWidget {
               AppBottomSheet.showDeleteAccountBottomSheet(
                 context,
                 imageUrl: AppSvgs.tickIcon,
-                title: 'Thank you for reporting!',
-                message: 'Your input makes Sovangels stronger. Stay safe!',
+                title: AppStrings.thankYouForReporting,
+                message: AppStrings.yourInputMakesSovangelsStrongerStaySafe,
                 isButtons: false,
               );
 

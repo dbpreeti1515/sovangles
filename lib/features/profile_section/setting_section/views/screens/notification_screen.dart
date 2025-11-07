@@ -28,16 +28,16 @@ class NotificationScreen extends StatelessWidget {
         ),
         children: [
           _NotificationTile(
-            title: 'Nearby Incidents',
-            subtitle: 'Receive notifications when a new message arrives.',
+            title: AppStrings.nearbyIncidents,
+            subtitle: AppStrings.receiveNotificationsWhenANewMessageArrives,
             valueListenable: controller.nearbyIncidentsObs,
             onChanged: controller.toggleNearbyIncidents,
             sizer: sizer,
           ),
           SizedBox(height: sizer.h(16)),
           _NotificationTile(
-            title: 'Trust Score Changes',
-            subtitle: 'Notification when your trust score changes',
+            title: AppStrings.trustScoreChanges,
+            subtitle: AppStrings.notificationWhenYourTrustScoreChanges,
             valueListenable: controller.trustScoreChangesObs,
             onChanged: controller.toggleTrustScoreChanges,
             sizer: sizer,

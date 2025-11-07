@@ -123,7 +123,7 @@ class EditProfileScreen extends StatelessWidget {
               ),
 
               const SizedBox(height: 16),
-              _label('Phone Number', appSizer),
+              _label(AppStrings.phoneNum, appSizer),
               const SizedBox(height: 8),
               AppTextfield(
                 hintText: '(684) 555-0102',
@@ -144,7 +144,7 @@ class EditProfileScreen extends StatelessWidget {
               ),
 
               const SizedBox(height: 16),
-              _label('Email Address', appSizer),
+              _label(AppStrings.email, appSizer),
               const SizedBox(height: 8),
               AppTextfield(
                 hintText: 'lesliealexander@gmail.com',

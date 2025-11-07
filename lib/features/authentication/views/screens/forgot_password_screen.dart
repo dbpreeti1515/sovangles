@@ -33,7 +33,7 @@ class ForgotPasswordScreen extends StatelessWidget {
               children: [
                 SizedBox(height: appSizer.h(20)),
                 AppText(
-                  text: 'Forgot Password?',
+                  text: AppStrings.forgotPassword,
                   fontWeight: FontWeight.w700,
                   fontSize: appSizer.w(20),
                   color: AppColors.primary,
@@ -47,7 +47,7 @@ class ForgotPasswordScreen extends StatelessWidget {
                 ),
                 SizedBox(height: appSizer.h(25)),
                 AppText(
-                  text: 'Enter Registered Phone Number',
+                  text: AppStrings.enterRegisteredPhoneNumber,
                   fontSize: appSizer.w(13),
                   fontWeight: FontWeight.w600,
                   color: AppColors.shelterBlack,
@@ -68,7 +68,7 @@ class ForgotPasswordScreen extends StatelessWidget {
                       width: appSizer.w(20),
                     ),
                   ),
-                  hintText: 'Enter Phone Number',
+                  hintText: AppStrings.enterPhoneNumber,
                 ),
 
                 // SizedBox(height: appSizer.h(394)),
@@ -98,7 +98,7 @@ class ForgotPasswordScreen extends StatelessWidget {
                 },
               );
             },
-            text: 'Send OTP',
+            text: AppStrings.sendOtp,
           ),
         ),
       ),

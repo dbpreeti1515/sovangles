@@ -30,7 +30,7 @@ class LoginScreen extends StatelessWidget {
     final sizer = AppSizer(context);
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: MobileStatusBar.darkBackgroundStyle,
-      child: Scaffold( 
+      child: Scaffold(
         backgroundColor: AppColors.primary,
         body: SingleChildScrollView(
           child: Column(
@@ -143,7 +143,7 @@ class LoginScreen extends StatelessWidget {
                                     context.push(AppConstants.forgotPassword);
                                   },
                                   child: AppText(
-                                    text: 'Forgot Password?',
+                                    text: AppStrings.forgotPassword,
                                     fontSize: sizer.w(14),
                                     fontWeight: FontWeight.w400,
                                   ),
@@ -175,7 +175,7 @@ class LoginScreen extends StatelessWidget {
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 AppText(
-                                  text: "Don't ${AppStrings.haveAnAccount}",
+                                  text: AppStrings.dontHaveAnAccount,
                                   fontWeight: FontWeight.w500,
                                   fontSize: sizer.w(14),
                                   color: AppColors.grey1,

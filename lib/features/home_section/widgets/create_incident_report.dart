@@ -48,7 +48,7 @@ void createIncidentReport(BuildContext context) {
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       AppText(
-                        text: 'Create Report',
+                        text: AppStrings.createReport,
                         fontSize: sizer.w(13),
                         fontWeight: FontWeight.w500,
                         color: AppColors.grey1,
@@ -173,8 +173,8 @@ void createIncidentReport(BuildContext context) {
                   AppBottomSheet.showDeleteAccountBottomSheet(
                     context,
                     imageUrl: AppSvgs.tickIcon,
-                    title: 'Thank you for reporting!',
-                    message: 'Your input makes Sovangels stronger. Stay safe!',
+                    title: AppStrings.thankYouForReporting,
+                    message: AppStrings.yourInputMakesSovangelsStrongerStaySafe,
                     isButtons: false,
                   );
                   // showReportSubmittedBottomSheet(context, sizer);
