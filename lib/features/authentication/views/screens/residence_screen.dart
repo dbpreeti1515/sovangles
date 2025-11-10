@@ -3,6 +3,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:sovangels/features/profile_section/common_controller/profile_controller.dart';
 import 'package:sovangels/utils/components/appbar/simple_app_bar.dart';
 import 'package:sovangels/utils/routes/app_constants.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
@@ -17,8 +18,10 @@ import '../../../../utils/components/text/app_text.dart';
 class ResidenceScreen extends StatelessWidget {
   final String origin;
   ResidenceScreen({super.key, required this.origin});
-
-  final ResidenceController residenceController = ResidenceController();
+  final ResidenceController residenceController = Get.put(
+    ResidenceController(),
+  );
+  final ProfileController profileController = Get.put(ProfileController());
 
   @override
   Widget build(BuildContext context) {
@@ -206,10 +209,13 @@ class ResidenceScreen extends StatelessWidget {
                   height: appSizer.h(44),
                   onPressed: origin == "Auth_FLow"
                       ? () {
-                          context.push(AppConstants.locationAccesRoute);
+                          context.go(AppConstants.locationAccesRoute);
                         }
                       : () async {
-                          context.pop();
+                          await profileController.verifyId();
+                          if (context.mounted) {
+                            context.go(AppConstants.bottomBarRoute, extra: 4);
+                          }
                         },
                   text: AppStrings.verify,
                 ),
@@ -217,7 +223,7 @@ class ResidenceScreen extends StatelessWidget {
                 origin == "Auth_FLow"
                     ? GestureDetector(
                         onTap: () {
-                          context.push(AppConstants.bottomBarRoute);
+                          context.go(AppConstants.bottomBarRoute);
                         },
                         child: AppText(
                           text: AppStrings.skipForNow,

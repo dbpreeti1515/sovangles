@@ -9,7 +9,6 @@ class ProfileController extends GetxController {
   final RxBool _isLoading = false.obs;
   final RxBool _isUpdating = false.obs;
   final RxInt _selectedTab = 0.obs;
-
   // Getters
   ProfileModel? get profile => _profile.value;
   bool get isLoading => _isLoading.value;
@@ -96,6 +95,8 @@ class ProfileController extends GetxController {
 
   // Verify ID
   Future<void> verifyId() async {
+    _profile.value = _profile.value?.copyWith(isVerified: true);
+
     if (_profile.value == null) {
       // print error
       print('Profile not loaded');

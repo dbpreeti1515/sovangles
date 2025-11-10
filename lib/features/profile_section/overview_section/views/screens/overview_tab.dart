@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
@@ -21,6 +23,7 @@ class OverviewTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    log('isVerified: ${controller.isVerified}');
     final mq = MediaQuery.of(context).size;
     return Obx(() {
       if (controller.isLoading) {
@@ -110,55 +113,61 @@ class OverviewTab extends StatelessWidget {
                                     color: AppColors.shelterBlack,
                                   ),
 
-                                  Container(
-                                    height: sizer.h(21),
-                                    padding:  EdgeInsets.symmetric(
-                                      horizontal: sizer.w(8),
-                                      vertical: sizer.h(4),
-                                    ),
-                                    decoration: BoxDecoration(
-                                      color: controller.isVerified
-                                          ? AppColors.green.withAlpha(
-                                              (.1 * 255).round(),
-                                            )
-                                          : AppColors.goldenAmber2.withAlpha(
-                                              (.1 * 255).round(),
-                                            ),
-                                      borderRadius: BorderRadius.circular(
-                                        sizer.w(15),
+                                  Obx(
+                                    () => Container(
+                                      alignment: Alignment.center,
+                                      height: sizer.h(21),
+                                      padding: EdgeInsets.symmetric(
+                                        horizontal: sizer.w(8),
+                                        vertical: sizer.h(4),
                                       ),
-                                    ),
-                                    child: Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.center,
-                                      spacing: sizer.w(4),
-                                      children: [
-                                        controller.isVerified
-                                            ? Image.asset(
-                                                AppImagesPng.notVerified,
-                                                width: sizer.w(16),
-                                                height: sizer.h(16),
-                                                fit: BoxFit.contain,
-                                                color: AppColors.green,
-                                                colorBlendMode: BlendMode.srcIn,
+                                      decoration: BoxDecoration(
+                                        color: controller.isVerified
+                                            ? AppColors.green.withAlpha(
+                                                (.1 * 255).round(),
                                               )
-                                            : Image.asset(
-                                                AppImagesPng.verified,
-                                                width: sizer.w(16),
-                                                height: sizer.h(16),
-                                                fit: BoxFit.contain,
+                                            : AppColors.goldenAmber2.withAlpha(
+                                                (.1 * 255).round(),
                                               ),
-                                        AppText(
-                                          text: controller.isVerified
-                                              ? AppStrings.verified
-                                              : AppStrings.notVerified,
-                                          fontSize: sizer.w(12),
-                                          fontWeight: FontWeight.w400,
-                                          color: controller.isVerified
-                                              ? AppColors.green
-                                              : AppColors.goldenAmber2,
+                                        borderRadius: BorderRadius.circular(
+                                          sizer.w(15),
                                         ),
-                                      ],
+                                      ),
+                                      child: Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.center,
+                                        spacing: sizer.w(4),
+                                        children: [
+                                          controller.isVerified
+                                              ? Image.asset(
+                                                  AppImagesPng.notVerified,
+                                                  width: sizer.w(16),
+                                                  height: sizer.h(16),
+                                                  fit: BoxFit.contain,
+                                                  color: AppColors.green,
+                                                  colorBlendMode:
+                                                      BlendMode.srcIn,
+                                                )
+                                              : Image.asset(
+                                                  AppImagesPng.verified,
+                                                  width: sizer.w(16),
+                                                  height: sizer.h(16),
+                                                  fit: BoxFit.contain,
+                                                ),
+                                          AppText(
+                                            text: controller.isVerified
+                                                ? AppStrings.verified
+                                                : AppStrings.notVerified,
+                                            fontSize: sizer.w(12),
+                                            fontWeight: FontWeight.w400,
+                                            color: controller.isVerified
+                                                ? AppColors.green
+                                                : AppColors.goldenAmber2,
+                                          ),
+                                        ],
+                                      ),
                                     ),
                                   ),
                                 ],
@@ -230,8 +239,8 @@ class OverviewTab extends StatelessWidget {
                     ),
                     SizedBox(height: mq.height * 0.02),
                     AppText(
-                      text:
-                          AppStrings.yourTrustScoreAffectsTheWeightOfYourReportsAndReviews,
+                      text: AppStrings
+                          .yourTrustScoreAffectsTheWeightOfYourReportsAndReviews,
                       fontSize: mq.width * 0.032,
                       fontWeight: FontWeight.w400,
                       color: AppColors.grey1,
