@@ -189,7 +189,7 @@ Widget incidentSheet(BuildContext context) {
                       },
                       width: double.infinity,
                       height: sizer.h(48),
-                      text: AppStrings.createIncidentReport,
+                      text: AppStrings.createIncidentReport(context),
                       textColor: AppColors.white,
                       color: AppColors.goldenAmber,
                       borderRadius: sizer.w(12),
@@ -199,7 +199,7 @@ Widget incidentSheet(BuildContext context) {
                       onTap: () {},
                       height: sizer.h(24),
                       width: sizer.w(240),
-                      text: AppStrings.idNotVerifiedPleaseVerifyFirst,
+                      text: AppStrings.idNotVerifiedPleaseVerifyFirst(context),
                       textColor: AppColors.goldenAmber3,
                       fontSize: sizer.w(12),
                       buttonColor: AppColors.goldenAmber3.withValues(

@@ -60,14 +60,14 @@ class SignUpScreen extends StatelessWidget {
                         children: [
                           AppText(
                             textAlign: TextAlign.center,
-                            text: AppStrings.createYourAccount,
+                            text: AppStrings.createYourAccount(context),
                             fontSize: sizer.w(24),
                             fontWeight: FontWeight.w700,
                             color: AppColors.primary,
                           ),
                           SizedBox(height: sizer.h(5)),
                           AppText(
-                            text: AppStrings.signupDesc,
+                            text: AppStrings.signupDesc(context),
                             textAlign: TextAlign.center,
                             fontSize: sizer.w(14),
                             fontWeight: FontWeight.w500,
@@ -90,7 +90,7 @@ class SignUpScreen extends StatelessWidget {
                           children: [
                             AppText(
                               textAlign: TextAlign.start,
-                              text: AppStrings.fullName,
+                              text: AppStrings.fullName(context),
                               fontSize: sizer.w(13),
                               fontWeight: FontWeight.w600,
                               color: AppColors.shelterBlack,
@@ -100,7 +100,7 @@ class SignUpScreen extends StatelessWidget {
                               validator: Validator.validateName,
                               keyboardType: TextInputType.name,
                               controller: signUpController.nameController,
-                              hintText: AppStrings.enterFullName,
+                              hintText: AppStrings.enterFullName(context),
                               prefixIcon: Padding(
                                 padding: EdgeInsets.only(
                                   top: sizer.h(16),
@@ -117,7 +117,7 @@ class SignUpScreen extends StatelessWidget {
                             SizedBox(height: sizer.h(8)),
                             AppText(
                               textAlign: TextAlign.start,
-                              text: AppStrings.phoneNum,
+                              text: AppStrings.phoneNum(context),
                               fontSize: sizer.w(13),
                               fontWeight: FontWeight.w600,
                               color: AppColors.shelterBlack,
@@ -127,7 +127,7 @@ class SignUpScreen extends StatelessWidget {
                               validator: Validator.validateContactNo,
                               keyboardType: TextInputType.phone,
                               controller: signUpController.phoneController,
-                              hintText: AppStrings.enterPhoneNum,
+                              hintText: AppStrings.enterPhoneNum(context),
                               prefixIcon: Padding(
                                 padding: EdgeInsets.only(
                                   top: sizer.h(16),
@@ -144,7 +144,7 @@ class SignUpScreen extends StatelessWidget {
                             SizedBox(height: sizer.h(8)),
                             AppText(
                               textAlign: TextAlign.start,
-                              text: AppStrings.email,
+                              text: AppStrings.email(context),
                               fontSize: sizer.w(13),
                               fontWeight: FontWeight.w600,
                               color: AppColors.shelterBlack,
@@ -154,7 +154,7 @@ class SignUpScreen extends StatelessWidget {
                               validator: Validator.validateEmail,
                               keyboardType: TextInputType.emailAddress,
                               controller: signUpController.emailController,
-                              hintText: AppStrings.enterEmail,
+                              hintText: AppStrings.enterEmail(context),
                               prefixIcon: Padding(
                                 padding: EdgeInsets.only(
                                   top: sizer.h(16),
@@ -173,8 +173,8 @@ class SignUpScreen extends StatelessWidget {
                             Obx(
                               () => AppPasswordField(
                                 validator: Validator.validatePassword,
-                                label: AppStrings.password,
-                                hintText: AppStrings.enterPassword,
+                                label: AppStrings.password(context),
+                                hintText: AppStrings.enterPassword(context),
                                 controller: signUpController.passwordController,
                                 isVisible:
                                     signUpController.obscurePassword.value,
@@ -213,7 +213,7 @@ class SignUpScreen extends StatelessWidget {
                                   ),
                                 ),
                                 AppText(
-                                  text: AppStrings.agreeWith,
+                                  text: AppStrings.agreeWith(context),
                                   fontWeight: FontWeight.w500,
                                   fontSize: sizer.w(12),
                                   color: AppColors.grey1,
@@ -225,7 +225,7 @@ class SignUpScreen extends StatelessWidget {
                                     );
                                   },
                                   child: AppText(
-                                    text: AppStrings.termsAndConditions,
+                                    text: AppStrings.termsAndConditions(context),
                                     fontWeight: FontWeight.w500,
                                     fontSize: sizer.w(12),
                                     color: AppColors.shelterBlack,
@@ -237,7 +237,7 @@ class SignUpScreen extends StatelessWidget {
                             SizedBox(height: sizer.h(42)),
                             AppButton(
                               height: sizer.h(44),
-                              text: AppStrings.createAccount,
+                              text: AppStrings.createAccount(context),
                               color: AppColors.goldenAmber,
                               textColor: AppColors.white,
                               borderRadius: sizer.w(8),
@@ -268,7 +268,7 @@ class SignUpScreen extends StatelessWidget {
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 AppText(
-                                  text: AppStrings.haveAnAccount,
+                                  text: AppStrings.haveAnAccount(context),
                                   fontWeight: FontWeight.w500,
                                   fontSize: sizer.w(14),
                                   color: AppColors.grey1,
@@ -278,7 +278,7 @@ class SignUpScreen extends StatelessWidget {
                                     context.go(AppConstants.loginRoute);
                                   },
                                   child: AppText(
-                                    text: AppStrings.login,
+                                    text: AppStrings.login(context),
                                     fontWeight: FontWeight.w500,
                                     fontSize: sizer.w(14),
                                     color: AppColors.goldenAmber,

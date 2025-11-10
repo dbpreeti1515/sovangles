@@ -38,14 +38,14 @@ class AnonymousInfoBox extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   AppText(
-                    text: AppStrings.anonymousAndSecure,
+                    text: AppStrings.anonymousAndSecure(context),
                     fontSize: sizer.w(14),
                     fontWeight: FontWeight.w500,
                     color: AppColors.greenContainerText,
                   ),
                   SizedBox(height: sizer.h(4)),
                   AppText(
-                    text: AppStrings.anonymousAndSecureDesc,
+                    text: AppStrings.anonymousAndSecureDesc(context),
                     fontSize: sizer.w(12),
                     fontWeight: FontWeight.w400,
                     color: AppColors.greenContainerText,

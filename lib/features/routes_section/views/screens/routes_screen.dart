@@ -43,7 +43,7 @@ class RoutesScreen extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               AppText(
-                text: AppStrings.findTheSafestRoute,
+                text: AppStrings.findTheSafestRoute(context),
                 fontSize: sizer.w(20),
                 fontWeight: FontWeight.w500,
                 color: AppColors.black1,
@@ -51,7 +51,7 @@ class RoutesScreen extends StatelessWidget {
               SizedBox(height: sizer.h(5)),
               // Subtitle
               AppText(
-                text: AppStrings.trackYourContributionsAndSafetyImpact,
+                text: AppStrings.trackYourContributionsAndSafetyImpact(context),
                 color: AppColors.grey1,
                 fontSize: sizer.w(14),
                 fontWeight: FontWeight.w400,
@@ -119,7 +119,7 @@ class RoutesScreen extends StatelessWidget {
                         Row(
                           children: [
                             AppText(
-                              text: AppStrings.yourLocation,
+                              text: AppStrings.yourLocation(context),
                               fontSize: sizer.w(14),
                               fontWeight: FontWeight.w500,
                               color: AppColors.blueText3,
@@ -152,7 +152,7 @@ class RoutesScreen extends StatelessWidget {
             SizedBox(height: sizer.h(16)),
             AddressOptionCard(
               image: AppSvgs.homeRouute,
-              title: AppStrings.home,
+              title: AppStrings.home(context),
               subtitle: "4517 Washington Ave. Manchester, Kentucky",
               onTap: () {
                 print("Home tapped");

@@ -46,7 +46,7 @@ class _PhotoEvidencePickerState extends State<PhotoEvidencePicker> {
                 ListTile(
                   leading: const Icon(Icons.camera_alt),
                   title: AppText(
-                    text: AppStrings.camera,
+                    text: AppStrings.camera(context),
                     fontSize: widget.sizer.w(16),
                     fontWeight: FontWeight.w500,
                   ),
@@ -58,7 +58,7 @@ class _PhotoEvidencePickerState extends State<PhotoEvidencePicker> {
                 ListTile(
                   leading: const Icon(Icons.photo_library),
                   title: AppText(
-                    text: AppStrings.gallery,
+                    text: AppStrings.gallery(context),
                     fontSize: widget.sizer.w(16),
                     fontWeight: FontWeight.w500,
                   ),
@@ -104,7 +104,7 @@ class _PhotoEvidencePickerState extends State<PhotoEvidencePicker> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         AppText(
-          text: AppStrings.photoEvidenceOptional,
+          text: AppStrings.photoEvidenceOptional(context),
           fontSize: widget.sizer.w(14),
           fontWeight: FontWeight.w500,
           color: AppColors.black,
@@ -138,7 +138,7 @@ class _PhotoEvidencePickerState extends State<PhotoEvidencePicker> {
                             SvgPicture.asset(AppSvgs.addPhotoIcon),
                             SizedBox(height: widget.sizer.h(6)),
                             AppText(
-                              text: AppStrings.addMore,
+                              text: AppStrings.addMore(context),
                               fontSize: widget.sizer.w(12),
                               fontWeight: FontWeight.w500,
                               color: AppColors.greyText,
@@ -230,7 +230,7 @@ class _PhotoEvidencePickerState extends State<PhotoEvidencePicker> {
                         SvgPicture.asset(AppSvgs.addPhotoIcon),
                         SizedBox(width: widget.sizer.w(10)),
                         AppText(
-                          text: AppStrings.addPhoto,
+                          text: AppStrings.addPhoto(context),
                           fontSize: widget.sizer.w(14),
                           fontWeight: FontWeight.w500,
                           color: AppColors.greyText,

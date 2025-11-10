@@ -158,8 +158,10 @@ class OverviewTab extends StatelessWidget {
                                                 ),
                                           AppText(
                                             text: controller.isVerified
-                                                ? AppStrings.verified
-                                                : AppStrings.notVerified,
+                                                ? AppStrings.verified(context)
+                                                : AppStrings.notVerified(
+                                                    context,
+                                                  ),
                                             fontSize: sizer.w(12),
                                             fontWeight: FontWeight.w400,
                                             color: controller.isVerified
@@ -188,7 +190,7 @@ class OverviewTab extends StatelessWidget {
                     Row(
                       children: [
                         AppText(
-                          text: AppStrings.userLevel,
+                          text: AppStrings.userLevel(context),
                           fontSize: mq.width * 0.032,
                           fontWeight: FontWeight.w500,
                           color: AppColors.black1,
@@ -239,8 +241,10 @@ class OverviewTab extends StatelessWidget {
                     ),
                     SizedBox(height: mq.height * 0.02),
                     AppText(
-                      text: AppStrings
-                          .yourTrustScoreAffectsTheWeightOfYourReportsAndReviews,
+                      text:
+                          AppStrings.yourTrustScoreAffectsTheWeightOfYourReportsAndReviews(
+                            context,
+                          ),
                       fontSize: mq.width * 0.032,
                       fontWeight: FontWeight.w400,
                       color: AppColors.grey1,
@@ -310,7 +314,7 @@ class OverviewTab extends StatelessWidget {
             Padding(
               padding: EdgeInsets.symmetric(horizontal: mq.width * 0.02),
               child: AppText(
-                text: AppStrings.yourIdIsNotVerifiedPleaseVerifyYourId,
+                text: AppStrings.yourIdIsNotVerifiedPleaseVerifyYourId(context),
                 fontSize: mq.width * 0.032,
                 fontWeight: FontWeight.w500,
                 color: AppColors.greyText,
@@ -326,7 +330,7 @@ class OverviewTab extends StatelessWidget {
                 ReportsContainer(
                   icon: Icons.thumb_up_alt_outlined,
                   iconColor: Colors.green,
-                  title: AppStrings.helpfulVotes,
+                  title: AppStrings.helpfulVotes(context),
                   value: '${controller.helpfulVotes}',
                   description: 'From community',
                 ),
@@ -341,7 +345,7 @@ class OverviewTab extends StatelessWidget {
             ),
             SizedBox(height: mq.height * 0.02),
             AchievementCard(
-              title: AppStrings.achievement,
+              title: AppStrings.achievement(context),
               achievements: [
                 AchievementItem(
                   title: 'First Report',

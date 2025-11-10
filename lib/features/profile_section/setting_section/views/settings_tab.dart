@@ -35,7 +35,7 @@ class SettingsTab extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
               AppText(
-                text: AppStrings.accountSetting,
+                text: AppStrings.accountSetting(context),
                 fontSize: sizer.w(14),
                 fontWeight: FontWeight.w600,
                 color: AppColors.black,
@@ -58,7 +58,7 @@ class SettingsTab extends StatelessWidget {
                 children: [
                   _buildSettingItem(
                     imageUrl: AppSvgs.profile,
-                    title: AppStrings.profileInformation,
+                    title: AppStrings.profileInformation(context),
                     onTap: () {
                       context.push(AppConstants.editProfileRoute);
                     },
@@ -67,7 +67,7 @@ class SettingsTab extends StatelessWidget {
 
                   _buildSettingItem(
                     imageUrl: AppSvgs.changePassword,
-                    title: AppStrings.changePasswords,
+                    title: AppStrings.changePasswords(context),
                     onTap: () {
                       context.push(AppConstants.changePasswordRoute);
                     },
@@ -76,7 +76,7 @@ class SettingsTab extends StatelessWidget {
 
                   _buildSettingItem(
                     imageUrl: AppSvgs.emergencyCall,
-                    title: AppStrings.emergencyContacts,
+                    title: AppStrings.emergencyContacts(context),
                     onTap: () {
                       context.push(AppConstants.emergencyContactRoute);
                     },
@@ -94,7 +94,7 @@ class SettingsTab extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
               AppText(
-                text: AppStrings.helpAndSupport,
+                text: AppStrings.helpAndSupport(context),
                 fontSize: sizer.w(14),
                 fontWeight: FontWeight.w600,
                 color: AppColors.black,
@@ -117,7 +117,7 @@ class SettingsTab extends StatelessWidget {
                 children: [
                   _buildSettingItem(
                     imageUrl: AppSvgs.helpSupport,
-                    title: AppStrings.helpSupport,
+                    title: AppStrings.helpSupport(context),
                     onTap: () {
                       context.push(AppConstants.helpSupportRoute);
                     },
@@ -125,7 +125,7 @@ class SettingsTab extends StatelessWidget {
                   ),
                   _buildSettingItem(
                     imageUrl: AppSvgs.termsAndConditions,
-                    title: AppStrings.termsAndConditionss,
+                    title: AppStrings.termsAndConditionss(context),
                     onTap: () {
                       context.push(AppConstants.termsAndConditionsRoute);
                     },
@@ -134,7 +134,7 @@ class SettingsTab extends StatelessWidget {
 
                   _buildSettingItem(
                     imageUrl: AppSvgs.privacyPolicy,
-                    title: AppStrings.privacyPolicy,
+                    title: AppStrings.privacyPolicy(context),
                     onTap: () {
                       context.push(AppConstants.privacyPolicyRoute);
                     },
@@ -152,7 +152,7 @@ class SettingsTab extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
               AppText(
-                text: AppStrings.setting,
+                text: AppStrings.setting(context),
                 fontSize: sizer.w(14),
                 fontWeight: FontWeight.w600,
                 color: AppColors.black,
@@ -175,7 +175,7 @@ class SettingsTab extends StatelessWidget {
                 children: [
                   _buildSettingItem(
                     imageUrl: AppSvgs.notification,
-                    title: AppStrings.notification,
+                    title: AppStrings.notification(context),
                     onTap: () {
                       context.push(AppConstants.notificationRoute);
                     },
@@ -184,7 +184,7 @@ class SettingsTab extends StatelessWidget {
 
                   _buildSettingItem(
                     imageUrl: AppSvgs.logout,
-                    title: AppStrings.logOut,
+                    title: AppStrings.logOut(context),
                     onTap: () {
                       showDialog(
                         context: context,
@@ -207,7 +207,7 @@ class SettingsTab extends StatelessWidget {
                           );
                         },
                         child: AppText(
-                          text: AppStrings.deletedAccount,
+                          text: AppStrings.deletedAccount(context),
                           fontSize: sizer.w(14),
                           fontWeight: FontWeight.w600,
                           color: AppColors.red,

@@ -71,7 +71,7 @@ class HomeScreen extends StatelessWidget {
         children: [
           _buildLocationInfo(sizer, mapController, context, sosController),
           const Spacer(),
-          _buildBottomControls(sizer, mapController),
+          _buildBottomControls(sizer, mapController, context),
         ],
       ),
     );
@@ -149,7 +149,7 @@ class HomeScreen extends StatelessWidget {
                                     .start, // Keep text row aligned start
                                 children: [
                                   AppText(
-                                    text: AppStrings.yourLocation,
+                                    text: AppStrings.yourLocation(context),
                                     fontSize: sizer.w(14),
                                     fontWeight: FontWeight.w500,
                                     color: AppColors.blueText3,
@@ -274,6 +274,7 @@ class HomeScreen extends StatelessWidget {
   Widget _buildBottomControls(
     AppSizer sizer,
     HomeScreenController mapController,
+    BuildContext context,
   ) {
     return Padding(
       padding: EdgeInsets.all(sizer.w(16)),
@@ -285,7 +286,7 @@ class HomeScreen extends StatelessWidget {
               _buildMapControlButton(
                 sizer,
                 Icons.my_location,
-                AppStrings.myLocation,
+                AppStrings.myLocation(context),
                 () => mapController.animateToUserLocation(),
               ),
               SizedBox(width: sizer.w(12)),
@@ -350,7 +351,7 @@ class HomeScreen extends StatelessWidget {
             ),
             SizedBox(width: sizer.w(8)),
             AppText(
-              text: AppStrings.nearbyAlerts,
+              text: AppStrings.nearbyAlerts(context),
               fontSize: sizer.w(14),
               fontWeight: FontWeight.w600,
               color: AppColors.white,

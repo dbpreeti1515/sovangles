@@ -22,13 +22,13 @@ class ChooseOnMapScreen extends StatelessWidget {
         title: Column(
           children: [
             AppText(
-              text: AppStrings.chooseOnMap,
+              text: AppStrings.chooseOnMap(context),
               fontSize: sizer.w(16),
               fontWeight: FontWeight.w500,
               color: AppColors.primary,
             ),
             AppText(
-              text: AppStrings.dragTheMap,
+              text: AppStrings.dragTheMap(context),
               fontSize: sizer.w(12),
               fontWeight: FontWeight.w400,
               color: AppColors.grey1,

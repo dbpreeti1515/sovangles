@@ -27,7 +27,7 @@ class EmergencyContactScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppColors.white1,
       appBar: SimpleAppBar(
-        title: AppStrings.emergencyContacts,
+        title: AppStrings.emergencyContacts(context),
         leadingTap: () => context.pop(),
       ),
       body: SingleChildScrollView(
@@ -38,14 +38,14 @@ class EmergencyContactScreen extends StatelessWidget {
             children: [
               // --- Info Text ---
               AppText(
-                text: AppStrings.emergencyContact,
+                text: AppStrings.emergencyContact(context),
                 fontSize: sizer.w(16),
                 fontWeight: FontWeight.w700,
                 color: AppColors.shelterBlack,
               ),
               SizedBox(height: sizer.h(5)),
               AppText(
-                text: AppStrings.emergencyContactDescription,
+                text: AppStrings.emergencyContactDescription(context),
                 fontSize: sizer.w(16),
                 fontWeight: FontWeight.w400,
                 color: AppColors.greyText2,
@@ -81,7 +81,7 @@ class EmergencyContactScreen extends StatelessWidget {
                         ),
                         SizedBox(width: sizer.w(10)),
                         AppText(
-                          text: AppStrings.howEmergencyContactsWork,
+                          text: AppStrings.howEmergencyContactsWork(context),
                           fontSize: sizer.w(14),
                           fontWeight: FontWeight.w600,
                           color: AppColors.blueText,
@@ -90,14 +90,14 @@ class EmergencyContactScreen extends StatelessWidget {
                     ),
                     SizedBox(height: sizer.h(10)),
                     AppText(
-                      text: AppStrings.instantlyNotified,
+                      text: AppStrings.instantlyNotified(context),
                       fontSize: sizer.w(12),
                       fontWeight: FontWeight.w400,
                       color: AppColors.blueText4,
                       maxLines: 2,
                     ),
                     AppText(
-                      text: AppStrings.receiveYourRealTimeLocation,
+                      text: AppStrings.receiveYourRealTimeLocation(context),
                       fontSize: sizer.w(12),
                       fontWeight: FontWeight.w400,
                       color: AppColors.blueText4,
@@ -121,14 +121,14 @@ class EmergencyContactScreen extends StatelessWidget {
                       ),
                       SizedBox(height: sizer.h(10)),
                       AppText(
-                        text: AppStrings.noEmergencyContactsAdded,
+                        text: AppStrings.noEmergencyContactsAdded(context),
                         fontSize: sizer.w(14),
                         fontWeight: FontWeight.w400,
                         color: AppColors.greyText2,
                         maxLines: 1,
                       ),
                       AppText(
-                        text: AppStrings.addUpTo3TrustedContactsForEmergencies,
+                        text: AppStrings.addUpTo3TrustedContactsForEmergencies(context) ,
                         fontSize: sizer.w(14),
                         fontWeight: FontWeight.w400,
                         color: AppColors.greyText2,
@@ -164,7 +164,7 @@ class EmergencyContactScreen extends StatelessWidget {
                               context.pop();
                             },
                             message:
-                                AppStrings.areYouSureYouWantToRemoveThisContact,
+                                AppStrings.areYouSureYouWantToRemoveThisContact(context),
                           );
                         },
                       );
@@ -180,8 +180,8 @@ class EmergencyContactScreen extends StatelessWidget {
                     isEnable: controller.canAddContact,
                     buttonColor: AppColors.black,
                     text: controller.canAddContact
-                        ? AppStrings.addContacts
-                        : AppStrings.addContactsMaximumReach,
+                        ? AppStrings.addContacts(context)
+                        : AppStrings.addContactsMaximumReach(context),
                     onTap: () {
                       showAddEmergencyContactDialogue(
                         context,
@@ -226,7 +226,7 @@ class EmergencyContactScreen extends StatelessWidget {
             vertical: sizer.h(20),
           ),
           child: AppButton(
-            text: AppStrings.saveChanges,
+            text: AppStrings.saveChanges(context),
             onPressed: () {
               context.pop();
             },

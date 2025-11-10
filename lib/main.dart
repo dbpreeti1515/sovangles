@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:sovangels/core/localization/applocalizationdelegate.dart';
+import 'package:sovangels/core/localization/customMaterialLocalizationsDelegate.dart';
+import 'package:sovangels/core/localization/custom_cupertino_localizations.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/routes/app_routes.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
@@ -31,9 +35,29 @@ class MyApp extends StatelessWidget {
     );
 
     return MaterialApp.router(
-      title: AppStrings.appName,
+      title: AppStrings.appName(context),
       debugShowCheckedModeBanner: false,
       routerConfig: AppRoutes.router,
+      supportedLocales: const [Locale('en'), Locale('fren'), Locale('span')],
+      locale: const Locale('en'),
+      localizationsDelegates: const [
+        AppLocalizationsDelegate(),
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        CustomMaterialLocalizationsDelegate(),
+        CustomCupertinoLocalizationsDelegate(),
+      ],
+      localeResolutionCallback: (locale, supportedLocales) {
+        if (locale == null) {
+          return supportedLocales.first;
+        }
+        return supportedLocales.firstWhere(
+          (supportedLocale) =>
+              supportedLocale.languageCode == locale.languageCode,
+          orElse: () => supportedLocales.first,
+        );
+      },
       theme: ThemeData(
         scaffoldBackgroundColor: AppColors.white1,
         appBarTheme: const AppBarTheme(

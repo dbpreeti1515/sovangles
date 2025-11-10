@@ -56,14 +56,15 @@ void showAddEmergencyContactDialogue(
                     children: [
                       // Updated Title based on state
                       AppText(
-                        text: controller
-                            .dialogTitle, // Use getter from controller
+                        text: contactToEdit != null
+                            ? AppStrings.emergencyContact(context)
+                            : AppStrings.addEmergencyContact(context),
                         fontSize: sizer.w(18),
                         fontWeight: FontWeight.w500,
                         color: AppColors.shelterBlack,
                       ),
                       AppText(
-                        text: AppStrings.addTrustedContact,
+                        text: AppStrings.addTrustedContact(context),
                         fontSize: sizer.w(13),
                         fontWeight: FontWeight.w400,
                         color: AppColors.greyText3,
@@ -76,7 +77,7 @@ void showAddEmergencyContactDialogue(
                       Align(
                         alignment: Alignment.centerLeft,
                         child: AppText(
-                          text: AppStrings.fullName,
+                          text: AppStrings.fullName(context),
                           fontSize: sizer.w(13),
                           fontWeight: FontWeight.w600,
                           color: AppColors.shelterBlack,
@@ -87,7 +88,7 @@ void showAddEmergencyContactDialogue(
                       SizedBox(height: sizer.h(5)),
                       AppTextfield(
                         controller: controller.fullNameController,
-                        hintText: AppStrings.enterFullName,
+                        hintText: AppStrings.enterFullName(context),
                         prefixIcon: SvgPicture.asset(
                           AppSvgs.userIcon,
                           fit: BoxFit.scaleDown,
@@ -100,7 +101,7 @@ void showAddEmergencyContactDialogue(
                       Align(
                         alignment: Alignment.centerLeft,
                         child: AppText(
-                          text: AppStrings.phoneNum,
+                          text: AppStrings.phoneNum(context),
                           fontSize: sizer.w(13),
                           fontWeight: FontWeight.w600,
                           color: AppColors.shelterBlack,
@@ -111,7 +112,7 @@ void showAddEmergencyContactDialogue(
                       SizedBox(height: sizer.h(5)),
                       AppTextfield(
                         controller: controller.phoneNumberController,
-                        hintText: AppStrings.enterPhoneNum,
+                        hintText: AppStrings.enterPhoneNum(context),
                         prefixIcon: SvgPicture.asset(
                           AppSvgs.callIcon,
                           fit: BoxFit.scaleDown,
@@ -122,7 +123,7 @@ void showAddEmergencyContactDialogue(
                       SizedBox(height: sizer.h(12)),
                       // Relationship Dropdown
                       CustomExpandedDropdown(
-                        title: AppStrings.relationship,
+                        title: AppStrings.relationship(context),
                         controller: controller.relationshipController,
                         buttonWidth: sizer.w(322),
                         buttonHeight: sizer.h(52),
@@ -133,7 +134,7 @@ void showAddEmergencyContactDialogue(
 
                       // Cancel Button
                       AppButton(
-                        text: AppStrings.cancel,
+                        text: AppStrings.cancel(context),
                         onPressed: () {
                           controller.clearForm();
                           context.pop();
@@ -152,8 +153,8 @@ void showAddEmergencyContactDialogue(
                       // Save/Add Button (Text changes based on state)
                       AppButton(
                         text: controller.contactToEditIndex.value != null
-                            ? AppStrings.saveChanges
-                            : AppStrings.addContact,
+                            ? AppStrings.saveChanges(context)
+                            : AppStrings.addContact(context),
                         onPressed: () {
                           if (controller.formKey.currentState!.validate()) {
                             controller.saveContact();
