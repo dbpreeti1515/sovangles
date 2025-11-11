@@ -11,6 +11,7 @@
     "at": "à",
     "saveChanges": "Enregistrer",
     "nearbyIncidents": "Incidents à proximité",
+    "continueText": "Continuer",
 
     "home": "Accueil",
     "routes": "Itinéraires",
@@ -173,14 +174,16 @@
     "alertActive": "Alerte active",
     "alertActiveDescription": "Votre position est partagée avec les secours. L'alerte restera active jusqu'à ce que vous soyez en sécurité.",
     "whileYouWait": "En attendant :",
-    "whileYouWaitDescription1": "• Restez si possible dans un endroit public et bien éclairé",
-    "whileYouWaitDescription2": "• Gardez votre téléphone visible et chargé",
-    "whileYouWaitDescription3": "• Surveillez l'arrivée des secours",
-    "whileYouWaitDescription4": "• Appelez le 911 en cas de danger immédiat",
+
     "iAmSafe": "Je suis en sécurité - Annuler l'alerte",
     "keepAlertActiveAndClose": "Garder l'alerte active et fermer",
     "sendAlertNow": "Envoyer l'alerte maintenant",
     "currentLocation": "Position actuelle",
+
+    "stayInAWellLitPublicAreaIfPossible": "• Restez si possible dans un endroit public et bien éclairé",
+    "keepYourPhoneVisibleAndCharged": "• Gardez votre téléphone visible et chargé",
+    "lookForApproachingHelp": "• Surveillez l'arrivée des secours",
+    "call911IfInImmediateDanger": "• Appelez le 911 en cas de danger immédiat",
 
     "emergencyContactDescription": "Recevez une notification lorsqu'un nouveau message arrive.",
     "howEmergencyContactsWork": "Fonctionnement des contacts d'urgence",
@@ -203,6 +206,19 @@
     "findTheSafestRoute": "Trouver l'itinéraire le plus sûr",
     "generalArea": "Zone générale",
     "metroStation": "Station de métro",
-    "nearbyAlerts": "Alertes à proximité"
+    "nearbyAlerts": "Alertes à proximité",
+    "passport": "Passeport",
+    "driversLicense": "Permis de conduire",
+    "residenceIdPermit": "Pièce d'identité",
+    "giveSovangelsAccessToYourPreciseLocation": "Donnez à Sovangels accès à votre\nemplacement précis",
+    "sovangelsNeedsYourPreciseLocationToGiveYouTurnByTurnDirectionsAndOtherUsefulFeatures": "Sovangels a besoin de votre emplacement précis pour vous donner des directions pas à pas et d'autres fonctionnalités utiles.",
+    
+    "nearbyEmergencyAlert": "Alerte d'urgence à proximité",
+    "trustScore": "Confiance",
+    "peopleResponding": "personnes en réponse",
+    "navigate": "Naviguer",
+    "iCanHelp": "Je peux aider",
+
+    "loginSuccessful": "Connexion réussie"
 }
 

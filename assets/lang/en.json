@@ -175,10 +175,7 @@
     "alertActive": "Alert Active",
     "alertActiveDescription": "Your location is being shared with responders. The alert will remain active until you're safe.",
     "whileYouWait": "While you wait :",
-    "whileYouWaitDescription1": "• Stay in a well-lit, public area if possible",
-    "whileYouWaitDescription2": "• Keep your phone visible and charged",
-    "whileYouWaitDescription3": "• Look for approaching help",
-    "whileYouWaitDescription4": "• Call 911 if in immediate danger",
+
     "iAmSafe": "I'm Safe - Cancel Alert",
     "keepAlertActiveAndClose": "Keep Alert Active & Close",
     "sendAlertNow": "Send Alert Now",
@@ -205,5 +202,23 @@
     "findTheSafestRoute": "Find The Safest Route",
     "generalArea": "General Area",
     "metroStation": "Metro Station",
-    "nearbyAlerts": "Nearby Alerts"
+    "nearbyAlerts": "Nearby Alerts",
+    "passport": "Passport",
+    "driversLicense": "Driver’s license",
+    "residenceIdPermit": "Residence ID / Residence Permit",
+    "giveSovangelsAccessToYourPreciseLocation": "Give Sovangels access to your\nprecise location",
+    "sovangelsNeedsYourPreciseLocationToGiveYouTurnByTurnDirectionsAndOtherUsefulFeatures": "Sovangels needs your precise location to give you turn-by-turn directions and other useful features.",
+
+    "nearbyEmergencyAlert": "Nearby Emergency Alert",
+    "trustScore": "Trust",
+    "peopleResponding": "people Responding",
+    "navigate": "Navigate",
+    "iCanHelp": "I Can Help",
+
+    "loginSuccessful": "Login successful",
+
+    "stayInAWellLitPublicAreaIfPossible": "• Stay in a well-lit, public area if possible",
+    "keepYourPhoneVisibleAndCharged": "• Keep your phone visible and charged",
+    "lookForApproachingHelp": "• Look for approaching help",
+    "call911IfInImmediateDanger": "• Call 911 if in immediate danger"
   }

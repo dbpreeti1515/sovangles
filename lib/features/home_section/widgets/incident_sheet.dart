@@ -182,6 +182,9 @@ Widget incidentSheet(BuildContext context) {
                   sizer.h(23),
                 ),
                 child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     AppButton(
                       onPressed: () {
@@ -198,7 +201,7 @@ Widget incidentSheet(BuildContext context) {
                     ReusableButton(
                       onTap: () {},
                       height: sizer.h(24),
-                      width: sizer.w(240),
+                      // width: sizer.w(240),
                       text: AppStrings.idNotVerifiedPleaseVerifyFirst(context),
                       textColor: AppColors.goldenAmber3,
                       fontSize: sizer.w(12),

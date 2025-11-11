@@ -100,6 +100,8 @@ class AppStrings {
       _translate(context, 'verifyDesc2');
   static String youCanResendTheCodeIn30Seconds(BuildContext context) =>
       _translate(context, 'youCanResendTheCodeIn30Seconds');
+  static String continueText(BuildContext context) =>
+      _translate(context, 'continueText');
 
   // --- Profile & Settings Screen ---
   static String yourProfile(BuildContext context) =>
@@ -206,6 +208,12 @@ class AppStrings {
       _translate(context, 'changePasswordDesc');
 
   // --- ID Verification Screen ---
+  static String passport(BuildContext context) =>
+      _translate(context, 'passport');
+  static String driversLicense(BuildContext context) =>
+      _translate(context, 'driversLicense');
+  static String residenceIdPermit(BuildContext context) =>
+      _translate(context, 'residenceIdPermit');
   static String residenceId(BuildContext context) =>
       _translate(context, 'residenceId');
   static String verifyId(BuildContext context) =>
@@ -343,14 +351,7 @@ class AppStrings {
       _translate(context, 'alertActiveDescription');
   static String whileYouWait(BuildContext context) =>
       _translate(context, 'whileYouWait');
-  static String whileYouWaitDescription1(BuildContext context) =>
-      _translate(context, 'whileYouWaitDescription1');
-  static String whileYouWaitDescription2(BuildContext context) =>
-      _translate(context, 'whileYouWaitDescription2');
-  static String whileYouWaitDescription3(BuildContext context) =>
-      _translate(context, 'whileYouWaitDescription3');
-  static String whileYouWaitDescription4(BuildContext context) =>
-      _translate(context, 'whileYouWaitDescription4');
+
   static String iAmSafe(BuildContext context) => _translate(context, 'iAmSafe');
   static String keepAlertActiveAndClose(BuildContext context) =>
       _translate(context, 'keepAlertActiveAndClose');
@@ -358,6 +359,15 @@ class AppStrings {
       _translate(context, 'sendAlertNow');
   static String currentLocation(BuildContext context) =>
       _translate(context, 'currentLocation');
+
+  static String stayInAWellLitPublicAreaIfPossible(BuildContext context) =>
+      _translate(context, 'stayInAWellLitPublicAreaIfPossible');
+  static String keepYourPhoneVisibleAndCharged(BuildContext context) =>
+      _translate(context, 'keepYourPhoneVisibleAndCharged');
+  static String lookForApproachingHelp(BuildContext context) =>
+      _translate(context, 'lookForApproachingHelp');
+  static String call911IfInImmediateDanger(BuildContext context) =>
+      _translate(context, 'call911IfInImmediateDanger');
 
   // --- Emergency Contact Screen ---
   static String emergencyContactDescription(BuildContext context) =>
@@ -404,6 +414,34 @@ class AppStrings {
       _translate(context, 'metroStation');
   static String nearbyAlerts(BuildContext context) =>
       _translate(context, 'nearbyAlerts');
+
+  // --- Location Access Screen ---
+  static String giveSovangelsAccessToYourPreciseLocation(
+    BuildContext context,
+  ) => _translate(context, 'giveSovangelsAccessToYourPreciseLocation');
+  static String
+  sovangelsNeedsYourPreciseLocationToGiveYouTurnByTurnDirectionsAndOtherUsefulFeatures(
+    BuildContext context,
+  ) => _translate(
+    context,
+    'sovangelsNeedsYourPreciseLocationToGiveYouTurnByTurnDirectionsAndOtherUsefulFeatures',
+  );
+
+  // --- Alert Bottomsheet ---
+  static String nearbyEmergencyAlert(BuildContext context) =>
+      _translate(context, 'nearbyEmergencyAlert');
+  static String trustScore(BuildContext context) =>
+      _translate(context, 'trustScore');
+  static String peopleResponding(BuildContext context) =>
+      _translate(context, 'peopleResponding');
+  static String navigate(BuildContext context) =>
+      _translate(context, 'navigate');
+  static String iCanHelp(BuildContext context) =>
+      _translate(context, 'iCanHelp');
+
+  // --- Snackbar ---
+  static String loginSuccessful(BuildContext context) =>
+      _translate(context, 'loginSuccessful');
 }
 
 // class AppStrings {

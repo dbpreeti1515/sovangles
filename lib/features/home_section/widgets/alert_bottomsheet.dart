@@ -7,6 +7,7 @@ import 'package:sovangels/features/home_section/controllers/alert_controller.dar
 import 'package:sovangels/utils/components/buttons/app_button.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
+import 'package:sovangels/utils/constants/app_strings.dart';
 import 'package:sovangels/utils/constants/app_svgs.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
 
@@ -47,7 +48,7 @@ Widget alertBottomsheet(BuildContext context) {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   AppText(
-                    text: 'Nearby Emergency Alert',
+                    text: AppStrings.nearbyEmergencyAlert(context),
                     fontSize: sizer.w(16),
                     fontWeight: FontWeight.w600,
                     color: AppColors.black1,
@@ -151,7 +152,8 @@ Widget _buildAlertCard(
                   ),
                   SizedBox(height: sizer.h(3)),
                   AppText(
-                    text: 'Trust: ${alert.trustPercentage.toStringAsFixed(0)}%',
+                    text:
+                        '${AppStrings.trustScore(context)}: ${alert.trustPercentage.toStringAsFixed(0)}%',
                     fontSize: sizer.w(12),
                     fontWeight: FontWeight.w500,
                     color: AppColors.greenText,
@@ -224,7 +226,8 @@ Widget _buildAlertCard(
             ),
             SizedBox(width: sizer.w(6)),
             AppText(
-              text: '${alert.respondingCount} people Responding',
+              text:
+                  '${alert.respondingCount} ${AppStrings.peopleResponding(context)}',
               fontSize: sizer.w(12),
               fontWeight: FontWeight.w400,
               color: AppColors.black1,
@@ -242,7 +245,7 @@ Widget _buildAlertCard(
                 onTap: () {
                   controller.toggleButtonState(alertIndex);
                 },
-                text: controller.getButtonText(alertIndex),
+                text: controller.getButtonText(alertIndex, context),
                 height: sizer.h(30),
                 fontSize: sizer.w(12),
                 fontWeight: FontWeight.w500,
@@ -257,7 +260,7 @@ Widget _buildAlertCard(
                 width: double.infinity,
                 iconImage: controller.isButtonTapped(alertIndex)
                     ? Transform.rotate(
-                        angle: 0, // Rotate by 15 degrees
+                        angle: 0,
                         child: Icon(
                           CupertinoIcons.location,
                           size: sizer.w(16),

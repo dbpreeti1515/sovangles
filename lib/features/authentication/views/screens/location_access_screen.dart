@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sovangels/utils/constants/app_image_png.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
+import 'package:sovangels/utils/constants/app_strings.dart';
 import 'package:sovangels/utils/routes/app_constants.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/components/buttons/app_button.dart';
@@ -26,7 +27,9 @@ class LocationAccessScreen extends StatelessWidget {
               Align(
                 alignment: Alignment.centerLeft,
                 child: AppText(
-                  text: 'Give Sovangels access to your\nprecise location',
+                  text: AppStrings.giveSovangelsAccessToYourPreciseLocation(
+                    context,
+                  ),
                   fontSize: appSizer.w(18),
                   fontWeight: FontWeight.w600,
                   color: AppColors.white,
@@ -35,7 +38,9 @@ class LocationAccessScreen extends StatelessWidget {
               SizedBox(height: appSizer.h(12)),
               AppText(
                 text:
-                    'Sovangels needs your precise location to give you turn-by-turn directions and other useful features.',
+                    AppStrings.sovangelsNeedsYourPreciseLocationToGiveYouTurnByTurnDirectionsAndOtherUsefulFeatures(
+                      context,
+                    ),
                 fontSize: appSizer.w(14),
                 fontWeight: FontWeight.w300,
                 color: AppColors.white,
@@ -59,7 +64,7 @@ class LocationAccessScreen extends StatelessWidget {
             onPressed: () {
               context.go(AppConstants.bottomBarRoute);
             },
-            text: 'Continue',
+            text: AppStrings.continueText(context),
           ),
         ),
       ),

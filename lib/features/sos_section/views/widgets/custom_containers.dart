@@ -52,11 +52,14 @@ class CommonContainer extends StatelessWidget {
                     : null,
               ),
               SizedBox(width: mq.width * 0.02),
-              AppText(
-                text: title,
-                fontSize: mq.width * 0.032,
-                fontWeight: FontWeight.w400,
-                color: AppColors.black1,
+              SizedBox(
+                width: mq.width * 0.42,
+                child: AppText(
+                  text: title,
+                  fontSize: mq.width * 0.032,
+                  fontWeight: FontWeight.w400,
+                  color: AppColors.black1,
+                ),
               ),
             ],
           ),
