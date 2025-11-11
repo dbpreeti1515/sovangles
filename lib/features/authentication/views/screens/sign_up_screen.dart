@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sovangels/utils/components/textfields/app_password_field.dart';
@@ -97,7 +98,8 @@ class SignUpScreen extends StatelessWidget {
                             ),
                             SizedBox(height: sizer.h(5)),
                             AppTextfield(
-                              validator: Validator.validateName,
+                              validator: (value) =>
+                                  Validator.validateName(value, context),
                               keyboardType: TextInputType.name,
                               controller: signUpController.nameController,
                               hintText: AppStrings.enterFullName(context),
@@ -124,7 +126,8 @@ class SignUpScreen extends StatelessWidget {
                             ),
                             SizedBox(height: sizer.h(5)),
                             AppTextfield(
-                              validator: Validator.validateContactNo,
+                              validator: (value) =>
+                                  Validator.validateContactNo(value, context),
                               keyboardType: TextInputType.phone,
                               controller: signUpController.phoneController,
                               hintText: AppStrings.enterPhoneNum(context),
@@ -151,7 +154,8 @@ class SignUpScreen extends StatelessWidget {
                             ),
                             SizedBox(height: sizer.h(5)),
                             AppTextfield(
-                              validator: Validator.validateEmail,
+                              validator: (value) =>
+                                  Validator.validateEmail(value, context),
                               keyboardType: TextInputType.emailAddress,
                               controller: signUpController.emailController,
                               hintText: AppStrings.enterEmail(context),
@@ -172,7 +176,8 @@ class SignUpScreen extends StatelessWidget {
 
                             Obx(
                               () => AppPasswordField(
-                                validator: Validator.validatePassword,
+                                validator: (value) =>
+                                    Validator.validatePassword(value, context),
                                 label: AppStrings.password(context),
                                 hintText: AppStrings.enterPassword(context),
                                 controller: signUpController.passwordController,
@@ -225,7 +230,9 @@ class SignUpScreen extends StatelessWidget {
                                     );
                                   },
                                   child: AppText(
-                                    text: AppStrings.termsAndConditions(context),
+                                    text: AppStrings.termsAndConditions(
+                                      context,
+                                    ),
                                     fontWeight: FontWeight.w500,
                                     fontSize: sizer.w(12),
                                     color: AppColors.shelterBlack,
@@ -242,25 +249,27 @@ class SignUpScreen extends StatelessWidget {
                               textColor: AppColors.white,
                               borderRadius: sizer.w(8),
                               onPressed: () {
-                                // if (signUpController.signUpFormKey.currentState!
-                                //     .validate()) {
-                                //   if (signUpController.checkBox.value == true) {
-                                //     context.push(AppConstants.verifyOtpRoute1,  extra: signUpController.phoneController.text);
-                                //   } else {
-                                //     Fluttertoast.showToast(
-                                //       msg:
-                                //           'Please accept the terms and conditions',
-                                //     );
-                                //   }
-                                // }
-                                context.push(
-                                  AppConstants.verifyOtpRoute,
-                                  extra: {
-                                    'number':
-                                        signUpController.phoneController.text,
-                                    'origin': "SignUp",
-                                  },
-                                );
+                                if (signUpController.formKey.currentState!
+                                    .validate()) {
+                                  if (signUpController.checkBox.value == true) {
+                                    context.push(
+                                      AppConstants.verifyOtpRoute,
+                                      extra: {
+                                        'number': signUpController
+                                            .phoneController
+                                            .text,
+                                        'origin': "SignUp",
+                                      },
+                                    );
+                                  } else {
+                                    Fluttertoast.showToast(
+                                      msg:
+                                          AppStrings.pleaseAcceptTheTermsAndConditions(
+                                            context,
+                                          ),
+                                    );
+                                  }
+                                }
                               },
                             ),
                             SizedBox(height: sizer.h(12)),

@@ -225,7 +225,41 @@
     "resolved": "Résolu",
     
     "changeLanguage": "Changer de langue",
-    "selectLanguage": "Sélectionner la langue"
+    "selectLanguage": "Sélectionner la langue",
+
+    "pleaseEnterYourEmailAddress": "Saisissez votre adresse e-mail",
+    "enterAValidEmailAddress": "Saisissez une adresse e-mail valide",
+    "passwordIsRequired": "Le mot de passe est requis",
+    "passwordMustBeAtLeast8CharactersLong": "Le mot de passe doit contenir au moins 8 caractères",
+    "pleaseEnterValidContactNo": "Saisissez un numéro de téléphone valide",
+    "icNumberIsRequired": "Le numéro d'identité est requis",
+    "icNumberMustBeExactly12Digits": "Le numéro d'identité doit contenir exactement 12 chiffres",
+    "icNumberMustContainOnlyLettersAndDigits": "Le numéro d'identité doit contenir uniquement des lettres et des chiffres",
+    "passportNumberIsRequired": "Le numéro de passeport est requis",
+    "passportNumberMustBe6To9Characters": "Le numéro de passeport doit contenir entre 6 et 9 caractères.",
+    "onlyLettersAndNumbersAllowed": "Seules les lettres et les chiffres sont autorisées",
+    "pleaseConfirmYourPassword": "Confirmez votre mot de passe",
+    "passwordsDoNotMatch": "Les mots de passe ne correspondent pas",
+    "fieldCannotBeEmpty": "Le champ ne peut pas être vide",
+    "pleaseEnterName": "Saisissez votre nom",
+    "pleaseEnterValidName": "Saisissez un nom valide",
+    "pleaseEnterAddress": "Saisissez votre adresse",
+    "pleaseEnterAValidAddress": "Saisissez une adresse valide",
+    "numberOfSeatsIsRequired": "Le nombre de sièges est requis",
+    "enterASeatNumberBetween1And9": "Saisissez un numéro de siège entre 1 et 9.",
+    "pleaseEnterTheManufacturingYear": "Saisissez l'année de fabrication.",
+    "enterAValid4DigitYear": "Saisissez une année valide de 4 chiffres (ex. 2022).",
+    "enterAYearBetween1886And": "Saisissez une année entre 1886 et $currentYear.",
+    "drivingExperienceIsRequired": "L'expérience de conduite est requise",
+    "enterADrivingExperienceBetween1And100": "Saisissez une expérience de conduite entre 1 et 100.",
+    "pleaseEnterOtp": "Saisissez le code",
+    "pleaseEnterAValid4DigitOtp": "Saisissez un code valide de 4 chiffres",
+    "ageIsRequired": "L'âge est requis",
+    "pleaseEnterAValidNumber": "Saisissez un nombre valide",
+    "ageMustBeGreaterThan0": "L'âge doit être supérieur à 0",
+    "pleaseEnterARealisticAge": "Saisissez un âge réaliste",
+    "pleaseAcceptTheTermsAndConditions": "Veuillez accepter les conditions générales"
+    
 
 }
 

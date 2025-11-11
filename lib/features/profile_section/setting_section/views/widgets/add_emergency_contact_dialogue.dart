@@ -93,7 +93,8 @@ void showAddEmergencyContactDialogue(
                           AppSvgs.userIcon,
                           fit: BoxFit.scaleDown,
                         ),
-                        validator: Validator.validateName,
+                        validator: (value) =>
+                            Validator.validateName(value, context),
                       ),
                       SizedBox(height: sizer.h(12)),
 
@@ -117,7 +118,8 @@ void showAddEmergencyContactDialogue(
                           AppSvgs.callIcon,
                           fit: BoxFit.scaleDown,
                         ),
-                        validator: Validator.validateContactNo,
+                        validator: (value) =>
+                            Validator.validateContactNo(value, context),
                         keyboardType: TextInputType.phone,
                       ),
                       SizedBox(height: sizer.h(12)),
@@ -128,7 +130,8 @@ void showAddEmergencyContactDialogue(
                         buttonWidth: sizer.w(322),
                         buttonHeight: sizer.h(52),
                         listOfItems: controller.relationshipList,
-                        validator: Validator.nullValidator,
+                        validator: (value) =>
+                            Validator.nullValidator(value, context),
                       ),
                       SizedBox(height: sizer.h(12)),
 

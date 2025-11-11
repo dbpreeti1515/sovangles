@@ -1,3 +1,6 @@
+import 'package:flutter/material.dart';
+import 'package:sovangels/utils/constants/app_strings.dart';
+
 class Validator {
   static String _langCode = 'en'; // default
   /// Call this before using any validator
@@ -6,20 +9,20 @@ class Validator {
   }
 
   // VALIDATE EMAIL
-  static String? validateEmail(String? value) {
+  static String? validateEmail(String? value, BuildContext context) {
     if (value == null || value.isEmpty) {
-      return 'Please enter your email address';
+      return AppStrings.pleaseEnterYourEmailAddress(context);
     }
     final regex = RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$');
-    return !regex.hasMatch(value) ? 'Enter a valid email address' : null;
+    return !regex.hasMatch(value) ? AppStrings.enterAValidEmailAddress(context) : null;
   }
 
   // VALIDATE PASSWORD
-  static String? validatePassword(String? value) {
+  static String? validatePassword(String? value, BuildContext context) {
     if (value == null || value.isEmpty) {
-      return "Password is required";
+      return AppStrings.passwordIsRequired(context);
     } else if (value.length < 8) {
-      return "Password must be at least 8 characters long";
+      return AppStrings.passwordMustBeAtLeast8CharactersLong(context);
     }
     //  else if (!RegExp(r'(?=.*[A-Z])').hasMatch(value)) {
     //   return 'Password must contain at least one uppercase letter';
@@ -35,27 +38,27 @@ class Validator {
   }
 
   // VALIDATE CONTACT NUMBER
-  static String? validateContactNo(String? value) {
+  static String? validateContactNo(String? value, BuildContext context) {
     if (value!.isEmpty || value.length < 10 || value.length > 20) {
-      return "Please enter valid contact no";
+      return AppStrings.pleaseEnterValidContactNo(context);
     }
     return null;
   }
 
   // validate Ic number
-  static String? validateICNumber(String? value) {
+  static String? validateICNumber(String? value, BuildContext context) {
     if (value == null || value.isEmpty) {
-      return 'IC number is required';
+      return AppStrings.icNumberIsRequired(context);
     }
 
     // Must be exactly 10 characters
     if (value.length != 12) {
-      return 'IC number must be exactly 12 digits';
+      return AppStrings.icNumberMustBeExactly12Digits(context);
     }
 
     // Must be alphanumeric only
     if (!RegExp(r'^[a-zA-Z0-9]+$').hasMatch(value)) {
-      return 'IC number must contain only letters and digits';
+      return AppStrings.icNumberMustContainOnlyLettersAndDigits(context);
     }
 
     return null; // Valid
@@ -63,20 +66,20 @@ class Validator {
 
   // Validate passport Number
 
-  static String? validatePassportNumber(String? value) {
+  static String? validatePassportNumber(String? value, BuildContext context) {
     if (value == null || value.trim().isEmpty) {
-      return 'Passport number is required';
+      return AppStrings.passportNumberIsRequired(context);
     }
 
     final cleanedValue = value.trim();
 
     if (cleanedValue.length < 6 || cleanedValue.length > 9) {
-      return 'Passport number must be 6–9 characters.';
+      return AppStrings.passportNumberMustBe6To9Characters(context);
     }
 
     final regex = RegExp(r'^[A-Za-z0-9]+$');
     if (!regex.hasMatch(cleanedValue)) {
-      return 'Only letters and numbers allowed';
+      return AppStrings.onlyLettersAndNumbersAllowed(context);
     }
 
     return null;
@@ -86,20 +89,21 @@ class Validator {
   static String? validateConfirmPassword({
     required String? value,
     required String valController,
+    required BuildContext context,
   }) {
     if (value == null || value.isEmpty) {
-      return 'Please confirm your password';
+      return AppStrings.pleaseConfirmYourPassword(context);
     }
     if (value != valController) {
-      return 'Passwords do not match';
+      return AppStrings.passwordsDoNotMatch(context);
     }
     return null;
   }
 
   // VALIDATE NULL VALUE
-  static String? nullValidator(String? value) {
+  static String? nullValidator(String? value, BuildContext context) {
     if (value == null || value.isEmpty) {
-      return "Field cannot be empty";
+      return AppStrings.fieldCannotBeEmpty(context);
     }
     return null;
   }
@@ -115,98 +119,98 @@ class Validator {
   //   }
   //   return null;
   // }
-  static String? validateName(String? value) {
+  static String? validateName(String? value, BuildContext context) {
     if (value == null || value.trim().isEmpty) {
-      return "Please enter name";
+      return AppStrings.pleaseEnterName(context);
     }
     // ✅ allow only single spaces between words
     else if (!RegExp(
       r'^[A-Za-z,.\-]+(?: [A-Za-z,.\-]+)*$',
     ).hasMatch(value.trim())) {
-      return "Please enter valid name";
+      return AppStrings.pleaseEnterValidName(context);
     } else {
       return null;
     }
   }
 
   // VALIDATE ADDRESS
-  static String? validateAddress(String? value) {
+  static String? validateAddress(String? value, BuildContext context) {
     if (value == null || value.trim().isEmpty) {
-      return "Please enter address";
+      return AppStrings.pleaseEnterAddress(context);
     }
     // ✅ Allow letters, numbers, spaces, commas, periods, hyphens, and # (for apartment/unit numbers)
     else if (!RegExp(r'^[A-Za-z0-9\s,.\-#/]+$').hasMatch(value.trim())) {
-      return "Please enter a valid address";
+      return AppStrings.pleaseEnterAValidAddress(context);
     } else {
       return null;
     }
   }
 
   // VALIDATE CAR SEATS NUMBER
-  static String? validateCarSeats(String? value) {
+  static String? validateCarSeats(String? value, BuildContext context) {
     if (value == null || value.isEmpty) {
-      return "Number of seats is required";
+      return AppStrings.numberOfSeatsIsRequired(context);
     } else if (value.length > 1 ||
         int.parse(value) < 1 ||
         int.parse(value) > 9) {
-      return "Enter a seat number between 1 and 9.";
+      return AppStrings.enterASeatNumberBetween1And9(context);
     }
     return null;
   }
 
   // VALIDATE MANUFACTURING YEAR
-  static String? validateYear(String? value) {
+  static String? validateYear(String? value, BuildContext context) {
     final currentYear = DateTime.now().year;
     if (value == null || value.isEmpty) {
-      return "Please enter the manufacturing year.";
+      return AppStrings.pleaseEnterTheManufacturingYear(context);
     } else if (value.length != 4 || int.tryParse(value) == null) {
-      return "Enter a valid 4-digit year (e.g., 2022).";
+      return AppStrings.enterAValid4DigitYear(context);
     } else if (int.parse(value) < 1886 || int.parse(value) > currentYear) {
-      return "Enter a year between 1886 and $currentYear.";
+      return AppStrings.enterAYearBetween1886And(context);
     }
 
     return null;
   }
 
   // VALIDATE DRIVING EXPERIENCE
-  static String? validateDrivingExperience(String? value) {
+  static String? validateDrivingExperience(String? value, BuildContext context) {
     if (value == null || value.isEmpty) {
-      return "Driving experience is required";
+      return AppStrings.drivingExperienceIsRequired(context);
     } else if (value.length > 1 ||
         int.parse(value) < 1 ||
         int.parse(value) > 100) {
-      return "Enter a driving experience between 1 and 100.";
+      return AppStrings.enterADrivingExperienceBetween1And100(context);
     }
     return null;
   }
 
   // VALIDATE OTP
-  static String? validateOtp(String? value) {
+  static String? validateOtp(String? value, BuildContext context) {
     if (value == null || value.isEmpty) {
-      return 'Please enter OTP';
+      return AppStrings.pleaseEnterOtp(context);
     }
     if (value.length != 4) {
-      return 'Please enter valid 4-digit OTP';
+      return AppStrings.pleaseEnterAValid4DigitOtp(context);
     }
     return null;
   }
 
-  static String? validateAge(String? value) {
+  static String? validateAge(String? value, BuildContext context) {
     if (value == null || value.isEmpty) {
-      return "Age is required";
+      return AppStrings.ageIsRequired(context);
     }
 
     final age = int.tryParse(value);
     if (age == null) {
-      return "Please enter a valid number";
+      return AppStrings.pleaseEnterAValidNumber(context);
     }
 
     if (age <= 0) {
-      return "Age must be greater than 0";
+      return AppStrings.ageMustBeGreaterThan0(context);
     }
 
     if (age > 120) {
-      return "Please enter a realistic age";
+      return AppStrings.pleaseEnterARealisticAge(context);
     }
     return null;
   }
