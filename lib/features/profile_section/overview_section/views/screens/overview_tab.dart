@@ -288,7 +288,7 @@ class OverviewTab extends StatelessWidget {
                             horizontal: mq.width * 0.04,
                           ),
                           child: AppText(
-                            text: 'Verify ID',
+                            text: AppStrings.verifyId(context),
                             fontSize: mq.width * 0.032,
                             fontWeight: FontWeight.w500,
                             color: AppColors.grey1,

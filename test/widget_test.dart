@@ -7,13 +7,30 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
 
 import 'package:sovangels/main.dart';
+import 'package:sovangels/utils/validators/validators.dart';
+import 'package:timeago/timeago.dart' as timeago;
 
 void main() {
   testWidgets('Counter increments smoke test', (WidgetTester tester) async {
+    final GetStorage storage = GetStorage();
+
+    String? storedLanguageCode = storage.read('language');
+    Locale appLocale = storedLanguageCode != null
+        ? Locale(storedLanguageCode)
+        : (Get.deviceLocale != null
+              ? Locale(Get.deviceLocale!.languageCode)
+              : Locale('en'));
+    Validator.setLanguage(storedLanguageCode ?? "en");
+    timeago.setLocaleMessages('en', timeago.EnMessages());
+    timeago.setLocaleMessages('fr', timeago.FrMessages());
+    timeago.setLocaleMessages('es', timeago.EsMessages());
+
     // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+    await tester.pumpWidget(MyApp(applocale: appLocale));
 
     // Verify that our counter starts at 0.
     expect(find.text('0'), findsOneWidget);

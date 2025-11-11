@@ -442,6 +442,13 @@ class AppStrings {
   // --- Snackbar ---
   static String loginSuccessful(BuildContext context) =>
       _translate(context, 'loginSuccessful');
+
+  // --- Alert Status ---
+  static String active(BuildContext context) => _translate(context, 'active');
+  static String resolved(BuildContext context) =>
+      _translate(context, 'resolved');
+
+
 }
 
 // class AppStrings {

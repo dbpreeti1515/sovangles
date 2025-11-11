@@ -13,7 +13,7 @@ class ProfileService {
       phone: '+1 (555) 123-4567',
       memberSince: DateTime(2024, 3, 15),
       isVerified: false,
-      trustScore: 87,
+      trustScore: 15,
       reportsCount: 23,
       verifiedReportsCount: 19,
       helpfulVotes: 156,

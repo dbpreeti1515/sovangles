@@ -3,6 +3,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
+import 'package:sovangels/utils/constants/app_strings.dart';
 import 'package:sovangels/utils/constants/app_svgs.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:sovangels/features/bottom_bar/controllers/bottom_bar_controller.dart';
@@ -61,7 +62,7 @@ class BottomBarScreen extends StatelessWidget {
                   index: 0,
                   activeIcon: AppSvgs.activeHomeIcon,
                   unActiveIcon: AppSvgs.unActiveHomeIcon,
-                  label: 'Home',
+                  label: AppStrings.home(context),
                   color: AppColors.goldenAmber,
                   context: context,
                 ),
@@ -70,7 +71,7 @@ class BottomBarScreen extends StatelessWidget {
                   index: 1,
                   activeIcon: AppSvgs.activeRoutesIcon,
                   unActiveIcon: AppSvgs.unActiveRoutesIcon,
-                  label: 'Routes',
+                  label: AppStrings.routes(context),
                   color: AppColors.goldenAmber,
                   context: context,
                 ),
@@ -80,7 +81,7 @@ class BottomBarScreen extends StatelessWidget {
                   index: 2,
                   activeIcon: AppSvgs.selectReportIcon,
                   unActiveIcon: AppSvgs.unSelectReportIcon,
-                  label: 'Report',
+                  label: AppStrings.reports(context),
                   color: AppColors.goldenAmber,
                   context: context,
                 ),
@@ -89,7 +90,7 @@ class BottomBarScreen extends StatelessWidget {
                   index: 3,
                   activeIcon: AppSvgs.selectProfileIcon,
                   unActiveIcon: AppSvgs.unSelectProfileIcon,
-                  label: 'Profile',
+                  label: AppStrings.profile(context),
                   color: AppColors.goldenAmber,
                   context: context,
                 ),
@@ -151,7 +152,6 @@ class BottomBarScreen extends StatelessWidget {
     });
   }
 }
-
 
 // import 'package:flutter/material.dart';
 // import 'package:flutter_svg/svg.dart';

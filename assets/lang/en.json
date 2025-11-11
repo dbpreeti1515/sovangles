@@ -216,9 +216,14 @@
     "iCanHelp": "I Can Help",
 
     "loginSuccessful": "Login successful",
+    "continueText": "Continue",
 
     "stayInAWellLitPublicAreaIfPossible": "• Stay in a well-lit, public area if possible",
     "keepYourPhoneVisibleAndCharged": "• Keep your phone visible and charged",
     "lookForApproachingHelp": "• Look for approaching help",
-    "call911IfInImmediateDanger": "• Call 911 if in immediate danger"
+    "call911IfInImmediateDanger": "• Call 911 if in immediate danger",
+
+    "active": "Active",
+    "resolved": "Resolved"
+    
   }
