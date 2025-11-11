@@ -91,55 +91,55 @@ class MetroStationIncidentForm extends StatelessWidget {
             runSpacing: sizer.w(4),
             children: [
               IncidentTypeChip(
-                label: AppStrings.harassment,
+                label: AppStrings.harassment(context),
                 iconText: '😣',
                 controller: controller,
                 sizer: sizer,
               ),
               IncidentTypeChip(
-                label: AppStrings.theftRobbery,
+                label: AppStrings.theftRobbery(context),
                 iconText: '💰',
                 controller: controller,
                 sizer: sizer,
               ),
               IncidentTypeChip(
-                label: AppStrings.suspicious,
+                label: AppStrings.suspicious(context),
                 iconText: '🕵️‍♂️',
                 controller: controller,
                 sizer: sizer,
               ),
               IncidentTypeChip(
-                label: AppStrings.verbalAbuse,
+                label: AppStrings.verbalAbuse(context),
                 iconText: '🗣️',
                 controller: controller,
                 sizer: sizer,
               ),
               IncidentTypeChip(
-                label: AppStrings.intimidation,
+                label: AppStrings.intimidation(context),
                 iconText: '😓',
                 controller: controller,
                 sizer: sizer,
               ),
               IncidentTypeChip(
-                label: AppStrings.physicalAssault,
+                label: AppStrings.physicalAssault(context),
                 iconText: '👊',
                 controller: controller,
                 sizer: sizer,
               ),
               IncidentTypeChip(
-                label: AppStrings.poorLightingDarkArea,
+                label: AppStrings.poorLightingDarkArea(context),
                 iconText: '🔦',
                 controller: controller,
                 sizer: sizer,
               ),
               IncidentTypeChip(
-                label: AppStrings.stalkingFollowing,
+                label: AppStrings.stalkingFollowing(context),
                 iconText: '👀',
                 controller: controller,
                 sizer: sizer,
               ),
               IncidentTypeChip(
-                label: AppStrings.other,
+                label: AppStrings.other(context),
                 iconText: '❓',
                 controller: controller,
                 sizer: sizer,
@@ -152,15 +152,15 @@ class MetroStationIncidentForm extends StatelessWidget {
           PhotoEvidencePicker(sizer: sizer),
           SizedBox(height: sizer.w(16)),
           AppButton(
-            text: AppStrings.post,
+            text: AppStrings.post(context),
             onPressed: () {
               final controller = Get.find<BottomBarController>();
 
               AppBottomSheet.showDeleteAccountBottomSheet(
                 context,
                 imageUrl: AppSvgs.tickIcon,
-                title: AppStrings.thankYouForReporting,
-                message: AppStrings.yourInputMakesSovangelsStrongerStaySafe,
+                title: AppStrings.thankYouForReporting(context),
+                message: AppStrings.yourInputMakesSovangelsStrongerStaySafe(context)  ,
                 isButtons: false,
               );
 

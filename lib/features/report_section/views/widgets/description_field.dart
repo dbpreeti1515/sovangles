@@ -22,7 +22,7 @@ class DescriptionField extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         AppText(
-          text: AppStrings.description,
+          text: AppStrings.description(context),
           fontSize: sizer.w(14),
           fontWeight: FontWeight.w500,
           color: AppColors.shelterBlack,
@@ -30,7 +30,7 @@ class DescriptionField extends StatelessWidget {
         SizedBox(height: sizer.w(4)),
         AppTextfield(
           maxLines: 3,
-          hintText: AppStrings.provideDetailsAboutWhatHappened,
+          hintText: AppStrings.provideDetailsAboutWhatHappened(context),
           hintFontSize: sizer.w(12),
         ),
       ],

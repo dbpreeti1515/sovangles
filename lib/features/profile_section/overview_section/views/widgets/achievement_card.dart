@@ -43,7 +43,7 @@ class AchievementCard extends StatelessWidget {
               ),
               SizedBox(width: mq.width * 0.02),
               AppText(
-                text: AppStrings.achievement,
+                text: AppStrings.achievement(context),
                 fontSize: mq.width * 0.032,
                 fontWeight: FontWeight.w600,
                 color: AppColors.black,

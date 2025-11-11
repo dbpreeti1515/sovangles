@@ -32,7 +32,7 @@ class VerifyOtpScreen extends StatelessWidget {
       key: formKey,
       child: Scaffold(
         backgroundColor: AppColors.white1,
-        appBar: SimpleAppBar(title: AppStrings.verify),
+        appBar: SimpleAppBar(title: AppStrings.verify(context)),
         body: SafeArea(
           child: Padding(
             padding: EdgeInsets.symmetric(
@@ -44,13 +44,13 @@ class VerifyOtpScreen extends StatelessWidget {
               children: [
                 origin == "SignUp"
                     ? AppText(
-                        text: AppStrings.letsVerifyPhNum,
+                        text: AppStrings.letsVerifyPhNum(context),
                         fontWeight: FontWeight.w700,
                         fontSize: sizer.w(20),
                         color: AppColors.primary,
                       )
                     : AppText(
-                        text: AppStrings.otpVerification,
+                        text: AppStrings.otpVerification(context),
                         fontWeight: FontWeight.w700,
                         fontSize: sizer.w(20),
                         color: AppColors.primary,
@@ -58,7 +58,9 @@ class VerifyOtpScreen extends StatelessWidget {
                 SizedBox(height: sizer.h(5)),
                 AppText(
                   text:
-                      AppStrings.verifyDesc1 + number + AppStrings.verifyDesc2,
+                      AppStrings.verifyDesc1(context) +
+                      number +
+                      AppStrings.verifyDesc2(context),
                   fontSize: sizer.w(14),
                   fontWeight: FontWeight.w500,
                   color: AppColors.grey1,
@@ -125,7 +127,9 @@ class VerifyOtpScreen extends StatelessWidget {
                     : Align(
                         alignment: Alignment.center,
                         child: AppText(
-                          text: AppStrings.youCanResendTheCodeIn30Seconds,
+                          text: AppStrings.youCanResendTheCodeIn30Seconds(
+                            context,
+                          ),
                           fontSize: sizer.w(14),
                           fontWeight: FontWeight.w500,
                           color: AppColors.grey1,
@@ -170,14 +174,14 @@ class VerifyOtpScreen extends StatelessWidget {
                             controller.otpController.clear();
                           }
                         },
-                  text: AppStrings.verifyOTP,
+                  text: AppStrings.verifyOTP(context),
                 ),
                 SizedBox(height: sizer.h(12)),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     AppText(
-                      text: AppStrings.iDidntReceive,
+                      text: AppStrings.iDidntReceive(context),
                       fontWeight: FontWeight.w400,
                       fontSize: sizer.w(14),
                       color: AppColors.grey1,
@@ -188,7 +192,7 @@ class VerifyOtpScreen extends StatelessWidget {
                         // handle resend logic
                       },
                       child: AppText(
-                        text: AppStrings.resend,
+                        text: AppStrings.resend(context),
                         fontWeight: FontWeight.w500,
                         fontSize: sizer.w(14),
                         color: AppColors.goldenAmber,

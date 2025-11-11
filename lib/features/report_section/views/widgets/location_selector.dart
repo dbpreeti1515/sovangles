@@ -24,7 +24,7 @@ class LocationSelector extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         AppText(
-          text: AppStrings.addLocation,
+          text: AppStrings.addLocation(context),
           fontSize: sizer.w(14),
           fontWeight: FontWeight.w500,
           color: AppColors.shelterBlack,
@@ -56,7 +56,7 @@ class LocationSelector extends StatelessWidget {
                           children: [
                             AppText(
                               text: location.isEmpty
-                                  ? AppStrings.addLocation
+                                  ? AppStrings.addLocation(context)
                                   : location,
                               fontSize: sizer.w(14),
                               fontWeight: FontWeight.w600,
@@ -66,7 +66,7 @@ class LocationSelector extends StatelessWidget {
                               SizedBox(
                                 width: sizer.w(190),
                                 child: AppText(
-                                  text: AppStrings.selectLocationForReport,
+                                  text: AppStrings.selectLocationForReport(context),
                                   fontSize: sizer.w(12),
                                   fontWeight: FontWeight.w400,
                                   color: AppColors.shelterGrey,
@@ -91,7 +91,7 @@ class LocationSelector extends StatelessWidget {
                     border: Border.all(color: AppColors.white2, width: 1),
                   ),
                   child: AppText(
-                    text: AppStrings.select,
+                    text: AppStrings.select(context),
                     fontSize: sizer.w(14),
                     fontWeight: FontWeight.w500,
                   ),

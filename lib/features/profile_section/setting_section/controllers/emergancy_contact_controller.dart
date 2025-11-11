@@ -3,7 +3,6 @@ import 'package:fluttertoast/fluttertoast.dart'; // Ensure this is imported
 import 'package:get/get.dart';
 import 'package:sovangels/features/profile_section/setting_section/models/emargency_contact_model.dart';
 import 'package:sovangels/utils/components/dropdown/app_drop_down.dart';
-import 'package:sovangels/utils/constants/app_strings.dart';
 
 class EmerancyContactController extends GetxController {
   // --------------------------------Controllers ------------------------------
@@ -26,9 +25,9 @@ class EmerancyContactController extends GetxController {
   static const int maxContacts = 3;
   bool get canAddContact => contacts.length < maxContacts;
 
-  String get dialogTitle => contactToEditIndex.value != null
-      ? AppStrings.emergencyContact
-      : AppStrings.addEmergencyContact;
+  // String get dialogTitle => contactToEditIndex.value != null
+  //     ? AppStrings.emergencyContact(context)
+  //     : AppStrings.addEmergencyContact(context);
 
   // ------------------------------ Core Logic ---------------------------------
 

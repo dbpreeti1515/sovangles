@@ -56,7 +56,7 @@ class DocUploadContainer extends StatelessWidget {
                   SvgPicture.asset(AppSvgs.uploadDoc),
                   SizedBox(height: sizer.w(3)),
                   AppText(
-                    text: AppStrings.uploadPhotoOfId,
+                    text: AppStrings.uploadPhotoOfId(context),
                     fontSize: sizer.w(14),
                     fontWeight: FontWeight.w500,
                     color: AppColors.greyText4,
@@ -73,7 +73,7 @@ class DocUploadContainer extends StatelessWidget {
             Icon(Icons.info, color: AppColors.greyText4, size: sizer.w(16)),
             SizedBox(width: sizer.w(2)),
             AppText(
-              text: AppStrings.acceptedFormat,
+              text: AppStrings.acceptedFormat(context),
               fontSize: sizer.w(12),
               fontWeight: FontWeight.w400,
               color: AppColors.greyText4,
@@ -86,7 +86,7 @@ class DocUploadContainer extends StatelessWidget {
             ),
             SizedBox(width: sizer.w(2)),
             AppText(
-              text: AppStrings.maxSize,
+              text: AppStrings.maxSize(context),
               fontSize: sizer.w(12),
               fontWeight: FontWeight.w400,
               color: AppColors.greyText4,

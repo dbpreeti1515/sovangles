@@ -63,7 +63,7 @@ void showEmergencyAlertDialog(BuildContext context) {
                   SizedBox(height: as.h(10)),
                   // Title
                   AppText(
-                    text: AppStrings.emergencyAlertTitle,
+                    text: AppStrings.emergencyAlertTitle(context),
                     fontSize: as.w(20),
                     fontWeight: FontWeight.w700,
                     color: AppColors.redAlert,
@@ -73,7 +73,7 @@ void showEmergencyAlertDialog(BuildContext context) {
 
                   // Description
                   AppText(
-                    text: AppStrings.emergencyAlertDescription,
+                    text: AppStrings.emergencyAlertDescription(context),
                     fontSize: as.w(14),
                     color: AppColors.redAlertText,
                     textAlign: TextAlign.center,
@@ -90,7 +90,7 @@ void showEmergencyAlertDialog(BuildContext context) {
                     color: AppColors.red,
                   ),
                   AppText(
-                    text: AppStrings.emergencyCountdown,
+                    text: AppStrings.emergencyCountdown(context),
                     fontSize: as.w(13),
                     color: AppColors.greyText,
                     textAlign: TextAlign.center,
@@ -101,7 +101,7 @@ void showEmergencyAlertDialog(BuildContext context) {
                   Align(
                     alignment: Alignment.centerLeft,
                     child: AppText(
-                      text: AppStrings.emergencyWillDo,
+                      text: AppStrings.emergencyWillDo(context),
                       fontSize: as.w(14),
                       fontWeight: FontWeight.w500,
                       color: AppColors.black1,
@@ -111,30 +111,30 @@ void showEmergencyAlertDialog(BuildContext context) {
                   _buildAlertPoint(
                     as: as,
                     imageUrl: AppSvgs.groupIcon,
-                    text: AppStrings.notifyNearbyUsers,
+                    text: AppStrings.notifyNearbyUsers(context),
                   ),
                   _buildAlertPoint(
                     as: as,
                     imageUrl: AppSvgs.phoneIcon,
-                    text: AppStrings.alertEmergencyContacts,
+                    text: AppStrings.alertEmergencyContacts(context),
                   ),
                   _buildAlertPoint(
                     as: as,
                     imageUrl: AppSvgs.locationIcon,
-                    text: AppStrings.shareExactLocation,
+                    text: AppStrings.shareExactLocation(context),
                   ),
 
                   _buildAlertPoint(
                     as: as,
                     imageUrl: AppSvgs.shieldIcon,
-                    text: AppStrings.contactAuthorities,
+                    text: AppStrings.contactAuthorities(context),
                   ),
 
                   SizedBox(height: as.h(15)),
 
                   // Buttons
                   ReusableButton(
-                    text: AppStrings.sendAlertNow,
+                    text: AppStrings.sendAlertNow(context),
                     onTap: () {
                       timer.cancel();
                       context.pop();
@@ -157,7 +157,7 @@ void showEmergencyAlertDialog(BuildContext context) {
                   SizedBox(height: as.h(12)),
 
                   ReusableButton(
-                    text: AppStrings.cancel,
+                    text: AppStrings.cancel(context),
                     onTap: () {
                       timer.cancel();
                       context.pop();
@@ -187,7 +187,7 @@ void showEmergencyAlertDialog(BuildContext context) {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         AppText(
-                          text: AppStrings.currentLocation,
+                          text: AppStrings.currentLocation(context),
                           fontWeight: FontWeight.w600,
                           fontSize: as.w(14),
                           color: AppColors.black1,
@@ -281,7 +281,7 @@ void sendEmergencyAlert(BuildContext context) {
                 SizedBox(height: as.h(10)),
                 // Title
                 AppText(
-                  text: AppStrings.alertSentSuccessfully,
+                  text: AppStrings.alertSentSuccessfully(context),
                   fontSize: as.w(20),
                   fontWeight: FontWeight.w600,
                   color: AppColors.greenText,
@@ -291,7 +291,7 @@ void sendEmergencyAlert(BuildContext context) {
 
                 // Description
                 AppText(
-                  text: AppStrings.alertSentSuccessfullyDescription,
+                  text: AppStrings.alertSentSuccessfullyDescription(context),
                   fontSize: as.w(14),
                   color: AppColors.greenText2,
                   textAlign: TextAlign.center,
@@ -302,7 +302,7 @@ void sendEmergencyAlert(BuildContext context) {
 
                 CommonContainer(
                   imageUrl: AppSvgs.groupIcon,
-                  title: AppStrings.nearbyUsersNotified,
+                  title: AppStrings.nearbyUsersNotified(context),
                   value: "${controller.nearbyUsersCount} users",
                   containerColor: AppColors.greenContainer,
                   userContainerColor: AppColors.greenText3,
@@ -313,7 +313,7 @@ void sendEmergencyAlert(BuildContext context) {
 
                 CommonContainer(
                   imageUrl: AppSvgs.emergencyCallingIcon,
-                  title: AppStrings.emergencyContacts,
+                  title: AppStrings.emergencyContacts(context),
                   value: "${controller.emergencyContactsCount} Contacted",
                   containerColor: AppColors.blueContainer,
                   userContainerColor: AppColors.blueText2,
@@ -346,7 +346,7 @@ void sendEmergencyAlert(BuildContext context) {
                             ),
                             SizedBox(width: as.w(6)),
                             AppText(
-                              text: AppStrings.alertActive,
+                              text: AppStrings.alertActive(context),
                               fontWeight: FontWeight.w500,
                               fontSize: as.w(14),
                               color: AppColors.brownText,
@@ -355,7 +355,7 @@ void sendEmergencyAlert(BuildContext context) {
                         ),
                         SizedBox(width: as.w(10)),
                         AppText(
-                          text: AppStrings.alertActiveDescription,
+                          text: AppStrings.alertActiveDescription(context),
                           fontSize: as.w(14),
                           color: AppColors.brownText2,
                           fontWeight: FontWeight.w400,
@@ -369,7 +369,7 @@ void sendEmergencyAlert(BuildContext context) {
                 Align(
                   alignment: Alignment.centerLeft,
                   child: AppText(
-                    text: AppStrings.whileYouWait,
+                    text: AppStrings.whileYouWait(context),
                     fontSize: as.w(14),
                     fontWeight: FontWeight.w500,
                     color: AppColors.black1,
@@ -379,11 +379,11 @@ void sendEmergencyAlert(BuildContext context) {
                 Align(
                   alignment: Alignment.centerLeft,
                   child: AppText(
-                      text:
-                          "• Stay in a well-lit, public area if possible\n"
-                          "• Keep your phone visible and charged\n"
-                          "• Look for approaching help\n"
-                          "• Call 911 if in immediate danger",
+                    text:
+                        "• Stay in a well-lit, public area if possible\n"
+                        "• Keep your phone visible and charged\n"
+                        "• Look for approaching help\n"
+                        "• Call 911 if in immediate danger",
                     fontSize: as.w(14),
                     fontWeight: FontWeight.w400,
                     color: AppColors.black1,
@@ -394,7 +394,7 @@ void sendEmergencyAlert(BuildContext context) {
                 SizedBox(height: as.h(15)),
 
                 ReusableButton(
-                  text: AppStrings.iAmSafe,
+                  text: AppStrings.iAmSafe(context),
                   onTap: () {
                     ScaffoldMessenger.of(context).hideCurrentSnackBar();
                     controller.isSnackBarActive.value = false;
@@ -418,14 +418,14 @@ void sendEmergencyAlert(BuildContext context) {
                         context: GoRouter.of(
                           context,
                         ).routerDelegate.navigatorKey.currentContext!,
-                        title: AppStrings.alertSentSuccessfully,
+                        title: AppStrings.alertSentSuccessfully(context),
                       );
                       context.pop();
                     });
                   },
 
                   child: AppText(
-                    text: AppStrings.keepAlertActiveAndClose,
+                    text: AppStrings.keepAlertActiveAndClose(context),
                     fontSize: as.w(14),
                     fontWeight: FontWeight.w500,
                     color: AppColors.textUnderline,

@@ -20,26 +20,26 @@ class PassportForm extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         AppText(
-          text: AppStrings.passportNum,
+          text: AppStrings.passportNum(context),
           fontSize: appSizer.w(13),
           fontWeight: FontWeight.w600,
           color: AppColors.shelterBlack,
         ),
         SizedBox(height: appSizer.h(5)),
-        AppTextfield(hintText: AppStrings.eg),
+        AppTextfield(hintText: AppStrings.eg(context)),
 
         SizedBox(height: appSizer.h(10)),
 
         CustomExpandedDropdown(
-          title: AppStrings.countryOfIssue,
-          hintText: AppStrings.selectCountry,
+          title: AppStrings.countryOfIssue(context),
+          hintText: AppStrings.selectCountry(context),
           controller: residenceController.countryController,
           listOfItems: AppList.countryList,
         ),
 
         SizedBox(height: appSizer.h(10)),
         AppText(
-          text: AppStrings.expiryDate,
+          text: AppStrings.expiryDate(context),
           fontSize: appSizer.w(13),
           fontWeight: FontWeight.w600,
           color: AppColors.shelterBlack,
@@ -47,7 +47,10 @@ class PassportForm extends StatelessWidget {
         SizedBox(height: appSizer.h(5)),
         AppTextfield(),
         SizedBox(height: appSizer.h(10)),
-        DocUploadContainer(title: AppStrings.uploadPassport, sizer: appSizer),
+        DocUploadContainer(
+          title: AppStrings.uploadPassport(context),
+          sizer: appSizer,
+        ),
       ],
     );
   }
@@ -65,24 +68,24 @@ class DrivingLicenseForm extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         AppText(
-          text: AppStrings.licenseNum,
+          text: AppStrings.licenseNum(context),
           fontSize: appSizer.w(13),
           fontWeight: FontWeight.w600,
           color: AppColors.shelterBlack,
         ),
         SizedBox(height: appSizer.h(5)),
-        AppTextfield(hintText: AppStrings.eg),
+        AppTextfield(hintText: AppStrings.eg(context)),
         SizedBox(height: appSizer.h(10)),
         CustomExpandedDropdown(
-          title: AppStrings.stateOfIssue,
-          hintText: AppStrings.selectState,
+          title: AppStrings.stateOfIssue(context),
+          hintText: AppStrings.selectState(context),
           controller: residenceController.stateController,
           listOfItems: AppList.stateList,
         ),
 
         SizedBox(height: appSizer.h(10)),
         AppText(
-          text: AppStrings.expiryDate,
+          text: AppStrings.expiryDate(context),
           fontSize: appSizer.w(13),
           fontWeight: FontWeight.w600,
           color: AppColors.shelterBlack,
@@ -91,10 +94,16 @@ class DrivingLicenseForm extends StatelessWidget {
         AppTextfield(),
         SizedBox(height: appSizer.h(10)),
 
-        DocUploadContainer(title: AppStrings.uploadFront, sizer: appSizer),
+        DocUploadContainer(
+          title: AppStrings.uploadFront(context),
+          sizer: appSizer,
+        ),
 
         SizedBox(height: appSizer.h(16)),
-        DocUploadContainer(title: AppStrings.uploadBack, sizer: appSizer),
+        DocUploadContainer(
+          title: AppStrings.uploadBack(context),
+          sizer: appSizer,
+        ),
       ],
     );
   }
@@ -111,23 +120,23 @@ class ResidencePermitForm extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         AppText(
-          text: AppStrings.residenceNum,
+          text: AppStrings.residenceNum(context),
           fontSize: appSizer.w(13),
           fontWeight: FontWeight.w600,
           color: AppColors.shelterBlack,
         ),
         SizedBox(height: appSizer.h(5)),
-        AppTextfield(hintText: AppStrings.eg),
+        AppTextfield(hintText: AppStrings.eg(context)),
         SizedBox(height: appSizer.h(10)),
         CustomExpandedDropdown(
-          title: AppStrings.countryOfIssue,
-          hintText: AppStrings.selectCountry,
+          title: AppStrings.countryOfIssue(context),
+          hintText: AppStrings.selectCountry(context),
           controller: residenceController.countryController,
           listOfItems: AppList.countryList,
         ),
         SizedBox(height: appSizer.h(10)),
         AppText(
-          text: AppStrings.expiryDate,
+          text: AppStrings.expiryDate(context),
           fontSize: appSizer.w(13),
           fontWeight: FontWeight.w600,
           color: AppColors.shelterBlack,
@@ -136,11 +145,17 @@ class ResidencePermitForm extends StatelessWidget {
         AppTextfield(),
         SizedBox(height: appSizer.h(10)),
 
-        DocUploadContainer(title: AppStrings.uploadFront, sizer: appSizer),
+        DocUploadContainer(
+          title: AppStrings.uploadFront(context),
+          sizer: appSizer,
+        ),
 
         SizedBox(height: appSizer.h(16)),
 
-        DocUploadContainer(title: AppStrings.uploadBack, sizer: appSizer),
+        DocUploadContainer(
+          title: AppStrings.uploadBack(context),
+          sizer: appSizer,
+        ),
       ],
     );
   }

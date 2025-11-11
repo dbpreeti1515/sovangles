@@ -23,7 +23,7 @@ class EditProfileScreen extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: AppColors.white1,
-      appBar: SimpleAppBar(title: AppStrings.editProfile, showBackButton: true),
+      appBar: SimpleAppBar(title: AppStrings.editProfile(context), showBackButton: true),
       bottomNavigationBar: SafeArea(
         child: Container(
           decoration: BoxDecoration(
@@ -44,7 +44,7 @@ class EditProfileScreen extends StatelessWidget {
               top: appSizer.h(10),
             ),
             child: AppButton(
-              text: AppStrings.saveChanges,
+              text: AppStrings.saveChanges(context),
               color: AppColors.goldenAmber2,
               textColor: AppColors.white,
               fontSize: appSizer.w(16),
@@ -123,7 +123,7 @@ class EditProfileScreen extends StatelessWidget {
               ),
 
               const SizedBox(height: 16),
-              _label(AppStrings.phoneNum, appSizer),
+              _label(AppStrings.phoneNum(context), appSizer),
               const SizedBox(height: 8),
               AppTextfield(
                 hintText: '(684) 555-0102',
@@ -144,7 +144,7 @@ class EditProfileScreen extends StatelessWidget {
               ),
 
               const SizedBox(height: 16),
-              _label(AppStrings.email, appSizer),
+              _label(AppStrings.email(context), appSizer),
               const SizedBox(height: 8),
               AppTextfield(
                 hintText: 'lesliealexander@gmail.com',

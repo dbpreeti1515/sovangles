@@ -20,7 +20,7 @@ class ChangePasswordScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppColors.white1,
       appBar: SimpleAppBar(
-        title: AppStrings.changePassword,
+        title: AppStrings.changePassword(context),
         showBackButton: true,
       ),
       body: SafeArea(
@@ -32,8 +32,8 @@ class ChangePasswordScreen extends StatelessWidget {
               // Current Password Field
               Obx(() {
                 return AppPasswordField(
-                  label: AppStrings.currentPassword,
-                  hintText: AppStrings.enterCurrentPassword,
+                  label: AppStrings.currentPassword(context),
+                  hintText: AppStrings.enterCurrentPassword(context),
                   controller: controller.currentPasswordController,
                   isVisible: controller.isCurrentPasswordVisible,
                   onToggleVisibility:
@@ -47,8 +47,8 @@ class ChangePasswordScreen extends StatelessWidget {
               // New Password Field
               Obx(() {
                 return AppPasswordField(
-                  label: AppStrings.newPassword,
-                  hintText: AppStrings.enterNewPassword,
+                  label: AppStrings.newPassword(context),
+                  hintText: AppStrings.enterNewPassword(context),
                   controller: controller.newPasswordController,
                   isVisible: controller.isNewPasswordVisible,
                   onToggleVisibility: controller.toggleNewPasswordVisibility,
@@ -61,8 +61,8 @@ class ChangePasswordScreen extends StatelessWidget {
               // Confirm New Password Field
               Obx(() {
                 return AppPasswordField(
-                  label: AppStrings.confirmNewPassword,
-                  hintText: AppStrings.enterConfirmNewPassword,
+                  label: AppStrings.confirmNewPassword(context),
+                  hintText: AppStrings.enterConfirmNewPassword(context),
                   controller: controller.confirmPasswordController,
                   isVisible: controller.isConfirmPasswordVisible,
                   onToggleVisibility:
@@ -85,8 +85,8 @@ class ChangePasswordScreen extends StatelessWidget {
           child: Obx(
             () => AppButton(
               text: controller.isSubmitting
-                  ? AppStrings.submitting
-                  : AppStrings.submit,
+                  ? AppStrings.submitting(context)
+                  : AppStrings.submit(context),
               color: AppColors.goldenAmber2,
               textColor: AppColors.white,
               fontSize: appSizer.w(16),

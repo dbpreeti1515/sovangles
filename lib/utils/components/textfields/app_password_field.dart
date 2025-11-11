@@ -10,7 +10,7 @@ class AppPasswordField extends StatelessWidget {
   const AppPasswordField({
     super.key,
     required this.label,
-    required this.hintText,
+    this.hintText,
     required this.controller,
     required this.isVisible,
     required this.onToggleVisibility,
@@ -18,7 +18,7 @@ class AppPasswordField extends StatelessWidget {
     this.validator,
   });
   final String label;
-  final String hintText;
+  final String? hintText;
   final TextEditingController controller;
   final bool isVisible;
   final VoidCallback onToggleVisibility;
@@ -38,7 +38,7 @@ class AppPasswordField extends StatelessWidget {
         SizedBox(height: appSizer.h(5)),
         AppTextfield(
           validator: validator,
-          hintText: hintText,
+          hintText: hintText ?? '',
           obscureText: !isVisible,
           maxLines: 1,
           controller: controller,

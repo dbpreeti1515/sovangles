@@ -30,7 +30,7 @@ class CreatePasswordScreen extends StatelessWidget {
               children: [
                 SizedBox(height: appSizer.h(25)),
                 AppText(
-                  text: AppStrings.createPassword,
+                  text: AppStrings.createPassword(context),
                   fontWeight: FontWeight.w700,
                   fontSize: appSizer.w(20),
                   color: AppColors.primary,
@@ -38,7 +38,7 @@ class CreatePasswordScreen extends StatelessWidget {
                 SizedBox(height: appSizer.h(5)),
                 AppText(
                   maxLines: 4,
-                  text: AppStrings.changePasswordDesc,
+                  text: AppStrings.changePasswordDesc(context),
                   fontSize: appSizer.w(14),
                   fontWeight: FontWeight.w500,
                   color: AppColors.grey1,
@@ -47,8 +47,8 @@ class CreatePasswordScreen extends StatelessWidget {
 
                 Obx(
                   () => AppPasswordField(
-                    label: AppStrings.newPassword,
-                    hintText: AppStrings.createNewPassword,
+                    label: AppStrings.newPassword(context),
+                    hintText: AppStrings.createNewPassword(context),
                     controller: authController.passwordController,
                     isVisible: authController.obscurePassword.value,
                     onToggleVisibility: authController.togglePasswordVisibility,
@@ -59,8 +59,8 @@ class CreatePasswordScreen extends StatelessWidget {
 
                 Obx(
                   () => AppPasswordField(
-                    label: AppStrings.confirmPassword,
-                    hintText: AppStrings.confirmPassword,
+                    label: AppStrings.confirmPassword(context),
+                    hintText: AppStrings.confirmPassword(context),
                     controller: authController.confirmPasswordController,
                     isVisible: authController.obscureConfirmPassword.value,
                     onToggleVisibility:
@@ -88,7 +88,7 @@ class CreatePasswordScreen extends StatelessWidget {
             onPressed: () {
               context.go(AppConstants.loginRoute);
             },
-            text: AppStrings.changePassword,
+            text: AppStrings.changePassword(context),
           ),
         ),
       ),

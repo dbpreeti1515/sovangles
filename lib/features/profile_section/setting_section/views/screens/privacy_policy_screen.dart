@@ -14,7 +14,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: AppColors.white1,
-      appBar: SimpleAppBar(title: AppStrings.privacyPolicy),
+      appBar: SimpleAppBar(title: AppStrings.privacyPolicy(context)),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: EdgeInsets.all(sizer.w(20)),
@@ -23,7 +23,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
             children: [
               // Header
               AppText(
-                text: AppStrings.privacyPolicy,
+                text: AppStrings.privacyPolicy(context),
                 fontWeight: FontWeight.w700,
                 color: AppColors.black,
                 fontSize: sizer.w(24),

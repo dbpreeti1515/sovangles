@@ -30,8 +30,8 @@ class ResidenceScreen extends StatelessWidget {
       backgroundColor: AppColors.white1,
       appBar: SimpleAppBar(
         title: (origin == "Auth_FLow")
-            ? AppStrings.residenceId
-            : AppStrings.verifyId,
+            ? AppStrings.residenceId(context)
+            : AppStrings.verifyId(context),
       ),
       body: SingleChildScrollView(
         child: Padding(
@@ -44,21 +44,21 @@ class ResidenceScreen extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         AppText(
-                          text: AppStrings.verifyYourIdentity,
+                          text: AppStrings.verifyYourIdentity(context),
                           fontWeight: FontWeight.w700,
                           fontSize: appSizer.w(20),
                           color: AppColors.primary,
                         ),
                         SizedBox(height: appSizer.h(5)),
                         AppText(
-                          text: AppStrings.residenceDesc,
+                          text: AppStrings.residenceDesc(context),
                           fontSize: appSizer.w(14),
                           fontWeight: FontWeight.w500,
                           color: AppColors.grey1,
                         ),
                         SizedBox(height: appSizer.h(24)),
                         AppText(
-                          text: AppStrings.whatMethod,
+                          text: AppStrings.whatMethod(context),
                           fontSize: appSizer.w(14),
                           fontWeight: FontWeight.w500,
                           color: AppColors.lightBlack,
@@ -66,7 +66,7 @@ class ResidenceScreen extends StatelessWidget {
                       ],
                     )
                   : AppText(
-                      text: AppStrings.whatMethod,
+                      text: AppStrings.whatMethod(context),
                       fontSize: appSizer.w(14),
                       fontWeight: FontWeight.w500,
                       color: AppColors.lightBlack,
@@ -217,7 +217,7 @@ class ResidenceScreen extends StatelessWidget {
                             context.go(AppConstants.bottomBarRoute, extra: 4);
                           }
                         },
-                  text: AppStrings.verify,
+                  text: AppStrings.verify(context),
                 ),
                 SizedBox(height: appSizer.h(12)),
                 origin == "Auth_FLow"
@@ -226,7 +226,7 @@ class ResidenceScreen extends StatelessWidget {
                           context.go(AppConstants.bottomBarRoute);
                         },
                         child: AppText(
-                          text: AppStrings.skipForNow,
+                          text: AppStrings.skipForNow(context),
                           color: AppColors.goldenAmber,
                           fontWeight: FontWeight.w600,
                           fontSize: appSizer.w(14),

@@ -48,7 +48,7 @@ class ReportsHeader extends StatelessWidget {
           children: [
             // Title
             AppText(
-              text: AppStrings.reportSafetyIncident,
+              text: AppStrings.reportSafetyIncident(context),
               color: AppColors.black1,
               fontSize: sizer.w(20),
               fontWeight: FontWeight.w500,
@@ -56,7 +56,7 @@ class ReportsHeader extends StatelessWidget {
             SizedBox(height: sizer.h(5)),
             // Subtitle
             AppText(
-              text: AppStrings.trackYourContributionsAndSafetyImpact,
+              text: AppStrings.trackYourContributionsAndSafetyImpact(context),
               color: AppColors.grey1,
               fontSize: sizer.w(14),
               fontWeight: FontWeight.w400,
@@ -87,7 +87,7 @@ class ReportsHeader extends StatelessWidget {
                           ),
                           child: Center(
                             child: AppText(
-                              text: AppStrings.generalArea,
+                              text: AppStrings.generalArea(context),
                               color: controller.selectedTab == 0
                                   ? AppColors.white
                                   : AppColors.black,
@@ -112,7 +112,7 @@ class ReportsHeader extends StatelessWidget {
                           ),
                           child: Center(
                             child: AppText(
-                              text: AppStrings.metroStation,
+                              text: AppStrings.metroStation(context),
                               color: controller.selectedTab == 1
                                   ? AppColors.white
                                   : AppColors.black1,

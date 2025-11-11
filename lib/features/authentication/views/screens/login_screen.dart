@@ -63,14 +63,14 @@ class LoginScreen extends StatelessWidget {
                         children: [
                           AppText(
                             textAlign: TextAlign.center,
-                            text: AppStrings.createYourAccount,
+                            text: AppStrings.createYourAccount(context),
                             fontSize: sizer.w(24),
                             fontWeight: FontWeight.w700,
                             color: AppColors.primary,
                           ),
                           SizedBox(height: sizer.h(5)),
                           AppText(
-                            text: AppStrings.signupDesc,
+                            text: AppStrings.signupDesc(context),
                             textAlign: TextAlign.center,
                             fontSize: sizer.w(14),
                             fontWeight: FontWeight.w500,
@@ -93,7 +93,7 @@ class LoginScreen extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             AppText(
-                              text: AppStrings.phoneNum,
+                              text: AppStrings.phoneNum(context),
                               fontSize: sizer.w(13),
                               fontWeight: FontWeight.w600,
                               color: AppColors.shelterBlack,
@@ -104,7 +104,7 @@ class LoginScreen extends StatelessWidget {
                               keyboardType: TextInputType.phone,
                               controller: loginScreenController.phoneController,
                               maxLines: 1,
-                              hintText: AppStrings.enterPhoneNum,
+                              hintText: AppStrings.enterPhoneNum(context),
                               prefixIcon: Padding(
                                 padding: EdgeInsets.only(
                                   top: sizer.h(16),
@@ -122,8 +122,8 @@ class LoginScreen extends StatelessWidget {
                             Obx(
                               () => AppPasswordField(
                                 validator: Validator.validatePassword,
-                                label: AppStrings.password,
-                                hintText: AppStrings.enterPassword,
+                                label: AppStrings.password(context),
+                                hintText: AppStrings.enterPassword(context),
                                 controller:
                                     loginScreenController.passwordController,
                                 isVisible:
@@ -143,7 +143,7 @@ class LoginScreen extends StatelessWidget {
                                     context.push(AppConstants.forgotPassword);
                                   },
                                   child: AppText(
-                                    text: AppStrings.forgotPassword,
+                                    text: AppStrings.forgotPassword(context),
                                     fontSize: sizer.w(14),
                                     fontWeight: FontWeight.w400,
                                   ),
@@ -152,7 +152,7 @@ class LoginScreen extends StatelessWidget {
                             ),
                             SizedBox(height: sizer.h(236)),
                             AppButton(
-                              text: AppStrings.login,
+                              text: AppStrings.login(context),
                               borderRadius: sizer.w(8),
                               color: AppColors.goldenAmber2,
                               textColor: AppColors.white,
@@ -175,7 +175,7 @@ class LoginScreen extends StatelessWidget {
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 AppText(
-                                  text: AppStrings.dontHaveAnAccount,
+                                  text: AppStrings.dontHaveAnAccount(context),
                                   fontWeight: FontWeight.w500,
                                   fontSize: sizer.w(14),
                                   color: AppColors.grey1,
@@ -185,7 +185,7 @@ class LoginScreen extends StatelessWidget {
                                     context.go(AppConstants.signupRoute);
                                   },
                                   child: AppText(
-                                    text: AppStrings.signup,
+                                    text: AppStrings.signup(context),
                                     fontWeight: FontWeight.w500,
                                     fontSize: sizer.w(14),
                                     color: AppColors.goldenAmber,

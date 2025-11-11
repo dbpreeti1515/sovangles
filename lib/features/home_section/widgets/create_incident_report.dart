@@ -48,7 +48,7 @@ void createIncidentReport(BuildContext context) {
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       AppText(
-                        text: AppStrings.createReport,
+                        text: AppStrings.createReport(context),
                         fontSize: sizer.w(13),
                         fontWeight: FontWeight.w500,
                         color: AppColors.grey1,
@@ -90,7 +90,7 @@ void createIncidentReport(BuildContext context) {
                   PhotoEvidencePicker(sizer: sizer),
                   SizedBox(height: sizer.h(12)),
                   AppText(
-                    text: AppStrings.incidentType,
+                    text: AppStrings.incidentType(context),
                     fontSize: sizer.w(14),
                     fontWeight: FontWeight.w500,
                   ),
@@ -100,55 +100,55 @@ void createIncidentReport(BuildContext context) {
                     runSpacing: sizer.w(4),
                     children: [
                       IncidentTypeChip(
-                        label: AppStrings.harassment,
+                        label: AppStrings.harassment(context),
                         iconText: '😣',
                         controller: reportsController,
                         sizer: sizer,
                       ),
                       IncidentTypeChip(
-                        label: AppStrings.theftRobbery,
+                        label: AppStrings.theftRobbery(context),
                         iconText: '💰',
                         controller: reportsController,
                         sizer: sizer,
                       ),
                       IncidentTypeChip(
-                        label: AppStrings.suspicious,
+                        label: AppStrings.suspicious(context),
                         iconText: '🕵️‍♂️',
                         controller: reportsController,
                         sizer: sizer,
                       ),
                       IncidentTypeChip(
-                        label: AppStrings.verbalAbuse,
+                        label: AppStrings.verbalAbuse(context),
                         iconText: '🗣️',
                         controller: reportsController,
                         sizer: sizer,
                       ),
                       IncidentTypeChip(
-                        label: AppStrings.intimidation,
+                        label: AppStrings.intimidation(context),
                         iconText: '😓',
                         controller: reportsController,
                         sizer: sizer,
                       ),
                       IncidentTypeChip(
-                        label: AppStrings.physicalAssault,
+                        label: AppStrings.physicalAssault(context),
                         iconText: '👊',
                         controller: reportsController,
                         sizer: sizer,
                       ),
                       IncidentTypeChip(
-                        label: AppStrings.poorLightingDarkArea,
+                        label: AppStrings.poorLightingDarkArea(context),
                         iconText: '🔦',
                         controller: reportsController,
                         sizer: sizer,
                       ),
                       IncidentTypeChip(
-                        label: AppStrings.stalkingFollowing,
+                        label: AppStrings.stalkingFollowing(context),
                         iconText: '👀',
                         controller: reportsController,
                         sizer: sizer,
                       ),
                       IncidentTypeChip(
-                        label: AppStrings.other,
+                        label: AppStrings.other(context),
                         iconText: '❓',
                         controller: reportsController,
                         sizer: sizer,
@@ -164,7 +164,7 @@ void createIncidentReport(BuildContext context) {
             Align(
               alignment: Alignment.center,
               child: AppButton(
-                text: AppStrings.post,
+                text: AppStrings.post(context),
                 onPressed: () {
                   context.pop();
                   context.pop();
@@ -173,8 +173,10 @@ void createIncidentReport(BuildContext context) {
                   AppBottomSheet.showDeleteAccountBottomSheet(
                     context,
                     imageUrl: AppSvgs.tickIcon,
-                    title: AppStrings.thankYouForReporting,
-                    message: AppStrings.yourInputMakesSovangelsStrongerStaySafe,
+                    title: AppStrings.thankYouForReporting(context),
+                    message: AppStrings.yourInputMakesSovangelsStrongerStaySafe(
+                      context,
+                    ),
                     isButtons: false,
                   );
                   // showReportSubmittedBottomSheet(context, sizer);

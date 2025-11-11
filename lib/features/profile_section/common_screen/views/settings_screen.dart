@@ -81,7 +81,7 @@ class SettingsScreen extends StatelessWidget {
                   children: [
                     // Title
                     AppText(
-                      text: AppStrings.yourProfile,
+                      text: AppStrings.yourProfile(context),
                       color: AppColors.black1,
                       fontSize: sizer.w(20),
                       fontWeight: FontWeight.w500,
@@ -89,7 +89,9 @@ class SettingsScreen extends StatelessWidget {
                     SizedBox(height: sizer.h(5)),
                     // Subtitle
                     AppText(
-                      text: AppStrings.trackYourContributionsAndSafetyImpact,
+                      text: AppStrings.trackYourContributionsAndSafetyImpact(
+                        context,
+                      ),
                       color: AppColors.grey1,
                       fontSize: sizer.w(14),
                       fontWeight: FontWeight.w400,
@@ -122,7 +124,7 @@ class SettingsScreen extends StatelessWidget {
                                   ),
                                   child: Center(
                                     child: AppText(
-                                      text: AppStrings.overview,
+                                      text: AppStrings.overview(context),
                                       color: controller.selectedTab == 0
                                           ? AppColors.white
                                           : AppColors.black,
@@ -149,7 +151,7 @@ class SettingsScreen extends StatelessWidget {
                                   ),
                                   child: Center(
                                     child: AppText(
-                                      text: AppStrings.settings,
+                                      text: AppStrings.settings(context),
                                       color: controller.selectedTab == 1
                                           ? AppColors.white
                                           : AppColors.black1,

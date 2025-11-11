@@ -18,7 +18,7 @@ class NotificationScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppColors.white1,
       appBar: SimpleAppBar(
-        title: AppStrings.notification,
+        title: AppStrings.notification(context),
         showBackButton: true,
       ),
       body: ListView(
@@ -28,16 +28,18 @@ class NotificationScreen extends StatelessWidget {
         ),
         children: [
           _NotificationTile(
-            title: AppStrings.nearbyIncidents,
-            subtitle: AppStrings.receiveNotificationsWhenANewMessageArrives,
+            title: AppStrings.nearbyIncidents(context),
+            subtitle: AppStrings.receiveNotificationsWhenANewMessageArrives(
+              context,
+            ),
             valueListenable: controller.nearbyIncidentsObs,
             onChanged: controller.toggleNearbyIncidents,
             sizer: sizer,
           ),
           SizedBox(height: sizer.h(16)),
           _NotificationTile(
-            title: AppStrings.trustScoreChanges,
-            subtitle: AppStrings.notificationWhenYourTrustScoreChanges,
+            title: AppStrings.trustScoreChanges(context),
+            subtitle: AppStrings.notificationWhenYourTrustScoreChanges(context),
             valueListenable: controller.trustScoreChangesObs,
             onChanged: controller.toggleTrustScoreChanges,
             sizer: sizer,

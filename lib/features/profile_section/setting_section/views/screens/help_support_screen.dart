@@ -22,7 +22,7 @@ class HelpSupportScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppColors.white1,
       appBar: SimpleAppBar(
-        title: AppStrings.helpAndSupport,
+        title: AppStrings.helpAndSupport(context),
         showBackButton: true,
       ),
       body: SafeArea(
@@ -44,7 +44,7 @@ class HelpSupportScreen extends StatelessWidget {
               // How can we help you section
               Center(
                 child: AppText(
-                  text: AppStrings.howCanWeHelpYou,
+                  text: AppStrings.howCanWeHelpYou(context),
                   fontWeight: FontWeight.w700,
                   color: AppColors.black,
                   fontSize: sizer.w(18),
@@ -122,8 +122,8 @@ class HelpSupportScreen extends StatelessWidget {
             child: Obx(
               () => AppButton(
                 text: controller.isSubmitting
-                    ? AppStrings.submitting
-                    : AppStrings.saveChanges,
+                    ? AppStrings.submitting(context)
+                    : AppStrings.saveChanges(context),
                 color: AppColors.goldenAmber2,
                 textColor: AppColors.white,
                 fontSize: sizer.w(16),

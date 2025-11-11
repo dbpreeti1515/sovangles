@@ -33,21 +33,21 @@ class ForgotPasswordScreen extends StatelessWidget {
               children: [
                 SizedBox(height: appSizer.h(20)),
                 AppText(
-                  text: AppStrings.forgotPassword,
+                  text: AppStrings.forgotPassword(context),
                   fontWeight: FontWeight.w700,
                   fontSize: appSizer.w(20),
                   color: AppColors.primary,
                 ),
                 SizedBox(height: appSizer.h(5)),
                 AppText(
-                  text: AppStrings.forgotDesc,
+                  text: AppStrings.forgotDesc(context),
                   fontSize: appSizer.w(14),
                   fontWeight: FontWeight.w500,
                   color: AppColors.grey1,
                 ),
                 SizedBox(height: appSizer.h(25)),
                 AppText(
-                  text: AppStrings.enterRegisteredPhoneNumber,
+                  text: AppStrings.enterRegisteredPhoneNumber(context),
                   fontSize: appSizer.w(13),
                   fontWeight: FontWeight.w600,
                   color: AppColors.shelterBlack,
@@ -68,7 +68,7 @@ class ForgotPasswordScreen extends StatelessWidget {
                       width: appSizer.w(20),
                     ),
                   ),
-                  hintText: AppStrings.enterPhoneNumber,
+                  hintText: AppStrings.enterPhoneNumber(context),
                 ),
 
                 // SizedBox(height: appSizer.h(394)),
@@ -98,7 +98,7 @@ class ForgotPasswordScreen extends StatelessWidget {
                 },
               );
             },
-            text: AppStrings.sendOtp,
+            text: AppStrings.sendOtp(context),
           ),
         ),
       ),
