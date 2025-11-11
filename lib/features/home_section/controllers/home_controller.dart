@@ -2,13 +2,21 @@ import 'package:get/get.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:flutter/material.dart';
 
 class HomeScreenController extends GetxController {
-  // Google Map controller
+  // ------------------- Google Map controller -----------------
+
   final Rx<GoogleMapController?> _googleMapController =
       Rx<GoogleMapController?>(null);
 
-  // Observable states
+  // ------------------- Text editing controllers -----------------
+  final pickupController = TextEditingController();
+  final destinationController = TextEditingController();
+
+  // ------------------- Observable states -----------------
+  Rx<LatLng?> pickupLocation = Rx<LatLng?>(null);
+  Rx<LatLng?> destinationLocation = Rx<LatLng?>(null);
   final Rx<LatLng> _initialPosition = const LatLng(
     51.5074,
     -0.1278,
@@ -20,7 +28,7 @@ class HomeScreenController extends GetxController {
   final Rx<LatLng?> _userLocation = Rx<LatLng?>(null);
   final RxBool isSearchLocation = false.obs;
 
-  // Getters
+  // ------------------- Getters -----------------
   GoogleMapController? get mapController => _googleMapController.value;
   LatLng get initialPosition => _initialPosition.value;
   double get zoom => _zoom.value;
@@ -29,12 +37,14 @@ class HomeScreenController extends GetxController {
   String get currentLocation => _currentLocation.value;
   LatLng? get userLocation => _userLocation.value;
 
+  // ------------------- Initialization -----------------
   @override
   void onInit() {
     super.onInit();
     _requestLocationPermission();
   }
 
+  // ------------------- Request location permission -----------------
   Future<void> _requestLocationPermission() async {
     final status = await Permission.location.request();
     if (status.isGranted) {
@@ -47,6 +57,7 @@ class HomeScreenController extends GetxController {
     }
   }
 
+  // ------------------- Get current location -----------------
   Future<void> _getCurrentLocation() async {
     try {
       _isLoading.value = true;
@@ -68,6 +79,7 @@ class HomeScreenController extends GetxController {
     }
   }
 
+  // ------------------- Add user location marker -----------------
   void _addUserLocationMarker(LatLng position) {
     final marker = Marker(
       markerId: const MarkerId('user_location'),
@@ -80,10 +92,12 @@ class HomeScreenController extends GetxController {
     _markers.add(marker);
   }
 
+  // ------------------- Set map controller -----------------
   void setMapController(GoogleMapController controller) {
     _googleMapController.value = controller;
   }
 
+  // ------------------- Animate to user location -----------------
   Future<void> animateToUserLocation() async {
     if (_userLocation.value != null && _googleMapController.value != null) {
       await _googleMapController.value!.animateCamera(
@@ -94,6 +108,7 @@ class HomeScreenController extends GetxController {
     }
   }
 
+  // ------------------- Add emergency marker -----------------
   void addEmergencyMarker(LatLng position, String title) {
     final marker = Marker(
       markerId: MarkerId(
@@ -106,12 +121,37 @@ class HomeScreenController extends GetxController {
     _markers.add(marker);
   }
 
+  // ------------------- Clear emergency markers -----------------
   void clearEmergencyMarkers() {
     _markers.removeWhere((m) => m.markerId.value.startsWith('emergency_'));
   }
 
+  // ------------------- Refresh location -----------------
   Future<void> refreshLocation() async {
     await _getCurrentLocation();
+  }
+
+  // ------------------- Set pickup location -----------------
+
+  void setPickupLocation(LatLng pos) {
+    pickupLocation.value = pos;
+    _addMarker(pos, "Pickup", BitmapDescriptor.hueBlue);
+  }
+
+  void setDestinationLocation(LatLng pos) {
+    destinationLocation.value = pos;
+    _addMarker(pos, "Destination", BitmapDescriptor.hueRed);
+  }
+
+  void _addMarker(LatLng position, String id, double hue) {
+    markers.add(
+      Marker(
+        markerId: MarkerId(id),
+        position: position,
+        icon: BitmapDescriptor.defaultMarkerWithHue(hue),
+        infoWindow: InfoWindow(title: id),
+      ),
+    );
   }
 }
 

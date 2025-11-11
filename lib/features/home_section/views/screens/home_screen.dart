@@ -6,6 +6,7 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:lottie/lottie.dart';
 import 'package:sovangels/features/home_section/widgets/alert_bottomsheet.dart';
 import 'package:sovangels/features/home_section/widgets/incident_sheet.dart';
+import 'package:sovangels/features/profile_section/setting_section/controllers/language_controller.dart';
 import 'package:sovangels/features/sos_section/controllers/sos_controller.dart';
 import 'package:sovangels/utils/components/dashed_border/dashed_border.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
@@ -23,6 +24,9 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final HomeScreenController mapController = Get.put(HomeScreenController());
     final SosController sosController = Get.put(SosController());
+    final LanguageController languageController =
+        Get.find<LanguageController>();
+
     AppSizer sizer = AppSizer(context);
 
     String apiKey = dotenv.env['GOOGLE_MAPS_API_KEY'] ?? '';
@@ -36,8 +40,19 @@ class HomeScreen extends StatelessWidget {
             if (mapController.isLoading) {
               return const Center(child: CircularProgressIndicator());
             }
+
+            // Get current locale
+            final currentLocale =
+                languageController.appLocale.value.languageCode;
+
             return GoogleMap(
-              onMapCreated: mapController.setMapController,
+              onMapCreated: (controller) {
+                mapController.setMapController(controller);
+
+                // 🔹 Optional: Recreate map style based on locale
+                // You can load a map style JSON localized for each language here
+                print("Google Map reloaded with locale: $currentLocale");
+              },
               initialCameraPosition: CameraPosition(
                 target: mapController.initialPosition,
                 zoom: mapController.zoom,
