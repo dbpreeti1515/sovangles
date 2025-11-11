@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sovangels/features/profile_section/setting_section/views/screens/change_language_screen.dart';
 import 'package:sovangels/features/profile_section/setting_section/views/screens/emergency_contact_screen.dart';
 import 'package:sovangels/features/routes_section/views/screens/choose_on_map_screen.dart';
 import 'package:sovangels/features/splash_screen/views/splash_screen.dart';
@@ -112,19 +113,26 @@ class AppRoutes {
             _buildTransitionPage(context, state, LocationAccessScreen()),
       ),
       // Tab Bar route
+
       GoRoute(
         path: AppConstants.bottomBarRoute,
-        pageBuilder: (context, state) {
-          // Read index from 'extra'
-          final int index = (state.extra is int) ? state.extra as int : 0;
-
-          return _buildTransitionPage(
-            context,
-            state,
-            BottomBarScreen(initialIndex: index),
-          );
-        },
+        pageBuilder: (context, state) =>
+            _buildTransitionPage(context, state, BottomBarScreen()),
       ),
+
+      // GoRoute(
+      //   path: AppConstants.bottomBarRoute,
+      //   pageBuilder: (context, state) {
+      //     // Read index from 'extra'
+      //     final int index = (state.extra is int) ? state.extra as int : 0;
+
+      //     return _buildTransitionPage(
+      //       context,
+      //       state,
+      //       BottomBarScreen(initialIndex: index),
+      //     );
+      //   },
+      // ),
 
       // Edit Profile route
       GoRoute(
@@ -174,6 +182,13 @@ class AppRoutes {
         pageBuilder: (context, state) =>
             _buildTransitionPage(context, state, EmergencyContactScreen()),
       ),
+
+      GoRoute(
+        path: AppConstants.changeLanguageRoute,
+        pageBuilder: (context, state) =>
+            _buildTransitionPage(context, state, ChangeLanguageScreen()),
+      ),
+
 
       GoRoute(
         path: AppConstants.chooseOnMapRoute,

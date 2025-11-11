@@ -82,6 +82,14 @@ class SettingsTab extends StatelessWidget {
                     },
                     context: context,
                   ),
+                  _buildSettingItem(
+                    imageUrl: AppSvgs.worldIcon,
+                    title: AppStrings.changeLanguage(context),
+                    onTap: () {
+                      context.push(AppConstants.changeLanguageRoute);
+                    },
+                    context: context,
+                  ),
                 ],
               ),
             ),

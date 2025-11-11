@@ -133,6 +133,10 @@ class AppStrings {
       _translate(context, 'emergencyContact');
   static String helpSupport(BuildContext context) =>
       _translate(context, 'helpSupport');
+  static String changeLanguage(BuildContext context) =>
+      _translate(context, 'changeLanguage');
+  static String selectLanguage(BuildContext context) =>
+      _translate(context, 'selectLanguage');
   static String termsAndConditionss(BuildContext context) =>
       _translate(context, 'termsAndConditionss');
   static String privacyPolicy(BuildContext context) =>
