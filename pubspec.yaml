@@ -92,8 +92,8 @@ flutter:
     - assets/json/
     - assets/lang/
     - assets/lang/en.json
-    - assets/lang/span.json
-    - assets/lang/fren.json
+    - assets/lang/es.json
+    - assets/lang/fr.json
 
   #   - images/a_dot_ham.jpeg
 

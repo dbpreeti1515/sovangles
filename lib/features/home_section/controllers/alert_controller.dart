@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
+import 'package:sovangels/utils/constants/app_strings.dart';
 
 class AlertController extends GetxController {
   // Track which alert buttons have been tapped by alert index
@@ -17,8 +18,8 @@ class AlertController extends GetxController {
   }
 
   // Get button text for a specific alert
-  String getButtonText(int alertIndex) {
-    return isButtonTapped(alertIndex) ? '  Navigate' : '  I Can Help';
+  String getButtonText(int alertIndex, BuildContext context) {
+    return isButtonTapped(alertIndex) ? AppStrings.navigate(context) : AppStrings.iCanHelp(context);
   }
 
   // Get button color for a specific alert

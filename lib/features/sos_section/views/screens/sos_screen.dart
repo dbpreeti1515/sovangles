@@ -219,19 +219,21 @@ void showEmergencyAlertDialog(BuildContext context) {
 // Helper widget for the list items
 Widget _buildAlertPoint({
   required AppSizer as,
-  required String imageUrl,
+  String? imageUrl,
   required String text,
 }) {
   return Padding(
     padding: EdgeInsets.only(bottom: as.h(6)),
     child: Row(
       children: [
-        SvgPicture.asset(
-          imageUrl,
-          width: as.w(18),
-          height: as.h(18),
-          fit: BoxFit.scaleDown,
-        ),
+        imageUrl != null
+            ? SvgPicture.asset(
+                imageUrl,
+                width: as.w(18),
+                height: as.h(18),
+                fit: BoxFit.scaleDown,
+              )
+            : SizedBox.shrink(),
         SizedBox(width: as.w(8)),
         Expanded(
           child: AppText(
@@ -376,21 +378,37 @@ void sendEmergencyAlert(BuildContext context) {
                   ),
                 ),
                 SizedBox(height: as.h(5)),
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: AppText(
-                    text:
-                        "• Stay in a well-lit, public area if possible\n"
-                        "• Keep your phone visible and charged\n"
-                        "• Look for approaching help\n"
-                        "• Call 911 if in immediate danger",
-                    fontSize: as.w(14),
-                    fontWeight: FontWeight.w400,
-                    color: AppColors.black1,
-                    maxLines: 4,
-                  ),
+                _buildAlertPoint(
+                  as: as,
+                  text: AppStrings.stayInAWellLitPublicAreaIfPossible(context),
+                ),
+                _buildAlertPoint(
+                  as: as,
+                  text: AppStrings.keepYourPhoneVisibleAndCharged(context),
+                ),
+                _buildAlertPoint(
+                  as: as,
+                  text: AppStrings.lookForApproachingHelp(context),
+                ),
+                _buildAlertPoint(
+                  as: as,
+                  text: AppStrings.call911IfInImmediateDanger(context),
                 ),
 
+                // Align(
+                //   alignment: Alignment.centerLeft,
+                //   child: AppText(
+                //     text:
+                //         "• Stay in a well-lit, public area if possible\n"
+                //         "• Keep your phone visible and charged\n"
+                //         "• Look for approaching help\n"
+                //         "• Call 911 if in immediate danger",
+                //     fontSize: as.w(14),
+                //     fontWeight: FontWeight.w400,
+                //     color: AppColors.black1,
+                //     maxLines: 4,
+                //   ),
+                // ),
                 SizedBox(height: as.h(15)),
 
                 ReusableButton(

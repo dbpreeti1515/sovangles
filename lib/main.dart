@@ -38,8 +38,8 @@ class MyApp extends StatelessWidget {
       title: AppStrings.appName(context),
       debugShowCheckedModeBanner: false,
       routerConfig: AppRoutes.router,
-      supportedLocales: const [Locale('en'), Locale('fren'), Locale('span')],
-      locale: const Locale('en'),
+      supportedLocales: const [Locale('en'), Locale('fr'), Locale('es')],
+      locale: const Locale('es'),
       localizationsDelegates: const [
         AppLocalizationsDelegate(),
         GlobalMaterialLocalizations.delegate,

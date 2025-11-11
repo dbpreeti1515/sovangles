@@ -10,7 +10,8 @@
     "unknown": "Desconocido",
     "at": "en",
     "saveChanges": "Guardar",
-    "nearbyIncidents": "Incidentes cercanos",
+    "nearbyIncidents": "Incidentes cercanos",   
+    "continueText": "Continuar",
 
     "home": "Inicio",
     "routes": "Rutas",
@@ -173,10 +174,7 @@
     "alertActive": "Alerta activa",
     "alertActiveDescription": "Tu ubicación se comparte con los equipos de respuesta. La alerta permanecerá activa hasta que estés a salvo.",
     "whileYouWait": "Mientras esperas:",
-    "whileYouWaitDescription1": "• Permanece, si es posible, en un área pública y bien iluminada",
-    "whileYouWaitDescription2": "• Mantén tu teléfono visible y con batería",
-    "whileYouWaitDescription3": "• Busca la llegada de ayuda",
-    "whileYouWaitDescription4": "• Llama al 911 si estás en peligro inmediato",
+
     "iAmSafe": "Estoy a salvo - Cancelar alerta",
     "keepAlertActiveAndClose": "Mantener la alerta activa y cerrar",
     "sendAlertNow": "Enviar alerta ahora",
@@ -203,6 +201,26 @@
     "findTheSafestRoute": "Encuentra la ruta más segura",
     "generalArea": "Zona general",
     "metroStation": "Estación de metro",
-    "nearbyAlerts": "Alertas cercanas"
+    "nearbyAlerts": "Alertas cercanas",
+    "passport": "Pasaporte",
+    "driversLicense": "Licencia de conducir",
+    "residenceIdPermit": "Documento de residencia",
+    "giveSovangelsAccessToYourPreciseLocation": "Da a Sovangels acceso a tu\nubicación precisa",
+    "sovangelsNeedsYourPreciseLocationToGiveYouTurnByTurnDirectionsAndOtherUsefulFeatures": "Sovangels necesita tu ubicación precisa para darte direcciones paso a paso y otras funciones útiles.",
+
+    "nearbyEmergencyAlert": "Alerta de emergencia cercana",
+    "trustScore": "Confianza",
+    "peopleResponding": "personas en respuesta",
+    "navigate": "Navegar",
+    "iCanHelp": "Puedo ayudar",
+
+    "loginSuccessful": "Inicio de sesión exitoso",
+
+
+    "stayInAWellLitPublicAreaIfPossible": "• Permanece, si es posible, en un área pública y bien iluminada",
+    "keepYourPhoneVisibleAndCharged": "• Mantén tu teléfono visible y con batería",
+    "lookForApproachingHelp": "• Busca la llegada de ayuda",
+    "call911IfInImmediateDanger": "• Llama al 911 si estás en peligro inmediato"
+
 }
 

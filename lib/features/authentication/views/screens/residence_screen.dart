@@ -121,7 +121,9 @@ class ResidenceScreen extends StatelessWidget {
                                     SizedBox(
                                       width: appSizer.w(233),
                                       child: Text(
-                                        residenceController.nameList[index],
+                                        residenceController.nameList(
+                                          context,
+                                        )[index],
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
                                         style: GoogleFonts.roboto(

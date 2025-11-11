@@ -166,7 +166,7 @@ class LoginScreen extends StatelessWidget {
                                 context.push(AppConstants.locationAccesRoute);
                                 AppSnackBar.showSnackbar(
                                   context: context,
-                                  message: 'Login successful',
+                                  message: AppStrings.loginSuccessful(context),
                                 );
                               },
                             ),

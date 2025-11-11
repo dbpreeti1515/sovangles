@@ -6,7 +6,7 @@ class CustomCupertinoLocalizationsDelegate extends LocalizationsDelegate<Cuperti
   @override
   bool isSupported(Locale locale) {
     // Add support for your locales
-    return ['en', 'fren', 'span'].contains(locale.languageCode);
+    return ['en', 'fr', 'es'].contains(locale.languageCode);
   }
 
   @override
