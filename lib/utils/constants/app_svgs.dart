@@ -54,6 +54,7 @@ class AppSvgs {
   static const String changePassword = '$svgURL/change_password.svg';
   static const String logout = '$svgURL/logout.svg';
   static const String emergencyCall = '$svgURL/emergency_call.svg';
+  static const String worldIcon = '$svgURL/world.svg';
   static const String termsAndConditions = '$svgURL/term_condition.svg';
   static const String privacyPolicy = '$svgURL/privacy_policy.svg';
   static const String addPhotoIcon = '$svgURL/add_photo.svg';

@@ -1,4 +1,10 @@
 class Validator {
+  static String _langCode = 'en'; // default
+  /// Call this before using any validator
+  static void setLanguage(String lang) {
+    _langCode = lang;
+  }
+
   // VALIDATE EMAIL
   static String? validateEmail(String? value) {
     if (value == null || value.isEmpty) {
