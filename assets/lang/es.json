@@ -220,7 +220,13 @@
     "stayInAWellLitPublicAreaIfPossible": "• Permanece, si es posible, en un área pública y bien iluminada",
     "keepYourPhoneVisibleAndCharged": "• Mantén tu teléfono visible y con batería",
     "lookForApproachingHelp": "• Busca la llegada de ayuda",
-    "call911IfInImmediateDanger": "• Llama al 911 si estás en peligro inmediato"
+    "call911IfInImmediateDanger": "• Llama al 911 si estás en peligro inmediato",
+
+    "active": "Activo",
+    "resolved": "Resuelto",
+
+    "changeLanguage": "Cambiar idioma",
+    "selectLanguage": "Seleccionar idioma"
 
 }
 

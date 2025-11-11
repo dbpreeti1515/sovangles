@@ -26,27 +26,33 @@ class IncidentTypeChip extends StatelessWidget {
       return GestureDetector(
         onTap: () => controller.toggleIncidentType(label),
         child: Container(
-          height: sizer.w(34),
+          padding: EdgeInsets.symmetric(
+            horizontal: sizer.w(12),
+            vertical: sizer.w(6),
+          ),
           decoration: BoxDecoration(
             color: isSelected ? AppColors.goldenAmber2 : AppColors.grey2,
             borderRadius: BorderRadius.circular(sizer.w(8)),
           ),
-          child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: sizer.w(15)),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(iconText, style: TextStyle(fontSize: sizer.w(20))),
-                SizedBox(width: sizer.w(6)),
-                AppText(
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                iconText,
+                style: TextStyle(fontSize: sizer.w(18)),
+                overflow: TextOverflow.ellipsis,
+              ),
+              SizedBox(width: sizer.w(6)),
+              Flexible(
+                child: AppText(
                   text: label,
-                  fontSize: sizer.w(14),
+                  fontSize: sizer.w(13),
                   fontWeight: FontWeight.w500,
                   color: isSelected ? AppColors.white : AppColors.primary,
                   maxLines: 1,
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       );

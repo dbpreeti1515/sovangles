@@ -19,7 +19,9 @@ class AlertController extends GetxController {
 
   // Get button text for a specific alert
   String getButtonText(int alertIndex, BuildContext context) {
-    return isButtonTapped(alertIndex) ? AppStrings.navigate(context) : AppStrings.iCanHelp(context);
+    return isButtonTapped(alertIndex)
+        ? AppStrings.navigate(context)
+        : AppStrings.iCanHelp(context);
   }
 
   // Get button color for a specific alert
@@ -27,12 +29,12 @@ class AlertController extends GetxController {
     return isButtonTapped(alertIndex) ? Colors.white : AppColors.red;
   }
 
-  final List<EmergencyAlert> alerts = [
+  List<EmergencyAlert> alerts(BuildContext context) => [
     EmergencyAlert(
       name: 'Brooklyn Simmons',
       profileImageUrl: '', // Add your image asset path here
       trustPercentage: 87.0,
-      status: 'Active',
+      status: AppStrings.active(context),
       location: '8502 Preston Rd. Inglewood, Maine 98380',
       distance: '0.3 km away',
       respondingCount: 3,
@@ -41,7 +43,7 @@ class AlertController extends GetxController {
       name: 'Savannah Nguyen',
       profileImageUrl: '', // Add your image asset path here
       trustPercentage: 17.0,
-      status: 'Active',
+      status: AppStrings.active(context),
       location: '1901 Thornridge Cir. Shiloh, Hawaii 81063',
       distance: '1 km away',
       respondingCount: 0,
@@ -50,7 +52,7 @@ class AlertController extends GetxController {
       name: 'Savannah Nguyen',
       profileImageUrl: '', // Add your image asset path here
       trustPercentage: 17.0,
-      status: 'Resolved',
+      status: AppStrings.resolved(context),
       location: '1901 Thornridge Cir. Shiloh, Hawaii 81063',
       distance: '0.3 km away',
       respondingCount: 10,

@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
-import 'package:flutter_map/flutter_map.dart' as flutter_map;
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:lottie/lottie.dart';
 import 'package:sovangels/features/home_section/widgets/alert_bottomsheet.dart';
 import 'package:sovangels/features/home_section/widgets/incident_sheet.dart';
 import 'package:sovangels/features/sos_section/controllers/sos_controller.dart';
 import 'package:sovangels/utils/components/dashed_border/dashed_border.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
-import 'package:sovangels/utils/constants/app_image_png.dart';
 import 'package:sovangels/utils/constants/app_json_image.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
@@ -25,35 +25,39 @@ class HomeScreen extends StatelessWidget {
     final SosController sosController = Get.put(SosController());
     AppSizer sizer = AppSizer(context);
 
-    if (mapController.mapController == null) {
-      mapController.setMapController(flutter_map.MapController());
-    }
+    String apiKey = dotenv.env['GOOGLE_MAPS_API_KEY'] ?? '';
+    print("API Key: $apiKey");
 
     return Scaffold(
       backgroundColor: AppColors.white1,
       body: Stack(
         children: [
-          SizedBox(
-            width: double.infinity,
-            child: Obx(() {
-              return mapController.isSearchLocation.value
-                  ? GestureDetector(
-                      onTap: () {
-                        showModalBottomSheet(
-                          context: context,
-                          isScrollControlled: true,
-                          backgroundColor: Colors.transparent,
-                          builder: (context) => incidentSheet(context),
-                        );
-                      },
-                      child: Image.asset(
-                        AppImagesPng.mapRouteImage,
-                        fit: BoxFit.cover,
-                      ),
-                    )
-                  : Image.asset(AppImagesPng.mapImage, fit: BoxFit.cover);
-            }),
-          ),
+          Obx(() {
+            if (mapController.isLoading) {
+              return const Center(child: CircularProgressIndicator());
+            }
+            return GoogleMap(
+              onMapCreated: mapController.setMapController,
+              initialCameraPosition: CameraPosition(
+                target: mapController.initialPosition,
+                zoom: mapController.zoom,
+              ),
+              myLocationEnabled: true,
+              myLocationButtonEnabled: false,
+              zoomControlsEnabled: false,
+              markers: mapController.markers,
+              onTap: (position) {
+                showModalBottomSheet(
+                  context: context,
+                  isScrollControlled: true,
+                  backgroundColor: Colors.transparent,
+                  builder: (context) => incidentSheet(context),
+                );
+              },
+            );
+          }),
+
+          // ✅ Keep your floating buttons
           _buildFloatingControls(sizer, mapController, context, sosController),
         ],
       ),

@@ -70,12 +70,12 @@ Widget alertBottomsheet(BuildContext context) {
               child: ListView.builder(
                 controller: scrollController,
                 padding: EdgeInsets.symmetric(horizontal: sizer.w(20)),
-                itemCount: alertController.alerts.length,
+                itemCount: alertController.alerts(context).length,
                 itemBuilder: (context, index) {
                   return _buildAlertCard(
                     context,
                     sizer,
-                    alertController.alerts[index],
+                    alertController.alerts(context)[index],
                     index,
                     alertController,
                   );
@@ -96,7 +96,7 @@ Widget _buildAlertCard(
   int alertIndex,
   AlertController controller,
 ) {
-  final bool isActive = alert.status == 'Active';
+  final bool isActive = alert.status == AppStrings.active(context);
   final Color borderColor = isActive ? AppColors.red : AppColors.lightGreen;
   final Color statusColor = isActive ? AppColors.red : AppColors.lightGreen;
   final Color distanceColor = isActive ? AppColors.red : AppColors.lightGreen;
