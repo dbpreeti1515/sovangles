@@ -4,9 +4,8 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:google_places_flutter/google_places_flutter.dart';
-import 'package:lottie/lottie.dart';
+import 'package:lottie/lottie.dart' hide Marker;
 import 'package:sovangels/features/home_section/widgets/alert_bottomsheet.dart';
-import 'package:sovangels/features/home_section/widgets/incident_sheet.dart';
 import 'package:sovangels/features/profile_section/setting_section/controllers/language_controller.dart';
 import 'package:sovangels/features/sos_section/controllers/sos_controller.dart';
 import 'package:sovangels/utils/components/dashed_border/dashed_border.dart';
@@ -62,14 +61,28 @@ class HomeScreen extends StatelessWidget {
               myLocationEnabled: true,
               myLocationButtonEnabled: true,
               zoomControlsEnabled: true,
-              markers: mapController.markers,
-              onTap: (position) {
-                showModalBottomSheet(
-                  context: context,
-                  isScrollControlled: true,
-                  backgroundColor: Colors.transparent,
-                  builder: (context) => incidentSheet(context),
-                );
+              markers:
+                  //  mapController.markers,
+                  {
+                    Marker(
+                      markerId: const MarkerId('current_location'),
+                      position:
+                          mapController.userLocation ?? const LatLng(0, 0),
+                      icon: BitmapDescriptor.defaultMarkerWithHue(
+                        BitmapDescriptor.hueRed,
+                      ),
+                    ),
+                  },
+              circles: {
+                Circle(
+                  circleId: const CircleId('current_location'),
+                  center: mapController.userLocation ?? const LatLng(0, 0),
+                  radius: sizer.w(250),
+                  strokeWidth: 1,
+                  strokeColor: AppColors.redAlert,
+                  fillColor: AppColors.redAlert.withAlpha(50),
+
+                ),
               },
             );
           }),
@@ -105,6 +118,7 @@ class HomeScreen extends StatelessWidget {
       return Padding(
         padding: EdgeInsets.all(sizer.w(16)),
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             mapController.isSearchLocation.value
                 ? Container(
@@ -129,6 +143,7 @@ class HomeScreen extends StatelessWidget {
                       children: [
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.center,
+                          mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Icon(
                               Icons.radio_button_unchecked,
@@ -171,25 +186,16 @@ class HomeScreen extends StatelessWidget {
                                   googleAPIKey:
                                       dotenv.env['GOOGLE_MAPS_API_KEY'] ?? '',
                                   inputDecoration: InputDecoration(
-                                    hintText: "Pickup location",
-                                    // prefixIcon: SizedBox(width: sizer.w(10)),
-                                    // border: OutlineInputBorder(
-                                    //   borderRadius: BorderRadius.circular(8),
-                                    // ),
+                                    hintText: AppStrings.yourLocation(context),
                                     alignLabelWithHint: true,
-                                  ),
-                                  boxDecoration: BoxDecoration(
-                                    color: AppColors.white,
-                                    borderRadius: BorderRadius.circular(
-                                      sizer.w(8),
-                                    ),
-                                    border: Border.all(width: 0),
+                                    border: InputBorder.none,
+                                    enabledBorder: InputBorder.none,
+                                    prefix: SizedBox(width: sizer.w(10)),
                                   ),
                                   debounceTime: 400,
                                   isLatLngRequired: true,
                                   getPlaceDetailWithLatLng:
                                       (dynamic prediction) {
-                                        // <-- dynamic here
                                         final lat = double.parse(
                                           prediction.lat!,
                                         );
@@ -201,7 +207,6 @@ class HomeScreen extends StatelessWidget {
                                         );
                                       },
                                   itemClick: (dynamic prediction) {
-                                    // <-- dynamic here
                                     mapController.pickupController.text =
                                         prediction.description!;
                                   },
@@ -224,6 +229,9 @@ class HomeScreen extends StatelessWidget {
                                   inputDecoration: InputDecoration(
                                     hintText: "Destination",
                                     alignLabelWithHint: true,
+                                    border: InputBorder.none,
+                                    enabledBorder: InputBorder.none,
+                                    prefix: SizedBox(width: sizer.w(10)),
                                   ),
                                   debounceTime: 400,
                                   isLatLngRequired: true,
