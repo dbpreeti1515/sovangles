@@ -262,5 +262,14 @@
     "pleaseEnterAValidNumber": "Please enter a valid number",
     "ageMustBeGreaterThan0": "Age must be greater than 0",
     "pleaseEnterARealisticAge": "Please enter a realistic age",
-    "pleaseAcceptTheTermsAndConditions": "Please accept the terms and conditions"
+    "pleaseAcceptTheTermsAndConditions": "Please accept the terms and conditions",
+
+    "remove": "Remove",
+    "no": "No",
+
+    "parents": "Parents",
+    "spouse": "Spouse",
+    "friend": "Friend",
+    "colleague": "Colleague",
+    "others": "Others"
   }

@@ -515,16 +515,21 @@ class AppStrings {
       _translate(context, 'Please accept the terms and conditions');
   static String metroStationIncident(BuildContext context) =>
       _translate(context, 'metroStationIncident');
-  static String platform(BuildContext context) =>
-      _translate(context, 'platform');
-  static String entranceExit(BuildContext context) =>
-      _translate(context, 'entranceExit');
-  static String insideTheTrain(BuildContext context) =>
-      _translate(context, 'insideTheTrain');
-  static String stairs(BuildContext context) =>
-      _translate(context, 'stairs');
+  
+  // --- Bottom Sheet ---
+  static String remove(BuildContext context) => _translate(context, 'remove');
+  static String no(BuildContext context) => _translate(context, 'no');
+
+  // --- Emergency Contact Screen List---
+  static String parents(BuildContext context) => _translate(context, 'parents');
+  static String spouse(BuildContext context) => _translate(context, 'spouse');
+  static String friend(BuildContext context) => _translate(context, 'friend');
+  static String colleague(BuildContext context) =>
+      _translate(context, 'colleague');
+  static String others(BuildContext context) => _translate(context, 'others');
 }
 
+  
 // class AppStrings {
 //   static const String appName = 'Sovangles';
 
@@ -690,101 +695,3 @@ class AppStrings {
 //   static const String discrimination = 'Discrimination';
 //   static const String stalkingFollowing = 'Stalking / Following';
 //   static const String other = 'Other';
-
-//   // SOS screens
-//   static const emergencyAlertTitle = "Emergency Alert";
-//   static const emergencyAlertDescription =
-//       "This will notify your nearby users and your emergency contacts";
-//   static const emergencyCountdown =
-//       "Sending alert automatically in 10\n seconds";
-//   static const emergencyWillDo = "This alert will:";
-//   static const notifyNearbyUsers = "Notify users within 1km radius";
-//   static const alertEmergencyContacts = "Alert your emergency contacts";
-//   static const shareExactLocation = "Share your exact location";
-//   static const contactAuthorities = "Automatically contact authorities";
-
-//   static const alertSentSuccessfully = "Alert Sent Successfully";
-//   static const alertSentSuccessfullyDescription =
-//       "Help is on the way. Stay safe and Visible";
-//   static const nearbyUsersNotified = "Nearby Users Notified";
-//   static const emergencyContacts = "Emergency Contact's";
-//   static const alertActive = "Alert Active";
-//   static const alertActiveDescription =
-//       "Your location is being shared with responders. The alert will remain active until you're safe.";
-
-//   static const whileYouWait = "While you wait :";
-
-//   static const whileYouWaitDescription1 =
-//       "• Stay in a well-lit, public area if possible";
-//   static const whileYouWaitDescription2 =
-//       "• Keep your phone visible and charged";
-//   static const whileYouWaitDescription3 = "• Look for approaching help";
-//   static const whileYouWaitDescription4 = "• Call 911 if in immediate danger";
-
-//   static const iAmSafe = "I'm Safe - Cancel Alert";
-//   static const keepAlertActiveAndClose = "Keep Alert Active & Close";
-
-//   /// Photo Evidence Picker
-//   static const String addPhoto = 'Add Photo of incident';
-
-//   /// Emergency Contact Screen
-//   static const String emergencyContactDescription =
-//       "Receive notifications when a new message arrives.";
-//   static const String howEmergencyContactsWork = "How Emergency Contacts Work";
-//   static const String instantlyNotified =
-//       "• Instantly notified when you send an emergency alert.";
-//   static const String receiveYourRealTimeLocation =
-//       "• Receive Your Real-time Location.";
-
-//   static const String noEmergencyContactsAdded = "No Emergency Contacts added";
-//   static const String addUpTo3TrustedContactsForEmergencies =
-//       "Add up to 3 Trusted contacts for emergencies";
-//   static const String addContacts = "Add Contact's";
-//   static const String addContact = "Add Contact";
-//   static const String addEmergencyContact = "Add Emergency Contact's";
-
-//   static const String addTrustedContact =
-//       "Add a trusted contact who will be notified in emergencies";
-
-//   static const String relationship = 'Relationship';
-//   static const String cancel = 'Cancel';
-
-//   static const String addContactsMaximumReach = "Add contact’s Maximum Reach";
-
-//   static const String areYouSureYouWantToRemoveThisContact =
-//       "Are you sure you want to Remove this Contact?";
-
-//   /// Routes Screen
-//   static const String dragTheMap = 'Drag the map to select your location';
-//   static const String chooseOnMap = 'Choose on map';
-//   static const String myLocation = 'My Location';
-//   static const String yourLocation = 'Your Location';
-//   static const String createReport = 'Create Report';
-//   static const String thankYouForReporting = 'Thank you for reporting!';
-//   static const String yourInputMakesSovangelsStrongerStaySafe =
-//       'Your input makes Sovangels stronger. Stay safe!';
-//   static const String createIncidentReport = 'Create Incident Report';
-//   static const String idNotVerifiedPleaseVerifyFirst =
-//       'ID not verified. Please verify first. ';
-//   static const String verified = 'Verified';
-//   static const String notVerified = 'Not Verified';
-//   static const String userLevel = 'User Level';
-//   static const String yourTrustScoreAffectsTheWeightOfYourReportsAndReviews =
-//       'Your trust score affects the weight of your reports and reviews';
-//   static const String yourIdIsNotVerifiedPleaseVerifyYourId =
-//       'Your ID is not Verified Please Verify Your ID';
-//   static const String helpfulVotes = 'Helpful Votes';
-//   static const String achievement = 'Achievement';
-//   static const String howCanWeHelpYou = 'How can we help you?';
-//   static const String nearbyIncidents = 'Nearby Incidents';
-//   static const String receiveNotificationsWhenANewMessageArrives =
-//       'Receive notifications when a new message arrives.';
-//   static const String trustScoreChanges = 'Trust Score Changes';
-//   static const String notificationWhenYourTrustScoreChanges =
-//       'Notification when your trust score changes';
-//   static const String camera = 'Camera';
-//   static const String gallery = 'Gallery';
-//   static const String addMore = 'Add more';
-//   static const String sendAlertNow = 'Send Alert Now';
-//   static const String currentLocation = 'Current Location';
-// }

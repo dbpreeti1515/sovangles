@@ -265,5 +265,15 @@
     "entranceExit": "Entrada / Salida",
     "insideTheTrain": "Dentro del tren",
     "stairs": "Escaleras"
+    
+    "remove": "Eliminar",
+    "no": "No",
+
+    "parents": "Padres",
+    "spouse": "Cónyuge",
+    "friend": "Amigo",
+    "colleague": "Colega",
+    "others": "Otros"
+
 }
 

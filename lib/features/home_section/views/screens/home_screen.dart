@@ -3,9 +3,11 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:google_places_flutter/google_places_flutter.dart';
 import 'package:lottie/lottie.dart';
 import 'package:sovangels/features/home_section/widgets/alert_bottomsheet.dart';
 import 'package:sovangels/features/home_section/widgets/incident_sheet.dart';
+import 'package:sovangels/features/profile_section/setting_section/controllers/language_controller.dart';
 import 'package:sovangels/features/sos_section/controllers/sos_controller.dart';
 import 'package:sovangels/utils/components/dashed_border/dashed_border.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
@@ -23,6 +25,9 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final HomeScreenController mapController = Get.put(HomeScreenController());
     final SosController sosController = Get.put(SosController());
+    final LanguageController languageController =
+        Get.find<LanguageController>();
+
     AppSizer sizer = AppSizer(context);
 
     String apiKey = dotenv.env['GOOGLE_MAPS_API_KEY'] ?? '';
@@ -36,15 +41,27 @@ class HomeScreen extends StatelessWidget {
             if (mapController.isLoading) {
               return const Center(child: CircularProgressIndicator());
             }
+
+            // Get current locale
+            final currentLocale =
+                languageController.appLocale.value.languageCode;
+
             return GoogleMap(
-              onMapCreated: mapController.setMapController,
+              onMapCreated: (controller) {
+                mapController.setMapController(controller);
+
+                // 🔹 Optional: Recreate map style based on locale
+                // You can load a map style JSON localized for each language here
+                print("Google Map reloaded with locale: $currentLocale");
+              },
               initialCameraPosition: CameraPosition(
                 target: mapController.initialPosition,
                 zoom: mapController.zoom,
               ),
+              webCameraControlPosition: WebCameraControlPosition.bottomLeft,
               myLocationEnabled: true,
-              myLocationButtonEnabled: false,
-              zoomControlsEnabled: false,
+              myLocationButtonEnabled: true,
+              zoomControlsEnabled: true,
               markers: mapController.markers,
               onTap: (position) {
                 showModalBottomSheet(
@@ -56,8 +73,6 @@ class HomeScreen extends StatelessWidget {
               },
             );
           }),
-
-          // ✅ Keep your floating buttons
           _buildFloatingControls(sizer, mapController, context, sosController),
         ],
       ),
@@ -74,8 +89,7 @@ class HomeScreen extends StatelessWidget {
       child: Column(
         children: [
           _buildLocationInfo(sizer, mapController, context, sosController),
-          const Spacer(),
-          _buildBottomControls(sizer, mapController, context),
+          // _buildBottomControls(sizer, mapController, context),
         ],
       ),
     );
@@ -95,6 +109,7 @@ class HomeScreen extends StatelessWidget {
             mapController.isSearchLocation.value
                 ? Container(
                     width: double.infinity,
+                    height: sizer.h(150),
                     alignment: Alignment.center,
                     padding: EdgeInsets.all(sizer.w(25)),
                     decoration: BoxDecoration(
@@ -148,23 +163,49 @@ class HomeScreen extends StatelessWidget {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Row(
-                                crossAxisAlignment: CrossAxisAlignment
-                                    .start, // Keep text row aligned start
-                                children: [
-                                  AppText(
-                                    text: AppStrings.yourLocation(context),
-                                    fontSize: sizer.w(14),
-                                    fontWeight: FontWeight.w500,
-                                    color: AppColors.blueText3,
+                              SizedBox(
+                                height: sizer.h(35),
+                                child: GooglePlaceAutoCompleteTextField(
+                                  textEditingController:
+                                      mapController.pickupController,
+                                  googleAPIKey:
+                                      dotenv.env['GOOGLE_MAPS_API_KEY'] ?? '',
+                                  inputDecoration: InputDecoration(
+                                    hintText: "Pickup location",
+                                    // prefixIcon: SizedBox(width: sizer.w(10)),
+                                    // border: OutlineInputBorder(
+                                    //   borderRadius: BorderRadius.circular(8),
+                                    // ),
+                                    alignLabelWithHint: true,
                                   ),
-                                  const Spacer(),
-                                  Icon(
-                                    Icons.arrow_outward_rounded,
-                                    color: Colors.grey,
-                                    size: sizer.w(18),
+                                  boxDecoration: BoxDecoration(
+                                    color: AppColors.white,
+                                    borderRadius: BorderRadius.circular(
+                                      sizer.w(8),
+                                    ),
+                                    border: Border.all(width: 0),
                                   ),
-                                ],
+                                  debounceTime: 400,
+                                  isLatLngRequired: true,
+                                  getPlaceDetailWithLatLng:
+                                      (dynamic prediction) {
+                                        // <-- dynamic here
+                                        final lat = double.parse(
+                                          prediction.lat!,
+                                        );
+                                        final lng = double.parse(
+                                          prediction.lng!,
+                                        );
+                                        mapController.setPickupLocation(
+                                          LatLng(lat, lng),
+                                        );
+                                      },
+                                  itemClick: (dynamic prediction) {
+                                    // <-- dynamic here
+                                    mapController.pickupController.text =
+                                        prediction.description!;
+                                  },
+                                ),
                               ),
                               SizedBox(height: sizer.h(10)),
                               Divider(
@@ -173,11 +214,38 @@ class HomeScreen extends StatelessWidget {
                                 height: sizer.h(3),
                               ),
                               SizedBox(height: sizer.h(10)),
-                              AppText(
-                                text: "Westheimer Rd. Santa Ana",
-                                fontSize: sizer.w(14),
-                                fontWeight: FontWeight.w500,
-                                color: AppColors.black1,
+                              SizedBox(
+                                height: sizer.h(35),
+                                child: GooglePlaceAutoCompleteTextField(
+                                  textEditingController:
+                                      mapController.destinationController,
+                                  googleAPIKey:
+                                      dotenv.env['GOOGLE_MAPS_API_KEY'] ?? '',
+                                  inputDecoration: InputDecoration(
+                                    hintText: "Destination",
+                                    alignLabelWithHint: true,
+                                  ),
+                                  debounceTime: 400,
+                                  isLatLngRequired: true,
+                                  getPlaceDetailWithLatLng:
+                                      (dynamic prediction) {
+                                        // <-- dynamic here
+                                        final lat = double.parse(
+                                          prediction.lat!,
+                                        );
+                                        final lng = double.parse(
+                                          prediction.lng!,
+                                        );
+                                        mapController.setDestinationLocation(
+                                          LatLng(lat, lng),
+                                        );
+                                      },
+                                  itemClick: (dynamic prediction) {
+                                    // <-- dynamic here
+                                    mapController.destinationController.text =
+                                        prediction.description!;
+                                  },
+                                ),
                               ),
                             ],
                           ),

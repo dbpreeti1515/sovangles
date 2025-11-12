@@ -265,5 +265,14 @@
     "insideTheTrain": "À l'intérieur du train",
     "stairs": "Escaliers"
 
+    "remove": "Supprimer",
+    "no": "Non",
+
+    "parents": "Parents",
+    "spouse": "Conjoint",
+    "friend": "Ami",
+    "colleague": "Collègue",
+    "others": "Autres"
+
 }
 
