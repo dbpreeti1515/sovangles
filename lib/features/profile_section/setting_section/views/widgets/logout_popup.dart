@@ -72,7 +72,7 @@ class LogoutPopup extends StatelessWidget {
               children: [
                 Expanded(
                   child: ReusableButton(
-                    text: AppStrings.logoutCancel(context),
+                    text: AppStrings.cancel(context),
                     buttonColor: AppColors.grey1.withAlpha((0.1 * 255).round()),
                     textColor: AppColors.grey1,
                     fontSize: sizer.w(14),

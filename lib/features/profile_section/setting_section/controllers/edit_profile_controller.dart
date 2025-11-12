@@ -3,6 +3,11 @@ import 'package:get/get.dart';
 import 'package:sovangels/features/profile_section/common_controller/profile_controller.dart';
 
 class EditProfileController extends GetxController {
+
+  // ---------------------------- Form Key ----------------------------
+  final formKey = GlobalKey<FormState>();
+
+  // ---------------------------- Text Editing Controllers ----------------------------
   final TextEditingController nameController = TextEditingController();
   final TextEditingController phoneController = TextEditingController();
   final TextEditingController emailController = TextEditingController();

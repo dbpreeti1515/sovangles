@@ -8,6 +8,7 @@ import 'package:sovangels/utils/constants/app_strings.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/components/buttons/app_button.dart';
 import 'package:sovangels/features/profile_section/setting_section/controllers/change_password_controller.dart';
+import 'package:sovangels/utils/validators/validators.dart';
 
 class ChangePasswordScreen extends StatelessWidget {
   const ChangePasswordScreen({super.key});
@@ -17,89 +18,103 @@ class ChangePasswordScreen extends StatelessWidget {
     final controller = Get.put(ChangePasswordController());
     final appSizer = AppSizer(context);
 
-    return Scaffold(
-      backgroundColor: AppColors.white1,
-      appBar: SimpleAppBar(
-        title: AppStrings.changePassword(context),
-        showBackButton: true,
-      ),
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: EdgeInsets.all(appSizer.w(20)),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // Current Password Field
-              Obx(() {
-                return AppPasswordField(
-                  label: AppStrings.currentPassword(context),
-                  hintText: AppStrings.enterCurrentPassword(context),
-                  controller: controller.currentPasswordController,
-                  isVisible: controller.isCurrentPasswordVisible,
-                  onToggleVisibility:
-                      controller.toggleCurrentPasswordVisibility,
-                  appSizer: appSizer,
-                );
-              }),
+    return Form(
+      key: controller.formKey,
+      child: Scaffold(
+        backgroundColor: AppColors.white1,
+        appBar: SimpleAppBar(
+          title: AppStrings.changePassword(context),
+          showBackButton: true,
+        ),
+        body: SafeArea(
+          child: SingleChildScrollView(
+            padding: EdgeInsets.all(appSizer.w(20)),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Current Password Field
+                Obx(() {
+                  return AppPasswordField(
+                    validator: (value) =>
+                        Validator.validatePassword(value, context),
+                    label: AppStrings.currentPassword(context),
+                    hintText: AppStrings.enterCurrentPassword(context),
+                    controller: controller.currentPasswordController,
+                    isVisible: controller.isCurrentPasswordVisible,
+                    onToggleVisibility:
+                        controller.toggleCurrentPasswordVisibility,
+                    appSizer: appSizer,
+                  );
+                }),
 
-              SizedBox(height: appSizer.h(10)),
+                SizedBox(height: appSizer.h(10)),
 
-              // New Password Field
-              Obx(() {
-                return AppPasswordField(
-                  label: AppStrings.newPassword(context),
-                  hintText: AppStrings.enterNewPassword(context),
-                  controller: controller.newPasswordController,
-                  isVisible: controller.isNewPasswordVisible,
-                  onToggleVisibility: controller.toggleNewPasswordVisibility,
-                  appSizer: appSizer,
-                );
-              }),
+                // New Password Field
+                Obx(() {
+                  return AppPasswordField(
+                    validator: (value) =>
+                        Validator.validatePassword(value, context),
+                    label: AppStrings.newPassword(context),
+                    hintText: AppStrings.enterNewPassword(context),
+                    controller: controller.newPasswordController,
+                    isVisible: controller.isNewPasswordVisible,
+                    onToggleVisibility: controller.toggleNewPasswordVisibility,
+                    appSizer: appSizer,
+                  );
+                }),
 
-              SizedBox(height: appSizer.h(10)),
+                SizedBox(height: appSizer.h(10)),
 
-              // Confirm New Password Field
-              Obx(() {
-                return AppPasswordField(
-                  label: AppStrings.confirmNewPassword(context),
-                  hintText: AppStrings.enterConfirmNewPassword(context),
-                  controller: controller.confirmPasswordController,
-                  isVisible: controller.isConfirmPasswordVisible,
-                  onToggleVisibility:
-                      controller.toggleConfirmPasswordVisibility,
-                  appSizer: appSizer,
-                );
-              }),
-            ],
+                // Confirm New Password Field
+                Obx(() {
+                  return AppPasswordField(
+                    validator: (value) => Validator.validateConfirmPassword(
+                      value: value,
+                      valController: controller.newPasswordController.text,
+                      context: context,
+                    ),
+                    label: AppStrings.confirmNewPassword(context),
+                    hintText: AppStrings.enterConfirmNewPassword(context),
+                    controller: controller.confirmPasswordController,
+                    isVisible: controller.isConfirmPasswordVisible,
+                    onToggleVisibility:
+                        controller.toggleConfirmPasswordVisibility,
+                    appSizer: appSizer,
+                  );
+                }),
+              ],
+            ),
           ),
         ),
-      ),
-      bottomNavigationBar: SafeArea(
-        child: Padding(
-          padding: EdgeInsets.only(
-            left: appSizer.w(22),
-            right: appSizer.w(22),
-            bottom: appSizer.h(22),
-            top: appSizer.h(10),
-          ),
-          child: Obx(
-            () => AppButton(
-              text: controller.isSubmitting
-                  ? AppStrings.submitting(context)
-                  : AppStrings.submit(context),
-              color: AppColors.goldenAmber2,
-              textColor: AppColors.white,
-              fontSize: appSizer.w(16),
-              fontWeight: FontWeight.w600,
-              borderRadius: appSizer.w(10),
-              borderColor: AppColors.goldenAmber2,
-              height: appSizer.h(44),
-              onPressed: controller.isSubmitting
-                  ? null
-                  : () {
-                      context.pop();
-                      // controller.submitPasswordChange();
-                    },
+        bottomNavigationBar: SafeArea(
+          child: Padding(
+            padding: EdgeInsets.only(
+              left: appSizer.w(22),
+              right: appSizer.w(22),
+              bottom: appSizer.h(22),
+              top: appSizer.h(10),
+            ),
+            child: Obx(
+              () => AppButton(
+                text: controller.isSubmitting
+                    ? AppStrings.submitting(context)
+                    : AppStrings.submit(context),
+                color: AppColors.goldenAmber2,
+                textColor: AppColors.white,
+                fontSize: appSizer.w(16),
+                fontWeight: FontWeight.w600,
+                borderRadius: appSizer.w(10),
+                borderColor: AppColors.goldenAmber2,
+                height: appSizer.h(44),
+                onPressed: controller.isSubmitting
+                    ? null
+                    : () {
+                        if (controller.formKey.currentState!.validate()) {
+                          // TODO: Submit password change
+                          context.pop();
+                        }
+                      },
+              ),
             ),
           ),
         ),
