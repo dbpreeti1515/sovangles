@@ -1,0 +1,157 @@
+import 'package:get/get.dart';
+import 'package:geolocator/geolocator.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:permission_handler/permission_handler.dart';
+import 'package:flutter/material.dart';
+
+class MapController extends GetxController {
+  // ------------------- Google Map controller -----------------
+
+  final Rx<GoogleMapController?> _googleMapController =
+      Rx<GoogleMapController?>(null);
+
+  // ------------------- Text editing controllers -----------------
+  final pickupController = TextEditingController();
+  final destinationController = TextEditingController();
+
+  // ------------------- Observable states -----------------
+  Rx<LatLng?> pickupLocation = Rx<LatLng?>(null);
+  Rx<LatLng?> destinationLocation = Rx<LatLng?>(null);
+  final Rx<LatLng> _initialPosition = const LatLng(
+    51.5074,
+    -0.1278,
+  ).obs; // Default London
+  final RxDouble _zoom = 15.0.obs;
+  final RxSet<Marker> _markers = <Marker>{}.obs;
+  final RxBool _isLoading = false.obs;
+  final RxString _currentLocation = ''.obs;
+  final Rx<LatLng?> _userLocation = Rx<LatLng?>(null);
+  final RxBool isSearchLocation = false.obs;
+
+  // ------------------- Getters -----------------
+  GoogleMapController? get mapController => _googleMapController.value;
+  LatLng get initialPosition => _initialPosition.value;
+  double get zoom => _zoom.value;
+  Set<Marker> get markers => _markers;
+  bool get isLoading => _isLoading.value;
+  String get currentLocation => _currentLocation.value;
+  LatLng? get userLocation => _userLocation.value;
+
+  // ------------------- Initialization -----------------
+  @override
+  void onInit() {
+    super.onInit();
+    _requestLocationPermission();
+  }
+
+  // ------------------- Request location permission -----------------
+  Future<void> _requestLocationPermission() async {
+    final status = await Permission.location.request();
+    if (status.isGranted) {
+      _getCurrentLocation();
+    } else {
+      Get.snackbar(
+        'Permission Denied',
+        'Location permission is required to show your position.',
+      );
+    }
+  }
+
+  // ------------------- Get current location -----------------
+  Future<void> _getCurrentLocation() async {
+    try {
+      _isLoading.value = true;
+      final position = await Geolocator.getCurrentPosition(
+        desiredAccuracy: LocationAccuracy.high,
+      );
+      final latLng = LatLng(position.latitude, position.longitude);
+      _userLocation.value = latLng;
+      _initialPosition.value = latLng;
+      _currentLocation.value =
+          'Lat: ${latLng.latitude.toStringAsFixed(4)}, Lng: ${latLng.longitude.toStringAsFixed(4)}';
+
+      _addUserLocationMarker(latLng);
+      await animateToUserLocation();
+    } catch (e, stackTrace) {
+      print("Error: $e");
+      print("StackTrace: $stackTrace");
+    } finally {
+      _isLoading.value = false;
+    }
+  }
+
+  // ------------------- Add user location marker -----------------
+  void _addUserLocationMarker(LatLng position) {
+    final marker = Marker(
+      markerId: const MarkerId('user_location'),
+      position: position,
+      icon: BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueBlue),
+      infoWindow: const InfoWindow(title: 'You are here'),
+    );
+
+    _markers.clear();
+    _markers.add(marker);
+  }
+
+  // ------------------- Set map controller -----------------
+  void setMapController(GoogleMapController controller) {
+    _googleMapController.value = controller;
+  }
+
+  // ------------------- Animate to user location -----------------
+  Future<void> animateToUserLocation() async {
+    if (_userLocation.value != null && _googleMapController.value != null) {
+      await _googleMapController.value!.animateCamera(
+        CameraUpdate.newCameraPosition(
+          CameraPosition(target: _userLocation.value!, zoom: _zoom.value),
+        ),
+      );
+    }
+  }
+
+  // ------------------- Add emergency marker -----------------
+  void addEmergencyMarker(LatLng position, String title) {
+    final marker = Marker(
+      markerId: MarkerId(
+        'emergency_${position.latitude}_${position.longitude}',
+      ),
+      position: position,
+      icon: BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueRed),
+      infoWindow: InfoWindow(title: title),
+    );
+    _markers.add(marker);
+  }
+
+  // ------------------- Clear emergency markers -----------------
+  void clearEmergencyMarkers() {
+    _markers.removeWhere((m) => m.markerId.value.startsWith('emergency_'));
+  }
+
+  // ------------------- Refresh location -----------------
+  Future<void> refreshLocation() async {
+    await _getCurrentLocation();
+  }
+
+  // ------------------- Set pickup location -----------------
+
+  void setPickupLocation(LatLng pos) {
+    pickupLocation.value = pos;
+    _addMarker(pos, "Pickup", BitmapDescriptor.hueBlue);
+  }
+
+  void setDestinationLocation(LatLng pos) {
+    destinationLocation.value = pos;
+    _addMarker(pos, "Destination", BitmapDescriptor.hueRed);
+  }
+
+  void _addMarker(LatLng position, String id, double hue) {
+    markers.add(
+      Marker(
+        markerId: MarkerId(id),
+        position: position,
+        icon: BitmapDescriptor.defaultMarkerWithHue(hue),
+        infoWindow: InfoWindow(title: id),
+      ),
+    );
+  }
+}
