@@ -180,7 +180,10 @@ class AppStrings {
       _translate(context, 'trustScoreChanges');
   static String notificationWhenYourTrustScoreChanges(BuildContext context) =>
       _translate(context, 'notificationWhenYourTrustScoreChanges');
-
+  static String haveAnyQuery(BuildContext context) =>
+      _translate(context, 'haveAnyQuery');
+  static String writeUs(BuildContext context) => _translate(context, 'writeUs');
+  static String yes(BuildContext context) => _translate(context, 'yes');
   // --- Change Password Screen ---
   static String createPassword(BuildContext context) =>
       _translate(context, 'createPassword');
@@ -512,7 +515,7 @@ class AppStrings {
   static String pleaseEnterARealisticAge(BuildContext context) =>
       _translate(context, 'pleaseEnterARealisticAge');
   static String pleaseAcceptTheTermsAndConditions(BuildContext context) =>
-      _translate(context, 'Please accept the terms and conditions');
+      _translate(context, 'pleaseAcceptTheTermsAndConditions');
   static String metroStationIncident(BuildContext context) =>
       _translate(context, 'metroStationIncident');
   static String platform(BuildContext context) =>
@@ -534,6 +537,10 @@ class AppStrings {
   static String colleague(BuildContext context) =>
       _translate(context, 'colleague');
   static String others(BuildContext context) => _translate(context, 'others');
+
+  // --- SOS Screen ---
+  static String alertSent(BuildContext context) => _translate(context, 'alertSent');
+  static String secondsAgo(BuildContext context) => _translate(context, 'secondsAgo');
 }
 
 // class AppStrings {

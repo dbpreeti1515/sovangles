@@ -7,6 +7,7 @@ import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:sovangels/utils/components/buttons/app_button.dart';
 import 'package:sovangels/features/profile_section/setting_section/controllers/logout_controller.dart';
+import 'package:sovangels/utils/constants/app_strings.dart';
 import 'package:sovangels/utils/routes/app_constants.dart';
 
 class DeleteAccountPopup extends StatelessWidget {
@@ -48,7 +49,7 @@ class DeleteAccountPopup extends StatelessWidget {
 
             // Title
             AppText(
-              text: 'Delete Account',
+              text: AppStrings.deleteAccount(context),
               fontWeight: FontWeight.w700,
               color: AppColors.black,
               fontSize: sizer.w(20),
@@ -58,7 +59,7 @@ class DeleteAccountPopup extends StatelessWidget {
 
             // Message
             AppText(
-              text: 'Are you sure you want to delete your account?',
+              text: AppStrings.deleteAccountDesc(context),
               fontWeight: FontWeight.w400,
               color: AppColors.grey1,
               fontSize: sizer.w(14),
@@ -72,7 +73,7 @@ class DeleteAccountPopup extends StatelessWidget {
               children: [
                 Expanded(
                   child: ReusableButton(
-                    text: 'No',
+                    text: AppStrings.no(context),
                     buttonColor: AppColors.grey1.withAlpha((0.1 * 255).round()),
                     textColor: AppColors.grey1,
                     fontSize: sizer.w(14),
@@ -87,7 +88,9 @@ class DeleteAccountPopup extends StatelessWidget {
                 Expanded(
                   child: Obx(
                     () => ReusableButton(
-                      text: controller.isLoggingOut ? 'Logging out...' : 'Yes',
+                      text: controller.isLoggingOut
+                          ? '...'
+                          : AppStrings.yes(context),
                       buttonColor: AppColors.red,
                       textColor: AppColors.white,
                       fontSize: sizer.w(14),

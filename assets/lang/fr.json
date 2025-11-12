@@ -127,7 +127,7 @@
 
     "reportSafetyIncident": "Signaler un incident de sécurité",
     "generalIncidentReport": "Rapport d'incident général",
-    "description": "Description",
+    
     "addLocation": "Ajouter un lieu",
     "selectLocationForReport": "Sélectionnez un lieu pour le rapport",
     "provideDetailsAboutWhatHappened": "Fournissez des détails sur ce qui s'est passé",
@@ -263,7 +263,7 @@
     "platform": "Plateforme",
     "entranceExit": "Entrée / Sortie",
     "insideTheTrain": "À l'intérieur du train",
-    "stairs": "Escaliers"
+    "stairs": "Escaliers",
 
     "remove": "Supprimer",
     "no": "Non",
@@ -272,7 +272,13 @@
     "spouse": "Conjoint",
     "friend": "Ami",
     "colleague": "Collègue",
-    "others": "Autres"
+    "others": "Autres",
+    
+    "haveAnyQuery": "Avez-vous une question ?",
+    "writeUs": "Écrivez-nous :",
+    "yes": "Oui",
+    "alertSent": "Alerte envoyée",
+    "secondsAgo": "secondes atrás"
 
 }
 

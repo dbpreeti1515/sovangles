@@ -106,25 +106,23 @@ class ReusableButton extends StatelessWidget {
             width: borderColor != null ? 1 : 0,
           ),
         ),
-        child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: sizer.w(10)),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              iconImage ?? SizedBox.shrink(),
-              iconImage != null
-                  ? SizedBox(width: sizer.w(10))
-                  : SizedBox.shrink(),
-              AppText(
-                text: text,
-                fontSize: fontSize ?? sizer.w(16),
-                fontWeight: fontWeight ?? FontWeight.w600,
-                color: textColor,
-                textAlign: TextAlign.center,
-              ),
-            ],
-          ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            iconImage ?? SizedBox.shrink(),
+            iconImage != null
+                ? SizedBox(width: sizer.w(10))
+                : SizedBox.shrink(),
+            AppText(
+              text: text,
+              fontSize: fontSize ?? sizer.w(16),
+              fontWeight: fontWeight ?? FontWeight.w600,
+              color: textColor,
+              textAlign: TextAlign.center,
+              maxLines: 1,
+            ),
+          ],
         ),
       ),
     );

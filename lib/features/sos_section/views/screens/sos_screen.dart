@@ -463,7 +463,7 @@ void sendEmergencyAlert(BuildContext context) {
                     SizedBox(width: as.w(6)),
                     AppText(
                       text:
-                          "Alert sent ${controller.emergencyTime} seconds ago",
+                          "${AppStrings.alertSent(context)} ${controller.emergencyTime} ${AppStrings.secondsAgo(context)}",
                       fontSize: as.w(13),
                       fontWeight: FontWeight.w400,
                       color: AppColors.greyText,
