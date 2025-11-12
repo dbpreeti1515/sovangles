@@ -161,15 +161,15 @@ class LoginScreen extends StatelessWidget {
                               fontWeight: FontWeight.w700,
                               height: sizer.h(44),
                               onPressed: () {
-                                // if (loginScreenController.formKey.currentState!
-                                //     .validate()) {
-                                //   context.push(AppConstants.locationAccesRoute);
-                                // }
-                                context.push(AppConstants.locationAccesRoute);
-                                AppSnackBar.showSnackbar(
-                                  context: context,
-                                  message: AppStrings.loginSuccessful(context),
-                                );
+                                if (loginScreenController.formKey.currentState!
+                                    .validate()) {
+                                  context.push(AppConstants.locationAccesRoute);
+                                }
+                                // context.push(AppConstants.locationAccesRoute);
+                                // AppSnackBar.showSnackbar(
+                                //   context: context,
+                                //   message: AppStrings.loginSuccessful(context),
+                                // );
                               },
                             ),
                             SizedBox(height: sizer.h(12)),

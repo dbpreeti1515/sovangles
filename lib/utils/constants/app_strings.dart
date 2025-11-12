@@ -513,6 +513,16 @@ class AppStrings {
       _translate(context, 'pleaseEnterARealisticAge');
   static String pleaseAcceptTheTermsAndConditions(BuildContext context) =>
       _translate(context, 'Please accept the terms and conditions');
+  static String metroStationIncident(BuildContext context) =>
+      _translate(context, 'metroStationIncident');
+  static String platform(BuildContext context) =>
+      _translate(context, 'platform');
+  static String entranceExit(BuildContext context) =>
+      _translate(context, 'entranceExit');
+  static String insideTheTrain(BuildContext context) =>
+      _translate(context, 'insideTheTrain');
+  static String stairs(BuildContext context) =>
+      _translate(context, 'stairs');
 }
 
 // class AppStrings {
