@@ -40,17 +40,12 @@ class HomeScreen extends StatelessWidget {
             if (mapController.isLoading) {
               return const Center(child: CircularProgressIndicator());
             }
-
             // Get current locale
             final currentLocale =
                 languageController.appLocale.value.languageCode;
-
             return GoogleMap(
               onMapCreated: (controller) {
-                mapController.setMapController(controller);
-
-                // 🔹 Optional: Recreate map style based on locale
-                // You can load a map style JSON localized for each language here
+                mapController.setMapController(controller);           
                 print("Google Map reloaded with locale: $currentLocale");
               },
               initialCameraPosition: CameraPosition(
@@ -64,26 +59,52 @@ class HomeScreen extends StatelessWidget {
               markers:
                   //  mapController.markers,
                   {
-                    Marker(
-                      markerId: const MarkerId('current_location'),
-                      position:
-                          mapController.userLocation ?? const LatLng(0, 0),
-                      icon: BitmapDescriptor.defaultMarkerWithHue(
-                        BitmapDescriptor.hueRed,
-                      ),
-                    ),
+                    // Marker(
+                    //   markerId: const MarkerId('current_location'),
+                    //   position:
+                    //       mapController.userLocation ?? const LatLng(0, 0),
+                    //   icon: BitmapDescriptor.defaultMarkerWithHue(
+                    //     BitmapDescriptor.hueRed,
+                    //   ),
+                    // ),
                   },
-              circles: {
-                Circle(
-                  circleId: const CircleId('current_location'),
-                  center: mapController.userLocation ?? const LatLng(0, 0),
-                  radius: sizer.w(250),
-                  strokeWidth: 1,
-                  strokeColor: AppColors.redAlert,
-                  fillColor: AppColors.redAlert.withAlpha(50),
-
+              polylines: {
+                Polyline(
+                  polylineId: const PolylineId('defined_area'),
+                  points: [
+                    LatLng(22.719569, 75.857726),
+                    LatLng(22.710403, 75.850994),
+                    LatLng(22.700403, 75.840994),
+                    LatLng(22.690403, 75.860994), // Vishnupuri (end)
+                  ],
+                  color: AppColors.goldenAmber,
+                  width: 5,
                 ),
               },
+              // polygons: {
+              //   Polygon(
+              //     polygonId: const PolygonId('defined_area'),
+              //     points: [
+              //       LatLng(22.719569, 75.857726),
+              //       LatLng(22.710403, 75.850994),
+              //       LatLng(22.700403, 75.840994),
+              //       LatLng(22.690403, 75.860994),
+              //     ],
+              //     strokeColor: AppColors.redAlert,
+              //     strokeWidth: 2,
+              //     fillColor: AppColors.redAlert.withOpacity(0.3),
+              //   ),
+              // },
+              // circles: {
+              //   Circle(
+              //     circleId: const CircleId('current_location'),
+              //     center: mapController.userLocation ?? const LatLng(0, 0),
+              //     radius: sizer.w(250),
+              //     strokeWidth: 1,
+              //     strokeColor: AppColors.redAlert,
+              //     fillColor: AppColors.redAlert.withAlpha(50),
+              //   ),
+              // },
             );
           }),
           _buildFloatingControls(sizer, mapController, context, sosController),
@@ -234,6 +255,7 @@ class HomeScreen extends StatelessWidget {
                                     prefix: SizedBox(width: sizer.w(10)),
                                   ),
                                   debounceTime: 400,
+                                  isCrossBtnShown: true,
                                   isLatLngRequired: true,
                                   getPlaceDetailWithLatLng:
                                       (dynamic prediction) {
