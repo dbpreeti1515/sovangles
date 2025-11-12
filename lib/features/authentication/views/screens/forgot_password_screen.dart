@@ -54,7 +54,7 @@ class ForgotPasswordScreen extends StatelessWidget {
                 ),
                 SizedBox(height: appSizer.h(10)),
                 AppTextfield(
-                  validator: Validator.validateContactNo,
+                  validator: (value) => Validator.validateContactNo(value, context),
                   maxLines: 1,
                   prefixIcon: Padding(
                     padding: EdgeInsets.only(

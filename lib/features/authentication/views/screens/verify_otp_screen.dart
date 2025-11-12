@@ -114,7 +114,7 @@ class VerifyOtpScreen extends StatelessWidget {
                       ),
                     ),
                     separatorBuilder: (index) => SizedBox(width: sizer.w(28)),
-                    validator: Validator.validateOtp,
+                    validator: (value) => Validator.validateOtp(value, context),
                   ),
                 ),
 

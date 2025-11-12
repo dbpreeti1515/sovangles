@@ -448,7 +448,71 @@ class AppStrings {
   static String resolved(BuildContext context) =>
       _translate(context, 'resolved');
 
-
+  // --- Validators ---
+  static String pleaseEnterYourEmailAddress(BuildContext context) =>
+      _translate(context, 'pleaseEnterYourEmailAddress');
+  static String enterAValidEmailAddress(BuildContext context) =>
+      _translate(context, 'enterAValidEmailAddress');
+  static String passwordIsRequired(BuildContext context) =>
+      _translate(context, 'passwordIsRequired');
+  static String passwordMustBeAtLeast8CharactersLong(BuildContext context) =>
+      _translate(context, 'passwordMustBeAtLeast8CharactersLong');
+  static String pleaseEnterValidContactNo(BuildContext context) =>
+      _translate(context, 'pleaseEnterValidContactNo');
+  static String icNumberIsRequired(BuildContext context) =>
+      _translate(context, 'icNumberIsRequired');
+  static String icNumberMustBeExactly12Digits(BuildContext context) =>
+      _translate(context, 'icNumberMustBeExactly12Digits');
+  static String icNumberMustContainOnlyLettersAndDigits(BuildContext context) =>
+      _translate(context, 'icNumberMustContainOnlyLettersAndDigits');
+  static String passportNumberIsRequired(BuildContext context) =>
+      _translate(context, 'passportNumberIsRequired');
+  static String passportNumberMustBe6To9Characters(BuildContext context) =>
+      _translate(context, 'passportNumberMustBe6To9Characters');
+  static String onlyLettersAndNumbersAllowed(BuildContext context) =>
+      _translate(context, 'onlyLettersAndNumbersAllowed');
+  static String pleaseConfirmYourPassword(BuildContext context) =>
+      _translate(context, 'pleaseConfirmYourPassword');
+  static String passwordsDoNotMatch(BuildContext context) =>
+      _translate(context, 'passwordsDoNotMatch');
+  static String fieldCannotBeEmpty(BuildContext context) =>
+      _translate(context, 'fieldCannotBeEmpty');
+  static String pleaseEnterName(BuildContext context) =>
+      _translate(context, 'pleaseEnterName');
+  static String pleaseEnterValidName(BuildContext context) =>
+      _translate(context, 'pleaseEnterValidName');
+  static String pleaseEnterAddress(BuildContext context) =>
+      _translate(context, 'pleaseEnterAddress');
+  static String pleaseEnterAValidAddress(BuildContext context) =>
+      _translate(context, 'pleaseEnterAValidAddress');
+  static String numberOfSeatsIsRequired(BuildContext context) =>
+      _translate(context, 'numberOfSeatsIsRequired');
+  static String enterASeatNumberBetween1And9(BuildContext context) =>
+      _translate(context, 'enterASeatNumberBetween1And9');
+  static String pleaseEnterTheManufacturingYear(BuildContext context) =>
+      _translate(context, 'pleaseEnterTheManufacturingYear');
+  static String enterAValid4DigitYear(BuildContext context) =>
+      _translate(context, 'enterAValid4DigitYear');
+  static String enterAYearBetween1886And(BuildContext context) =>
+      _translate(context, 'enterAYearBetween1886And');
+  static String drivingExperienceIsRequired(BuildContext context) =>
+      _translate(context, 'drivingExperienceIsRequired');
+  static String enterADrivingExperienceBetween1And100(BuildContext context) =>
+      _translate(context, 'enterADrivingExperienceBetween1And100');
+  static String pleaseEnterOtp(BuildContext context) =>
+      _translate(context, 'pleaseEnterOtp');
+  static String pleaseEnterAValid4DigitOtp(BuildContext context) =>
+      _translate(context, 'pleaseEnterAValid4DigitOtp');
+  static String ageIsRequired(BuildContext context) =>
+      _translate(context, 'ageIsRequired');
+  static String pleaseEnterAValidNumber(BuildContext context) =>
+      _translate(context, 'pleaseEnterAValidNumber');
+  static String ageMustBeGreaterThan0(BuildContext context) =>
+      _translate(context, 'ageMustBeGreaterThan0');
+  static String pleaseEnterARealisticAge(BuildContext context) =>
+      _translate(context, 'pleaseEnterARealisticAge');
+  static String pleaseAcceptTheTermsAndConditions(BuildContext context) =>
+      _translate(context, 'Please accept the terms and conditions');
 }
 
 // class AppStrings {

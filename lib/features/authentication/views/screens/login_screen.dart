@@ -100,7 +100,8 @@ class LoginScreen extends StatelessWidget {
                             ),
                             SizedBox(height: 5),
                             AppTextfield(
-                              validator: Validator.validateContactNo,
+                              validator: (value) =>
+                                  Validator.validateContactNo(value, context),
                               keyboardType: TextInputType.phone,
                               controller: loginScreenController.phoneController,
                               maxLines: 1,
@@ -121,7 +122,8 @@ class LoginScreen extends StatelessWidget {
 
                             Obx(
                               () => AppPasswordField(
-                                validator: Validator.validatePassword,
+                                validator: (value) =>
+                                    Validator.validatePassword(value, context),
                                 label: AppStrings.password(context),
                                 hintText: AppStrings.enterPassword(context),
                                 controller:
@@ -159,9 +161,9 @@ class LoginScreen extends StatelessWidget {
                               fontWeight: FontWeight.w700,
                               height: sizer.h(44),
                               onPressed: () {
-                                // if (signUpController.loginFormKey.currentState!
+                                // if (loginScreenController.formKey.currentState!
                                 //     .validate()) {
-                                //   // context.push(AppConstants.locationAccesRoute);
+                                //   context.push(AppConstants.locationAccesRoute);
                                 // }
                                 context.push(AppConstants.locationAccesRoute);
                                 AppSnackBar.showSnackbar(
