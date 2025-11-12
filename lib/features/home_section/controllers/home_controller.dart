@@ -54,7 +54,7 @@ class HomeScreenController extends GetxController {
         'Permission Denied',
         'Location permission is required to show your position.',
       );
-    }
+    } 
   }
 
   // ------------------- Get current location -----------------
@@ -72,8 +72,9 @@ class HomeScreenController extends GetxController {
 
       _addUserLocationMarker(latLng);
       await animateToUserLocation();
-    } catch (e) {
-      Get.snackbar('Error', 'Unable to get current location: $e');
+    } catch (e, stackTrace) {
+      print("Error: $e");
+      print("StackTrace: $stackTrace");
     } finally {
       _isLoading.value = false;
     }

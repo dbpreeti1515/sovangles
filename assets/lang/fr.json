@@ -258,8 +258,16 @@
     "pleaseEnterAValidNumber": "Saisissez un nombre valide",
     "ageMustBeGreaterThan0": "L'âge doit être supérieur à 0",
     "pleaseEnterARealisticAge": "Saisissez un âge réaliste",
-    "pleaseAcceptTheTermsAndConditions": "Veuillez accepter les conditions générales"
-    
+    "pleaseAcceptTheTermsAndConditions": "Veuillez accepter les conditions générales",
+
+    "remove": "Supprimer",
+    "no": "Non",
+
+    "parents": "Parents",
+    "spouse": "Conjoint",
+    "friend": "Ami",
+    "colleague": "Collègue",
+    "others": "Autres"
 
 }
 
