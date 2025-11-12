@@ -53,22 +53,26 @@ class ForgotPasswordScreen extends StatelessWidget {
                   color: AppColors.shelterBlack,
                 ),
                 SizedBox(height: appSizer.h(10)),
-                AppTextfield(
-                  validator: (value) => Validator.validateContactNo(value, context),
-                  maxLines: 1,
-                  prefixIcon: Padding(
-                    padding: EdgeInsets.only(
-                      top: appSizer.h(16),
-                      bottom: appSizer.h(16),
-                      left: appSizer.w(20),
-                      right: appSizer.w(12),
+                Form(
+                  key: authController.formKey,
+                  child: AppTextfield(
+                    validator: (value) =>
+                        Validator.validateContactNo(value, context),
+                    maxLines: 1,
+                    prefixIcon: Padding(
+                      padding: EdgeInsets.only(
+                        top: appSizer.h(16),
+                        bottom: appSizer.h(16),
+                        left: appSizer.w(20),
+                        right: appSizer.w(12),
+                      ),
+                      child: SvgPicture.asset(
+                        AppSvgs.callIcon,
+                        width: appSizer.w(20),
+                      ),
                     ),
-                    child: SvgPicture.asset(
-                      AppSvgs.callIcon,
-                      width: appSizer.w(20),
-                    ),
+                    hintText: AppStrings.enterPhoneNumber(context),
                   ),
-                  hintText: AppStrings.enterPhoneNumber(context),
                 ),
 
                 // SizedBox(height: appSizer.h(394)),
@@ -90,13 +94,15 @@ class ForgotPasswordScreen extends StatelessWidget {
             fontWeight: FontWeight.w700,
             height: appSizer.h(44),
             onPressed: () {
-              context.push(
-                AppConstants.verifyOtpRoute,
-                extra: {
-                  'number': authController.phoneController.text.trim(),
-                  'origin': "ForgotPassword",
-                },
-              );
+              if (authController.formKey.currentState!.validate()) {
+                context.push(
+                  AppConstants.verifyOtpRoute,
+                  extra: {
+                    'number': authController.phoneController.text.trim(),
+                    'origin': "ForgotPassword",
+                  },
+                );
+              }
             },
             text: AppStrings.sendOtp(context),
           ),

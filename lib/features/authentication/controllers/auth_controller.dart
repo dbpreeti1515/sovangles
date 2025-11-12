@@ -3,6 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class AuthController extends GetxController {
+  // ------------------------------- Form Keys -------------------------------
+  final formKey = GlobalKey<FormState>();
+
   // ------------------------------- Text Editing Controllers -----------------
   final TextEditingController otpController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();

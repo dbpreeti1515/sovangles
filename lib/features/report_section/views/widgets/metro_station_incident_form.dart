@@ -37,7 +37,7 @@ class MetroStationIncidentForm extends StatelessWidget {
               Icon(Icons.warning_amber_rounded, size: sizer.w(20)),
               SizedBox(width: sizer.w(8)),
               AppText(
-                text: 'Metro Station Incident',
+                text: AppStrings.metroStationIncident(context),
                 fontSize: sizer.w(14),
                 fontWeight: FontWeight.w500,
                 color: AppColors.shelterBlack,
@@ -48,7 +48,7 @@ class MetroStationIncidentForm extends StatelessWidget {
           LocationSelector(controller: controller, sizer: sizer),
           SizedBox(height: sizer.w(13)),
           AppText(
-            text: 'Incident Type',
+            text: AppStrings.incidentType(context),
             fontSize: sizer.w(14),
             fontWeight: FontWeight.w500,
           ),
@@ -58,22 +58,22 @@ class MetroStationIncidentForm extends StatelessWidget {
             runSpacing: sizer.h(12),
             children: [
               MetroLocationChip(
-                label: 'Platform',
+                label: AppStrings.platform(context),
                 controller: controller,
                 sizer: sizer,
               ),
               MetroLocationChip(
-                label: 'Entrance / Exit',
+                label: AppStrings.entranceExit(context),
                 controller: controller,
                 sizer: sizer,
               ),
               MetroLocationChip(
-                label: 'Inside the Train',
+                label: AppStrings.insideTheTrain(context),
                 controller: controller,
                 sizer: sizer,
               ),
               MetroLocationChip(
-                label: 'Stairs',
+                label: AppStrings.stairs(context),
                 controller: controller,
                 sizer: sizer,
               ),
@@ -81,7 +81,7 @@ class MetroStationIncidentForm extends StatelessWidget {
           ),
           SizedBox(height: sizer.h(13)),
           AppText(
-            text: 'Incident Type',
+            text: AppStrings.incidentType(context),
             fontSize: sizer.w(14),
             fontWeight: FontWeight.w500,
           ),
@@ -160,7 +160,9 @@ class MetroStationIncidentForm extends StatelessWidget {
                 context,
                 imageUrl: AppSvgs.tickIcon,
                 title: AppStrings.thankYouForReporting(context),
-                message: AppStrings.yourInputMakesSovangelsStrongerStaySafe(context)  ,
+                message: AppStrings.yourInputMakesSovangelsStrongerStaySafe(
+                  context,
+                ),
                 isButtons: false,
               );
 

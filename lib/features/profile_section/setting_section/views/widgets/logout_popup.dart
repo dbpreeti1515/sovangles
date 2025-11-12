@@ -6,6 +6,7 @@ import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:sovangels/utils/components/buttons/app_button.dart';
 import 'package:sovangels/features/profile_section/setting_section/controllers/logout_controller.dart';
+import 'package:sovangels/utils/constants/app_strings.dart';
 import 'package:sovangels/utils/routes/app_constants.dart';
 
 class LogoutPopup extends StatelessWidget {
@@ -47,7 +48,7 @@ class LogoutPopup extends StatelessWidget {
 
             // Title
             AppText(
-              text: 'Logout',
+              text: AppStrings.logout(context),
               fontWeight: FontWeight.w700,
               color: AppColors.black,
               fontSize: sizer.w(20),
@@ -57,7 +58,7 @@ class LogoutPopup extends StatelessWidget {
 
             // Message
             AppText(
-              text: 'Are you sure you want to logout?',
+              text: AppStrings.logoutDesc(context),
               fontWeight: FontWeight.w400,
               color: AppColors.grey1,
               fontSize: sizer.w(14),
@@ -71,7 +72,7 @@ class LogoutPopup extends StatelessWidget {
               children: [
                 Expanded(
                   child: ReusableButton(
-                    text: 'Cancel',
+                    text: AppStrings.logoutCancel(context),
                     buttonColor: AppColors.grey1.withAlpha((0.1 * 255).round()),
                     textColor: AppColors.grey1,
                     fontSize: sizer.w(14),
@@ -87,8 +88,8 @@ class LogoutPopup extends StatelessWidget {
                   child: Obx(
                     () => ReusableButton(
                       text: controller.isLoggingOut
-                          ? 'Logging out...'
-                          : 'Logout',
+                          ? '....'
+                          : AppStrings.logout(context),
                       buttonColor: AppColors.red,
                       textColor: AppColors.white,
                       fontSize: sizer.w(14),
