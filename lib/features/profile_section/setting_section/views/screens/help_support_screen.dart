@@ -79,7 +79,7 @@ class HelpSupportScreen extends StatelessWidget {
 
               // Write Us section
               AppText(
-                text: 'Write Us :',
+                text: AppStrings.writeUs(context),
                 fontWeight: FontWeight.w600,
                 color: AppColors.black,
                 fontSize: sizer.w(20),
@@ -89,7 +89,7 @@ class HelpSupportScreen extends StatelessWidget {
 
               // Query input field
               AppTextfield(
-                hintText: 'Have any query?',
+                hintText: AppStrings.haveAnyQuery(context),
                 controller: controller.queryController,
                 maxLines: 3,
                 height: sizer.h(120),

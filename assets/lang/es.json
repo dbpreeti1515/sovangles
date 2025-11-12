@@ -264,16 +264,20 @@
     "platform": "Plataforma",
     "entranceExit": "Entrada / Salida",
     "insideTheTrain": "Dentro del tren",
-    "stairs": "Escaleras"
+    "stairs": "Escaleras",
     
     "remove": "Eliminar",
     "no": "No",
-
     "parents": "Padres",
     "spouse": "Cónyuge",
     "friend": "Amigo",
     "colleague": "Colega",
-    "others": "Otros"
+    "others": "Otros",
 
+    "haveAnyQuery": "¿Tienes alguna pregunta?",
+    "writeUs": "Escribenos :",
+    "yes": "Sí",
+    "alertSent": "Alerta enviada",
+    "secondsAgo": "segundos atrás"
 }
 

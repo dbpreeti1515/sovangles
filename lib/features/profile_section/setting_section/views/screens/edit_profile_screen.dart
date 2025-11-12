@@ -23,7 +23,10 @@ class EditProfileScreen extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: AppColors.white1,
-      appBar: SimpleAppBar(title: AppStrings.editProfile(context), showBackButton: true),
+      appBar: SimpleAppBar(
+        title: AppStrings.editProfile(context),
+        showBackButton: true,
+      ),
       bottomNavigationBar: SafeArea(
         child: Container(
           decoration: BoxDecoration(
@@ -103,7 +106,7 @@ class EditProfileScreen extends StatelessWidget {
               ),
 
               const SizedBox(height: 24),
-              _label('Full Name', appSizer),
+              _label(AppStrings.fullName(context), appSizer),
               const SizedBox(height: 8),
               AppTextfield(
                 hintText: 'Leslie Alexander',

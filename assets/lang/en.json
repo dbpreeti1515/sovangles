@@ -271,5 +271,12 @@
     "spouse": "Spouse",
     "friend": "Friend",
     "colleague": "Colleague",
-    "others": "Others"
+    "others": "Others",
+
+    "haveAnyQuery": "Have any query?",
+    "writeUs": "Write Us :",
+    "yes": "Yes",
+
+    "alertSent": "Alert sent",
+    "secondsAgo": "seconds ago"
   }
