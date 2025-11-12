@@ -3,6 +3,7 @@ import 'package:fluttertoast/fluttertoast.dart'; // Ensure this is imported
 import 'package:get/get.dart';
 import 'package:sovangels/features/profile_section/setting_section/models/emargency_contact_model.dart';
 import 'package:sovangels/utils/components/dropdown/app_drop_down.dart';
+import 'package:sovangels/utils/constants/app_strings.dart';
 
 class EmerancyContactController extends GetxController {
   // --------------------------------Controllers ------------------------------
@@ -12,12 +13,12 @@ class EmerancyContactController extends GetxController {
   final formKey = GlobalKey<FormState>();
 
   // ------------------------------ Variables ----------------------------------
-  final List<String> relationshipList = const [
-    'Parents',
-    'Spouse',
-    'Friend',
-    'Colleague',
-    'Other',
+  List<String> relationshipList(BuildContext context) => [
+    AppStrings.parents(context),
+    AppStrings.spouse(context),
+    AppStrings.friend(context),
+    AppStrings.colleague(context),
+    AppStrings.others(context),
   ];
 
   final contacts = <EmergencyContactModel>[].obs;
@@ -102,9 +103,9 @@ class EmerancyContactController extends GetxController {
     }
   }
 
-  @override
-  void onInit() {
-    super.onInit();
-    relationshipController.initializeButtonStates(relationshipList);
-  }
+  // @override
+  // void onInit() {
+  //   super.onInit();
+  //   relationshipController.initializeButtonStates(relationshipList(context));
+  // }
 }

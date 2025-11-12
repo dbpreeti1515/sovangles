@@ -69,6 +69,7 @@ class EmergencyContactScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         SvgPicture.asset(
                           AppSvgs.shieldIcon,
@@ -80,11 +81,13 @@ class EmergencyContactScreen extends StatelessWidget {
                           ),
                         ),
                         SizedBox(width: sizer.w(10)),
-                        AppText(
-                          text: AppStrings.howEmergencyContactsWork(context),
-                          fontSize: sizer.w(14),
-                          fontWeight: FontWeight.w600,
-                          color: AppColors.blueText,
+                        Expanded(
+                          child: AppText(
+                            text: AppStrings.howEmergencyContactsWork(context),
+                            fontSize: sizer.w(14),
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.blueText,
+                          ),
                         ),
                       ],
                     ),
@@ -128,11 +131,14 @@ class EmergencyContactScreen extends StatelessWidget {
                         maxLines: 1,
                       ),
                       AppText(
-                        text: AppStrings.addUpTo3TrustedContactsForEmergencies(context) ,
+                        text: AppStrings.addUpTo3TrustedContactsForEmergencies(
+                          context,
+                        ),
                         fontSize: sizer.w(14),
                         fontWeight: FontWeight.w400,
                         color: AppColors.greyText2,
                         maxLines: 2,
+                        textAlign: TextAlign.center,
                       ),
                       SizedBox(height: sizer.h(20)),
                     ],
@@ -164,7 +170,9 @@ class EmergencyContactScreen extends StatelessWidget {
                               context.pop();
                             },
                             message:
-                                AppStrings.areYouSureYouWantToRemoveThisContact(context),
+                                AppStrings.areYouSureYouWantToRemoveThisContact(
+                                  context,
+                                ),
                           );
                         },
                       );
@@ -193,7 +201,7 @@ class EmergencyContactScreen extends StatelessWidget {
                     height: sizer.h(44),
                     width:
                         controller.canAddContact && controller.contacts.isEmpty
-                        ? sizer.w(180)
+                        ? sizer.w(250)
                         : sizer.w(362),
                     textColor: controller.canAddContact
                         ? AppColors.white

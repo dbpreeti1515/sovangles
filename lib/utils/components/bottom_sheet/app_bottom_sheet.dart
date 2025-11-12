@@ -6,6 +6,7 @@ import 'package:sovangels/utils/components/buttons/app_button.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
+import 'package:sovangels/utils/constants/app_strings.dart';
 
 class AppBottomSheet {
   static void showDeleteAccountBottomSheet(
@@ -102,7 +103,7 @@ class AppBottomSheet {
                     children: [
                       Expanded(
                         child: AppButton(
-                          text: 'Remove',
+                          text: AppStrings.remove(context),
                           onPressed: submitTap,
                           color: AppColors.redButton,
                           textColor: AppColors.white,
@@ -114,7 +115,7 @@ class AppBottomSheet {
                       SizedBox(width: sizer.w(12)),
                       Expanded(
                         child: AppButton(
-                          text: 'No',
+                          text: AppStrings.no(context),
                           // ✅ Close using sheetContext
                           onPressed: () => Navigator.of(sheetContext).pop(),
                           color: AppColors.white,

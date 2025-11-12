@@ -129,7 +129,7 @@ void showAddEmergencyContactDialogue(
                         controller: controller.relationshipController,
                         buttonWidth: sizer.w(322),
                         buttonHeight: sizer.h(52),
-                        listOfItems: controller.relationshipList,
+                        listOfItems: controller.relationshipList(context),
                         validator: (value) =>
                             Validator.nullValidator(value, context),
                       ),

@@ -259,6 +259,15 @@
     "pleaseEnterAValidNumber": "Ingresa un número válido",
     "ageMustBeGreaterThan0": "La edad debe ser mayor que 0",
     "pleaseEnterARealisticAge": "Ingresa una edad realista",
-    "pleaseAcceptTheTermsAndConditions": "Por favor acepta los términos y condiciones"
+    "pleaseAcceptTheTermsAndConditions": "Por favor acepta los términos y condiciones",
+    
+    "remove": "Eliminar",
+    "no": "No",
+
+    "parents": "Padres",
+    "spouse": "Cónyuge",
+    "friend": "Amigo",
+    "colleague": "Colega",
+    "others": "Otros"
 }
 
