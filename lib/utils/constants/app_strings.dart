@@ -115,14 +115,6 @@ class AppStrings {
       _translate(context, 'logoutDesc');
   static String deleteAccountDesc(BuildContext context) =>
       _translate(context, 'deleteAccountDesc');
-  static String logoutConfirm(BuildContext context) =>
-      _translate(context, 'logoutConfirm');
-  static String deleteAccountConfirm(BuildContext context) =>
-      _translate(context, 'deleteAccountConfirm');
-  static String logoutCancel(BuildContext context) =>
-      _translate(context, 'logoutCancel');
-  static String deleteAccountCancel(BuildContext context) =>
-      _translate(context, 'deleteAccountCancel');
   static String overview(BuildContext context) =>
       _translate(context, 'overview');
   static String settings(BuildContext context) =>
@@ -145,14 +137,10 @@ class AppStrings {
       _translate(context, 'privacyPolicy');
   static String notification(BuildContext context) =>
       _translate(context, 'notification');
-  static String logOut(BuildContext context) =>
-      _translate(context, 'logOut'); // Duplicate of logout, kept for keys
-  static String deletedAccount(BuildContext context) => _translate(
-    context,
-    'deletedAccount',
-  ); // Duplicate of deleteAccount, kept for keys
-  static String setting(BuildContext context) =>
-      _translate(context, 'setting'); // Duplicate of settings, kept for keys
+  static String logOut(BuildContext context) => _translate(context, 'logOut');
+  static String deletedAccount(BuildContext context) =>
+      _translate(context, 'deletedAccount');
+  static String setting(BuildContext context) => _translate(context, 'setting');
   static String accountSetting(BuildContext context) =>
       _translate(context, 'accountSetting');
   static String helpAndSupport(BuildContext context) =>
@@ -539,8 +527,10 @@ class AppStrings {
   static String others(BuildContext context) => _translate(context, 'others');
 
   // --- SOS Screen ---
-  static String alertSent(BuildContext context) => _translate(context, 'alertSent');
-  static String secondsAgo(BuildContext context) => _translate(context, 'secondsAgo');
+  static String alertSent(BuildContext context) =>
+      _translate(context, 'alertSent');
+  static String secondsAgo(BuildContext context) =>
+      _translate(context, 'secondsAgo');
 }
 
 // class AppStrings {
