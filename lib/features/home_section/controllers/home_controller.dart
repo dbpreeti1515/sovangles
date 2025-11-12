@@ -54,7 +54,7 @@ class HomeScreenController extends GetxController {
         'Permission Denied',
         'Location permission is required to show your position.',
       );
-    } 
+    }
   }
 
   // ------------------- Get current location -----------------
