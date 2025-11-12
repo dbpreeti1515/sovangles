@@ -515,7 +515,14 @@ class AppStrings {
       _translate(context, 'Please accept the terms and conditions');
   static String metroStationIncident(BuildContext context) =>
       _translate(context, 'metroStationIncident');
-  
+  static String platform(BuildContext context) =>
+      _translate(context, 'platform');
+  static String entranceExit(BuildContext context) =>
+      _translate(context, 'entranceExit');
+  static String insideTheTrain(BuildContext context) =>
+      _translate(context, 'insideTheTrain');
+  static String stairs(BuildContext context) => _translate(context, 'stairs');
+
   // --- Bottom Sheet ---
   static String remove(BuildContext context) => _translate(context, 'remove');
   static String no(BuildContext context) => _translate(context, 'no');
@@ -529,7 +536,6 @@ class AppStrings {
   static String others(BuildContext context) => _translate(context, 'others');
 }
 
-  
 // class AppStrings {
 //   static const String appName = 'Sovangles';
 
