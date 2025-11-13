@@ -1,8 +1,13 @@
+import 'dart:typed_data';
+import 'dart:ui' as ui;
+
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:flutter/material.dart';
+import 'package:sovangels/utils/constants/app_image_png.dart';
 
 class HomeScreenController extends GetxController {
   // ------------------- Google Map controller -----------------
@@ -29,6 +34,9 @@ class HomeScreenController extends GetxController {
   final RxString _currentLocation = ''.obs;
   final Rx<LatLng?> _userLocation = Rx<LatLng?>(null);
   final RxBool isSearchLocation = false.obs;
+  LatLng? _pendingUserMarker;
+
+  Rx<BitmapDescriptor?> customIcon = Rx<BitmapDescriptor?>(null);
 
   // ------------------- Getters -----------------
   GoogleMapController? get mapController => _googleMapController.value;
@@ -43,6 +51,7 @@ class HomeScreenController extends GetxController {
   @override
   void onInit() {
     super.onInit();
+    loadCustomMarker();
     _requestLocationPermission();
   }
 
@@ -103,15 +112,22 @@ class HomeScreenController extends GetxController {
 
   // ------------------- Add user location marker -----------------
   void _addUserLocationMarker(LatLng position) {
+    final icon = customIcon.value;
+    if (icon == null) {
+      _pendingUserMarker = position;
+      return;
+    }
+
     final marker = Marker(
       markerId: const MarkerId('user_location'),
       position: position,
-      icon: BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueBlue),
+      icon: icon,
       infoWindow: const InfoWindow(title: 'You are here'),
     );
 
     _markers.clear();
     _markers.add(marker);
+    _markers.refresh();
   }
 
   // ------------------- Set map controller -----------------
@@ -185,5 +201,38 @@ class HomeScreenController extends GetxController {
       ImageConfiguration(size: Size(size, size)),
       path,
     );
+  }
+
+  Future<void> loadCustomMarker() async {
+    try {
+      final bytes = await _getBytesFromAsset(
+        AppImagesPng.dangerImage,
+        targetWidth: 30,
+      );
+      customIcon.value = BitmapDescriptor.fromBytes(bytes);
+      final pendingPosition = _pendingUserMarker ?? _userLocation.value;
+      if (pendingPosition != null) {
+        _pendingUserMarker = null;
+        _addUserLocationMarker(pendingPosition);
+      }
+    } catch (e) {
+      debugPrint('Failed to load custom marker: $e');
+    }
+  }
+
+  Future<Uint8List> _getBytesFromAsset(
+    String path, {
+    required int targetWidth,
+  }) async {
+    final ByteData data = await rootBundle.load(path);
+    final ui.Codec codec = await ui.instantiateImageCodec(
+      data.buffer.asUint8List(),
+      targetWidth: targetWidth,
+    );
+    final ui.FrameInfo frameInfo = await codec.getNextFrame();
+    final ByteData? bytes = await frameInfo.image.toByteData(
+      format: ui.ImageByteFormat.png,
+    );
+    return bytes!.buffer.asUint8List();
   }
 }
