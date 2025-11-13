@@ -150,7 +150,7 @@ class HomeScreen extends StatelessWidget {
                     WeightedLatLng(LatLng(22.6987, 75.8817), weight: 1.0),
                     WeightedLatLng(LatLng(22.710403, 75.850994), weight: 1.0),
                   ],
-                  radius: HeatmapRadius.fromPixels(19),
+                  radius: HeatmapRadius.fromPixels(20),
                   gradient: HeatmapGradient([
                     HeatmapGradientColor(Colors.red, 1.0),
                   ], colorMapSize: 256),

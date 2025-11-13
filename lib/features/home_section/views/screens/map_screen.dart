@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:google_places_flutter/google_places_flutter.dart';
 import 'package:sovangels/features/home_section/controllers/map_controller.dart';
@@ -58,12 +57,21 @@ class MapScreen extends StatelessWidget {
                   myLocationEnabled: true,
                   myLocationButtonEnabled: false,
                   zoomControlsEnabled: true,
-                  polylines: mapController.polylines,
+                  polylines: Set<Polyline>.from(
+                    mapController.polylines.toList(),
+                  ),
                 );
               }),
             );
           }),
-
+          Obx(() {
+            if (!mapController.isRouteLoading) return const SizedBox.shrink();
+            return Container(
+              color: Colors.black26,
+              alignment: Alignment.center,
+              child: const CircularProgressIndicator(),
+            );
+          }),
           _buildFloatingControls(sizer, mapController, context),
         ],
       ),
@@ -80,11 +88,26 @@ class MapScreen extends StatelessWidget {
         children: [
           _buildLocationInfo(sizer, mapController, context),
           Spacer(),
-          ElevatedButton(
-            onPressed: () {
-              mapController.getAllRoutes();
-            },
-            child: Text('Get Routes'),
+          Obx(
+            () => ElevatedButton(
+              onPressed: mapController.isRouteLoading
+                  ? null
+                  : () {
+                      mapController.getAllRoutes();
+                    },
+              child: mapController.isRouteLoading
+                  ? SizedBox(
+                      height: sizer.h(20),
+                      width: sizer.h(20),
+                      child: const CircularProgressIndicator(
+                        strokeWidth: 2,
+                        valueColor: AlwaysStoppedAnimation<Color>(
+                          AppColors.white,
+                        ),
+                      ),
+                    )
+                  : const Text('Get Routes'),
+            ),
           ),
         ],
       ),
