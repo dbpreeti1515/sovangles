@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:google_places_flutter/google_places_flutter.dart';
@@ -38,31 +39,29 @@ class MapScreen extends StatelessWidget {
             // Get current locale
             final currentLocale =
                 languageController.appLocale.value.languageCode;
-            return GestureDetector(
-              onTap: () {
-                // --------------Open a Bottom Sheet to select the location--------------
-                incidentSheet(context);
-              },
-              child: Obx(() {
-                return GoogleMap(
-                  onMapCreated: (controller) {
-                    mapController.setMapController(controller);
-                    print("Google Map reloaded with locale: $currentLocale");
-                  },
-                  initialCameraPosition: CameraPosition(
-                    target: mapController.initialPosition,
-                    zoom: mapController.zoom,
-                  ),
-                  webCameraControlPosition: WebCameraControlPosition.bottomLeft,
-                  myLocationEnabled: true,
-                  myLocationButtonEnabled: false,
-                  zoomControlsEnabled: true,
-                  polylines: Set<Polyline>.from(
-                    mapController.polylines.toList(),
-                  ),
-                );
-              }),
-            );
+            return Obx(() {
+              return GoogleMap(
+                onMapCreated: (controller) {
+                  mapController.setMapController(controller);
+                  print("Google Map reloaded with locale: $currentLocale");
+                },
+                  onCameraMove: mapController.onCameraMove,
+                onTap: (position) =>
+                    _handleMapTap(context, mapController, position),
+                initialCameraPosition: CameraPosition(
+                  target: mapController.initialPosition,
+                  zoom: mapController.zoom,
+                ),
+                webCameraControlPosition: WebCameraControlPosition.bottomLeft,
+                myLocationEnabled: true,
+                myLocationButtonEnabled: false,
+                zoomControlsEnabled: true,
+                polylines: Set<Polyline>.from(
+                  mapController.polylines.toList(),
+                ),
+                  heatmaps: mapController.incidentHeatmaps,
+              );
+            });
           }),
           Obx(() {
             if (!mapController.isRouteLoading) return const SizedBox.shrink();
@@ -182,6 +181,7 @@ class MapScreen extends StatelessWidget {
                   SizedBox(
                     height: sizer.h(40),
                     child: GooglePlaceAutoCompleteTextField(
+                      focusNode: mapController.pickupFocusNode,
                       textEditingController: mapController.pickupController,
                       googleAPIKey: dotenv.env['GOOGLE_MAPS_API_KEY'] ?? '',
                       inputDecoration: InputDecoration(
@@ -202,6 +202,7 @@ class MapScreen extends StatelessWidget {
                       itemClick: (dynamic prediction) {
                         mapController.pickupController.text =
                             prediction.description!;
+                        mapController.pickupFocusNode.requestFocus();
                       },
                     ),
                   ),
@@ -215,6 +216,7 @@ class MapScreen extends StatelessWidget {
                   SizedBox(
                     height: sizer.h(40),
                     child: GooglePlaceAutoCompleteTextField(
+                      focusNode: mapController.destinationFocusNode,
                       textInputAction: TextInputAction.done,
                       textEditingController:
                           mapController.destinationController,
@@ -239,6 +241,7 @@ class MapScreen extends StatelessWidget {
                         // <-- dynamic here
                         mapController.destinationController.text =
                             prediction.description!;
+                        mapController.destinationFocusNode.requestFocus();
                       },
                     ),
                   ),
@@ -248,6 +251,36 @@ class MapScreen extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+
+  Future<void> _handleMapTap(
+    BuildContext context,
+    MapController controller,
+    LatLng position,
+  ) async {
+    final selectedHit = controller.findNearestRoutePoint(position);
+
+    if (selectedHit == null) {
+      Fluttertoast.showToast(
+        msg: "Tap closer to the route to report an incident.",
+        toastLength: Toast.LENGTH_SHORT,
+      );
+      return;
+    }
+
+    await showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (sheetContext) {
+        return incidentSheet(
+          sheetContext,
+          onReportSubmitted: () {
+            controller.markRouteIncident(selectedHit);
+          },
+        );
+      },
     );
   }
 }

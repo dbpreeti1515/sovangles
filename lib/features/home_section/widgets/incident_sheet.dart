@@ -29,7 +29,10 @@ class IncidentReport {
   });
 }
 
-Widget incidentSheet(BuildContext context) {
+Widget incidentSheet(
+  BuildContext context, {
+  VoidCallback? onReportSubmitted,
+}) {
   final sizer = AppSizer(context);
   final controller = Get.put(IncidentSheetController());
 
@@ -188,7 +191,10 @@ Widget incidentSheet(BuildContext context) {
                   children: [
                     AppButton(
                       onPressed: () {
-                        createIncidentReport(context);
+                        createIncidentReport(
+                          context,
+                          onReportSubmitted: onReportSubmitted,
+                        );
                       },
                       width: double.infinity,
                       height: sizer.h(48),
