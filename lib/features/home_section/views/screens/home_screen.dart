@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:google_places_flutter/google_places_flutter.dart';
 import 'package:lottie/lottie.dart' hide Marker;
@@ -16,6 +17,7 @@ import 'package:sovangels/utils/constants/app_strings.dart';
 import 'package:sovangels/utils/constants/app_svgs.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:sovangels/features/home_section/controllers/home_controller.dart';
+import 'package:sovangels/utils/routes/app_constants.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -45,7 +47,7 @@ class HomeScreen extends StatelessWidget {
                 languageController.appLocale.value.languageCode;
             return GoogleMap(
               onMapCreated: (controller) {
-                mapController.setMapController(controller);           
+                mapController.setMapController(controller);
                 print("Google Map reloaded with locale: $currentLocale");
               },
               initialCameraPosition: CameraPosition(
@@ -135,242 +137,96 @@ class HomeScreen extends StatelessWidget {
     BuildContext context,
     SosController sosController,
   ) {
-    return Obx(() {
-      return Padding(
-        padding: EdgeInsets.all(sizer.w(16)),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            mapController.isSearchLocation.value
-                ? Container(
-                    width: double.infinity,
-                    height: sizer.h(150),
-                    alignment: Alignment.center,
-                    padding: EdgeInsets.all(sizer.w(25)),
-                    decoration: BoxDecoration(
-                      color: AppColors.white,
-                      borderRadius: BorderRadius.circular(sizer.w(7)),
-                      boxShadow: [
-                        BoxShadow(
-                          color: AppColors.black.withAlpha((.1 * 255).round()),
-                          blurRadius: sizer.w(6),
-                          offset: const Offset(0, 1),
-                        ),
-                      ],
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.center,
+    return Padding(
+      padding: EdgeInsets.all(sizer.w(16)),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          GestureDetector(
+            onTap: () {
+              context.push(AppConstants.mapRoute);
+            },
+            child: Container(
+              width: double.infinity,
+              padding: EdgeInsets.all(sizer.w(16)),
+              decoration: BoxDecoration(
+                color: AppColors.white.withAlpha((0.95 * 255).round()),
+                borderRadius: BorderRadius.circular(sizer.w(12)),
+                boxShadow: [
+                  BoxShadow(
+                    color: AppColors.black.withAlpha((0.1 * 255).round()),
+                    blurRadius: 10,
+                    spreadRadius: 2,
+                    offset: const Offset(0, 2),
+                  ),
+                ],
+              ),
+              child: Row(
+                children: [
+                  Icon(
+                    Icons.search,
+                    color: AppColors.primary,
+                    size: sizer.w(20),
+                  ),
+                  SizedBox(width: sizer.w(12)),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Icon(
-                              Icons.radio_button_unchecked,
-                              color: AppColors.black1.withAlpha(
-                                (.8 * 255).round(),
-                              ),
-                              size: sizer.w(20),
-                            ),
-                            // Dotted line
-                            SizedBox(
-                              height: sizer.h(40),
-                              child: CustomPaint(
-                                painter: DashedBorderPainter(
-                                  color: AppColors.greyText,
-                                  strokeWidth: sizer.w(2),
-                                  dashWidth: sizer.w(5),
-                                  dashSpace: sizer.w(5),
-                                  radius: sizer.w(5),
-                                ),
-                              ),
-                            ),
-                            // End pin
-                            SvgPicture.asset(
-                              AppSvgs.routeLocation,
-                              width: sizer.w(20),
-                              height: sizer.h(20),
-                            ),
-                          ],
-                        ),
-                        SizedBox(width: sizer.w(3)),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              SizedBox(
-                                height: sizer.h(35),
-                                child: GooglePlaceAutoCompleteTextField(
-                                  textEditingController:
-                                      mapController.pickupController,
-                                  googleAPIKey:
-                                      dotenv.env['GOOGLE_MAPS_API_KEY'] ?? '',
-                                  inputDecoration: InputDecoration(
-                                    hintText: AppStrings.yourLocation(context),
-                                    alignLabelWithHint: true,
-                                    border: InputBorder.none,
-                                    enabledBorder: InputBorder.none,
-                                    prefix: SizedBox(width: sizer.w(10)),
-                                  ),
-                                  debounceTime: 400,
-                                  isLatLngRequired: true,
-                                  getPlaceDetailWithLatLng:
-                                      (dynamic prediction) {
-                                        final lat = double.parse(
-                                          prediction.lat!,
-                                        );
-                                        final lng = double.parse(
-                                          prediction.lng!,
-                                        );
-                                        mapController.setPickupLocation(
-                                          LatLng(lat, lng),
-                                        );
-                                      },
-                                  itemClick: (dynamic prediction) {
-                                    mapController.pickupController.text =
-                                        prediction.description!;
-                                  },
-                                ),
-                              ),
-                              SizedBox(height: sizer.h(10)),
-                              Divider(
-                                color: Colors.grey.shade300,
-                                thickness: sizer.w(2),
-                                height: sizer.h(3),
-                              ),
-                              SizedBox(height: sizer.h(10)),
-                              SizedBox(
-                                height: sizer.h(35),
-                                child: GooglePlaceAutoCompleteTextField(
-                                  textEditingController:
-                                      mapController.destinationController,
-                                  googleAPIKey:
-                                      dotenv.env['GOOGLE_MAPS_API_KEY'] ?? '',
-                                  inputDecoration: InputDecoration(
-                                    hintText: "Destination",
-                                    alignLabelWithHint: true,
-                                    border: InputBorder.none,
-                                    enabledBorder: InputBorder.none,
-                                    prefix: SizedBox(width: sizer.w(10)),
-                                  ),
-                                  debounceTime: 400,
-                                  isCrossBtnShown: true,
-                                  isLatLngRequired: true,
-                                  getPlaceDetailWithLatLng:
-                                      (dynamic prediction) {
-                                        // <-- dynamic here
-                                        final lat = double.parse(
-                                          prediction.lat!,
-                                        );
-                                        final lng = double.parse(
-                                          prediction.lng!,
-                                        );
-                                        mapController.setDestinationLocation(
-                                          LatLng(lat, lng),
-                                        );
-                                      },
-                                  itemClick: (dynamic prediction) {
-                                    // <-- dynamic here
-                                    mapController.destinationController.text =
-                                        prediction.description!;
-                                  },
-                                ),
-                              ),
-                            ],
-                          ),
+                        AppText(
+                          text: 'Where to?',
+                          fontSize: sizer.w(14),
+                          fontWeight: FontWeight.w500,
+                          color: AppColors.primary,
                         ),
                       ],
-                    ),
-                  )
-                : GestureDetector(
-                    onTap: () {
-                      mapController.isSearchLocation.value = true;
-                    },
-                    child: Container(
-                      width: double.infinity,
-                      padding: EdgeInsets.all(sizer.w(16)),
-                      decoration: BoxDecoration(
-                        color: AppColors.white.withAlpha((0.95 * 255).round()),
-                        borderRadius: BorderRadius.circular(sizer.w(12)),
-                        boxShadow: [
-                          BoxShadow(
-                            color: AppColors.black.withAlpha(
-                              (0.1 * 255).round(),
-                            ),
-                            blurRadius: 10,
-                            spreadRadius: 2,
-                            offset: const Offset(0, 2),
-                          ),
-                        ],
-                      ),
-                      child: Row(
-                        children: [
-                          Icon(
-                            Icons.search,
-                            color: AppColors.primary,
-                            size: sizer.w(20),
-                          ),
-                          SizedBox(width: sizer.w(12)),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                AppText(
-                                  text: 'Where to?',
-                                  fontSize: sizer.w(14),
-                                  fontWeight: FontWeight.w500,
-                                  color: AppColors.primary,
-                                ),
-                              ],
-                            ),
-                          ),
-                          SvgPicture.asset(
-                            AppSvgs.microphoneIcon,
-                            width: sizer.w(20),
-                            height: sizer.h(20),
-                          ),
-                        ],
-                      ),
                     ),
                   ),
-            SizedBox(height: sizer.h(16)),
-            Padding(
-              padding: EdgeInsets.only(bottom: sizer.h(16), right: sizer.w(16)),
-              child: Obx(
-                () => Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: [
-                    AnimatedSwitcher(
-                      duration: const Duration(milliseconds: 200),
-                      transitionBuilder:
-                          (Widget child, Animation<double> animation) {
-                            return SizeTransition(
-                              sizeFactor: Tween<double>(
-                                begin: 8.0,
-                                end: 1.0,
-                              ).animate(animation),
-                              axis: Axis.vertical,
-                              child: FadeTransition(
-                                opacity: animation,
-                                child: child,
-                              ),
-                            );
-                          },
-                      child:
-                          sosController.isSnackBarActive.value ||
-                              mapController.isSearchLocation.value
-                          ? const SizedBox.shrink()
-                          : _buildEmergencyButton(sizer, context),
-                    ),
-                  ],
-                ),
+                  SvgPicture.asset(
+                    AppSvgs.microphoneIcon,
+                    width: sizer.w(20),
+                    height: sizer.h(20),
+                  ),
+                ],
               ),
             ),
-          ],
-        ),
-      );
-    });
+          ),
+          SizedBox(height: sizer.h(16)),
+          Padding(
+            padding: EdgeInsets.only(bottom: sizer.h(16), right: sizer.w(16)),
+            child: Obx(
+              () => Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  AnimatedSwitcher(
+                    duration: const Duration(milliseconds: 200),
+                    transitionBuilder:
+                        (Widget child, Animation<double> animation) {
+                          return SizeTransition(
+                            sizeFactor: Tween<double>(
+                              begin: 8.0,
+                              end: 1.0,
+                            ).animate(animation),
+                            axis: Axis.vertical,
+                            child: FadeTransition(
+                              opacity: animation,
+                              child: child,
+                            ),
+                          );
+                        },
+                    child:
+                        sosController.isSnackBarActive.value ||
+                            mapController.isSearchLocation.value
+                        ? const SizedBox.shrink()
+                        : _buildEmergencyButton(sizer, context),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
   }
 
   Widget _buildBottomControls(
