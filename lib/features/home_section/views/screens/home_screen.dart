@@ -58,32 +58,34 @@ class HomeScreen extends StatelessWidget {
               compassEnabled: false,
               zoomControlsEnabled: true,
 
-              markers:
-                  //  mapController.markers,
-                  {
-                    Marker(
-                      markerId: const MarkerId('current_location'),
-                      position:
-                          mapController.userLocation ?? const LatLng(0, 0),
-                      icon: BitmapDescriptor.defaultMarkerWithHue(
-                        BitmapDescriptor.hueRed,
-                      ),
-                    ),
-                    Marker(
-                      markerId: const MarkerId('destination_location'),
-                      position: LatLng(22.6987, 75.8817),
-                      icon: BitmapDescriptor.defaultMarkerWithHue(
-                        BitmapDescriptor.hueBlue,
-                      ),
-                    ),
-                    Marker(
-                      markerId: const MarkerId('pickup_location'),
-                      position: LatLng(22.710403, 75.850994),
-                      icon: BitmapDescriptor.defaultMarkerWithHue(
-                        BitmapDescriptor.hueBlue,
-                      ),
-                    ),
-                  },
+              onCameraMove: mapController.onCameraMove,
+
+              // markers:
+              //     //  mapController.markers,
+              //     {
+              //       Marker(
+              //         markerId: const MarkerId('current_location'),
+              //         position:
+              //             mapController.userLocation ?? const LatLng(0, 0),
+              //         icon: BitmapDescriptor.defaultMarkerWithHue(
+              //           BitmapDescriptor.hueRed,
+              //         ),
+              //       ),
+              //       Marker(
+              //         markerId: const MarkerId('destination_location'),
+              //         position: LatLng(22.6987, 75.8817),
+              //         icon: BitmapDescriptor.defaultMarkerWithHue(
+              //           BitmapDescriptor.hueBlue,
+              //         ),
+              //       ),
+              //       Marker(
+              //         markerId: const MarkerId('pickup_location'),
+              //         position: LatLng(22.710403, 75.850994),
+              //         icon: BitmapDescriptor.defaultMarkerWithHue(
+              //           BitmapDescriptor.hueBlue,
+              //         ),
+              //       ),
+              //     },
               // polylines: {
               //   Polyline(
               //     polylineId: const PolylineId('defined_area'),
@@ -150,7 +152,10 @@ class HomeScreen extends StatelessWidget {
                     WeightedLatLng(LatLng(22.6987, 75.8817), weight: 1.0),
                     WeightedLatLng(LatLng(22.710403, 75.850994), weight: 1.0),
                   ],
-                  radius: HeatmapRadius.fromPixels(19),
+                  radius: HeatmapRadius.fromPixels(
+                    mapController.getDynamicRadius(mapController.zoom),
+                    // 19,
+                  ),
                   gradient: HeatmapGradient([
                     HeatmapGradientColor(Colors.red, 1.0),
                   ], colorMapSize: 256),
