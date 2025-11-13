@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:google_places_flutter/google_places_flutter.dart';
 import 'package:sovangels/features/home_section/controllers/map_controller.dart';
+import 'package:sovangels/features/home_section/widgets/incident_sheet.dart';
 import 'package:sovangels/features/profile_section/setting_section/controllers/language_controller.dart';
 import 'package:sovangels/utils/components/dashed_border/dashed_border.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
@@ -40,58 +42,25 @@ class MapScreen extends StatelessWidget {
             return GestureDetector(
               onTap: () {
                 // --------------Open a Bottom Sheet to select the location--------------
+                incidentSheet(context);
               },
-              child: GoogleMap(
-                onMapCreated: (controller) {
-                  mapController.setMapController(controller);
-                  print("Google Map reloaded with locale: $currentLocale");
-                },
-                initialCameraPosition: CameraPosition(
-                  target: mapController.initialPosition,
-                  zoom: mapController.zoom,
-                ),
-                webCameraControlPosition: WebCameraControlPosition.bottomLeft,
-                myLocationEnabled: true,
-                myLocationButtonEnabled: false,
-                zoomControlsEnabled: true,
-                polylines: {
-                  Polyline(
-                    polylineId: const PolylineId('defined_area'),
-                    points: [
-                      LatLng(22.719569, 75.857726),
-                      LatLng(22.710403, 75.850994),
-                      LatLng(22.700403, 75.840994),
-                      LatLng(22.690403, 75.860994), // Vishnupuri (end)
-                    ],
-                    color: AppColors.goldenAmber,
-                    width: 5,
+              child: Obx(() {
+                return GoogleMap(
+                  onMapCreated: (controller) {
+                    mapController.setMapController(controller);
+                    print("Google Map reloaded with locale: $currentLocale");
+                  },
+                  initialCameraPosition: CameraPosition(
+                    target: mapController.initialPosition,
+                    zoom: mapController.zoom,
                   ),
-                },
-                // polygons: {
-                //   Polygon(
-                //     polygonId: const PolygonId('defined_area'),
-                //     points: [
-                //       LatLng(22.719569, 75.857726),
-                //       LatLng(22.710403, 75.850994),
-                //       LatLng(22.700403, 75.840994),
-                //       LatLng(22.690403, 75.860994),
-                //     ],
-                //     strokeColor: AppColors.redAlert,
-                //     strokeWidth: 2,
-                //     fillColor: AppColors.redAlert.withOpacity(0.3),
-                //   ),
-                // },
-                // circles: {
-                //   Circle(
-                //     circleId: const CircleId('current_location'),
-                //     center: mapController.userLocation ?? const LatLng(0, 0),
-                //     radius: sizer.w(250),
-                //     strokeWidth: 1,
-                //     strokeColor: AppColors.redAlert,
-                //     fillColor: AppColors.redAlert.withAlpha(50),
-                //   ),
-                // },
-              ),
+                  webCameraControlPosition: WebCameraControlPosition.bottomLeft,
+                  myLocationEnabled: true,
+                  myLocationButtonEnabled: false,
+                  zoomControlsEnabled: true,
+                  polylines: mapController.polylines,
+                );
+              }),
             );
           }),
 
@@ -111,7 +80,12 @@ class MapScreen extends StatelessWidget {
         children: [
           _buildLocationInfo(sizer, mapController, context),
           Spacer(),
-          _buildBottomControls(sizer, mapController, context),
+          ElevatedButton(
+            onPressed: () {
+              mapController.getAllRoutes();
+            },
+            child: Text('Get Routes'),
+          ),
         ],
       ),
     );
@@ -122,11 +96,14 @@ class MapScreen extends StatelessWidget {
     MapController mapController,
     BuildContext context,
   ) {
+    print(
+      "----------------------------------------------------------${dotenv.env['GOOGLE_MAPS_API_KEY']}",
+    );
     return Padding(
-      padding: EdgeInsets.all(sizer.w(16)),
+      padding: EdgeInsets.symmetric(horizontal: sizer.w(16)),
       child: Container(
         width: double.infinity,
-        height: sizer.h(150),
+        // height: sizer.h(160),
         alignment: Alignment.center,
         padding: EdgeInsets.all(sizer.w(25)),
         decoration: BoxDecoration(
@@ -180,7 +157,7 @@ class MapScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   SizedBox(
-                    height: sizer.h(35),
+                    height: sizer.h(40),
                     child: GooglePlaceAutoCompleteTextField(
                       textEditingController: mapController.pickupController,
                       googleAPIKey: dotenv.env['GOOGLE_MAPS_API_KEY'] ?? '',
@@ -193,6 +170,7 @@ class MapScreen extends StatelessWidget {
                       ),
                       debounceTime: 400,
                       isLatLngRequired: true,
+                      isCrossBtnShown: true,
                       getPlaceDetailWithLatLng: (dynamic prediction) {
                         final lat = double.parse(prediction.lat!);
                         final lng = double.parse(prediction.lng!);
@@ -212,8 +190,9 @@ class MapScreen extends StatelessWidget {
                   ),
                   SizedBox(height: sizer.h(10)),
                   SizedBox(
-                    height: sizer.h(35),
+                    height: sizer.h(40),
                     child: GooglePlaceAutoCompleteTextField(
+                      textInputAction: TextInputAction.done,
                       textEditingController:
                           mapController.destinationController,
                       googleAPIKey: dotenv.env['GOOGLE_MAPS_API_KEY'] ?? '',
@@ -245,65 +224,6 @@ class MapScreen extends StatelessWidget {
             ),
           ],
         ),
-      ),
-    );
-  }
-
-  Widget _buildBottomControls(
-    AppSizer sizer,
-    MapController mapController,
-    BuildContext context,
-  ) {
-    return Padding(
-      padding: EdgeInsets.all(sizer.w(16)),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Row(
-            children: [
-              _buildMapControlButton(
-                sizer,
-                Icons.my_location,
-                AppStrings.myLocation(context),
-                () => mapController.animateToUserLocation(),
-              ),
-              SizedBox(width: sizer.w(12)),
-              _buildMapControlButton(
-                sizer,
-                Icons.refresh,
-                'Refresh',
-                () => mapController.refreshLocation(),
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildMapControlButton(
-    AppSizer sizer,
-    IconData icon,
-    String tooltip,
-    VoidCallback onTap,
-  ) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        width: sizer.w(40),
-        height: sizer.h(40),
-        decoration: BoxDecoration(
-          color: AppColors.white,
-          borderRadius: BorderRadius.circular(sizer.w(8)),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withOpacity(0.1),
-              blurRadius: 5,
-              spreadRadius: 1,
-            ),
-          ],
-        ),
-        child: Icon(icon, color: AppColors.primary, size: sizer.w(20)),
       ),
     );
   }

@@ -67,6 +67,8 @@ dependencies:
   geocoding: ^4.0.0
   flutter_dotenv: ^6.0.0
   google_places_flutter: ^2.1.1
+  flutter_polyline_points: ^3.1.0
+  dio: ^5.9.0
 
 dev_dependencies:
   flutter_test:
@@ -93,7 +95,6 @@ flutter:
   assets:
     - assets/png/
     - assets/svgs/
-    - assets/gif/
     - assets/json/
     - assets/lang/
     - assets/lang/en.json
