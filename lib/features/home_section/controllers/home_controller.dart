@@ -21,7 +21,9 @@ class HomeScreenController extends GetxController {
     51.5074,
     -0.1278,
   ).obs; // Default London
-  final RxDouble _zoom = 15.0.obs;
+  final RxDouble _zoom = 13.0.obs;
+
+  //---------------------------- for add a location of risks in a map ----------------------------------
   final RxSet<Marker> _markers = <Marker>{}.obs;
   final RxBool _isLoading = false.obs;
   final RxString _currentLocation = ''.obs;

@@ -45,7 +45,7 @@ class HomeScreen extends StatelessWidget {
                 languageController.appLocale.value.languageCode;
             return GoogleMap(
               onMapCreated: (controller) {
-                mapController.setMapController(controller);           
+                mapController.setMapController(controller);
                 print("Google Map reloaded with locale: $currentLocale");
               },
               initialCameraPosition: CameraPosition(
@@ -54,33 +54,49 @@ class HomeScreen extends StatelessWidget {
               ),
               webCameraControlPosition: WebCameraControlPosition.bottomLeft,
               myLocationEnabled: true,
-              myLocationButtonEnabled: true,
+              myLocationButtonEnabled: false,
+              compassEnabled: false,
               zoomControlsEnabled: true,
+
               markers:
                   //  mapController.markers,
                   {
-                    // Marker(
-                    //   markerId: const MarkerId('current_location'),
-                    //   position:
-                    //       mapController.userLocation ?? const LatLng(0, 0),
-                    //   icon: BitmapDescriptor.defaultMarkerWithHue(
-                    //     BitmapDescriptor.hueRed,
-                    //   ),
-                    // ),
+                    Marker(
+                      markerId: const MarkerId('current_location'),
+                      position:
+                          mapController.userLocation ?? const LatLng(0, 0),
+                      icon: BitmapDescriptor.defaultMarkerWithHue(
+                        BitmapDescriptor.hueRed,
+                      ),
+                    ),
+                    Marker(
+                      markerId: const MarkerId('destination_location'),
+                      position: LatLng(22.6987, 75.8817),
+                      icon: BitmapDescriptor.defaultMarkerWithHue(
+                        BitmapDescriptor.hueBlue,
+                      ),
+                    ),
+                    Marker(
+                      markerId: const MarkerId('pickup_location'),
+                      position: LatLng(22.710403, 75.850994),
+                      icon: BitmapDescriptor.defaultMarkerWithHue(
+                        BitmapDescriptor.hueRed,
+                      ),
+                    ),
                   },
-              polylines: {
-                Polyline(
-                  polylineId: const PolylineId('defined_area'),
-                  points: [
-                    LatLng(22.719569, 75.857726),
-                    LatLng(22.710403, 75.850994),
-                    LatLng(22.700403, 75.840994),
-                    LatLng(22.690403, 75.860994), // Vishnupuri (end)
-                  ],
-                  color: AppColors.goldenAmber,
-                  width: 5,
-                ),
-              },
+              // polylines: {
+              //   Polyline(
+              //     polylineId: const PolylineId('defined_area'),
+              //     points: [
+              //       LatLng(22.719569, 75.857726),
+              //       LatLng(22.710403, 75.850994),
+              //       LatLng(22.700403, 75.840994),
+              //       LatLng(22.690403, 75.860994),
+              //     ],
+              //     color: AppColors.grey1,
+              //     width: 5,
+              //   ),
+              // },
               // polygons: {
               //   Polygon(
               //     polygonId: const PolygonId('defined_area'),
@@ -95,16 +111,34 @@ class HomeScreen extends StatelessWidget {
               //     fillColor: AppColors.redAlert.withOpacity(0.3),
               //   ),
               // },
-              // circles: {
-              //   Circle(
-              //     circleId: const CircleId('current_location'),
-              //     center: mapController.userLocation ?? const LatLng(0, 0),
-              //     radius: sizer.w(250),
-              //     strokeWidth: 1,
-              //     strokeColor: AppColors.redAlert,
-              //     fillColor: AppColors.redAlert.withAlpha(50),
-              //   ),
-              // },
+              circles: {
+                Circle(
+                  circleId: const CircleId('current_location'),
+                  center: mapController.userLocation ?? const LatLng(0, 0),
+                  radius: sizer.w(250),
+                  strokeWidth: 1,
+                  strokeColor: AppColors.redAlert,
+                  fillColor: AppColors.redAlert.withAlpha((.2 * 255).round()),
+                ),
+                Circle(
+                  circleId: const CircleId('destination_location'),
+                  center: LatLng(22.6987, 75.8817),
+                  radius: sizer.w(450),
+                  strokeWidth: 1,
+                  strokeColor: AppColors.mapPurpleAlert,
+                  fillColor: AppColors.mapPurpleAlert.withAlpha(
+                    (.25 * 255).round(),
+                  ),
+                ),
+                Circle(
+                  circleId: const CircleId('pickup_location'),
+                  center: LatLng(22.710403, 75.850994),
+                  radius: sizer.w(750),
+                  strokeWidth: 1,
+                  strokeColor: AppColors.redAlert,
+                  fillColor: AppColors.redAlert.withAlpha((.2 * 255).round()),
+                ),
+              },
             );
           }),
           _buildFloatingControls(sizer, mapController, context, sosController),
@@ -123,7 +157,8 @@ class HomeScreen extends StatelessWidget {
       child: Column(
         children: [
           _buildLocationInfo(sizer, mapController, context, sosController),
-          // _buildBottomControls(sizer, mapController, context),
+          Spacer(),
+          _buildBottomControls(sizer, mapController, context),
         ],
       ),
     );
