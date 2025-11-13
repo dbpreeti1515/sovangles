@@ -16,7 +16,10 @@ import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
 import 'package:sovangels/utils/constants/app_svgs.dart';
 
-void createIncidentReport(BuildContext context) {
+void createIncidentReport(
+  BuildContext context, {
+  VoidCallback? onReportSubmitted,
+}) {
   final sizer = AppSizer(context);
   final ReportsController reportsController = Get.put(ReportsController());
   final HomeScreenController mapController = Get.find<HomeScreenController>();
@@ -170,6 +173,7 @@ void createIncidentReport(BuildContext context) {
                   context.pop();
                   reportsController.submitReport();
                   mapController.isSearchLocation.value = false;
+                  onReportSubmitted?.call();
                   AppBottomSheet.showDeleteAccountBottomSheet(
                     context,
                     imageUrl: AppSvgs.tickIcon,

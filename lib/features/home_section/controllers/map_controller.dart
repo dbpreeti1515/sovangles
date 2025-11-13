@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:sovangels/utils/constants/app_colors.dart';
 
 class MapController extends GetxController {
   // ------------------- Google Map controller -----------------
@@ -15,6 +16,8 @@ class MapController extends GetxController {
   // ------------------- Text Editing Controllers -----------------
   final pickupController = TextEditingController();
   final destinationController = TextEditingController();
+  final FocusNode pickupFocusNode = FocusNode();
+  final FocusNode destinationFocusNode = FocusNode();
 
   // ------------------- Observable States -----------------
   final Rx<LatLng> _initialPosition = const LatLng(
@@ -28,6 +31,10 @@ class MapController extends GetxController {
   final Rx<LatLng?> pickupLocation = Rx<LatLng?>(null);
   final Rx<LatLng?> destinationLocation = Rx<LatLng?>(null);
   final RxSet<Polyline> polylines = <Polyline>{}.obs;
+  final RxSet<Polyline> _incidentPolylines = <Polyline>{}.obs;
+  final Map<String, List<LatLng>> _routePoints = {};
+  final Map<String, Polyline> _basePolylines = {};
+  final RxList<WeightedLatLng> _heatmapPoints = <WeightedLatLng>[].obs;
 
   // ------------------- Getters -----------------
   GoogleMapController? get mapController => _googleMapController.value;
@@ -36,12 +43,40 @@ class MapController extends GetxController {
   bool get isLoading => _isLoading.value;
   LatLng? get userLocation => _userLocation.value;
   bool get isRouteLoading => _isRouteLoading.value;
+  List<WeightedLatLng> get heatmapPoints => _heatmapPoints;
+  Set<Heatmap> get incidentHeatmaps {
+    if (_heatmapPoints.isEmpty) return {};
+
+    return {
+      Heatmap(
+        heatmapId: const HeatmapId('route_incidents_heatmap'),
+        data: _heatmapPoints.toList(),
+        radius: HeatmapRadius.fromPixels(_getHeatmapRadius(20)),
+        gradient: HeatmapGradient([
+          HeatmapGradientColor(
+            AppColors.red.withAlpha((0.4 * 255).round()),
+            0.4,
+          ),
+          HeatmapGradientColor(Colors.red, 1.0),
+        ], colorMapSize: 256),
+      ),
+    };
+  }
 
   // ------------------- Lifecycle -----------------
   @override
   void onInit() {
     super.onInit();
     _requestLocationPermission();
+  }
+
+  @override
+  void onClose() {
+    pickupController.dispose();
+    destinationController.dispose();
+    pickupFocusNode.dispose();
+    destinationFocusNode.dispose();
+    super.onClose();
   }
 
   // ------------------- Request location permission -----------------
@@ -83,6 +118,10 @@ class MapController extends GetxController {
     _googleMapController.value = controller;
   }
 
+  void onCameraMove(CameraPosition position) {
+    _zoom.value = position.zoom;
+  }
+
   // ------------------- Animate camera to user location -----------------
   Future<void> animateToUserLocation() async {
     if (_userLocation.value != null && _googleMapController.value != null) {
@@ -117,65 +156,163 @@ class MapController extends GetxController {
     _isRouteLoading.value = true;
 
     try {
-    final origin =
-        "${pickupLocation.value!.latitude},${pickupLocation.value!.longitude}";
-    final destination =
-        "${destinationLocation.value!.latitude},${destinationLocation.value!.longitude}";
-    final apiKey = dotenv.env['GOOGLE_MAPS_API_KEY'];
+      final origin =
+          "${pickupLocation.value!.latitude},${pickupLocation.value!.longitude}";
+      final destination =
+          "${destinationLocation.value!.latitude},${destinationLocation.value!.longitude}";
+      final apiKey = dotenv.env['GOOGLE_MAPS_API_KEY'];
 
-    final url =
-        "https://maps.googleapis.com/maps/api/directions/json?"
-        "origin=$origin&destination=$destination&alternatives=true&key=$apiKey";
+      final url =
+          "https://maps.googleapis.com/maps/api/directions/json?"
+          "origin=$origin&destination=$destination&alternatives=true&key=$apiKey";
 
-    final response = await dio.get(url);
-    final data = response.data;
+      final response = await dio.get(url);
+      final data = response.data;
 
-    if (data['status'] != 'OK') {
-      Get.snackbar("Error", data['status']);
-      return;
-    }
+      if (data['status'] != 'OK') {
+        Get.snackbar("Error", data['status']);
+        return;
+      }
 
-    final List routes = data['routes'];
-    final Set<Polyline> updatedPolylines = {};
+      final List routes = data['routes'];
+      final Map<String, List<LatLng>> newRoutePoints = {};
+      final Map<String, Polyline> newBasePolylines = {};
 
-    // Different colors for routes
-    final colors = [
-      Colors.blue,
-      Colors.green,
-      Colors.orange,
-      Colors.red,
-      Colors.purple,
-    ];
+      // Different colors for routes
+      final colors = [
+        AppColors.blueText3,
+        // Colors.green,
+        // Colors.orange,
+        // Colors.red,
+        // Colors.purple,
+      ];
 
-    int colorIndex = 0;
+      int colorIndex = 0;
 
-    for (var route in routes) {
-      final polylinePoints = route['overview_polyline']['points'];
-      final decodedPoints = _decodePolyline(polylinePoints);
+      for (var route in routes) {
+        final polylinePoints = route['overview_polyline']['points'];
+        final decodedPoints = _decodePolyline(polylinePoints);
+        final id = "route_$colorIndex";
 
-      updatedPolylines.add(
-        Polyline(
-          polylineId: PolylineId("route_$colorIndex"),
+        newRoutePoints[id] = decodedPoints;
+        newBasePolylines[id] = Polyline(
+          polylineId: PolylineId(id),
           points: decodedPoints,
           width: 6,
           color: colors[colorIndex % colors.length],
-        ),
-      );
+          zIndex: 1,
+        );
 
-      colorIndex++;
-    }
+        colorIndex++;
+      }
 
-    polylines
-      ..clear()
-      ..addAll(updatedPolylines);
-    polylines.refresh();
+      _routePoints
+        ..clear()
+        ..addAll(newRoutePoints);
+      _basePolylines
+        ..clear()
+        ..addAll(newBasePolylines);
+      _incidentPolylines.clear();
+      _heatmapPoints.clear();
 
-    _fitBoundsToRoutes(updatedPolylines);
+      _rebuildPolylineSet();
+
+      _fitBoundsToRoutes(_basePolylines.values.toSet());
     } catch (e) {
       Get.snackbar("Error", "Failed to fetch routes");
     } finally {
       _isRouteLoading.value = false;
     }
+  }
+
+  void _rebuildPolylineSet() {
+    polylines
+      ..clear()
+      ..addAll(_basePolylines.values)
+      ..addAll(_incidentPolylines);
+    polylines.refresh();
+  }
+
+  RoutePointHit? findNearestRoutePoint(
+    LatLng tapPosition, {
+    double thresholdInMeters = 40,
+  }) {
+    if (_routePoints.isEmpty) return null;
+
+    RoutePointHit? closestHit;
+    double minDistance = thresholdInMeters;
+
+    _routePoints.forEach((polylineId, points) {
+      for (var i = 0; i < points.length; i++) {
+        final point = points[i];
+        final distance = Geolocator.distanceBetween(
+          tapPosition.latitude,
+          tapPosition.longitude,
+          point.latitude,
+          point.longitude,
+        );
+
+        if (distance < minDistance) {
+          minDistance = distance;
+          closestHit = RoutePointHit(
+            polylineId: polylineId,
+            point: point,
+            pointIndex: i,
+          );
+        }
+      }
+    });
+
+    return closestHit;
+  }
+
+  void markRouteIncident(RoutePointHit hit) {
+    final points = _routePoints[hit.polylineId];
+    if (points == null || points.isEmpty) return;
+
+    int startIndex = hit.pointIndex;
+    int endIndex = hit.pointIndex;
+
+    if (startIndex > 0) {
+      startIndex -= 1;
+    }
+
+    if (endIndex < points.length - 1) {
+      endIndex += 1;
+    }
+
+    if (startIndex == endIndex && points.length >= 2) {
+      startIndex = (hit.pointIndex == 0) ? 0 : hit.pointIndex - 1;
+      endIndex = (hit.pointIndex == points.length - 1)
+          ? hit.pointIndex
+          : hit.pointIndex + 1;
+    }
+
+    if (startIndex == endIndex) return;
+
+    final highlightedSegment = points.sublist(startIndex, endIndex + 1);
+
+    final highlightId =
+        "incident_${hit.polylineId}_${hit.pointIndex}_${hit.point.latitude}_${hit.point.longitude}";
+
+    _incidentPolylines.removeWhere(
+      (polyline) => polyline.polylineId.value == highlightId,
+    );
+
+    _incidentPolylines.add(
+      Polyline(
+        polylineId: PolylineId(highlightId),
+        points: highlightedSegment,
+        width: 8,
+        color: Colors.red,
+        zIndex: 2,
+      ),
+    );
+
+    _heatmapPoints.add(WeightedLatLng(hit.point, weight: 1.0));
+    _heatmapPoints.refresh();
+
+    _rebuildPolylineSet();
   }
 
   // --------------------------------------------------------------------
@@ -256,4 +393,25 @@ class MapController extends GetxController {
       mapController?.animateCamera(CameraUpdate.newLatLngBounds(bounds, 60));
     }
   }
+
+  int _getHeatmapRadius(double zoomLevel) {
+    if (zoomLevel >= 18) return 120;
+    if (zoomLevel >= 16) return 100;
+    if (zoomLevel >= 14) return 80;
+    if (zoomLevel >= 12) return 60;
+    if (zoomLevel >= 10) return 40;
+    return 25;
+  }
+}
+
+class RoutePointHit {
+  RoutePointHit({
+    required this.polylineId,
+    required this.point,
+    required this.pointIndex,
+  });
+
+  final String polylineId;
+  final LatLng point;
+  final int pointIndex;
 }
