@@ -59,18 +59,7 @@ class HomeScreen extends StatelessWidget {
               zoomControlsEnabled: true,
 
               onCameraMove: mapController.onCameraMove,
-
-              // markers:
-              //     //  mapController.markers,
-              //     {
-              //       Marker(
-              //         markerId: const MarkerId('current_location'),
-              //         position:
-              //             mapController.userLocation ?? const LatLng(0, 0),
-              //         icon: BitmapDescriptor.defaultMarkerWithHue(
-              //           BitmapDescriptor.hueRed,
-              //         ),
-              //       ),
+              markers: mapController.markers,
               //       Marker(
               //         markerId: const MarkerId('destination_location'),
               //         position: LatLng(22.6987, 75.8817),

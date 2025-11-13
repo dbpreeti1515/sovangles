@@ -70,4 +70,6 @@ class AppSvgs {
   static const String homeRouute = 'assets/svgs/home_route.svg';
   static const String locationRoutelack =
       'assets/svgs/location_route_black.svg';
+
+  static const String dangerIcon = '$svgURL/danger.svg';
 }
