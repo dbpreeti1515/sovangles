@@ -82,6 +82,25 @@ class HomeScreenController extends GetxController {
     }
   }
 
+  // ------------------- On camera move -----------------
+
+  void onCameraMove(CameraPosition position) {
+    _zoom.value = position.zoom;
+    update(); // or use Rx if using Obx
+  }
+
+  // ------------------- Get dynamic radius -----------------
+
+  int getDynamicRadius(double zoom) {
+    print("Zoom: $zoom");
+    if (zoom >= 18) return 90;
+    if (zoom >= 16) return 100;
+    if (zoom >= 14) return 80;
+    if (zoom >= 12) return 40;
+    if (zoom >= 10) return 30;
+    return 10;
+  }
+
   // ------------------- Add user location marker -----------------
   void _addUserLocationMarker(LatLng position) {
     final marker = Marker(
@@ -158,7 +177,10 @@ class HomeScreenController extends GetxController {
   }
 
   // ------------------- Custom marker -----------------
-  Future<AssetMapBitmap> getCustomMarker(String path, {double size = 64}) async{
+  Future<AssetMapBitmap> getCustomMarker(
+    String path, {
+    double size = 64,
+  }) async {
     return await BitmapDescriptor.asset(
       ImageConfiguration(size: Size(size, size)),
       path,
