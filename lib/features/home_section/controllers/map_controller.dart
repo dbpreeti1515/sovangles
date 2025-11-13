@@ -24,6 +24,7 @@ class MapController extends GetxController {
   final RxDouble _zoom = 15.0.obs;
   final RxBool _isLoading = false.obs;
   final Rx<LatLng?> _userLocation = Rx<LatLng?>(null);
+  final RxBool _isRouteLoading = false.obs;
   final Rx<LatLng?> pickupLocation = Rx<LatLng?>(null);
   final Rx<LatLng?> destinationLocation = Rx<LatLng?>(null);
   final RxSet<Polyline> polylines = <Polyline>{}.obs;
@@ -34,6 +35,7 @@ class MapController extends GetxController {
   double get zoom => _zoom.value;
   bool get isLoading => _isLoading.value;
   LatLng? get userLocation => _userLocation.value;
+  bool get isRouteLoading => _isRouteLoading.value;
 
   // ------------------- Lifecycle -----------------
   @override
@@ -112,6 +114,9 @@ class MapController extends GetxController {
       return;
     }
 
+    _isRouteLoading.value = true;
+
+    try {
     final origin =
         "${pickupLocation.value!.latitude},${pickupLocation.value!.longitude}";
     final destination =
@@ -130,9 +135,8 @@ class MapController extends GetxController {
       return;
     }
 
-    polylines.clear();
-
     final List routes = data['routes'];
+    final Set<Polyline> updatedPolylines = {};
 
     // Different colors for routes
     final colors = [
@@ -149,7 +153,7 @@ class MapController extends GetxController {
       final polylinePoints = route['overview_polyline']['points'];
       final decodedPoints = _decodePolyline(polylinePoints);
 
-      polylines.add(
+      updatedPolylines.add(
         Polyline(
           polylineId: PolylineId("route_$colorIndex"),
           points: decodedPoints,
@@ -161,7 +165,17 @@ class MapController extends GetxController {
       colorIndex++;
     }
 
-    _fitBoundsToRoutes();
+    polylines
+      ..clear()
+      ..addAll(updatedPolylines);
+    polylines.refresh();
+
+    _fitBoundsToRoutes(updatedPolylines);
+    } catch (e) {
+      Get.snackbar("Error", "Failed to fetch routes");
+    } finally {
+      _isRouteLoading.value = false;
+    }
   }
 
   // --------------------------------------------------------------------
@@ -205,12 +219,13 @@ class MapController extends GetxController {
   // --------------------------------------------------------------------
   // 🗺️ Fit all routes inside map view
   // --------------------------------------------------------------------
-  void _fitBoundsToRoutes() {
-    if (polylines.isEmpty) return;
+  void _fitBoundsToRoutes([Set<Polyline>? source]) {
+    final Set<Polyline> routes = source ?? polylines.toSet();
+    if (routes.isEmpty) return;
 
     LatLngBounds? bounds;
 
-    for (var polyline in polylines) {
+    for (var polyline in routes) {
       for (var point in polyline.points) {
         if (bounds == null) {
           bounds = LatLngBounds(southwest: point, northeast: point);
