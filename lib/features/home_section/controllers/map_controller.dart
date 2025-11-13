@@ -1,43 +1,41 @@
+import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:permission_handler/permission_handler.dart';
-import 'package:flutter/material.dart';
 
 class MapController extends GetxController {
   // ------------------- Google Map controller -----------------
-
   final Rx<GoogleMapController?> _googleMapController =
       Rx<GoogleMapController?>(null);
-
-  // ------------------- Text editing controllers -----------------
+  final Dio dio = Dio();
+  // ------------------- Text Editing Controllers -----------------
   final pickupController = TextEditingController();
   final destinationController = TextEditingController();
 
-  // ------------------- Observable states -----------------
-  Rx<LatLng?> pickupLocation = Rx<LatLng?>(null);
-  Rx<LatLng?> destinationLocation = Rx<LatLng?>(null);
+  // ------------------- Observable States -----------------
   final Rx<LatLng> _initialPosition = const LatLng(
     51.5074,
     -0.1278,
-  ).obs; // Default London
+  ).obs; // Default: London
   final RxDouble _zoom = 15.0.obs;
-  final RxSet<Marker> _markers = <Marker>{}.obs;
   final RxBool _isLoading = false.obs;
-  final RxString _currentLocation = ''.obs;
   final Rx<LatLng?> _userLocation = Rx<LatLng?>(null);
-  final RxBool isSearchLocation = false.obs;
+  final Rx<LatLng?> pickupLocation = Rx<LatLng?>(null);
+  final Rx<LatLng?> destinationLocation = Rx<LatLng?>(null);
+  final RxSet<Polyline> polylines = <Polyline>{}.obs;
 
   // ------------------- Getters -----------------
   GoogleMapController? get mapController => _googleMapController.value;
   LatLng get initialPosition => _initialPosition.value;
   double get zoom => _zoom.value;
-  Set<Marker> get markers => _markers;
   bool get isLoading => _isLoading.value;
-  String get currentLocation => _currentLocation.value;
   LatLng? get userLocation => _userLocation.value;
 
-  // ------------------- Initialization -----------------
+  // ------------------- Lifecycle -----------------
   @override
   void onInit() {
     super.onInit();
@@ -52,7 +50,8 @@ class MapController extends GetxController {
     } else {
       Get.snackbar(
         'Permission Denied',
-        'Location permission is required to show your position.',
+        'Location permission is required to show your current position.',
+        snackPosition: SnackPosition.BOTTOM,
       );
     }
   }
@@ -64,33 +63,17 @@ class MapController extends GetxController {
       final position = await Geolocator.getCurrentPosition(
         desiredAccuracy: LocationAccuracy.high,
       );
+
       final latLng = LatLng(position.latitude, position.longitude);
       _userLocation.value = latLng;
       _initialPosition.value = latLng;
-      _currentLocation.value =
-          'Lat: ${latLng.latitude.toStringAsFixed(4)}, Lng: ${latLng.longitude.toStringAsFixed(4)}';
 
-      _addUserLocationMarker(latLng);
       await animateToUserLocation();
-    } catch (e, stackTrace) {
-      print("Error: $e");
-      print("StackTrace: $stackTrace");
+    } catch (e) {
+      print("Error fetching location: $e");
     } finally {
       _isLoading.value = false;
     }
-  }
-
-  // ------------------- Add user location marker -----------------
-  void _addUserLocationMarker(LatLng position) {
-    final marker = Marker(
-      markerId: const MarkerId('user_location'),
-      position: position,
-      icon: BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueBlue),
-      infoWindow: const InfoWindow(title: 'You are here'),
-    );
-
-    _markers.clear();
-    _markers.add(marker);
   }
 
   // ------------------- Set map controller -----------------
@@ -98,7 +81,7 @@ class MapController extends GetxController {
     _googleMapController.value = controller;
   }
 
-  // ------------------- Animate to user location -----------------
+  // ------------------- Animate camera to user location -----------------
   Future<void> animateToUserLocation() async {
     if (_userLocation.value != null && _googleMapController.value != null) {
       await _googleMapController.value!.animateCamera(
@@ -109,49 +92,153 @@ class MapController extends GetxController {
     }
   }
 
-  // ------------------- Add emergency marker -----------------
-  void addEmergencyMarker(LatLng position, String title) {
-    final marker = Marker(
-      markerId: MarkerId(
-        'emergency_${position.latitude}_${position.longitude}',
-      ),
-      position: position,
-      icon: BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueRed),
-      infoWindow: InfoWindow(title: title),
-    );
-    _markers.add(marker);
+  // ------------------- Manual refresh -----------------
+  Future<void> refreshLocation() async => _getCurrentLocation();
+
+  // ------------------- Update locations -----------------
+  void setPickupLocation(LatLng pos) => pickupLocation.value = pos;
+  void setDestinationLocation(LatLng pos) => destinationLocation.value = pos;
+
+  // --------------------------------------------------------------------
+  // 🔥 Fetch all possible routes using Directions API with "alternatives=true"
+  // --------------------------------------------------------------------
+  Future<void> getAllRoutes() async {
+    if (pickupLocation.value == null || destinationLocation.value == null) {
+      Fluttertoast.showToast(
+        msg: "Missing Location",
+        toastLength: Toast.LENGTH_SHORT,
+        gravity: ToastGravity.BOTTOM,
+      );
+      return;
+    }
+
+    final origin =
+        "${pickupLocation.value!.latitude},${pickupLocation.value!.longitude}";
+    final destination =
+        "${destinationLocation.value!.latitude},${destinationLocation.value!.longitude}";
+    final apiKey = dotenv.env['GOOGLE_MAPS_API_KEY'];
+
+    final url =
+        "https://maps.googleapis.com/maps/api/directions/json?"
+        "origin=$origin&destination=$destination&alternatives=true&key=$apiKey";
+
+    final response = await dio.get(url);
+    final data = response.data;
+
+    if (data['status'] != 'OK') {
+      Get.snackbar("Error", data['status']);
+      return;
+    }
+
+    polylines.clear();
+
+    final List routes = data['routes'];
+
+    // Different colors for routes
+    final colors = [
+      Colors.blue,
+      Colors.green,
+      Colors.orange,
+      Colors.red,
+      Colors.purple,
+    ];
+
+    int colorIndex = 0;
+
+    for (var route in routes) {
+      final polylinePoints = route['overview_polyline']['points'];
+      final decodedPoints = _decodePolyline(polylinePoints);
+
+      polylines.add(
+        Polyline(
+          polylineId: PolylineId("route_$colorIndex"),
+          points: decodedPoints,
+          width: 6,
+          color: colors[colorIndex % colors.length],
+        ),
+      );
+
+      colorIndex++;
+    }
+
+    _fitBoundsToRoutes();
   }
 
-  // ------------------- Clear emergency markers -----------------
-  void clearEmergencyMarkers() {
-    _markers.removeWhere((m) => m.markerId.value.startsWith('emergency_'));
+  // --------------------------------------------------------------------
+  // 📌 Decode polyline string into LatLng list
+  // --------------------------------------------------------------------
+  List<LatLng> _decodePolyline(String encoded) {
+    List<LatLng> poly = [];
+    int index = 0, len = encoded.length;
+    int lat = 0, lng = 0;
+
+    while (index < len) {
+      int b, shift = 0, result = 0;
+
+      do {
+        b = encoded.codeUnitAt(index++) - 63;
+        result |= (b & 0x1F) << shift;
+        shift += 5;
+      } while (b >= 0x20);
+
+      int dlat = ((result & 1) != 0) ? ~(result >> 1) : (result >> 1);
+      lat += dlat;
+
+      shift = 0;
+      result = 0;
+
+      do {
+        b = encoded.codeUnitAt(index++) - 63;
+        result |= (b & 0x1F) << shift;
+        shift += 5;
+      } while (b >= 0x20);
+
+      int dlng = ((result & 1) != 0) ? ~(result >> 1) : (result >> 1);
+      lng += dlng;
+
+      poly.add(LatLng(lat / 1E5, lng / 1E5));
+    }
+
+    return poly;
   }
 
-  // ------------------- Refresh location -----------------
-  Future<void> refreshLocation() async {
-    await _getCurrentLocation();
-  }
+  // --------------------------------------------------------------------
+  // 🗺️ Fit all routes inside map view
+  // --------------------------------------------------------------------
+  void _fitBoundsToRoutes() {
+    if (polylines.isEmpty) return;
 
-  // ------------------- Set pickup location -----------------
+    LatLngBounds? bounds;
 
-  void setPickupLocation(LatLng pos) {
-    pickupLocation.value = pos;
-    _addMarker(pos, "Pickup", BitmapDescriptor.hueBlue);
-  }
+    for (var polyline in polylines) {
+      for (var point in polyline.points) {
+        if (bounds == null) {
+          bounds = LatLngBounds(southwest: point, northeast: point);
+        } else {
+          bounds = LatLngBounds(
+            southwest: LatLng(
+              (point.latitude < bounds.southwest.latitude)
+                  ? point.latitude
+                  : bounds.southwest.latitude,
+              (point.longitude < bounds.southwest.longitude)
+                  ? point.longitude
+                  : bounds.southwest.longitude,
+            ),
+            northeast: LatLng(
+              (point.latitude > bounds.northeast.latitude)
+                  ? point.latitude
+                  : bounds.northeast.latitude,
+              (point.longitude > bounds.northeast.longitude)
+                  ? point.longitude
+                  : bounds.northeast.longitude,
+            ),
+          );
+        }
+      }
+    }
 
-  void setDestinationLocation(LatLng pos) {
-    destinationLocation.value = pos;
-    _addMarker(pos, "Destination", BitmapDescriptor.hueRed);
-  }
-
-  void _addMarker(LatLng position, String id, double hue) {
-    markers.add(
-      Marker(
-        markerId: MarkerId(id),
-        position: position,
-        icon: BitmapDescriptor.defaultMarkerWithHue(hue),
-        infoWindow: InfoWindow(title: id),
-      ),
-    );
+    if (bounds != null) {
+      mapController?.animateCamera(CameraUpdate.newLatLngBounds(bounds, 60));
+    }
   }
 }

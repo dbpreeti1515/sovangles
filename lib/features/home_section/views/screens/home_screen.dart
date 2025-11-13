@@ -4,12 +4,10 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:google_places_flutter/google_places_flutter.dart';
 import 'package:lottie/lottie.dart' hide Marker;
 import 'package:sovangels/features/home_section/widgets/alert_bottomsheet.dart';
 import 'package:sovangels/features/profile_section/setting_section/controllers/language_controller.dart';
 import 'package:sovangels/features/sos_section/controllers/sos_controller.dart';
-import 'package:sovangels/utils/components/dashed_border/dashed_border.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_json_image.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
@@ -82,7 +80,7 @@ class HomeScreen extends StatelessWidget {
                       markerId: const MarkerId('pickup_location'),
                       position: LatLng(22.710403, 75.850994),
                       icon: BitmapDescriptor.defaultMarkerWithHue(
-                        BitmapDescriptor.hueRed,
+                        BitmapDescriptor.hueBlue,
                       ),
                     ),
                   },
@@ -113,32 +111,49 @@ class HomeScreen extends StatelessWidget {
               //     fillColor: AppColors.redAlert.withOpacity(0.3),
               //   ),
               // },
-              circles: {
-                Circle(
-                  circleId: const CircleId('current_location'),
-                  center: mapController.userLocation ?? const LatLng(0, 0),
-                  radius: sizer.w(250),
-                  strokeWidth: 1,
-                  strokeColor: AppColors.redAlert,
-                  fillColor: AppColors.redAlert.withAlpha((.2 * 255).round()),
-                ),
-                Circle(
-                  circleId: const CircleId('destination_location'),
-                  center: LatLng(22.6987, 75.8817),
-                  radius: sizer.w(450),
-                  strokeWidth: 1,
-                  strokeColor: AppColors.mapPurpleAlert,
-                  fillColor: AppColors.mapPurpleAlert.withAlpha(
-                    (.25 * 255).round(),
-                  ),
-                ),
-                Circle(
-                  circleId: const CircleId('pickup_location'),
-                  center: LatLng(22.710403, 75.850994),
-                  radius: sizer.w(750),
-                  strokeWidth: 1,
-                  strokeColor: AppColors.redAlert,
-                  fillColor: AppColors.redAlert.withAlpha((.2 * 255).round()),
+              // circles: {
+              //   Circle(
+              //     circleId: const CircleId('current_location'),
+              //     center: mapController.userLocation ?? const LatLng(0, 0),
+              //     radius: sizer.w(250),
+              //     strokeWidth: 1,
+              //     strokeColor: AppColors.redAlert,
+              //     fillColor: AppColors.redAlert.withAlpha((.2 * 255).round()),
+              //   ),
+              //   Circle(
+              //     circleId: const CircleId('destination_location'),
+              //     center: LatLng(22.6987, 75.8817),
+              //     radius: sizer.w(450),
+              //     strokeWidth: 1,
+              //     strokeColor: AppColors.mapPurpleAlert,
+              //     fillColor: AppColors.mapPurpleAlert.withAlpha(
+              //       (.25 * 255).round(),
+              //     ),
+              //   ),
+              //   Circle(
+              //     circleId: const CircleId('pickup_location'),
+              //     center: LatLng(22.710403, 75.850994),
+              //     radius: sizer.w(750),
+              //     strokeWidth: 1,
+              //     strokeColor: AppColors.redAlert,
+              //     fillColor: AppColors.redAlert.withAlpha((.2 * 255).round()),
+              //   ),
+              // },
+              heatmaps: {
+                Heatmap(
+                  heatmapId: const HeatmapId('heatmap'),
+                  data: [
+                    WeightedLatLng(
+                      mapController.userLocation ?? const LatLng(0, 0),
+                      weight: 1.0,
+                    ),
+                    WeightedLatLng(LatLng(22.6987, 75.8817), weight: 1.0),
+                    WeightedLatLng(LatLng(22.710403, 75.850994), weight: 1.0),
+                  ],
+                  radius: HeatmapRadius.fromPixels(19),
+                  gradient: HeatmapGradient([
+                    HeatmapGradientColor(Colors.red, 1.0),
+                  ], colorMapSize: 256),
                 ),
               },
             );
