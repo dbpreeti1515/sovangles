@@ -2,11 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
 
 class Validator {
-  static String _langCode = 'en'; // default
+  // default
   /// Call this before using any validator
-  static void setLanguage(String lang) {
-    _langCode = lang;
-  }
+  static void setLanguage(String lang) {}
 
   // VALIDATE EMAIL
   static String? validateEmail(String? value, BuildContext context) {
@@ -14,7 +12,9 @@ class Validator {
       return AppStrings.pleaseEnterYourEmailAddress(context);
     }
     final regex = RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$');
-    return !regex.hasMatch(value) ? AppStrings.enterAValidEmailAddress(context) : null;
+    return !regex.hasMatch(value)
+        ? AppStrings.enterAValidEmailAddress(context)
+        : null;
   }
 
   // VALIDATE PASSWORD
@@ -173,7 +173,10 @@ class Validator {
   }
 
   // VALIDATE DRIVING EXPERIENCE
-  static String? validateDrivingExperience(String? value, BuildContext context) {
+  static String? validateDrivingExperience(
+    String? value,
+    BuildContext context,
+  ) {
     if (value == null || value.isEmpty) {
       return AppStrings.drivingExperienceIsRequired(context);
     } else if (value.length > 1 ||
