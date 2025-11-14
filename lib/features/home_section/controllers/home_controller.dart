@@ -1,41 +1,30 @@
-import 'dart:typed_data';
-import 'dart:ui' as ui;
-
-import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:permission_handler/permission_handler.dart';
-import 'package:flutter/material.dart';
-import 'package:sovangels/utils/constants/app_image_png.dart';
+import 'package:flutter/widgets.dart';
+import 'package:sovangels/utils/constants/app_image_png.dart'; // Import for ImageConfiguration
 
 class HomeScreenController extends GetxController {
   // ------------------- Google Map controller -----------------
-
   final Rx<GoogleMapController?> _googleMapController =
       Rx<GoogleMapController?>(null);
 
-  // ------------------- Text editing controllers -----------------
-  final pickupController = TextEditingController();
-  final destinationController = TextEditingController();
-
   // ------------------- Observable states -----------------
-  Rx<LatLng?> pickupLocation = Rx<LatLng?>(null);
-  Rx<LatLng?> destinationLocation = Rx<LatLng?>(null);
   final Rx<LatLng> _initialPosition = const LatLng(
     51.5074,
     -0.1278,
   ).obs; // Default London
-  final RxDouble _zoom = 13.0.obs;
+  final RxDouble _zoom = 14.0.obs;
 
-  //---------------------------- for add a location of risks in a map ----------------------------------
+  //---------------------------- for markers ----------------------------------
   final RxSet<Marker> _markers = <Marker>{}.obs;
   final RxBool _isLoading = false.obs;
   final RxString _currentLocation = ''.obs;
   final Rx<LatLng?> _userLocation = Rx<LatLng?>(null);
   final RxBool isSearchLocation = false.obs;
-  LatLng? _pendingUserMarker;
 
+  // Rx variable to hold the custom icon
   Rx<BitmapDescriptor?> customIcon = Rx<BitmapDescriptor?>(null);
 
   // ------------------- Getters -----------------
@@ -51,8 +40,30 @@ class HomeScreenController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    loadCustomMarker();
+    loadCustomMarkerIcon(); // Load the custom icon on initialization
     _requestLocationPermission();
+  }
+
+  // ------------------- Load Custom Marker Icon -----------------
+  Future<void> loadCustomMarkerIcon() async {
+    try {
+      final icon = await BitmapDescriptor.fromAssetImage(
+        const ImageConfiguration(size: Size(250, 250)),
+        AppImagesPng.dangerImage,
+      );
+      customIcon.value = icon;
+      print("Custom marker icon loaded successfully.");
+      // If markers are added before this, we need to refresh them
+      if (_userLocation.value != null) {
+        addUserLocationMarker(); // Update the user's marker with the new icon
+        addHeatmapMarkers(); // Update heatmap markers
+      }
+    } catch (e) {
+      print("Error loading custom marker icon: $e");
+      customIcon.value = BitmapDescriptor.defaultMarkerWithHue(
+        BitmapDescriptor.hueBlue,
+      );
+    }
   }
 
   // ------------------- Request location permission -----------------
@@ -64,6 +75,7 @@ class HomeScreenController extends GetxController {
       Get.snackbar(
         'Permission Denied',
         'Location permission is required to show your position.',
+        snackPosition: SnackPosition.BOTTOM,
       );
     }
   }
@@ -81,7 +93,9 @@ class HomeScreenController extends GetxController {
       _currentLocation.value =
           'Lat: ${latLng.latitude.toStringAsFixed(4)}, Lng: ${latLng.longitude.toStringAsFixed(4)}';
 
-      _addUserLocationMarker(latLng);
+      addUserLocationMarker();
+      addHeatmapMarkers(); // 🆕 Add markers for all fixed heatmap points
+
       await animateToUserLocation();
     } catch (e, stackTrace) {
       print("Error: $e");
@@ -91,43 +105,66 @@ class HomeScreenController extends GetxController {
     }
   }
 
-  // ------------------- On camera move -----------------
-
-  void onCameraMove(CameraPosition position) {
-    _zoom.value = position.zoom;
-    update(); // or use Rx if using Obx
-  }
-
-  // ------------------- Get dynamic radius -----------------
-
-  int getDynamicRadius(double zoom) {
-    print("Zoom: $zoom");
-    if (zoom >= 18) return 90;
-    if (zoom >= 16) return 100;
-    if (zoom >= 14) return 80;
-    if (zoom >= 12) return 40;
-    if (zoom >= 10) return 30;
-    return 10;
-  }
-
   // ------------------- Add user location marker -----------------
-  void _addUserLocationMarker(LatLng position) {
-    final icon = customIcon.value;
-    if (icon == null) {
-      _pendingUserMarker = position;
-      return;
-    }
+  void addUserLocationMarker() {
+    if (_userLocation.value == null) return;
+
+    _markers.removeWhere((m) => m.markerId.value == 'user_location');
 
     final marker = Marker(
       markerId: const MarkerId('user_location'),
-      position: position,
-      icon: icon,
-      infoWindow: const InfoWindow(title: 'You are here'),
+      position: _userLocation.value!,
+      icon:
+          customIcon.value ??
+          BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueAzure),
+      infoWindow: const InfoWindow(title: 'My Current Location'),
     );
-
-    _markers.clear();
     _markers.add(marker);
-    _markers.refresh();
+  }
+
+  // ------------------- Add Heatmap Data Markers -----------------
+  void addHeatmapMarkers() {
+    final List<LatLng> fixedHeatmapPoints = [
+      const LatLng(22.6987, 75.8817),
+      const LatLng(22.710403, 75.850994),
+    ];
+
+    _markers.removeWhere((m) => m.markerId.value.startsWith('heatmap_point'));
+
+    // 2. Iterate and create a marker for each point
+    for (int i = 0; i < fixedHeatmapPoints.length; i++) {
+      final point = fixedHeatmapPoints[i];
+      final markerId = MarkerId('heatmap_point_$i');
+      String title = 'Risk Zone ${i + 1}';
+
+      final marker = Marker(
+        markerId: markerId,
+        position: point,
+        // Use the custom icon for these points too
+        icon:
+            customIcon.value ??
+            BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueRed),
+        infoWindow: InfoWindow(title: title),
+      );
+      _markers.add(marker);
+    }
+  }
+
+  // ------------------- On camera move -----------------
+  void onCameraMove(CameraPosition position) {
+    _zoom.value = position.zoom;
+    update();
+  }
+
+  // ------------------- Get dynamic radius -----------------
+  int getDynamicRadius(double zoom) {
+    print("Zoom: $zoom");
+    if (zoom >= 18) return 100;
+    if (zoom >= 16) return 90;
+    if (zoom >= 14) return 80;
+    if (zoom >= 12) return 60;
+    if (zoom >= 10) return 50;
+    return 10;
   }
 
   // ------------------- Set map controller -----------------
@@ -167,72 +204,6 @@ class HomeScreenController extends GetxController {
   // ------------------- Refresh location -----------------
   Future<void> refreshLocation() async {
     await _getCurrentLocation();
-  }
-
-  // ------------------- Set pickup location -----------------
-
-  void setPickupLocation(LatLng pos) {
-    pickupLocation.value = pos;
-    _addMarker(pos, "Pickup", BitmapDescriptor.hueBlue);
-  }
-
-  void setDestinationLocation(LatLng pos) {
-    destinationLocation.value = pos;
-    _addMarker(pos, "Destination", BitmapDescriptor.hueRed);
-  }
-
-  void _addMarker(LatLng position, String id, double hue) {
-    markers.add(
-      Marker(
-        markerId: MarkerId(id),
-        position: position,
-        icon: BitmapDescriptor.defaultMarkerWithHue(hue),
-        infoWindow: InfoWindow(title: id),
-      ),
-    );
-  }
-
-  // ------------------- Custom marker -----------------
-  Future<AssetMapBitmap> getCustomMarker(
-    String path, {
-    double size = 64,
-  }) async {
-    return await BitmapDescriptor.asset(
-      ImageConfiguration(size: Size(size, size)),
-      path,
-    );
-  }
-
-  Future<void> loadCustomMarker() async {
-    try {
-      final bytes = await _getBytesFromAsset(
-        AppImagesPng.dangerImage,
-        targetWidth: 30,
-      );
-      customIcon.value = BitmapDescriptor.fromBytes(bytes);
-      final pendingPosition = _pendingUserMarker ?? _userLocation.value;
-      if (pendingPosition != null) {
-        _pendingUserMarker = null;
-        _addUserLocationMarker(pendingPosition);
-      }
-    } catch (e) {
-      debugPrint('Failed to load custom marker: $e');
-    }
-  }
-
-  Future<Uint8List> _getBytesFromAsset(
-    String path, {
-    required int targetWidth,
-  }) async {
-    final ByteData data = await rootBundle.load(path);
-    final ui.Codec codec = await ui.instantiateImageCodec(
-      data.buffer.asUint8List(),
-      targetWidth: targetWidth,
-    );
-    final ui.FrameInfo frameInfo = await codec.getNextFrame();
-    final ByteData? bytes = await frameInfo.image.toByteData(
-      format: ui.ImageByteFormat.png,
-    );
-    return bytes!.buffer.asUint8List();
+    
   }
 }

@@ -8,6 +8,7 @@ import 'package:google_places_flutter/google_places_flutter.dart';
 import 'package:sovangels/features/home_section/controllers/map_controller.dart';
 import 'package:sovangels/features/home_section/widgets/incident_sheet.dart';
 import 'package:sovangels/features/profile_section/setting_section/controllers/language_controller.dart';
+import 'package:sovangels/utils/components/buttons/app_button.dart';
 import 'package:sovangels/utils/components/dashed_border/dashed_border.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
@@ -23,10 +24,7 @@ class MapScreen extends StatelessWidget {
     final LanguageController languageController =
         Get.find<LanguageController>();
 
-    AppSizer sizer = AppSizer(context);
-
-    String apiKey = dotenv.env['GOOGLE_MAPS_API_KEY'] ?? '';
-    print("API Key: $apiKey");
+    final AppSizer sizer = AppSizer(context);
 
     return Scaffold(
       backgroundColor: AppColors.white1,
@@ -36,32 +34,29 @@ class MapScreen extends StatelessWidget {
             if (mapController.isLoading) {
               return const Center(child: CircularProgressIndicator());
             }
-            // Get current locale
+
             final currentLocale =
                 languageController.appLocale.value.languageCode;
-            return Obx(() {
-              return GoogleMap(
-                onMapCreated: (controller) {
-                  mapController.setMapController(controller);
-                  print("Google Map reloaded with locale: $currentLocale");
-                },
-                  onCameraMove: mapController.onCameraMove,
-                onTap: (position) =>
-                    _handleMapTap(context, mapController, position),
-                initialCameraPosition: CameraPosition(
-                  target: mapController.initialPosition,
-                  zoom: mapController.zoom,
-                ),
-                webCameraControlPosition: WebCameraControlPosition.bottomLeft,
-                myLocationEnabled: true,
-                myLocationButtonEnabled: false,
-                zoomControlsEnabled: true,
-                polylines: Set<Polyline>.from(
-                  mapController.polylines.toList(),
-                ),
-                  heatmaps: mapController.incidentHeatmaps,
-              );
-            });
+
+            return GoogleMap(
+              onMapCreated: (controller) {
+                mapController.setMapController(controller);
+                debugPrint("Google Map reloaded with locale: $currentLocale");
+              },
+              onCameraMove: mapController.onCameraMove,
+              onTap: (position) =>
+                  _handleMapTap(context, mapController, position),
+              initialCameraPosition: CameraPosition(
+                target: mapController.initialPosition,
+                zoom: mapController.zoom,
+              ),
+              webCameraControlPosition: WebCameraControlPosition.bottomLeft,
+              myLocationEnabled: true,
+              myLocationButtonEnabled: false,
+              zoomControlsEnabled: true,
+              polylines: Set<Polyline>.from(mapController.polylines),
+              circles: mapController.incidentCircles,
+            );
           }),
           Obx(() {
             if (!mapController.isRouteLoading) return const SizedBox.shrink();
@@ -84,31 +79,7 @@ class MapScreen extends StatelessWidget {
   ) {
     return SafeArea(
       child: Column(
-        children: [
-          _buildLocationInfo(sizer, mapController, context),
-          Spacer(),
-          Obx(
-            () => ElevatedButton(
-              onPressed: mapController.isRouteLoading
-                  ? null
-                  : () {
-                      mapController.getAllRoutes();
-                    },
-              child: mapController.isRouteLoading
-                  ? SizedBox(
-                      height: sizer.h(20),
-                      width: sizer.h(20),
-                      child: const CircularProgressIndicator(
-                        strokeWidth: 2,
-                        valueColor: AlwaysStoppedAnimation<Color>(
-                          AppColors.white,
-                        ),
-                      ),
-                    )
-                  : const Text('Get Routes'),
-            ),
-          ),
-        ],
+        children: [_buildLocationInfo(sizer, mapController, context)],
       ),
     );
   }
@@ -125,7 +96,6 @@ class MapScreen extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: sizer.w(16)),
       child: Container(
         width: double.infinity,
-        // height: sizer.h(160),
         alignment: Alignment.center,
         padding: EdgeInsets.all(sizer.w(25)),
         decoration: BoxDecoration(
@@ -139,113 +109,141 @@ class MapScreen extends StatelessWidget {
             ),
           ],
         ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.center,
+        child: Column(
           children: [
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
+            Row(
               mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                Icon(
-                  Icons.radio_button_unchecked,
-                  color: AppColors.black1.withAlpha((.8 * 255).round()),
-                  size: sizer.w(20),
-                ),
-                // Dotted line
-                SizedBox(
-                  height: sizer.h(40),
-                  child: CustomPaint(
-                    painter: DashedBorderPainter(
-                      color: AppColors.greyText,
-                      strokeWidth: sizer.w(2),
-                      dashWidth: sizer.w(5),
-                      dashSpace: sizer.w(5),
-                      radius: sizer.w(5),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(
+                      Icons.radio_button_unchecked,
+                      color: AppColors.black1.withAlpha((.8 * 255).round()),
+                      size: sizer.w(20),
                     ),
-                  ),
+                    // Dotted line
+                    SizedBox(
+                      height: sizer.h(45),
+                      child: CustomPaint(
+                        painter: DashedBorderPainter(
+                          color: AppColors.greyText,
+                          strokeWidth: sizer.w(2),
+                          dashWidth: sizer.w(5),
+                          dashSpace: sizer.w(5),
+                          radius: sizer.w(5),
+                        ),
+                      ),
+                    ),
+                    // End pin
+                    SvgPicture.asset(
+                      AppSvgs.routeLocation,
+                      width: sizer.w(20),
+                      height: sizer.h(20),
+                    ),
+                  ],
                 ),
-                // End pin
-                SvgPicture.asset(
-                  AppSvgs.routeLocation,
-                  width: sizer.w(20),
-                  height: sizer.h(20),
+                SizedBox(width: sizer.w(3)),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SizedBox(
+                        height: sizer.h(40),
+                        child: GooglePlaceAutoCompleteTextField(
+                          focusNode: mapController.pickupFocusNode,
+                          textEditingController: mapController.pickupController,
+                          googleAPIKey: dotenv.env['GOOGLE_MAPS_API_KEY'] ?? '',
+                          inputDecoration: InputDecoration(
+                            hintText: AppStrings.yourLocation(context),
+                            alignLabelWithHint: true,
+                            border: InputBorder.none,
+                            enabledBorder: InputBorder.none,
+                            prefix: SizedBox(width: sizer.w(10)),
+                          ),
+                          debounceTime: 400,
+                          isLatLngRequired: true,
+                          isCrossBtnShown: true,
+                          getPlaceDetailWithLatLng: (dynamic prediction) {
+                            final lat = double.parse(prediction.lat!);
+                            final lng = double.parse(prediction.lng!);
+                            mapController.setPickupLocation(LatLng(lat, lng));
+                          },
+                          itemClick: (dynamic prediction) {
+                            mapController.pickupController.text =
+                                prediction.description!;
+                            mapController.pickupFocusNode.requestFocus();
+                          },
+                        ),
+                      ),
+                      SizedBox(height: sizer.h(10)),
+                      Divider(
+                        color: Colors.grey.shade300,
+                        thickness: sizer.w(2),
+                        height: sizer.h(3),
+                      ),
+                      SizedBox(height: sizer.h(10)),
+                      SizedBox(
+                        height: sizer.h(40),
+                        child: GooglePlaceAutoCompleteTextField(
+                          focusNode: mapController.destinationFocusNode,
+                          textInputAction: TextInputAction.done,
+                          textEditingController:
+                              mapController.destinationController,
+                          googleAPIKey: dotenv.env['GOOGLE_MAPS_API_KEY'] ?? '',
+                          inputDecoration: InputDecoration(
+                            hintText: "Destination",
+                            alignLabelWithHint: true,
+                            border: InputBorder.none,
+                            enabledBorder: InputBorder.none,
+                            prefix: SizedBox(width: sizer.w(10)),
+                          ),
+                          debounceTime: 400,
+                          isCrossBtnShown: true,
+                          isLatLngRequired: true,
+                          getPlaceDetailWithLatLng: (dynamic prediction) {
+                            // <-- dynamic here
+                            final lat = double.parse(prediction.lat!);
+                            final lng = double.parse(prediction.lng!);
+                            mapController.setDestinationLocation(
+                              LatLng(lat, lng),
+                            );
+                          },
+                          itemClick: (dynamic prediction) {
+                            // <-- dynamic here
+                            mapController.destinationController.text =
+                                prediction.description!;
+                            mapController.destinationFocusNode.requestFocus();
+                          },
+                        ),
+                      ),
+                      SizedBox(height: sizer.h(10)),
+                    ],
+                  ),
                 ),
               ],
             ),
-            SizedBox(width: sizer.w(3)),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  SizedBox(
-                    height: sizer.h(40),
-                    child: GooglePlaceAutoCompleteTextField(
-                      focusNode: mapController.pickupFocusNode,
-                      textEditingController: mapController.pickupController,
-                      googleAPIKey: dotenv.env['GOOGLE_MAPS_API_KEY'] ?? '',
-                      inputDecoration: InputDecoration(
-                        hintText: AppStrings.yourLocation(context),
-                        alignLabelWithHint: true,
-                        border: InputBorder.none,
-                        enabledBorder: InputBorder.none,
-                        prefix: SizedBox(width: sizer.w(10)),
-                      ),
-                      debounceTime: 400,
-                      isLatLngRequired: true,
-                      isCrossBtnShown: true,
-                      getPlaceDetailWithLatLng: (dynamic prediction) {
-                        final lat = double.parse(prediction.lat!);
-                        final lng = double.parse(prediction.lng!);
-                        mapController.setPickupLocation(LatLng(lat, lng));
-                      },
-                      itemClick: (dynamic prediction) {
-                        mapController.pickupController.text =
-                            prediction.description!;
-                        mapController.pickupFocusNode.requestFocus();
-                      },
-                    ),
-                  ),
-                  SizedBox(height: sizer.h(10)),
-                  Divider(
-                    color: Colors.grey.shade300,
-                    thickness: sizer.w(2),
-                    height: sizer.h(3),
-                  ),
-                  SizedBox(height: sizer.h(10)),
-                  SizedBox(
-                    height: sizer.h(40),
-                    child: GooglePlaceAutoCompleteTextField(
-                      focusNode: mapController.destinationFocusNode,
-                      textInputAction: TextInputAction.done,
-                      textEditingController:
-                          mapController.destinationController,
-                      googleAPIKey: dotenv.env['GOOGLE_MAPS_API_KEY'] ?? '',
-                      inputDecoration: InputDecoration(
-                        hintText: "Destination",
-                        alignLabelWithHint: true,
-                        border: InputBorder.none,
-                        enabledBorder: InputBorder.none,
-                        prefix: SizedBox(width: sizer.w(10)),
-                      ),
-                      debounceTime: 400,
-                      isCrossBtnShown: true,
-                      isLatLngRequired: true,
-                      getPlaceDetailWithLatLng: (dynamic prediction) {
-                        // <-- dynamic here
-                        final lat = double.parse(prediction.lat!);
-                        final lng = double.parse(prediction.lng!);
-                        mapController.setDestinationLocation(LatLng(lat, lng));
-                      },
-                      itemClick: (dynamic prediction) {
-                        // <-- dynamic here
-                        mapController.destinationController.text =
-                            prediction.description!;
-                        mapController.destinationFocusNode.requestFocus();
-                      },
-                    ),
-                  ),
-                ],
+            Obx(
+              () => Align(
+                alignment: Alignment.centerRight,
+                child: ReusableButton(
+                  height: sizer.h(20),
+                  width: sizer.w(100),
+                  text: mapController.isRouteLoading
+                      ? 'Searching...'
+                      : 'Search',
+                  textColor: AppColors.white,
+                  fontSize: sizer.w(12),
+                  isEnable: !mapController.isRouteLoading,
+                  buttonColor: AppColors.red,
+                  onTap: mapController.isRouteLoading
+                      ? null
+                      : () {
+                          mapController.getAllRoutes();
+                        },
+                ),
               ),
             ),
           ],

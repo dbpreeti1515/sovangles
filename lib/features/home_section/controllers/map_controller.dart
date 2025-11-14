@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:geocoding/geocoding.dart';
 import 'package:get/get.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
@@ -34,7 +35,7 @@ class MapController extends GetxController {
   final RxSet<Polyline> _incidentPolylines = <Polyline>{}.obs;
   final Map<String, List<LatLng>> _routePoints = {};
   final Map<String, Polyline> _basePolylines = {};
-  final RxList<WeightedLatLng> _heatmapPoints = <WeightedLatLng>[].obs;
+  final RxSet<Circle> _incidentCircles = <Circle>{}.obs;
 
   // ------------------- Getters -----------------
   GoogleMapController? get mapController => _googleMapController.value;
@@ -43,25 +44,7 @@ class MapController extends GetxController {
   bool get isLoading => _isLoading.value;
   LatLng? get userLocation => _userLocation.value;
   bool get isRouteLoading => _isRouteLoading.value;
-  List<WeightedLatLng> get heatmapPoints => _heatmapPoints;
-  Set<Heatmap> get incidentHeatmaps {
-    if (_heatmapPoints.isEmpty) return {};
-
-    return {
-      Heatmap(
-        heatmapId: const HeatmapId('route_incidents_heatmap'),
-        data: _heatmapPoints.toList(),
-        radius: HeatmapRadius.fromPixels(_getHeatmapRadius(20)),
-        gradient: HeatmapGradient([
-          HeatmapGradientColor(
-            AppColors.red.withAlpha((0.4 * 255).round()),
-            0.4,
-          ),
-          HeatmapGradientColor(Colors.red, 1.0),
-        ], colorMapSize: 256),
-      ),
-    };
-  }
+  Set<Circle> get incidentCircles => _incidentCircles;
 
   // ------------------- Lifecycle -----------------
   @override
@@ -85,10 +68,10 @@ class MapController extends GetxController {
     if (status.isGranted) {
       _getCurrentLocation();
     } else {
-      Get.snackbar(
-        'Permission Denied',
-        'Location permission is required to show your current position.',
-        snackPosition: SnackPosition.BOTTOM,
+      Fluttertoast.showToast(
+        msg: 'Location permission is required to show your current position.',
+        toastLength: Toast.LENGTH_SHORT,
+        gravity: ToastGravity.BOTTOM,
       );
     }
   }
@@ -97,6 +80,7 @@ class MapController extends GetxController {
   Future<void> _getCurrentLocation() async {
     try {
       _isLoading.value = true;
+
       final position = await Geolocator.getCurrentPosition(
         desiredAccuracy: LocationAccuracy.high,
       );
@@ -105,11 +89,28 @@ class MapController extends GetxController {
       _userLocation.value = latLng;
       _initialPosition.value = latLng;
 
-      await animateToUserLocation();
+      // ⭐ Reverse Geocode here
+      await _setCurrentAddress(latLng);
     } catch (e) {
-      print("Error fetching location: $e");
+      print("Error: $e");
     } finally {
       _isLoading.value = false;
+    }
+  }
+
+  // ⭐ NEW METHOD
+  Future<void> _setCurrentAddress(LatLng position) async {
+    List<Placemark> placemarks = await placemarkFromCoordinates(
+      position.latitude,
+      position.longitude,
+    );
+
+    if (placemarks.isNotEmpty) {
+      final place = placemarks.first;
+      final address =
+          "${place.street}, ${place.subLocality}, ${place.locality}";
+
+      pickupController.text = address; // Pre-fill textfield 🎉
     }
   }
 
@@ -120,6 +121,7 @@ class MapController extends GetxController {
 
   void onCameraMove(CameraPosition position) {
     _zoom.value = position.zoom;
+    _updateIncidentCircleRadii();
   }
 
   // ------------------- Animate camera to user location -----------------
@@ -170,7 +172,11 @@ class MapController extends GetxController {
       final data = response.data;
 
       if (data['status'] != 'OK') {
-        Get.snackbar("Error", data['status']);
+        Fluttertoast.showToast(
+          msg: data['status'],
+          toastLength: Toast.LENGTH_SHORT,
+          gravity: ToastGravity.BOTTOM,
+        );
         return;
       }
 
@@ -213,13 +219,17 @@ class MapController extends GetxController {
         ..clear()
         ..addAll(newBasePolylines);
       _incidentPolylines.clear();
-      _heatmapPoints.clear();
+      _incidentCircles.clear();
 
       _rebuildPolylineSet();
 
       _fitBoundsToRoutes(_basePolylines.values.toSet());
     } catch (e) {
-      Get.snackbar("Error", "Failed to fetch routes");
+      Fluttertoast.showToast(
+        msg: "Failed to fetch routes",
+        toastLength: Toast.LENGTH_SHORT,
+        gravity: ToastGravity.BOTTOM,
+      );
     } finally {
       _isRouteLoading.value = false;
     }
@@ -309,8 +319,7 @@ class MapController extends GetxController {
       ),
     );
 
-    _heatmapPoints.add(WeightedLatLng(hit.point, weight: 1.0));
-    _heatmapPoints.refresh();
+    _addIncidentCircle(hit.point);
 
     _rebuildPolylineSet();
   }
@@ -394,13 +403,45 @@ class MapController extends GetxController {
     }
   }
 
-  int _getHeatmapRadius(double zoomLevel) {
-    if (zoomLevel >= 18) return 120;
-    if (zoomLevel >= 16) return 100;
-    if (zoomLevel >= 14) return 80;
-    if (zoomLevel >= 12) return 60;
-    if (zoomLevel >= 10) return 40;
-    return 25;
+  double _getIncidentCircleRadius(double zoomLevel) {
+    if (zoomLevel >= 18) return 35;
+    if (zoomLevel >= 16) return 60;
+    if (zoomLevel >= 14) return 90;
+    if (zoomLevel >= 12) return 120;
+    if (zoomLevel >= 10) return 160;
+    return 220;
+  }
+
+  void _addIncidentCircle(LatLng center) {
+    final circleId = CircleId(
+      'incident_circle_${center.latitude}_${center.longitude}_${DateTime.now().millisecondsSinceEpoch}',
+    );
+
+    _incidentCircles.add(
+      Circle(
+        circleId: circleId,
+        center: center,
+        radius: _getIncidentCircleRadius(_zoom.value),
+        strokeWidth: 1,
+        strokeColor: AppColors.red.withAlpha((0.7 * 255).round()),
+        fillColor: AppColors.red.withAlpha((0.2 * 255).round()),
+      ),
+    );
+    _incidentCircles.refresh();
+  }
+
+  void _updateIncidentCircleRadii() {
+    if (_incidentCircles.isEmpty) return;
+
+    final updatedRadius = _getIncidentCircleRadius(_zoom.value);
+    final updatedCircles = _incidentCircles
+        .map((circle) => circle.copyWith(radiusParam: updatedRadius))
+        .toSet();
+
+    _incidentCircles
+      ..clear()
+      ..addAll(updatedCircles);
+    _incidentCircles.refresh();
   }
 }
 

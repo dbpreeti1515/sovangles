@@ -53,102 +53,57 @@ class HomeScreen extends StatelessWidget {
                 zoom: mapController.zoom,
               ),
               webCameraControlPosition: WebCameraControlPosition.bottomLeft,
-              myLocationEnabled: true,
+              myLocationEnabled: false,
               myLocationButtonEnabled: false,
               compassEnabled: false,
               zoomControlsEnabled: true,
 
               onCameraMove: mapController.onCameraMove,
               markers: mapController.markers,
-              //       Marker(
-              //         markerId: const MarkerId('destination_location'),
-              //         position: LatLng(22.6987, 75.8817),
-              //         icon: BitmapDescriptor.defaultMarkerWithHue(
-              //           BitmapDescriptor.hueBlue,
-              //         ),
-              //       ),
-              //       Marker(
-              //         markerId: const MarkerId('pickup_location'),
-              //         position: LatLng(22.710403, 75.850994),
-              //         icon: BitmapDescriptor.defaultMarkerWithHue(
-              //           BitmapDescriptor.hueBlue,
-              //         ),
-              //       ),
-              //     },
-              // polylines: {
-              //   Polyline(
-              //     polylineId: const PolylineId('defined_area'),
-              //     points: [
-              //       LatLng(22.719569, 75.857726),
-              //       LatLng(22.710403, 75.850994),
-              //       LatLng(22.700403, 75.840994),
-              //       LatLng(22.690403, 75.860994),
-              //     ],
-              //     color: AppColors.grey1,
-              //     width: 5,
-              //   ),
-              // },
-              // polygons: {
-              //   Polygon(
-              //     polygonId: const PolygonId('defined_area'),
-              //     points: [
-              //       LatLng(22.719569, 75.857726),
-              //       LatLng(22.710403, 75.850994),
-              //       LatLng(22.700403, 75.840994),
-              //       LatLng(22.690403, 75.860994),
-              //     ],
-              //     strokeColor: AppColors.redAlert,
-              //     strokeWidth: 2,
-              //     fillColor: AppColors.redAlert.withOpacity(0.3),
-              //   ),
-              // },
-              // circles: {
-              //   Circle(
-              //     circleId: const CircleId('current_location'),
-              //     center: mapController.userLocation ?? const LatLng(0, 0),
-              //     radius: sizer.w(250),
-              //     strokeWidth: 1,
-              //     strokeColor: AppColors.redAlert,
-              //     fillColor: AppColors.redAlert.withAlpha((.2 * 255).round()),
-              //   ),
-              //   Circle(
-              //     circleId: const CircleId('destination_location'),
-              //     center: LatLng(22.6987, 75.8817),
-              //     radius: sizer.w(450),
-              //     strokeWidth: 1,
-              //     strokeColor: AppColors.mapPurpleAlert,
-              //     fillColor: AppColors.mapPurpleAlert.withAlpha(
-              //       (.25 * 255).round(),
-              //     ),
-              //   ),
-              //   Circle(
-              //     circleId: const CircleId('pickup_location'),
-              //     center: LatLng(22.710403, 75.850994),
-              //     radius: sizer.w(750),
-              //     strokeWidth: 1,
-              //     strokeColor: AppColors.redAlert,
-              //     fillColor: AppColors.redAlert.withAlpha((.2 * 255).round()),
-              //   ),
-              // },
+
+              // The heatmap data remains as you provided, using coordinates
+              // from the controller (userLocation) and hardcoded points.
               heatmaps: {
                 Heatmap(
                   heatmapId: const HeatmapId('heatmap'),
                   data: [
                     WeightedLatLng(
-                      mapController.userLocation ?? const LatLng(0, 0),
+                      mapController.userLocation ?? LatLng(0, 0),
                       weight: 1.0,
                     ),
                     WeightedLatLng(LatLng(22.6987, 75.8817), weight: 1.0),
                     WeightedLatLng(LatLng(22.710403, 75.850994), weight: 1.0),
                   ],
                   radius: HeatmapRadius.fromPixels(
-                    mapController.getDynamicRadius(mapController.zoom),
-                    // 19,
+                    mapController
+                        .getDynamicRadius(mapController.zoom)
+                        .clamp(20, 50),
                   ),
                   gradient: HeatmapGradient([
-                    HeatmapGradientColor(Colors.red, 1.0),
+                    HeatmapGradientColor(AppColors.redAlert, 1.0),
                   ], colorMapSize: 256),
                 ),
+
+                // Heatmap(
+                //   heatmapId: const HeatmapId('heatmap'),
+                //   data: [
+                //     WeightedLatLng(
+                //       mapController.userLocation ?? const LatLng(0, 0),
+                //       weight: 1.0,
+                //     ),
+                //     const WeightedLatLng(LatLng(22.6987, 75.8817), weight: 1.0),
+                //     const WeightedLatLng(
+                //       LatLng(22.710403, 75.850994),
+                //       weight: 1.0,
+                //     ),
+                //   ],
+                //   radius: HeatmapRadius.fromPixels(
+                //     mapController.getDynamicRadius(mapController.zoom),
+                //   ),
+                //   gradient: HeatmapGradient([
+                //     HeatmapGradientColor(Colors.red, 1.0),
+                //   ], colorMapSize: 256),
+                // ),
               },
             );
           }),
