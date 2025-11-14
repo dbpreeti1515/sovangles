@@ -9,7 +9,6 @@ import 'package:sovangels/utils/constants/app_svgs.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:sovangels/features/bottom_bar/controllers/bottom_bar_controller.dart';
 import 'package:sovangels/features/home_section/views/screens/home_screen.dart';
-import 'package:sovangels/features/routes_section/views/screens/routes_screen.dart';
 import 'package:sovangels/features/report_section/views/screens/reports_screen.dart';
 import 'package:sovangels/features/profile_section/common_screen/views/settings_screen.dart';
 import 'package:sovangels/features/sos_section/views/screens/sos_screen.dart';

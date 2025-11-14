@@ -277,6 +277,9 @@
     "secondsAgo": "segundos atrás",
     "chatWithTheUserWhomYouTrust": "Chatea con el usuario al que confías",
     "requestChat": "Solicitar chat",
-    "acceptedChat": "Chat aceptado"
+    "acceptedChat": "Chat aceptado",
+    "startChat": "Iniciar chat",
+    "noRequestsFound": "No se encontraron solicitudes"
+
 }
 

@@ -4,7 +4,6 @@ import 'package:sovangels/features/chatting_section/views/screens/chat_list_scre
 import 'package:sovangels/features/home_section/views/screens/map_screen.dart';
 import 'package:sovangels/features/profile_section/setting_section/views/screens/change_language_screen.dart';
 import 'package:sovangels/features/profile_section/setting_section/views/screens/emergency_contact_screen.dart';
-import 'package:sovangels/features/routes_section/views/screens/choose_on_map_screen.dart';
 import 'package:sovangels/features/splash_screen/views/splash_screen.dart';
 import 'package:sovangels/utils/routes/app_constants.dart';
 import 'package:sovangels/features/authentication/views/screens/create_password_screen.dart';
@@ -114,8 +113,8 @@ class AppRoutes {
         pageBuilder: (context, state) =>
             _buildTransitionPage(context, state, LocationAccessScreen()),
       ),
-      // Tab Bar route
 
+      // Tab Bar route
       GoRoute(
         path: AppConstants.bottomBarRoute,
         pageBuilder: (context, state) =>
@@ -178,7 +177,6 @@ class AppRoutes {
       //   pageBuilder: (context, state) =>
       //       _buildTransitionPage(context, state, IdentityVerificationScreen()),
       // ),
-      
       GoRoute(
         path: AppConstants.emergencyContactRoute,
         pageBuilder: (context, state) =>
@@ -191,19 +189,14 @@ class AppRoutes {
             _buildTransitionPage(context, state, ChangeLanguageScreen()),
       ),
 
-
-      GoRoute(
-        path: AppConstants.chooseOnMapRoute,
-        pageBuilder: (context, state) =>
-            _buildTransitionPage(context, state, ChooseOnMapScreen()),
-      ),
       GoRoute(
         path: AppConstants.mapRoute,
         pageBuilder: (context, state) =>
             _buildTransitionPage(context, state, MapScreen()),
       ),
 
-      GoRoute(path: AppConstants.chatListRoute,
+      GoRoute(
+        path: AppConstants.chatListRoute,
         pageBuilder: (context, state) =>
             _buildTransitionPage(context, state, ChatListScreen()),
       ),
