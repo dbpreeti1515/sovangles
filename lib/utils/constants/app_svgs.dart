@@ -74,4 +74,5 @@ class AppSvgs {
   static const String dangerIcon = '$svgURL/danger.svg';
   static const String selectChatIcon = '$svgURL/tb_chat_select.svg';
   static const String unSelectChatIcon = '$svgURL/tb_chat_unselect.svg';
+  static const String sendIcon = '$svgURL/send_icon.svg';
 }
