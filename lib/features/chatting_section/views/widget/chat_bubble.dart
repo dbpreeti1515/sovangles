@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_image_png.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
-import 'package:sovangels/utils/constants/app_svgs.dart';
 
 class ChatBubble extends StatelessWidget {
   final String message;

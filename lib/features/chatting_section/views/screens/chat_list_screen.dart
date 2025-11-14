@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:lottie/lottie.dart';
 import 'package:sovangels/features/chatting_section/controllers/chat_screen_controller.dart';
 import 'package:sovangels/features/chatting_section/views/widget/chat_card.dart';
@@ -8,6 +9,7 @@ import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_json_image.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
+import 'package:sovangels/utils/routes/app_constants.dart';
 
 class ChatListScreen extends StatelessWidget {
   const ChatListScreen({super.key});
@@ -165,7 +167,9 @@ class ChatListScreen extends StatelessWidget {
                             "https://people.com/thmb/oiFF3GVAhN_G6Jinldcn7rkTHw4=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc():focal(959x345:961x347)/chris-evans-2-2000-7973e8b1e82648aeb47203ba0fedf2d6.jpg",
                         name: 'Brooklyn Simmons',
                         message: 'Trust 80%',
-                        onTap: () {},
+                        onTap: () {
+                          context.push(AppConstants.chatScreenRoute);
+                        },
                       ),
                     )
                   : Center(
