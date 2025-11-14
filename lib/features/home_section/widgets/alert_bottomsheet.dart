@@ -239,42 +239,120 @@ Widget _buildAlertCard(
         if (isActive) ...[
           SizedBox(height: sizer.h(12)),
           Obx(
-            () => SizedBox(
-              width: double.infinity,
-              child: ReusableButton(
-                onTap: () {
-                  controller.toggleButtonState(alertIndex);
-                },
-                text: controller.getButtonText(alertIndex, context),
-                height: sizer.h(30),
-                fontSize: sizer.w(12),
-                fontWeight: FontWeight.w500,
-                textColor: controller.isButtonTapped(alertIndex)
-                    ? Colors.black
-                    : AppColors.white,
-                buttonColor: controller.getButtonColor(alertIndex),
-                borderRadius: sizer.w(5),
-                borderColor: controller.isButtonTapped(alertIndex)
-                    ? Colors.black
-                    : AppColors.red,
-                width: double.infinity,
-                iconImage: controller.isButtonTapped(alertIndex)
-                    ? Transform.rotate(
-                        angle: 0,
-                        child: Icon(
-                          CupertinoIcons.location,
-                          size: sizer.w(16),
-                          color: Colors.black,
-                          fontWeight: FontWeight.w600,
+            () {
+              return controller.isButtonTapped(alertIndex)
+                  ? Row(
+                      children: [
+                        Expanded(
+                          child: ReusableButton(
+                            onTap: () {
+                              controller.toggleButtonState(alertIndex);
+                            },
+                            text: 'Navigate',
+                            height: sizer.h(30),
+                            fontSize: sizer.w(12),
+                            fontWeight: FontWeight.w500,
+                            textColor: AppColors.black,
+                            buttonColor: AppColors.white,
+                            borderRadius: sizer.w(5),
+                            borderColor: AppColors.black,
+                            iconImage: Transform.rotate(
+                              angle: 0,
+                              child: Icon(
+                                CupertinoIcons.location,
+                                size: sizer.w(16),
+                                color: Colors.black,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
                         ),
-                      )
-                    : Icon(
+                        SizedBox(width: sizer.w(12)),
+                        Expanded(
+                          child: ReusableButton(
+                            onTap: () {
+                              controller.toggleButtonState(alertIndex);
+                            },
+                            text: 'Start Chat',
+                            height: sizer.h(30),
+                            fontSize: sizer.w(12),
+                            fontWeight: FontWeight.w500,
+                            textColor: AppColors.black,
+                            buttonColor: AppColors.white,
+                            borderRadius: sizer.w(5),
+                            borderColor: AppColors.black,
+                            iconImage: SvgPicture.asset(
+                              AppSvgs.unSelectChatIcon,
+                              width: sizer.w(16),
+                              // fit: BoxFit.scaleDown,
+                            ),
+                          ),
+                        ),
+                      ],
+                    )
+                  // Transform.rotate(
+                  //     angle: 0,
+                  //     child: Icon(
+                  //       CupertinoIcons.location,
+                  //       size: sizer.w(16),
+                  //       color: Colors.black,
+                  //       fontWeight: FontWeight.w600,
+                  //     ),
+                  //   )
+                  : ReusableButton(
+                      onTap: () {
+                        controller.toggleButtonState(alertIndex);
+                      },
+                      text: controller.getButtonText(alertIndex, context),
+                      height: sizer.h(30),
+                      fontSize: sizer.w(12),
+                      fontWeight: FontWeight.w500,
+                      textColor: AppColors.white,
+                      buttonColor: controller.getButtonColor(alertIndex),
+                      borderRadius: sizer.w(5),
+                      borderColor: AppColors.red,
+                      width: double.infinity,
+                      iconImage: Icon(
                         CupertinoIcons.exclamationmark_triangle,
                         size: sizer.w(16),
                         color: AppColors.white,
                       ),
-              ),
-            ),
+                    );
+            },
+
+            // child: ReusableButton(
+            //   onTap: () {
+            //     controller.toggleButtonState(alertIndex);
+            //   },
+            //   text: controller.getButtonText(alertIndex, context),
+            //   height: sizer.h(30),
+            //   fontSize: sizer.w(12),
+            //   fontWeight: FontWeight.w500,
+            //   textColor: controller.isButtonTapped(alertIndex)
+            //       ? Colors.black
+            //       : AppColors.white,
+            //   buttonColor: controller.getButtonColor(alertIndex),
+            //   borderRadius: sizer.w(5),
+            //   borderColor: controller.isButtonTapped(alertIndex)
+            //       ? Colors.black
+            //       : AppColors.red,
+            //   width: double.infinity,
+            //   iconImage: controller.isButtonTapped(alertIndex)
+            //       ? Transform.rotate(
+            //           angle: 0,
+            //           child: Icon(
+            //             CupertinoIcons.location,
+            //             size: sizer.w(16),
+            //             color: Colors.black,
+            //             fontWeight: FontWeight.w600,
+            //           ),
+            //         )
+            //       : Icon(
+            //           CupertinoIcons.exclamationmark_triangle,
+            //           size: sizer.w(16),
+            //           color: AppColors.white,
+            //         ),
+            // ),
           ),
         ],
       ],

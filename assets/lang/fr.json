@@ -274,7 +274,10 @@
     "writeUs": "Écrivez-nous :",
     "yes": "Oui",
     "alertSent": "Alerte envoyée",
-    "secondsAgo": "secondes atrás"
+    "secondsAgo": "secondes atrás",
+    "chatWithTheUserWhomYouTrust": "Chat avec l'utilisateur auquel vous faites confiance",
+    "requestChat": "Demander un chat",
+    "acceptedChat": "Chat accepté"
 
 }
 
