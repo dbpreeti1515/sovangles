@@ -446,7 +446,7 @@ void sendEmergencyAlert(BuildContext context) {
                     text: AppStrings.keepAlertActiveAndClose(context),
                     fontSize: as.w(14),
                     fontWeight: FontWeight.w500,
-                    color: AppColors.textUnderline,
+                    color: AppColors.red,
                     textDecoration: TextDecoration.underline,
                   ),
                 ),

@@ -23,4 +23,5 @@ class AppConstants {
   static const String changeLanguageRoute = '/change_language_screen';
   static const String chooseOnMapRoute = '/choose_on_map_screen';
   static const String mapRoute = '/map_screen';
+  static const String chatListRoute = '/chat_list_screen';
 }

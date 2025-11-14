@@ -30,6 +30,7 @@ class AppStrings {
   // --- Bottom Bar & Home Screen ---
   static String home(BuildContext context) => _translate(context, 'home');
   static String routes(BuildContext context) => _translate(context, 'routes');
+  static String chat(BuildContext context) => _translate(context, 'SOS chat');
   static String sos(BuildContext context) => _translate(context, 'sos');
   static String reports(BuildContext context) => _translate(context, 'reports');
   static String profile(BuildContext context) => _translate(context, 'profile');
@@ -531,6 +532,14 @@ class AppStrings {
       _translate(context, 'alertSent');
   static String secondsAgo(BuildContext context) =>
       _translate(context, 'secondsAgo');
+
+  // --- Chat List Screen ---
+  static String chatWithTheUserWhomYouTrust(BuildContext context) =>
+      _translate(context, 'chatWithTheUserWhomYouTrust');
+  static String requestChat(BuildContext context) =>
+      _translate(context, 'Request Chat');
+  static String acceptdChat(BuildContext context) =>
+      _translate(context, 'Accepted Chat');
 }
 
 // class AppStrings {

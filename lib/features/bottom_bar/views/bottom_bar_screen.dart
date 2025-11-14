@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
+import 'package:sovangels/features/chatting_section/views/screens/chat_list_screen.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
@@ -23,7 +24,7 @@ class BottomBarScreen extends StatelessWidget {
     // Removed SosScreen from the list
     final List<Widget> screens = [
       const HomeScreen(),
-      const RoutesScreen(),
+      const ChatListScreen(),
       const ReportsScreen(),
       const SettingsScreen(),
     ];
@@ -69,9 +70,9 @@ class BottomBarScreen extends StatelessWidget {
                 _buildTabItem(
                   controller: controller,
                   index: 1,
-                  activeIcon: AppSvgs.activeRoutesIcon,
-                  unActiveIcon: AppSvgs.unActiveRoutesIcon,
-                  label: AppStrings.routes(context),
+                  activeIcon: AppSvgs.selectChatIcon,
+                  unActiveIcon: AppSvgs.unSelectChatIcon,
+                  label: AppStrings.chat(context),
                   color: AppColors.goldenAmber,
                   context: context,
                 ),

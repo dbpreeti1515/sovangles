@@ -273,5 +273,9 @@
     "yes": "Yes",
 
     "alertSent": "Alert sent",
-    "secondsAgo": "seconds ago"
+    "secondsAgo": "seconds ago",
+
+    "chatWithTheUserWhomYouTrust": "Chat with the user whom you trust",
+    "requestChat": "Request Chat",
+    "acceptedChat": "Accepted Chat"
   }
