@@ -10,21 +10,24 @@ class SimpleAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String title;
   final bool showBackButton;
   final VoidCallback? leadingTap;
+  final double elevation;
   const SimpleAppBar({
     super.key,
     required this.title,
     this.showBackButton = true,
     this.leadingTap,
+    this.elevation = 0.0,
   });
 
   @override
   Widget build(BuildContext context) {
     final sizer = AppSizer(context);
     return AppBar(
+      elevation: elevation,
       automaticallyImplyLeading: false,
       centerTitle: true,
       scrolledUnderElevation: 0.0,
-      backgroundColor: AppColors.white1,
+      backgroundColor: Colors.white,
       title: AppText(
         text: title,
         fontSize: sizer.w(16),

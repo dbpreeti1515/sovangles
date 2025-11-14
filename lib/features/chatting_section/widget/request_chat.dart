@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
+import 'package:sovangels/utils/routes/app_constants.dart';
 
 class RequestChat extends StatelessWidget {
   const RequestChat({super.key});
@@ -10,7 +12,9 @@ class RequestChat extends StatelessWidget {
   Widget build(BuildContext context) {
     AppSizer sizer = AppSizer(context);
     return GestureDetector(
-      onTap: () {},
+      onTap: () {
+        context.push(AppConstants.chatScreenRoute);
+      },
       child: SizedBox(
         height: sizer.h(60),
         child: Row(
