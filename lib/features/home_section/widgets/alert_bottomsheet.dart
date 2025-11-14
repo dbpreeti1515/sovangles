@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sovangels/features/bottom_bar/controllers/bottom_bar_controller.dart';
 import 'package:sovangels/features/home_section/controllers/alert_controller.dart';
 import 'package:sovangels/utils/components/buttons/app_button.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
@@ -15,7 +16,6 @@ Widget alertBottomsheet(BuildContext context) {
   final sizer = AppSizer(context);
   // Initialize GetX controller
   final AlertController alertController = Get.put(AlertController());
-
   // Sample data - replace with your actual data source
 
   return DraggableScrollableSheet(
@@ -100,6 +100,7 @@ Widget _buildAlertCard(
   final Color borderColor = isActive ? AppColors.red : AppColors.lightGreen;
   final Color statusColor = isActive ? AppColors.red : AppColors.lightGreen;
   final Color distanceColor = isActive ? AppColors.red : AppColors.lightGreen;
+  final bottomBarController = Get.put(BottomBarController());
 
   return Container(
     margin: EdgeInsets.only(bottom: sizer.h(16)),
@@ -238,122 +239,81 @@ Widget _buildAlertCard(
         // I Can Help button (only for active alerts)
         if (isActive) ...[
           SizedBox(height: sizer.h(12)),
-          Obx(
-            () {
-              return controller.isButtonTapped(alertIndex)
-                  ? Row(
-                      children: [
-                        Expanded(
-                          child: ReusableButton(
-                            onTap: () {
-                              controller.toggleButtonState(alertIndex);
-                            },
-                            text: 'Navigate',
-                            height: sizer.h(30),
-                            fontSize: sizer.w(12),
-                            fontWeight: FontWeight.w500,
-                            textColor: AppColors.black,
-                            buttonColor: AppColors.white,
-                            borderRadius: sizer.w(5),
-                            borderColor: AppColors.black,
-                            iconImage: Transform.rotate(
-                              angle: 0,
-                              child: Icon(
-                                CupertinoIcons.location,
-                                size: sizer.w(16),
-                                color: Colors.black,
-                                fontWeight: FontWeight.w600,
-                              ),
+          Obx(() {
+            print(
+              "********************${controller.isButtonTapped(alertIndex)}",
+            );
+            return controller.isButtonTapped(alertIndex)
+                ? Row(
+                    children: [
+                      Expanded(
+                        child: ReusableButton(
+                          onTap: () {
+                            controller.toggleButtonState(alertIndex);
+                          },
+                          text: AppStrings.navigate(context),
+                          height: sizer.h(30),
+                          fontSize: sizer.w(12),
+                          fontWeight: FontWeight.w500,
+                          textColor: AppColors.black,
+                          buttonColor: AppColors.white,
+                          borderRadius: sizer.w(5),
+                          borderColor: AppColors.black,
+                          iconImage: Transform.rotate(
+                            angle: 0,
+                            child: Icon(
+                              CupertinoIcons.location,
+                              size: sizer.w(16),
+                              color: Colors.black,
+                              fontWeight: FontWeight.w600,
                             ),
                           ),
                         ),
-                        SizedBox(width: sizer.w(12)),
-                        Expanded(
-                          child: ReusableButton(
-                            onTap: () {
-                              controller.toggleButtonState(alertIndex);
-                            },
-                            text: 'Start Chat',
-                            height: sizer.h(30),
-                            fontSize: sizer.w(12),
-                            fontWeight: FontWeight.w500,
-                            textColor: AppColors.black,
-                            buttonColor: AppColors.white,
-                            borderRadius: sizer.w(5),
-                            borderColor: AppColors.black,
-                            iconImage: SvgPicture.asset(
-                              AppSvgs.unSelectChatIcon,
-                              width: sizer.w(16),
-                              // fit: BoxFit.scaleDown,
-                            ),
-                          ),
-                        ),
-                      ],
-                    )
-                  // Transform.rotate(
-                  //     angle: 0,
-                  //     child: Icon(
-                  //       CupertinoIcons.location,
-                  //       size: sizer.w(16),
-                  //       color: Colors.black,
-                  //       fontWeight: FontWeight.w600,
-                  //     ),
-                  //   )
-                  : ReusableButton(
-                      onTap: () {
-                        controller.toggleButtonState(alertIndex);
-                      },
-                      text: controller.getButtonText(alertIndex, context),
-                      height: sizer.h(30),
-                      fontSize: sizer.w(12),
-                      fontWeight: FontWeight.w500,
-                      textColor: AppColors.white,
-                      buttonColor: controller.getButtonColor(alertIndex),
-                      borderRadius: sizer.w(5),
-                      borderColor: AppColors.red,
-                      width: double.infinity,
-                      iconImage: Icon(
-                        CupertinoIcons.exclamationmark_triangle,
-                        size: sizer.w(16),
-                        color: AppColors.white,
                       ),
-                    );
-            },
-
-            // child: ReusableButton(
-            //   onTap: () {
-            //     controller.toggleButtonState(alertIndex);
-            //   },
-            //   text: controller.getButtonText(alertIndex, context),
-            //   height: sizer.h(30),
-            //   fontSize: sizer.w(12),
-            //   fontWeight: FontWeight.w500,
-            //   textColor: controller.isButtonTapped(alertIndex)
-            //       ? Colors.black
-            //       : AppColors.white,
-            //   buttonColor: controller.getButtonColor(alertIndex),
-            //   borderRadius: sizer.w(5),
-            //   borderColor: controller.isButtonTapped(alertIndex)
-            //       ? Colors.black
-            //       : AppColors.red,
-            //   width: double.infinity,
-            //   iconImage: controller.isButtonTapped(alertIndex)
-            //       ? Transform.rotate(
-            //           angle: 0,
-            //           child: Icon(
-            //             CupertinoIcons.location,
-            //             size: sizer.w(16),
-            //             color: Colors.black,
-            //             fontWeight: FontWeight.w600,
-            //           ),
-            //         )
-            //       : Icon(
-            //           CupertinoIcons.exclamationmark_triangle,
-            //           size: sizer.w(16),
-            //           color: AppColors.white,
-            //         ),
-            // ),
-          ),
+                      SizedBox(width: sizer.w(12)),
+                      Expanded(
+                        child: ReusableButton(
+                          onTap: () {
+                            bottomBarController.changeTab(1);
+                            context.pop();
+                          },
+                          text: AppStrings.startChat(context),
+                          height: sizer.h(30),
+                          fontSize: sizer.w(12),
+                          fontWeight: FontWeight.w500,
+                          textColor: AppColors.black,
+                          buttonColor: AppColors.white,
+                          borderRadius: sizer.w(5),
+                          borderColor: AppColors.black,
+                          iconImage: SvgPicture.asset(
+                            AppSvgs.unSelectChatIcon,
+                            width: sizer.w(16),
+                            // fit: BoxFit.scaleDown,
+                          ),
+                        ),
+                      ),
+                    ],
+                  )
+                : ReusableButton(
+                    onTap: () {
+                      controller.toggleButtonState(alertIndex);
+                    },
+                    text: controller.getButtonText(alertIndex, context),
+                    height: sizer.h(30),
+                    fontSize: sizer.w(12),
+                    fontWeight: FontWeight.w500,
+                    textColor: AppColors.white,
+                    buttonColor: controller.getButtonColor(alertIndex),
+                    borderRadius: sizer.w(5),
+                    borderColor: AppColors.red,
+                    width: double.infinity,
+                    iconImage: Icon(
+                      CupertinoIcons.exclamationmark_triangle,
+                      size: sizer.w(16),
+                      color: AppColors.white,
+                    ),
+                  );
+          }),
         ],
       ],
     ),

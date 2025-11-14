@@ -277,5 +277,9 @@
 
     "chatWithTheUserWhomYouTrust": "Chat with the user whom you trust",
     "requestChat": "Request Chat",
-    "acceptedChat": "Accepted Chat"
+    "acceptedChat": "Accepted Chat",
+
+    "startChat": "Start Chat",
+    "noRequestsFound": "No requests found"
+    
   }
