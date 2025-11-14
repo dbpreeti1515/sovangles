@@ -5,4 +5,5 @@ class AppJsonImage {
   static const String nearbyAlerts = '$jsonURL/alert.json';
   static const String emergency = '$jsonURL/emergency.json';
   static const String insurance = '$jsonURL/insurance.json';
+  static const String noMesseges = 'assets/json/no_messege.json';
 }

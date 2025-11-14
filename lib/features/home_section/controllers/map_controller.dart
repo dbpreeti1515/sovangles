@@ -32,6 +32,7 @@ class MapController extends GetxController {
   final Rx<LatLng?> pickupLocation = Rx<LatLng?>(null);
   final Rx<LatLng?> destinationLocation = Rx<LatLng?>(null);
   final RxSet<Polyline> polylines = <Polyline>{}.obs;
+  final RxSet<Marker> _locationMarkers = <Marker>{}.obs;
   final RxSet<Polyline> _incidentPolylines = <Polyline>{}.obs;
   final Map<String, List<LatLng>> _routePoints = {};
   final Map<String, Polyline> _basePolylines = {};
@@ -45,6 +46,7 @@ class MapController extends GetxController {
   LatLng? get userLocation => _userLocation.value;
   bool get isRouteLoading => _isRouteLoading.value;
   Set<Circle> get incidentCircles => _incidentCircles;
+  Set<Marker> get locationMarkers => _locationMarkers;
 
   // ------------------- Lifecycle -----------------
   @override
@@ -91,6 +93,8 @@ class MapController extends GetxController {
 
       // ⭐ Reverse Geocode here
       await _setCurrentAddress(latLng);
+
+      _ensurePickupDefaults(latLng);
     } catch (e) {
       print("Error: $e");
     } finally {
@@ -139,14 +143,36 @@ class MapController extends GetxController {
   Future<void> refreshLocation() async => _getCurrentLocation();
 
   // ------------------- Update locations -----------------
-  void setPickupLocation(LatLng pos) => pickupLocation.value = pos;
-  void setDestinationLocation(LatLng pos) => destinationLocation.value = pos;
+  void setPickupLocation(LatLng pos) {
+    pickupLocation.value = pos;
+    _upsertLocationMarker(
+      markerId: 'pickup_location',
+      position: pos,
+      hue: BitmapDescriptor.hueBlue,
+      title: 'Start',
+    );
+    _fetchRoutesIfReady();
+  }
+
+  void setDestinationLocation(LatLng pos) {
+    destinationLocation.value = pos;
+    _upsertLocationMarker(
+      markerId: 'destination_location',
+      position: pos,
+      hue: BitmapDescriptor.hueRed,
+      title: 'Destination',
+    );
+    _fetchRoutesIfReady();
+  }
 
   // --------------------------------------------------------------------
   // 🔥 Fetch all possible routes using Directions API with "alternatives=true"
   // --------------------------------------------------------------------
   Future<void> getAllRoutes() async {
-    if (pickupLocation.value == null || destinationLocation.value == null) {
+    if (pickupLocation.value == null ||
+        destinationLocation.value == null ||
+        pickupController.text.isEmpty ||
+        destinationController.text.isEmpty) {
       Fluttertoast.showToast(
         msg: "Missing Location",
         toastLength: Toast.LENGTH_SHORT,
@@ -442,6 +468,48 @@ class MapController extends GetxController {
       ..clear()
       ..addAll(updatedCircles);
     _incidentCircles.refresh();
+  }
+
+  void _fetchRoutesIfReady() {
+    if (_isRouteLoading.value ||
+        pickupLocation.value == null ||
+        destinationLocation.value == null) {
+      return;
+    }
+    getAllRoutes();
+  }
+
+  void _upsertLocationMarker({
+    required String markerId,
+    required LatLng position,
+    required double hue,
+    required String title,
+  }) {
+    final marker = Marker(
+      markerId: MarkerId(markerId),
+      position: position,
+      icon: BitmapDescriptor.defaultMarkerWithHue(hue),
+      infoWindow: InfoWindow(title: title),
+    );
+
+    _locationMarkers.removeWhere(
+      (existing) => existing.markerId.value == markerId,
+    );
+    _locationMarkers
+      ..add(marker)
+      ..refresh();
+  }
+
+  void _ensurePickupDefaults(LatLng position) {
+    if (pickupLocation.value != null) return;
+    pickupLocation.value = position;
+    _upsertLocationMarker(
+      markerId: 'pickup_location',
+      position: position,
+      hue: BitmapDescriptor.hueBlue,
+      title: 'Start',
+    );
+    _fetchRoutesIfReady();
   }
 }
 

@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sovangels/features/chatting_section/widget/accepted_chat.dart';
-import 'package:sovangels/features/chatting_section/widget/request_chat.dart';
-import 'package:sovangels/features/profile_section/common_controller/profile_controller.dart';
+import 'package:lottie/lottie.dart';
+import 'package:sovangels/features/chatting_section/controllers/chat_screen_controller.dart';
+import 'package:sovangels/features/chatting_section/views/widget/chat_card.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
+import 'package:sovangels/utils/constants/app_json_image.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
 
@@ -14,7 +15,8 @@ class ChatListScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     AppSizer sizer = AppSizer(context);
-    final ProfileController controller = Get.put(ProfileController());
+    final ChatScreenController controller = Get.put(ChatScreenController());
+
     return Scaffold(
       backgroundColor: AppColors.white1,
       body: Stack(
@@ -33,12 +35,12 @@ class ChatListScreen extends StatelessWidget {
                 border: Border(
                   bottom: BorderSide(
                     width: 1,
-                    color: AppColors.grey1.withOpacity(0.3),
+                    color: AppColors.grey1.withAlpha((0.3 * 255).round()),
                   ),
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.1),
+                    color: AppColors.black.withAlpha((0.1 * 255).round()),
                     blurRadius: 10,
                     offset: const Offset(0, 2),
                   ),
@@ -148,25 +150,44 @@ class ChatListScreen extends StatelessWidget {
           ),
 
           Positioned(
-            top: sizer.h(240),
+            top: sizer.h(180),
             left: 0,
             right: 0,
             bottom: 0,
-            child: Obx(
-              () => controller.selectedTab == 0
+            child: Obx(() {
+              return controller.alertController.isButtonTapped(0)
                   ? ListView.separated(
-                      itemBuilder: (context, index) => RequestChat(),
                       separatorBuilder: (context, index) =>
                           SizedBox(height: sizer.h(15)),
-                      itemCount: 3,
+                      itemCount: controller.selectedTab == 0 ? 3 : 1,
+                      itemBuilder: (context, index) => ChatTile(
+                        imageUrl:
+                            "https://people.com/thmb/oiFF3GVAhN_G6Jinldcn7rkTHw4=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc():focal(959x345:961x347)/chris-evans-2-2000-7973e8b1e82648aeb47203ba0fedf2d6.jpg",
+                        name: 'Brooklyn Simmons',
+                        message: 'Trust 80%',
+                        onTap: () {},
+                      ),
                     )
-                  : ListView.separated(
-                      itemBuilder: (context, index) => AcceptedChat(),
-                      separatorBuilder: (context, index) =>
-                          SizedBox(height: sizer.h(15)),
-                      itemCount: 1,
-                    ),
-            ),
+                  : Center(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Lottie.asset(
+                            AppJsonImage.noMesseges,
+                            width: sizer.w(200),
+                            height: sizer.h(200),
+                          ),
+                          AppText(
+                            text: AppStrings.noRequestsFound(context),
+                            fontSize: sizer.w(16),
+                            fontWeight: FontWeight.w500,
+                            color: AppColors.grey1,
+                          ),
+                        ],
+                      ),
+                    );
+            }),
           ),
         ],
       ),

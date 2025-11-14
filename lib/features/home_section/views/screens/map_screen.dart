@@ -8,7 +8,6 @@ import 'package:google_places_flutter/google_places_flutter.dart';
 import 'package:sovangels/features/home_section/controllers/map_controller.dart';
 import 'package:sovangels/features/home_section/widgets/incident_sheet.dart';
 import 'package:sovangels/features/profile_section/setting_section/controllers/language_controller.dart';
-import 'package:sovangels/utils/components/buttons/app_button.dart';
 import 'package:sovangels/utils/components/dashed_border/dashed_border.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
@@ -56,6 +55,7 @@ class MapScreen extends StatelessWidget {
               zoomControlsEnabled: true,
               polylines: Set<Polyline>.from(mapController.polylines),
               circles: mapController.incidentCircles,
+              markers: mapController.locationMarkers,
             );
           }),
           Obx(() {
@@ -171,11 +171,13 @@ class MapScreen extends StatelessWidget {
                             final lng = double.parse(prediction.lng!);
                             mapController.setPickupLocation(LatLng(lat, lng));
                           },
-                          itemClick: (dynamic prediction) {
-                            mapController.pickupController.text =
-                                prediction.description!;
-                            mapController.pickupFocusNode.requestFocus();
-                          },
+                      itemClick: (dynamic prediction) {
+                        mapController.pickupController.text =
+                            prediction.description!;
+                        mapController.pickupFocusNode.unfocus();
+                        mapController.destinationFocusNode.unfocus();
+                        FocusScope.of(context).unfocus();
+                      },
                         ),
                       ),
                       SizedBox(height: sizer.h(10)),
@@ -215,7 +217,9 @@ class MapScreen extends StatelessWidget {
                             // <-- dynamic here
                             mapController.destinationController.text =
                                 prediction.description!;
-                            mapController.destinationFocusNode.requestFocus();
+                            mapController.pickupFocusNode.unfocus();
+                            mapController.destinationFocusNode.unfocus();
+                            FocusScope.of(context).unfocus();
                           },
                         ),
                       ),
@@ -224,27 +228,6 @@ class MapScreen extends StatelessWidget {
                   ),
                 ),
               ],
-            ),
-            Obx(
-              () => Align(
-                alignment: Alignment.centerRight,
-                child: ReusableButton(
-                  height: sizer.h(20),
-                  width: sizer.w(100),
-                  text: mapController.isRouteLoading
-                      ? 'Searching...'
-                      : 'Search',
-                  textColor: AppColors.white,
-                  fontSize: sizer.w(12),
-                  isEnable: !mapController.isRouteLoading,
-                  buttonColor: AppColors.red,
-                  onTap: mapController.isRouteLoading
-                      ? null
-                      : () {
-                          mapController.getAllRoutes();
-                        },
-                ),
-              ),
             ),
           ],
         ),
