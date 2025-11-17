@@ -204,6 +204,7 @@ class MapScreen extends StatelessWidget {
                       SizedBox(
                         height: sizer.h(40),
                         child: GooglePlaceAutoCompleteTextField(
+                          textStyle: TextStyle(color: AppColors.blueText3),
                           boxDecoration: BoxDecoration(),
                           focusNode: mapController.pickupFocusNode,
                           textEditingController: mapController.pickupController,
@@ -255,6 +256,7 @@ class MapScreen extends StatelessWidget {
                           debounceTime: 400,
                           isLatLngRequired: true,
                           isCrossBtnShown: true,
+                          textInputAction: TextInputAction.next,
                           getPlaceDetailWithLatLng: (dynamic prediction) {
                             final lat = double.parse(prediction.lat!);
                             final lng = double.parse(prediction.lng!);

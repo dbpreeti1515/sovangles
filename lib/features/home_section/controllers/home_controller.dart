@@ -159,12 +159,14 @@ class HomeScreenController extends GetxController {
   // ------------------- Get dynamic radius -----------------
   int getDynamicRadius(double zoom) {
     print("Zoom: $zoom");
-    if (zoom >= 18) return 100;
-    if (zoom >= 16) return 90;
-    if (zoom >= 14) return 80;
-    if (zoom >= 12) return 60;
-    if (zoom >= 10) return 50;
-    return 10;
+    if (zoom >= 18) return 150;
+    if (zoom >= 17) return 120;
+    if (zoom >= 16) return 100;
+    if (zoom >= 15) return 80;
+    // if (zoom >= 14) return 80;
+    // if (zoom >= 12) return 60;
+    if (zoom >= 12) return 50;
+    return 18;
   }
 
   // ------------------- Set map controller -----------------
@@ -204,6 +206,5 @@ class HomeScreenController extends GetxController {
   // ------------------- Refresh location -----------------
   Future<void> refreshLocation() async {
     await _getCurrentLocation();
-    
   }
 }

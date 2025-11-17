@@ -83,12 +83,17 @@ class HomeScreen extends StatelessWidget {
                     WeightedLatLng(LatLng(22.710403, 75.850994), weight: 1.0),
                   ],
                   radius: HeatmapRadius.fromPixels(
-                    mapController
-                        .getDynamicRadius(mapController.zoom)
-                        .clamp(20, 50),
+                    mapController.getDynamicRadius(mapController.zoom),
                   ),
                   gradient: HeatmapGradient([
-                    HeatmapGradientColor(AppColors.redAlert, 1.0),
+                    // HeatmapGradientColor(
+                    //   Color(0x00FF0000),
+                    //   0.0,
+                    // ), // Transparent red outer glow
+                    HeatmapGradientColor(Color(0xFFFF9999), 0.05),
+                    HeatmapGradientColor(Color(0xFFFF0000), 1.0),
+                    // HeatmapGradientColor(Color(0xFFFF4444), 0.6),
+                    // HeatmapGradientColor(Color(0xFFFF0000), 1.0),
                   ], colorMapSize: 256),
                 ),
 
