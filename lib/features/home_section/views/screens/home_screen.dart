@@ -24,7 +24,9 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final HomeScreenController mapController = Get.put(HomeScreenController());
+    final HomeScreenController mapController = Get.put(
+      HomeScreenController(context: context),
+    );
     final SosController sosController = Get.put(SosController());
     final LanguageController languageController =
         Get.find<LanguageController>();
@@ -69,8 +71,6 @@ class HomeScreen extends StatelessWidget {
               onCameraMove: mapController.onCameraMove,
               markers: mapController.markers,
 
-              // The heatmap data remains as you provided, using coordinates
-              // from the controller (userLocation) and hardcoded points.
               heatmaps: {
                 Heatmap(
                   heatmapId: const HeatmapId('heatmap'),
@@ -86,37 +86,13 @@ class HomeScreen extends StatelessWidget {
                     mapController.getDynamicRadius(mapController.zoom),
                   ),
                   gradient: HeatmapGradient([
-                    // HeatmapGradientColor(
-                    //   Color(0x00FF0000),
-                    //   0.0,
-                    // ), // Transparent red outer glow
-                    HeatmapGradientColor(Color(0xFFFF9999), 0.05),
-                    HeatmapGradientColor(Color(0xFFFF0000), 1.0),
-                    // HeatmapGradientColor(Color(0xFFFF4444), 0.6),
-                    // HeatmapGradientColor(Color(0xFFFF0000), 1.0),
+                    HeatmapGradientColor(
+                      AppColors.heatmapRed.withAlpha((.5 * 255).round()),
+                      0.05,
+                    ),
+                    // HeatmapGradientColor(AppColors.redAlert, 1.0),
                   ], colorMapSize: 256),
                 ),
-
-                // Heatmap(
-                //   heatmapId: const HeatmapId('heatmap'),
-                //   data: [
-                //     WeightedLatLng(
-                //       mapController.userLocation ?? const LatLng(0, 0),
-                //       weight: 1.0,
-                //     ),
-                //     const WeightedLatLng(LatLng(22.6987, 75.8817), weight: 1.0),
-                //     const WeightedLatLng(
-                //       LatLng(22.710403, 75.850994),
-                //       weight: 1.0,
-                //     ),
-                //   ],
-                //   radius: HeatmapRadius.fromPixels(
-                //     mapController.getDynamicRadius(mapController.zoom),
-                //   ),
-                //   gradient: HeatmapGradient([
-                //     HeatmapGradientColor(Colors.red, 1.0),
-                //   ], colorMapSize: 256),
-                // ),
               },
             );
           }),

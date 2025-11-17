@@ -204,7 +204,6 @@ class MapScreen extends StatelessWidget {
                       SizedBox(
                         height: sizer.h(40),
                         child: GooglePlaceAutoCompleteTextField(
-                          textStyle: TextStyle(color: AppColors.blueText3),
                           boxDecoration: BoxDecoration(),
                           focusNode: mapController.pickupFocusNode,
                           textEditingController: mapController.pickupController,
