@@ -3,13 +3,18 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:google_places_flutter/google_places_flutter.dart';
+import 'package:google_places_flutter/model/prediction.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:sovangels/features/home_section/controllers/map_controller.dart';
 import 'package:sovangels/features/home_section/widgets/incident_sheet.dart';
+import 'package:sovangels/features/home_section/widgets/shimmer_card.dart';
 import 'package:sovangels/features/profile_section/setting_section/controllers/language_controller.dart';
 import 'package:sovangels/utils/components/dashed_border/dashed_border.dart';
+import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
@@ -28,6 +33,35 @@ class MapScreen extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: AppColors.white1,
+      floatingActionButtonLocation: FloatingActionButtonLocation.startTop,
+      floatingActionButton: InkWell(
+        onTap: () {
+          print("Back button pressed");
+          context.pop();
+        },
+        child: Container(
+          padding: EdgeInsets.symmetric(
+            vertical: sizer.h(10),
+            horizontal: sizer.w(10),
+          ),
+          decoration: BoxDecoration(
+            color: AppColors.blueBorder.withAlpha((.5 * 255).round()),
+            borderRadius: BorderRadius.circular(sizer.w(50)),
+            boxShadow: [
+              BoxShadow(
+                color: AppColors.black.withAlpha((.1 * 255).round()),
+                blurRadius: sizer.w(6),
+                offset: const Offset(0, 1),
+              ),
+            ],
+          ),
+          child: SvgPicture.asset(
+            AppSvgs.arrowLeft,
+            width: sizer.w(20),
+            height: sizer.h(20),
+          ),
+        ),
+      ),
       body: Stack(
         children: [
           Obx(() {
@@ -36,7 +70,7 @@ class MapScreen extends StatelessWidget {
                 child: Shimmer.fromColors(
                   baseColor: Colors.grey.shade300,
                   highlightColor: Colors.grey.shade100,
-                  child: Container(color: Colors.white),
+                  child: buildWaveShimmer(),
                 ),
               );
             }
@@ -71,7 +105,11 @@ class MapScreen extends StatelessWidget {
             return Container(
               color: Colors.black26,
               alignment: Alignment.center,
-              child: const CircularProgressIndicator(),
+              child: Shimmer.fromColors(
+                baseColor: Colors.grey.shade300,
+                highlightColor: Colors.grey.shade100,
+                child: buildWaveShimmer(),
+              ),
             );
           }),
           _buildFloatingControls(sizer, mapController, context),
@@ -87,7 +125,10 @@ class MapScreen extends StatelessWidget {
   ) {
     return SafeArea(
       child: Column(
-        children: [_buildLocationInfo(sizer, mapController, context)],
+        children: [
+          SizedBox(height: sizer.h(25)),
+          _buildLocationInfo(sizer, mapController, context),
+        ],
       ),
     );
   }
@@ -103,9 +144,11 @@ class MapScreen extends StatelessWidget {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: sizer.w(16)),
       child: Container(
-        width: double.infinity,
         alignment: Alignment.center,
-        padding: EdgeInsets.all(sizer.w(25)),
+        padding: EdgeInsets.symmetric(
+          vertical: sizer.h(10),
+          horizontal: sizer.w(20),
+        ),
         decoration: BoxDecoration(
           color: AppColors.white,
           borderRadius: BorderRadius.circular(sizer.w(10)),
@@ -171,8 +214,44 @@ class MapScreen extends StatelessWidget {
                             border: InputBorder.none,
                             enabledBorder: InputBorder.none,
                             prefix: SizedBox(width: sizer.w(10)),
-                            hintStyle: TextStyle(color: AppColors.blueText3),
+                            hintStyle: GoogleFonts.montserrat(
+                              color: AppColors.greyText,
+                            ),
                           ),
+                          // ⭐ Custom suggestion tile UI
+                          itemBuilder: (context, index, Prediction prediction) {
+                            return Container(
+                              padding: EdgeInsets.symmetric(
+                                vertical: sizer.h(12),
+                                horizontal: sizer.w(16),
+                              ),
+                              decoration: BoxDecoration(
+                                color: AppColors.white,
+                                border: Border(
+                                  bottom: BorderSide(color: AppColors.grey2),
+                                ),
+                              ),
+                              child: Row(
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                children: [
+                                  Icon(
+                                    Icons.location_on,
+                                    color: AppColors.red,
+                                    size: sizer.w(20),
+                                  ),
+                                  SizedBox(width: sizer.w(10)),
+                                  Expanded(
+                                    child: AppText(
+                                      text: prediction.description ?? "",
+                                      color: AppColors.blackText,
+                                      fontSize: sizer.w(13),
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            );
+                          },
                           debounceTime: 400,
                           isLatLngRequired: true,
                           isCrossBtnShown: true,
@@ -212,12 +291,49 @@ class MapScreen extends StatelessWidget {
                             border: InputBorder.none,
                             enabledBorder: InputBorder.none,
                             prefix: SizedBox(width: sizer.w(10)),
+                            hintStyle: GoogleFonts.montserrat(
+                              color: AppColors.greyText,
+                            ),
                           ),
+
+                          itemBuilder: (context, index, Prediction prediction) {
+                            return Container(
+                              padding: EdgeInsets.symmetric(
+                                vertical: sizer.h(12),
+                                horizontal: sizer.w(16),
+                              ),
+                              decoration: BoxDecoration(
+                                color: AppColors.white,
+                                border: Border(
+                                  bottom: BorderSide(color: AppColors.grey2),
+                                ),
+                              ),
+                              child: Row(
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                children: [
+                                  Icon(
+                                    Icons.location_on,
+                                    color: AppColors.red,
+                                    size: sizer.w(20),
+                                  ),
+                                  SizedBox(width: sizer.w(10)),
+                                  Expanded(
+                                    child: AppText(
+                                      text: prediction.description ?? "",
+                                      color: AppColors.blackText,
+                                      fontSize: sizer.w(13),
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            );
+                          },
+
                           debounceTime: 400,
                           isCrossBtnShown: true,
                           isLatLngRequired: true,
                           getPlaceDetailWithLatLng: (dynamic prediction) {
-                            // <-- dynamic here
                             final lat = double.parse(prediction.lat!);
                             final lng = double.parse(prediction.lng!);
                             mapController.setDestinationLocation(
