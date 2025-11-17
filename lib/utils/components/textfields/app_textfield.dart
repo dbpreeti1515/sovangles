@@ -17,6 +17,7 @@ class AppTextfield extends StatelessWidget {
     this.validator,
     this.borderColor,
     this.hintFontSize,
+    this.fillColor = AppColors.white,
   });
 
   final String hintText;
@@ -31,6 +32,7 @@ class AppTextfield extends StatelessWidget {
   final FormFieldValidator<String>? validator;
   final Color? borderColor;
   final double? hintFontSize;
+  final Color fillColor;
   @override
   Widget build(BuildContext context) {
     final w = MediaQuery.of(context).size.width;
@@ -51,7 +53,7 @@ class AppTextfield extends StatelessWidget {
         maxLines: maxLines,
         decoration: InputDecoration(
           filled: true,
-          fillColor: AppColors.white,
+          fillColor: fillColor,
           prefixIcon: prefixIcon,
           suffixIcon: suffixIcon,
           hintText: hintText,
