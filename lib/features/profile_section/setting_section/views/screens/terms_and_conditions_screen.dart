@@ -15,7 +15,7 @@ class TermsAndConditionsScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppColors.white1,
       appBar: SimpleAppBar(
-        title: "${AppStrings.termsAndConditions}s",
+        title: AppStrings.termsAndConditions(context),
         showBackButton: true,
       ),
       body: SafeArea(

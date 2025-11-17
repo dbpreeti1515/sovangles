@@ -449,8 +449,23 @@ class AppStrings {
       _translate(context, 'passwordIsRequired');
   static String passwordMustBeAtLeast8CharactersLong(BuildContext context) =>
       _translate(context, 'passwordMustBeAtLeast8CharactersLong');
+  static String passwordMustContainAtLeastOneUppercaseLetter(
+    BuildContext context,
+  ) => _translate(context, 'passwordMustContainAtLeastOneUppercaseLetter');
+  static String passwordMustContainAtLeastOneLowercaseLetter(
+    BuildContext context,
+  ) => _translate(context, 'passwordMustContainAtLeastOneLowercaseLetter');
+  static String passwordMustContainAtLeastOneNumber(BuildContext context) =>
+      _translate(context, 'passwordMustContainAtLeastOneNumber');
+  static String passwordMustContainAtLeastOneSpecialCharacter(
+    BuildContext context,
+  ) => _translate(context, 'passwordMustContainAtLeastOneSpecialCharacter');
   static String pleaseEnterValidContactNo(BuildContext context) =>
       _translate(context, 'pleaseEnterValidContactNo');
+  static String contactNumberShouldContainDigitsOnly(BuildContext context) =>
+      _translate(context, 'contactNumberShouldContainDigitsOnly');
+  static String contactNumberMustBe10DigitsLong(BuildContext context) =>
+      _translate(context, 'contactNumberMustBe10DigitsLong');
   static String icNumberIsRequired(BuildContext context) =>
       _translate(context, 'icNumberIsRequired');
   static String icNumberMustBeExactly12Digits(BuildContext context) =>

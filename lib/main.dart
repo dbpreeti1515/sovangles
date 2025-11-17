@@ -22,7 +22,7 @@ Future<void> main() async {
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
       statusBarColor: Colors.transparent,
-      statusBarIconBrightness: Brightness.light,
+      statusBarIconBrightness: Brightness.dark,
       statusBarBrightness: Brightness.dark,
     ),
   );
@@ -112,7 +112,7 @@ class _MyAppState extends State<MyApp> {
             elevation: 0,
             systemOverlayStyle: SystemUiOverlayStyle(
               statusBarColor: Colors.transparent,
-              statusBarIconBrightness: Brightness.light,
+              statusBarIconBrightness: Brightness.dark,
               statusBarBrightness: Brightness.dark,
             ),
           ),
