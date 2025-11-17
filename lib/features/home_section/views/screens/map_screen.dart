@@ -5,6 +5,7 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:google_places_flutter/google_places_flutter.dart';
+import 'package:shimmer/shimmer.dart';
 import 'package:sovangels/features/home_section/controllers/map_controller.dart';
 import 'package:sovangels/features/home_section/widgets/incident_sheet.dart';
 import 'package:sovangels/features/profile_section/setting_section/controllers/language_controller.dart';
@@ -31,7 +32,13 @@ class MapScreen extends StatelessWidget {
         children: [
           Obx(() {
             if (mapController.isLoading) {
-              return const Center(child: CircularProgressIndicator());
+              return Positioned.fill(
+                child: Shimmer.fromColors(
+                  baseColor: Colors.grey.shade300,
+                  highlightColor: Colors.grey.shade100,
+                  child: Container(color: Colors.white),
+                ),
+              );
             }
 
             final currentLocale =
@@ -42,6 +49,7 @@ class MapScreen extends StatelessWidget {
                 mapController.setMapController(controller);
                 debugPrint("Google Map reloaded with locale: $currentLocale");
               },
+
               onCameraMove: mapController.onCameraMove,
               onTap: (position) =>
                   _handleMapTap(context, mapController, position),
@@ -171,13 +179,13 @@ class MapScreen extends StatelessWidget {
                             final lng = double.parse(prediction.lng!);
                             mapController.setPickupLocation(LatLng(lat, lng));
                           },
-                      itemClick: (dynamic prediction) {
-                        mapController.pickupController.text =
-                            prediction.description!;
-                        mapController.pickupFocusNode.unfocus();
-                        mapController.destinationFocusNode.unfocus();
-                        FocusScope.of(context).unfocus();
-                      },
+                          itemClick: (dynamic prediction) {
+                            mapController.pickupController.text =
+                                prediction.description!;
+                            mapController.pickupFocusNode.unfocus();
+                            mapController.destinationFocusNode.unfocus();
+                            FocusScope.of(context).unfocus();
+                          },
                         ),
                       ),
                       SizedBox(height: sizer.h(10)),

@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:lottie/lottie.dart' hide Marker;
+import 'package:shimmer/shimmer.dart';
 import 'package:sovangels/features/home_section/widgets/alert_bottomsheet.dart';
 import 'package:sovangels/features/profile_section/setting_section/controllers/language_controller.dart';
 import 'package:sovangels/features/sos_section/controllers/sos_controller.dart';
@@ -38,9 +39,15 @@ class HomeScreen extends StatelessWidget {
         children: [
           Obx(() {
             if (mapController.isLoading) {
-              return const Center(child: CircularProgressIndicator());
+              return Positioned.fill(
+                child: Shimmer.fromColors(
+                  baseColor: Colors.grey.shade300,
+                  highlightColor: Colors.grey.shade100,
+                  child: Container(color: Colors.white),
+                ),
+              );
             }
-            // Get current locale
+           
             final currentLocale =
                 languageController.appLocale.value.languageCode;
             return GoogleMap(
