@@ -21,6 +21,7 @@ class AppColors {
   static const Color green = Color(0xFF008000);
   static const Color red = Color(0xFFE7000B);
   static const Color lightOrange = Color(0xFFBFA980);
+  static const Color lightHeatRed = Color(0xFFFF9999);
 
   // prashant colors
   static const Color greyText = Color(0xFF717182);
@@ -61,4 +62,5 @@ class AppColors {
 
   // -------------------------------Map Colors--------------------------------
   static const Color mapPurpleAlert = Color(0XFF9747FF);
+  static const Color heatmapRed = Color(0XFFFF0000);
 }

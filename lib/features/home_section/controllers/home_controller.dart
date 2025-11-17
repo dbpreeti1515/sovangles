@@ -3,9 +3,13 @@ import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:flutter/widgets.dart';
-import 'package:sovangels/utils/constants/app_image_png.dart'; // Import for ImageConfiguration
+import 'package:sovangels/utils/constants/app_image_png.dart';
+import 'package:sovangels/utils/constants/app_sizer.dart';
 
 class HomeScreenController extends GetxController {
+  BuildContext context;
+  HomeScreenController({required this.context});
+
   // ------------------- Google Map controller -----------------
   final Rx<GoogleMapController?> _googleMapController =
       Rx<GoogleMapController?>(null);
@@ -40,15 +44,16 @@ class HomeScreenController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    loadCustomMarkerIcon(); // Load the custom icon on initialization
+    loadCustomMarkerIcon();
     _requestLocationPermission();
   }
 
   // ------------------- Load Custom Marker Icon -----------------
   Future<void> loadCustomMarkerIcon() async {
     try {
-      final icon = await BitmapDescriptor.fromAssetImage(
-        const ImageConfiguration(size: Size(250, 250)),
+      final AppSizer sizer = AppSizer(context);
+      final icon = await BitmapDescriptor.asset(
+        ImageConfiguration(size: Size(sizer.w(20), sizer.h(20))),
         AppImagesPng.dangerImage,
       );
       customIcon.value = icon;
@@ -94,7 +99,7 @@ class HomeScreenController extends GetxController {
           'Lat: ${latLng.latitude.toStringAsFixed(4)}, Lng: ${latLng.longitude.toStringAsFixed(4)}';
 
       addUserLocationMarker();
-      addHeatmapMarkers(); // 🆕 Add markers for all fixed heatmap points
+      addHeatmapMarkers();
 
       await animateToUserLocation();
     } catch (e, stackTrace) {
@@ -163,8 +168,6 @@ class HomeScreenController extends GetxController {
     if (zoom >= 17) return 120;
     if (zoom >= 16) return 100;
     if (zoom >= 15) return 80;
-    // if (zoom >= 14) return 80;
-    // if (zoom >= 12) return 60;
     if (zoom >= 12) return 50;
     return 18;
   }
