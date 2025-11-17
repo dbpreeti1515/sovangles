@@ -8,6 +8,7 @@ import 'package:google_places_flutter/google_places_flutter.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:sovangels/features/home_section/controllers/map_controller.dart';
 import 'package:sovangels/features/home_section/widgets/incident_sheet.dart';
+import 'package:sovangels/features/home_section/widgets/shimmer_card.dart';
 import 'package:sovangels/features/profile_section/setting_section/controllers/language_controller.dart';
 import 'package:sovangels/utils/components/dashed_border/dashed_border.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
@@ -36,7 +37,7 @@ class MapScreen extends StatelessWidget {
                 child: Shimmer.fromColors(
                   baseColor: Colors.grey.shade300,
                   highlightColor: Colors.grey.shade100,
-                  child: Container(color: Colors.white),
+                  child: buildWaveShimmer(),
                 ),
               );
             }
@@ -71,7 +72,11 @@ class MapScreen extends StatelessWidget {
             return Container(
               color: Colors.black26,
               alignment: Alignment.center,
-              child: const CircularProgressIndicator(),
+              child: Shimmer.fromColors(
+                baseColor: Colors.grey.shade300,
+                highlightColor: Colors.grey.shade100,
+                child: buildWaveShimmer(),
+              ),
             );
           }),
           _buildFloatingControls(sizer, mapController, context),
