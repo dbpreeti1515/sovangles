@@ -23,25 +23,37 @@ class Validator {
       return AppStrings.passwordIsRequired(context);
     } else if (value.length < 8) {
       return AppStrings.passwordMustBeAtLeast8CharactersLong(context);
+    } else if (!RegExp(r'(?=.*[A-Z])').hasMatch(value)) {
+      return AppStrings.passwordMustContainAtLeastOneUppercaseLetter(context);
+    } else if (!RegExp(r'(?=.*[a-z])').hasMatch(value)) {
+      return AppStrings.passwordMustContainAtLeastOneLowercaseLetter(context);
+    } else if (!RegExp(r'(?=.*[0-9])').hasMatch(value)) {
+      return AppStrings.passwordMustContainAtLeastOneNumber(context);
+    } else if (!RegExp(
+      r'(?=.*[~`!@#$%^&*()\-_+={}\[\]|\\:;"\<>,./?])',
+    ).hasMatch(value)) {
+      return AppStrings.passwordMustContainAtLeastOneSpecialCharacter(context);
     }
-    //  else if (!RegExp(r'(?=.*[A-Z])').hasMatch(value)) {
-    //   return 'Password must contain at least one uppercase letter';
-    // } else if (!RegExp(r'(?=.*[a-z])').hasMatch(value)) {
-    //   return 'Password must contain at least one lowercase letter';
-    // } else if (!RegExp(r'(?=.*[0-9])').hasMatch(value)) {
-    //   return 'Password must contain at least one number';
-    // } else if (!RegExp(r'(?=.*[~`!@#$%^&*()\-_+={}\[\]|\\:;"\<>,./?])')
-    //     .hasMatch(value)) {
-    //   return 'Password must contain at least one special character';
-    // }
     return null;
   }
 
   // VALIDATE CONTACT NUMBER
   static String? validateContactNo(String? value, BuildContext context) {
-    if (value!.isEmpty || value.length < 10 || value.length > 20) {
+    if (value == null || value.isEmpty) {
       return AppStrings.pleaseEnterValidContactNo(context);
     }
+
+    // Check only digits 0–9
+    final digitOnly = RegExp(r'^[0-9]+$');
+    if (!digitOnly.hasMatch(value)) {
+      return AppStrings.contactNumberShouldContainDigitsOnly(context);
+    }
+
+    // Must be exactly 10 digits (you can change this)
+    if (value.length != 10) {
+      return AppStrings.contactNumberMustBe10DigitsLong(context);
+    }
+
     return null;
   }
 

@@ -119,6 +119,7 @@ class LoginScreen extends StatelessWidget {
                                 ),
                               ),
                             ),
+                            SizedBox(height: sizer.h(8)),
 
                             Obx(
                               () => AppPasswordField(
@@ -169,7 +170,7 @@ class LoginScreen extends StatelessWidget {
                                 AppSnackBar.showSnackbar(
                                   context: context,
                                   message: AppStrings.loginSuccessful(context),
-                                ); 
+                                );
                               },
                             ),
                             SizedBox(height: sizer.h(12)),
