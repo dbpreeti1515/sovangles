@@ -1,8 +1,7 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:intl/intl.dart';
-import 'package:sovangels/features/chatting_section/widget/chat_bubble.dart';
+import 'package:sovangels/features/chatting_section/views/widget/chat_bubble.dart';
 import 'package:sovangels/utils/components/appbar/simple_app_bar.dart';
 import 'package:sovangels/utils/components/textfields/app_textfield.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
@@ -19,7 +18,6 @@ class ChatScreen extends StatelessWidget {
       appBar: SimpleAppBar(
         title: 'Unknown User',
         showBackButton: true,
-        elevation: 2,
       ),
       backgroundColor: AppColors.white1,
       body: SingleChildScrollView(
