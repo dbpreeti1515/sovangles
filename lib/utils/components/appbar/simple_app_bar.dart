@@ -10,36 +10,37 @@ class SimpleAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String title;
   final bool showBackButton;
   final VoidCallback? leadingTap;
-  final double elevation;
+  final bool showShadow;
   const SimpleAppBar({
     super.key,
     required this.title,
     this.showBackButton = true,
     this.leadingTap,
-    this.elevation = 0.0,
+    this.showShadow = false,
   });
 
   @override
   Widget build(BuildContext context) {
     final sizer = AppSizer(context);
     return Container(
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.only(
-          bottomLeft: Radius.circular(sizer.w(20)),
-          bottomRight: Radius.circular(sizer.w(20)),
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.black.withAlpha((0.1 * 255).round()),
-            blurRadius: 10,
-            spreadRadius: 3,
-            offset: Offset(0, 3),
-          ),
-        ],
-      ),
+      decoration: showShadow
+          ? BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.only(
+                bottomLeft: Radius.circular(sizer.w(20)),
+                bottomRight: Radius.circular(sizer.w(20)),
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: AppColors.black.withAlpha((0.2 * 255).round()),
+                  blurRadius: 4,
+                  spreadRadius: 1,
+                  offset: Offset(0, 1),
+                ),
+              ],
+            )
+          : null,
       child: AppBar(
-        elevation: elevation,
         automaticallyImplyLeading: false,
         centerTitle: true,
         scrolledUnderElevation: 0.0,

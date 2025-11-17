@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sovangels/features/chatting_section/views/screens/chat_list_screen.dart';
-import 'package:sovangels/features/chatting_section/views/screens/chat_screen.dart';
+import 'package:sovangels/features/chatting_section/views/screens/chat_detail_screen.dart';
 import 'package:sovangels/features/home_section/views/screens/map_screen.dart';
 import 'package:sovangels/features/profile_section/setting_section/views/screens/change_language_screen.dart';
 import 'package:sovangels/features/profile_section/setting_section/views/screens/emergency_contact_screen.dart';

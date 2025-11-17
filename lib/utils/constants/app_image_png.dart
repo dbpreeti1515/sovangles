@@ -12,7 +12,7 @@ class AppImagesPng {
   static const String messageQuestion = '$svgURL/messageQuestion.png';
   static const String notificationStatus = '$svgURL/notificationStatus.png';
   static const String privacyPolicy = '$svgURL/privacyPolicy.png';
-  static const String settingProfile = '$svgURL/settingProfile.png';
+  static const String settingProfile = 'assets/png/settingProfile.png';
   static const String helpSupport = '$svgURL/imgHelpAndSupport.png';
   static const String emailSupport = '$svgURL/imgHelpEmail.png';
 

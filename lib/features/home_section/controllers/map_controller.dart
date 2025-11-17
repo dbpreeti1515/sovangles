@@ -430,12 +430,13 @@ class MapController extends GetxController {
   }
 
   double _getIncidentCircleRadius(double zoomLevel) {
-    if (zoomLevel >= 18) return 35;
-    if (zoomLevel >= 16) return 60;
-    if (zoomLevel >= 14) return 90;
-    if (zoomLevel >= 12) return 120;
-    if (zoomLevel >= 10) return 160;
-    return 220;
+    if (zoomLevel >= 20) return 15;
+    if (zoomLevel >= 18) return 20;
+    if (zoomLevel >= 16) return 25;
+    if (zoomLevel >= 14) return 35;
+    if (zoomLevel >= 12) return 60;
+    if (zoomLevel >= 10) return 90;
+    return 160;
   }
 
   void _addIncidentCircle(LatLng center) {
