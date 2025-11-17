@@ -100,7 +100,7 @@ class MapScreen extends StatelessWidget {
         padding: EdgeInsets.all(sizer.w(25)),
         decoration: BoxDecoration(
           color: AppColors.white,
-          borderRadius: BorderRadius.circular(sizer.w(7)),
+          borderRadius: BorderRadius.circular(sizer.w(10)),
           boxShadow: [
             BoxShadow(
               color: AppColors.black.withAlpha((.1 * 255).round()),
@@ -153,6 +153,7 @@ class MapScreen extends StatelessWidget {
                       SizedBox(
                         height: sizer.h(40),
                         child: GooglePlaceAutoCompleteTextField(
+                          boxDecoration: BoxDecoration(),
                           focusNode: mapController.pickupFocusNode,
                           textEditingController: mapController.pickupController,
                           googleAPIKey: dotenv.env['GOOGLE_MAPS_API_KEY'] ?? '',
@@ -162,6 +163,7 @@ class MapScreen extends StatelessWidget {
                             border: InputBorder.none,
                             enabledBorder: InputBorder.none,
                             prefix: SizedBox(width: sizer.w(10)),
+                            hintStyle: TextStyle(color: AppColors.blueText3),
                           ),
                           debounceTime: 400,
                           isLatLngRequired: true,
@@ -171,13 +173,13 @@ class MapScreen extends StatelessWidget {
                             final lng = double.parse(prediction.lng!);
                             mapController.setPickupLocation(LatLng(lat, lng));
                           },
-                      itemClick: (dynamic prediction) {
-                        mapController.pickupController.text =
-                            prediction.description!;
-                        mapController.pickupFocusNode.unfocus();
-                        mapController.destinationFocusNode.unfocus();
-                        FocusScope.of(context).unfocus();
-                      },
+                          itemClick: (dynamic prediction) {
+                            mapController.pickupController.text =
+                                prediction.description!;
+                            mapController.pickupFocusNode.unfocus();
+                            mapController.destinationFocusNode.unfocus();
+                            FocusScope.of(context).unfocus();
+                          },
                         ),
                       ),
                       SizedBox(height: sizer.h(10)),
@@ -190,6 +192,7 @@ class MapScreen extends StatelessWidget {
                       SizedBox(
                         height: sizer.h(40),
                         child: GooglePlaceAutoCompleteTextField(
+                          boxDecoration: BoxDecoration(),
                           focusNode: mapController.destinationFocusNode,
                           textInputAction: TextInputAction.done,
                           textEditingController:

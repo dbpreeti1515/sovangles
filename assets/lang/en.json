@@ -280,6 +280,8 @@
     "acceptedChat": "Accepted Chat",
 
     "startChat": "Start Chat",
-    "noRequestsFound": "No requests found"
+    "noRequestsFound": "No requests found",
+
+    "sosChat": "SOS chat"
     
   }
