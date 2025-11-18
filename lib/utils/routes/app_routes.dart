@@ -5,6 +5,7 @@ import 'package:sovangels/features/chatting_section/views/screens/chat_detail_sc
 import 'package:sovangels/features/home_section/views/screens/map_screen.dart';
 import 'package:sovangels/features/profile_section/setting_section/views/screens/change_language_screen.dart';
 import 'package:sovangels/features/profile_section/setting_section/views/screens/emergency_contact_screen.dart';
+import 'package:sovangels/features/report_section/views/screens/select_location_screen.dart';
 import 'package:sovangels/features/splash_screen/views/splash_screen.dart';
 import 'package:sovangels/utils/routes/app_constants.dart';
 import 'package:sovangels/features/authentication/views/screens/create_password_screen.dart';
@@ -201,9 +202,15 @@ class AppRoutes {
         pageBuilder: (context, state) =>
             _buildTransitionPage(context, state, ChatListScreen()),
       ),
-      GoRoute(path: AppConstants.chatScreenRoute,
+      GoRoute(
+        path: AppConstants.chatScreenRoute,
         pageBuilder: (context, state) =>
             _buildTransitionPage(context, state, ChatScreen()),
+      ),
+      GoRoute(
+        path: AppConstants.selectLocationRoute,
+        pageBuilder: (context, state) =>
+            _buildTransitionPage(context, state, SelectLocationScreen()),
       ),
     ],
   );

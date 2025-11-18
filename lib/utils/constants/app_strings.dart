@@ -406,6 +406,8 @@ class AppStrings {
       _translate(context, 'metroStation');
   static String nearbyAlerts(BuildContext context) =>
       _translate(context, 'nearbyAlerts');
+  static String chooseYourLocation(BuildContext context) =>
+      _translate(context, 'chooseYourLocation');
 
   // --- Location Access Screen ---
   static String giveSovangelsAccessToYourPreciseLocation(

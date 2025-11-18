@@ -23,8 +23,11 @@ class ReportsController extends GetxController {
 
   void toggleIncidentType(String type) {
     if (selectedIncidentTypes.contains(type)) {
+      // Deselect if already selected
       selectedIncidentTypes.remove(type);
     } else {
+      // Clear all previous selections and select only this one
+      selectedIncidentTypes.clear();
       selectedIncidentTypes.add(type);
     }
   }
@@ -35,8 +38,11 @@ class ReportsController extends GetxController {
 
   void toggleMetroLocation(String location) {
     if (selectedMetroLocations.contains(location)) {
+      // Deselect if already selected
       selectedMetroLocations.remove(location);
     } else {
+      // Clear all previous selections and select only this one
+      selectedMetroLocations.clear();
       selectedMetroLocations.add(location);
     }
   }
