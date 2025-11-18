@@ -120,20 +120,21 @@ class GeneralAreaIncidentForm extends StatelessWidget {
           ),
           SizedBox(height: sizer.w(16)),
           AppButton(
-            text: AppStrings.post(context)  ,
+            text: AppStrings.post(context),
             onPressed: () {
-              final controller = Get.find<BottomBarController>();
-
+              final bottomBarController = Get.find<BottomBarController>();
               AppBottomSheet.showDeleteAccountBottomSheet(
                 context,
                 imageUrl: AppSvgs.tickIcon,
                 title: AppStrings.thankYouForReporting(context),
-                message: AppStrings.yourInputMakesSovangelsStrongerStaySafe(context),
+                message: AppStrings.yourInputMakesSovangelsStrongerStaySafe(
+                  context,
+                ),
                 isButtons: false,
               );
 
               Future.delayed(const Duration(seconds: 1), () {
-                controller.changeTab(0);
+                bottomBarController.changeTab(0);
               });
             },
             color: AppColors.goldenAmber,

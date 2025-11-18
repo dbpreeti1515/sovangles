@@ -22,6 +22,7 @@ class AppColors {
   static const Color red = Color(0xFFE7000B);
   static const Color lightOrange = Color(0xFFBFA980);
   static const Color lightHeatRed = Color(0xFFFF9999);
+  static const Color locaionWhite = Color(0xFFF2F2F2);
 
   // prashant colors
   static const Color greyText = Color(0xFF717182);
@@ -29,6 +30,7 @@ class AppColors {
   static const Color greyText3 = Color(0xFF8E8E8E);
   static const Color greyText4 = Color(0xFFB1B1B1);
   static const Color greyText5 = Color(0xFFA4A4A4);
+  static const Color greyText6 = Color(0xFF626262);
   static const Color greyBorder = Color(0xFFECECF0);
   static const Color greyContainer = Color(0xFFF9F9FB);
   static const Color greenContainer = Color(0xFFF0FDF4);

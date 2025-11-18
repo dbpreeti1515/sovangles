@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
 import 'package:sovangels/utils/constants/app_svgs.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:sovangels/features/report_section/controller/reports_controller.dart';
+import 'package:sovangels/utils/routes/app_constants.dart';
 
 class LocationSelector extends StatelessWidget {
   final ReportsController controller;
@@ -66,7 +68,9 @@ class LocationSelector extends StatelessWidget {
                               SizedBox(
                                 width: sizer.w(190),
                                 child: AppText(
-                                  text: AppStrings.selectLocationForReport(context),
+                                  text: AppStrings.selectLocationForReport(
+                                    context,
+                                  ),
                                   fontSize: sizer.w(12),
                                   fontWeight: FontWeight.w400,
                                   color: AppColors.shelterGrey,
@@ -79,21 +83,27 @@ class LocationSelector extends StatelessWidget {
                     ],
                   ),
                 ),
-                Container(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: sizer.w(10),
-                    vertical: sizer.h(4),
-                  ),
-                  decoration: BoxDecoration(
-                    color: AppColors.white,
-                    
-                    borderRadius: BorderRadius.circular(sizer.w(8)),
-                    border: Border.all(color: AppColors.white2, width: 1),
-                  ),
-                  child: AppText(
-                    text: AppStrings.select(context),
-                    fontSize: sizer.w(14),
-                    fontWeight: FontWeight.w500,
+                GestureDetector(
+                  onTap: () {
+                    // logic of select a location
+                    context.push(AppConstants.selectLocationRoute);
+                  },
+                  child: Container(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: sizer.w(10),
+                      vertical: sizer.h(4),
+                    ),
+                    decoration: BoxDecoration(
+                      color: AppColors.white,
+
+                      borderRadius: BorderRadius.circular(sizer.w(8)),
+                      border: Border.all(color: AppColors.white2, width: 1),
+                    ),
+                    child: AppText(
+                      text: AppStrings.select(context),
+                      fontSize: sizer.w(14),
+                      fontWeight: FontWeight.w500,
+                    ),
                   ),
                 ),
               ],

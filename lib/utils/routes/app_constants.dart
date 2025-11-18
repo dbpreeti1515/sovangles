@@ -25,4 +25,5 @@ class AppConstants {
   static const String mapRoute = '/map_screen';
   static const String chatListRoute = '/chat_list_screen';
   static const String chatScreenRoute = '/chat_screen';
+  static const String selectLocationRoute = '/select_location_screen';
 }
