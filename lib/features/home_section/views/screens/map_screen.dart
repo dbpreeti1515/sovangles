@@ -207,6 +207,9 @@ class MapScreen extends StatelessWidget {
                           focusNode: mapController.pickupFocusNode,
                           textEditingController: mapController.pickupController,
                           googleAPIKey: dotenv.env['GOOGLE_MAPS_API_KEY'] ?? '',
+                          textStyle: GoogleFonts.montserrat(
+                            color: AppColors.blueText3,
+                          ),
                           inputDecoration: InputDecoration(
                             hintText: AppStrings.yourLocation(context),
                             alignLabelWithHint: true,
@@ -214,7 +217,7 @@ class MapScreen extends StatelessWidget {
                             enabledBorder: InputBorder.none,
                             prefix: SizedBox(width: sizer.w(10)),
                             hintStyle: GoogleFonts.montserrat(
-                              color: AppColors.greyText,
+                              color: AppColors.blueText3,
                             ),
                           ),
                           // ⭐ Custom suggestion tile UI
