@@ -62,7 +62,6 @@ class EditProfileScreen extends StatelessWidget {
                 height: appSizer.h(44),
                 onPressed: () {
                   if (controller.formKey.currentState!.validate()) {
-                    // TODO: Save profile
                     context.pop();
                   }
                   //   if (controller.isSaving) {
@@ -87,26 +86,30 @@ class EditProfileScreen extends StatelessWidget {
                     alignment: Alignment.bottomRight,
                     children: [
                       CircleAvatar(
-                        radius: 44,
+                        radius: appSizer.w(50),
                         backgroundColor: Colors.grey.shade200,
-                        child: const Icon(
+                        child: Icon(
                           Icons.person,
-                          size: 44,
+                          size: appSizer.w(44),
                           color: AppColors.grey1,
                         ),
                       ),
                       Container(
-                        height: 28,
-                        width: 28,
+                        padding: EdgeInsets.all(appSizer.w(6)),
+                        height: appSizer.h(28),
+                        width: appSizer.w(28),
                         decoration: BoxDecoration(
-                          color: AppColors.goldenAmber,
-                          borderRadius: BorderRadius.circular(14),
-                          border: Border.all(color: Colors.white, width: 2),
+                          color: AppColors.goldenAmber2,
+                          shape: BoxShape.circle,
                         ),
-                        child: const Icon(
-                          Icons.edit,
-                          size: 16,
-                          color: Colors.white,
+                        child: SvgPicture.asset(
+                          AppSvgs.editIcon,
+                          fit: BoxFit.scaleDown,
+
+                          colorFilter: ColorFilter.mode(
+                            AppColors.white,
+                            BlendMode.srcIn,
+                          ),
                         ),
                       ),
                     ],
