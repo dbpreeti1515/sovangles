@@ -39,6 +39,7 @@ class AppTextfield extends StatelessWidget {
     return SizedBox(
       height: height,
       child: TextFormField(
+        autovalidateMode: AutovalidateMode.onUserInteraction,
         readOnly: readOnly,
         controller: controller,
         validator: validator,
