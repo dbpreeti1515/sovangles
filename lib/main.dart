@@ -107,6 +107,7 @@ class _MyAppState extends State<MyApp> {
 
         theme: ThemeData(
           scaffoldBackgroundColor: AppColors.white1,
+          primaryColor: AppColors.goldenAmber,
           appBarTheme: const AppBarTheme(
             backgroundColor: AppColors.white1,
             elevation: 0,

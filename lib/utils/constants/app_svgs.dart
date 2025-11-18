@@ -75,4 +75,8 @@ class AppSvgs {
   static const String selectChatIcon = '$svgURL/tb_chat_select.svg';
   static const String unSelectChatIcon = '$svgURL/tb_chat_unselect.svg';
   static const String sendIcon = '$svgURL/send_icon.svg';
+
+  static const String historyIcon = '$svgURL/history.svg';
+  static const String chooseOnMapIcon = '$svgURL/choose_on_map.svg';
+  static const String currentLocation = '$svgURL/current_location.svg';
 }

@@ -22,7 +22,7 @@ class HelpSupportScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppColors.white1,
       appBar: SimpleAppBar(
-        title: AppStrings.helpAndSupport(context),
+        title: AppStrings.helpSupport(context),
         showBackButton: true,
       ),
       body: SafeArea(

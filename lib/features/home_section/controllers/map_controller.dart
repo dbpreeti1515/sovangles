@@ -479,23 +479,23 @@ class MapController extends GetxController {
     mapController?.animateCamera(CameraUpdate.newLatLngZoom(center, 15));
   }
 
-  void _addIncidentCircle(LatLng center) {
-    final circleId = CircleId(
-      'incident_circle_${center.latitude}_${center.longitude}_${DateTime.now().millisecondsSinceEpoch}',
-    );
+  // void _addIncidentCircle(LatLng center) {
+  //   final circleId = CircleId(
+  //     'incident_circle_${center.latitude}_${center.longitude}_${DateTime.now().millisecondsSinceEpoch}',
+  //   );
 
-    _incidentCircles.add(
-      Circle(
-        circleId: circleId,
-        center: center,
-        radius: _getIncidentCircleRadius(_zoom.value),
-        strokeWidth: 1,
-        strokeColor: AppColors.red.withAlpha((0.7 * 255).round()),
-        fillColor: AppColors.red.withAlpha((0.2 * 255).round()),
-      ),
-    );
-    _incidentCircles.refresh();
-  }
+  //   _incidentCircles.add(
+  //     Circle(
+  //       circleId: circleId,
+  //       center: center,
+  //       radius: _getIncidentCircleRadius(_zoom.value),
+  //       strokeWidth: 1,
+  //       strokeColor: AppColors.red.withAlpha((0.7 * 255).round()),
+  //       fillColor: AppColors.red.withAlpha((0.2 * 255).round()),
+  //     ),
+  //   );
+  //   _incidentCircles.refresh();
+  // }
 
   void _updateIncidentCircleRadii() {
     if (_incidentCircles.isEmpty) return;
