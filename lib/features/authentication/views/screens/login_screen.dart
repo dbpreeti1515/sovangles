@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart'; // Import this for SystemUiOverlayStyle
-import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:phone_form_field/phone_form_field.dart';
 import 'package:sovangels/features/authentication/controllers/login_screen_controller.dart';
 import 'package:sovangels/utils/components/snackbar/app_snackbar.dart';
 import 'package:sovangels/utils/components/textfields/app_password_field.dart';
@@ -99,23 +100,80 @@ class LoginScreen extends StatelessWidget {
                               color: AppColors.shelterBlack,
                             ),
                             SizedBox(height: 5),
-                            AppTextfield(
-                              validator: (value) =>
-                                  Validator.validateContactNo(value, context),
-                              keyboardType: TextInputType.phone,
-                              controller: loginScreenController.phoneController,
-                              maxLines: 1,
-                              hintText: AppStrings.enterPhoneNum(context),
-                              prefixIcon: Padding(
+                            // AppTextfield(
+                            //   validator: (value) =>
+                            //       Validator.validateContactNo(value, context),
+                            //   keyboardType: TextInputType.phone,
+                            //   controller: loginScreenController.phoneController,
+                            //   maxLines: 1,
+                            //   hintText: AppStrings.enterPhoneNum(context),
+                            //   prefixIcon: Padding(
+                            //     padding: EdgeInsets.only(
+                            //       top: sizer.h(16),
+                            //       bottom: sizer.h(16),
+                            //       left: sizer.w(20),
+                            //       right: sizer.w(12),
+                            //     ),
+                            //     child: SvgPicture.asset(
+                            //       AppSvgs.callIcon,
+                            //       width: sizer.w(20),
+                            //     ),
+                            //   ),
+                            // ),
+                            PhoneFormField(
+                              validator: PhoneValidator.compose([
+                                PhoneValidator.required(context),
+                                PhoneValidator.validMobile(context),
+                              ]),
+                              countryButtonStyle: CountryButtonStyle(
+                                flagSize: sizer.w(22),
                                 padding: EdgeInsets.only(
-                                  top: sizer.h(16),
-                                  bottom: sizer.h(16),
                                   left: sizer.w(20),
-                                  right: sizer.w(12),
+                                  // right: sizer.w(12),
                                 ),
-                                child: SvgPicture.asset(
-                                  AppSvgs.callIcon,
-                                  width: sizer.w(20),
+                              ),
+                              initialValue: PhoneNumber.parse('+34'),
+                              style: TextStyle(
+                                fontFamily: GoogleFonts.montserrat().fontFamily,
+                                fontSize: sizer.w(14),
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.black,
+                              ),
+                              decoration: InputDecoration(
+                                filled: true,
+                                fillColor: AppColors.white,
+                                hintText: AppStrings.enterPhoneNum(context),
+                                hintStyle: TextStyle(
+                                  fontFamily:
+                                      GoogleFonts.montserrat().fontFamily,
+                                  fontWeight: FontWeight.w500,
+                                  fontSize: sizer.w(15),
+                                  color: AppColors.shelterGrey,
+                                ),
+                                contentPadding: const EdgeInsets.symmetric(
+                                  vertical: 16,
+                                ),
+                                enabledBorder: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(10),
+                                  borderSide: BorderSide(
+                                    color: AppColors.greyBorder,
+                                  ),
+                                ),
+                                focusedBorder: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(10),
+                                  borderSide: BorderSide(
+                                    color: AppColors.white2,
+                                  ),
+                                ),
+                                errorBorder: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(10),
+                                  borderSide: BorderSide(color: AppColors.red),
+                                ),
+                                border: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(10),
+                                  borderSide: BorderSide(
+                                    color: AppColors.greyBorder,
+                                  ),
                                 ),
                               ),
                             ),
