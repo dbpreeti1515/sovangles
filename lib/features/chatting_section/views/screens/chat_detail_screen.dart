@@ -23,7 +23,9 @@ class ChatScreen extends StatelessWidget {
       appBar: SimpleAppBar(
         title: 'Unknown User',
         showBackButton: true,
+        centerTitle: false,
         showShadow: true,
+        actions: [IconButton(onPressed: () {}, icon: Icon(Icons.more_vert))],
       ),
       backgroundColor: AppColors.white1,
       body: Stack(

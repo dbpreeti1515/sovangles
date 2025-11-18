@@ -9,14 +9,18 @@ import 'package:sovangels/utils/constants/app_svgs.dart';
 class SimpleAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String title;
   final bool showBackButton;
+  final bool centerTitle;
   final VoidCallback? leadingTap;
   final bool showShadow;
+  final List<Widget>? actions;
   const SimpleAppBar({
     super.key,
     required this.title,
     this.showBackButton = true,
     this.leadingTap,
     this.showShadow = false,
+    this.centerTitle = true,
+    this.actions,
   });
 
   @override
@@ -42,14 +46,16 @@ class SimpleAppBar extends StatelessWidget implements PreferredSizeWidget {
           : null,
       child: AppBar(
         automaticallyImplyLeading: false,
-        centerTitle: true,
+        centerTitle: centerTitle,
         scrolledUnderElevation: 0.0,
+        titleSpacing: 0,
         backgroundColor: Colors.transparent,
         title: AppText(
           text: title,
           fontSize: sizer.w(16),
           fontWeight: FontWeight.w700,
           color: AppColors.primary,
+          maxLines: 1,
         ),
         leading: showBackButton
             ? GestureDetector(
@@ -64,6 +70,7 @@ class SimpleAppBar extends StatelessWidget implements PreferredSizeWidget {
                 ),
               )
             : SizedBox.shrink(),
+        actions: actions,
       ),
     );
   }
