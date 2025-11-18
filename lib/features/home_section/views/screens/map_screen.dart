@@ -36,7 +36,6 @@ class MapScreen extends StatelessWidget {
       floatingActionButtonLocation: FloatingActionButtonLocation.startTop,
       floatingActionButton: InkWell(
         onTap: () {
-          print("Back button pressed");
           context.pop();
         },
         child: Container(
@@ -74,16 +73,16 @@ class MapScreen extends StatelessWidget {
                 ),
               );
             }
-
+    
             final currentLocale =
                 languageController.appLocale.value.languageCode;
-
+    
             return GoogleMap(
               onMapCreated: (controller) {
                 mapController.setMapController(controller);
                 debugPrint("Google Map reloaded with locale: $currentLocale");
               },
-
+    
               onCameraMove: mapController.onCameraMove,
               onTap: (position) =>
                   _handleMapTap(context, mapController, position),

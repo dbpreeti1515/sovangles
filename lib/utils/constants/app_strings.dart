@@ -388,7 +388,10 @@ class AppStrings {
       _translate(context, 'addContactsMaximumReach');
   static String areYouSureYouWantToRemoveThisContact(BuildContext context) =>
       _translate(context, 'areYouSureYouWantToRemoveThisContact');
-
+  static String chooseCurrentLocation(BuildContext context) =>
+      _translate(context, 'chooseCurrentLocation');
+  static String moreFromRecentHistory(BuildContext context) =>
+      _translate(context, 'moreFromRecentHistory');
   // --- Routes Screen ---
   static String dragTheMap(BuildContext context) =>
       _translate(context, 'dragTheMap');

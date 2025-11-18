@@ -84,9 +84,14 @@ class LocationSelector extends StatelessWidget {
                   ),
                 ),
                 GestureDetector(
-                  onTap: () {
-                    // logic of select a location
-                    context.push(AppConstants.selectLocationRoute);
+                  onTap: () async {
+                    final selectedLocation = await context.push<String?>(
+                      AppConstants.selectLocationRoute,
+                    );
+                    if (selectedLocation != null &&
+                        selectedLocation.trim().isNotEmpty) {
+                      controller.setLocation(selectedLocation.trim());
+                    }
                   },
                   child: Container(
                     padding: EdgeInsets.symmetric(

@@ -265,7 +265,8 @@
     "ageMustBeGreaterThan0": "Age must be greater than 0",
     "pleaseEnterARealisticAge": "Please enter a realistic age",
     "pleaseAcceptTheTermsAndConditions": "Please accept the terms and conditions",
-
+    "chooseCurrentLocation": "Choose Current Location",
+    "moreFromRecentHistory": "More from recent history",
     "remove": "Remove",
     "no": "No",
 

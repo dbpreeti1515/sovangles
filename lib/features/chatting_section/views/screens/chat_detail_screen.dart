@@ -87,26 +87,16 @@ class ChatScreen extends StatelessWidget {
                   vertical: sizer.h(16),
                 ),
                 child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
                     Expanded(
-                      child: Container(
-                        padding: EdgeInsets.symmetric(horizontal: sizer.w(4)),
-                        decoration: BoxDecoration(
-                          color: AppColors.white.withAlpha((.1 * 255).round()),
-                          borderRadius: BorderRadius.circular(sizer.w(3)),
-                          border: Border.all(
-                            width: sizer.w(.0002),
-                            color: AppColors.black,
-                          ),
-                        ),
-                        child: AppTextfield(
-                          controller: controller.messageController,
-                          fillColor: AppColors.greyBorder,
-                          hintText: 'Write your message here...',
-                        ),
+                      child: AppTextfield(
+                        controller: controller.messageController,
+                        fillColor: AppColors.greyBorder,
+                        hintText: 'Write your message here...',
                       ),
                     ),
-                    SizedBox(width: sizer.w(3)),
+                    SizedBox(width: sizer.w(18)),
                     GestureDetector(
                       onTap: () {
                         controller.messageController.clear();

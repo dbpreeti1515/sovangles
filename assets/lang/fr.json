@@ -262,6 +262,8 @@
     "ageMustBeGreaterThan0": "L'âge doit être supérieur à 0",
     "pleaseEnterARealisticAge": "Saisissez un âge réaliste",
     "pleaseAcceptTheTermsAndConditions": "Veuillez accepter les conditions générales",
+    "chooseCurrentLocation": "Choisir la position actuelle",
+    "moreFromRecentHistory": "Plus de l'histoire récente",
     "metroStationIncident": "Incident à la station de métro",
     "platform": "Plateforme",
     "entranceExit": "Entrée / Sortie",
