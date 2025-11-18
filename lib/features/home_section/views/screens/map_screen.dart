@@ -387,6 +387,7 @@ class MapScreen extends StatelessWidget {
           sheetContext,
           onReportSubmitted: () {
             controller.markRouteIncident(selectedHit);
+            controller.addMarker(selectedHit.point);
           },
         );
       },

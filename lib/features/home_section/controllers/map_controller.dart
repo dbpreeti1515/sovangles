@@ -8,6 +8,7 @@ import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
+import 'package:sovangels/utils/constants/app_image_png.dart';
 
 class MapController extends GetxController {
   // ------------------- Google Map controller -----------------
@@ -38,6 +39,9 @@ class MapController extends GetxController {
   final Map<String, Polyline> _basePolylines = {};
   final RxSet<Circle> _incidentCircles = <Circle>{}.obs;
 
+  // Rx variable to hold the custom icon
+  Rx<BitmapDescriptor?> customIcon = Rx<BitmapDescriptor?>(null);
+
   // ------------------- Getters -----------------
   GoogleMapController? get mapController => _googleMapController.value;
   LatLng get initialPosition => _initialPosition.value;
@@ -52,6 +56,7 @@ class MapController extends GetxController {
   @override
   void onInit() {
     super.onInit();
+    loadCustomMarkerIcon();
     _requestLocationPermission();
   }
 
@@ -345,7 +350,7 @@ class MapController extends GetxController {
       ),
     );
 
-    _addIncidentCircle(hit.point);
+    // _addIncidentCircle(hit.point);
 
     _rebuildPolylineSet();
   }
@@ -437,6 +442,41 @@ class MapController extends GetxController {
     if (zoomLevel >= 12) return 60;
     if (zoomLevel >= 10) return 90;
     return 160;
+  }
+
+  // ------------------- Load Custom Marker Icon -----------------
+  Future<void> loadCustomMarkerIcon() async {
+    try {
+      final icon = await BitmapDescriptor.asset(
+        const ImageConfiguration(size: Size(40, 40)),
+        AppImagesPng.dangerImage,
+      );
+      customIcon.value = icon;
+      print("Custom marker icon loaded successfully in MapController.");
+    } catch (e) {
+      print("Error loading custom marker icon: $e");
+      customIcon.value = BitmapDescriptor.defaultMarkerWithHue(
+        BitmapDescriptor.hueRed,
+      );
+    }
+  }
+
+  void addMarker(LatLng center) {
+    final markerId = MarkerId(
+      'marker_${center.latitude}_${center.longitude}_${DateTime.now().millisecondsSinceEpoch}',
+    );
+    _locationMarkers.add(
+      Marker(
+        markerId: markerId,
+        position: center,
+        icon:
+            customIcon.value ??
+            BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueRed),
+        infoWindow: InfoWindow(title: 'Incident'),
+      ),
+    );
+    _locationMarkers.refresh();
+    mapController?.animateCamera(CameraUpdate.newLatLngZoom(center, 15));
   }
 
   void _addIncidentCircle(LatLng center) {
