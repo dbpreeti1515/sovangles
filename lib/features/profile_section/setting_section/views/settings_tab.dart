@@ -215,7 +215,7 @@ class SettingsTab extends StatelessWidget {
                           );
                         },
                         child: AppText(
-                          text: AppStrings.deletedAccount(context),
+                          text: AppStrings.deleteAccount(context),
                           fontSize: sizer.w(14),
                           fontWeight: FontWeight.w600,
                           color: AppColors.red,

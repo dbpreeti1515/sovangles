@@ -209,8 +209,16 @@ class AppRoutes {
       ),
       GoRoute(
         path: AppConstants.selectLocationRoute,
-        pageBuilder: (context, state) =>
-            _buildTransitionPage(context, state, SelectLocationScreen()),
+        pageBuilder: (context, state) {
+          final bool metroOnly = (state.extra as bool?) ?? false;
+          return _buildTransitionPage(
+            context,
+            state,
+            SelectLocationScreen(
+              metroOnly: metroOnly,
+            ),
+          );
+        },
       ),
     ],
   );

@@ -14,28 +14,64 @@ import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
 import 'package:sovangels/utils/constants/app_svgs.dart';
 
-class SelectLocationScreen extends StatelessWidget {
-  SelectLocationScreen({super.key});
+class SelectLocationScreen extends StatefulWidget {
+  final bool metroOnly;
 
-  final SelectLocationController controller = Get.put(
-    SelectLocationController(),
-  );
+  const SelectLocationScreen({super.key, this.metroOnly = false});
+
+  @override
+  State<SelectLocationScreen> createState() => _SelectLocationScreenState();
+}
+
+class _SelectLocationScreenState extends State<SelectLocationScreen> {
+  late final SelectLocationController controller;
+
+  @override
+  void initState() {
+    super.initState();
+    controller = Get.put(SelectLocationController());
+  }
+
+  @override
+  void dispose() {
+    if (Get.isRegistered<SelectLocationController>()) {
+      Get.delete<SelectLocationController>();
+    }
+    super.dispose();
+  }
+
+  bool _isMetroPrediction(Prediction prediction) {
+    if (!widget.metroOnly) return true;
+    final desc = (prediction.description ?? '').toLowerCase();
+    if (desc.isEmpty) return false;
+
+    const keywords = [
+      'metro',
+      'metro station',
+      'subway',
+      'subway station',
+      'underground',
+      'transit_station',
+    ];
+
+    return keywords.any((keyword) => desc.contains(keyword));
+  }
+
+  void _handlePredictionSelection(BuildContext context, String? value) {
+    final selectedLocation = value?.trim() ?? '';
+    if (selectedLocation.isEmpty) return;
+
+    controller.searchController.text = selectedLocation;
+    if (context.canPop()) {
+      context.pop(selectedLocation);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     final sizer = AppSizer(context);
     final LanguageController languageController =
         Get.find<LanguageController>();
-
-    void handlePredictionSelection(String? value) {
-      final selectedLocation = value?.trim() ?? '';
-      if (selectedLocation.isEmpty) return;
-
-      controller.searchController.text = selectedLocation;
-      if (context.canPop()) {
-        context.pop(selectedLocation);
-      }
-    }
 
     return Scaffold(
       backgroundColor: AppColors.white1,
@@ -63,115 +99,113 @@ class SelectLocationScreen extends StatelessWidget {
                     ),
                     SizedBox(width: sizer.w(10)),
                     Expanded(
-                      child: GooglePlaceAutoCompleteTextField(
-                        language: languageController
-                            .appLocale
-                            .value
-                            .languageCode
-                            .toLowerCase(),
-
-                        textEditingController: controller.searchController,
-                        googleAPIKey: dotenv.env['GOOGLE_MAPS_API_KEY'] ?? '',
-                        boxDecoration: BoxDecoration(),
-                        containerHorizontalPadding: 0,
-
-                        inputDecoration: InputDecoration(
-                          hintText: AppStrings.chooseYourLocation(context),
-                          border: InputBorder.none,
-                          hintStyle: GoogleFonts.montserrat(
-                            color: AppColors.greyText6,
-                            fontSize: sizer.w(18),
-                            fontWeight: FontWeight.w500,
-                            decoration: TextDecoration.none,
+                      child: Obx(
+                        () => GooglePlaceAutoCompleteTextField(
+                          language: languageController
+                              .appLocale
+                              .value
+                              .languageCode
+                              .toLowerCase(),
+                          textEditingController: controller.searchController,
+                          googleAPIKey: dotenv.env['GOOGLE_MAPS_API_KEY'] ?? '',
+                          boxDecoration: BoxDecoration(),
+                          containerHorizontalPadding: 0,
+                          inputDecoration: InputDecoration(
+                            hintText: AppStrings.chooseYourLocation(context),
+                            border: InputBorder.none,
+                            hintStyle: GoogleFonts.montserrat(
+                              color: AppColors.greyText6,
+                              fontSize: sizer.w(18),
+                              fontWeight: FontWeight.w500,
+                            ),
                           ),
-                        ),
+                          itemBuilder:
+                              (context, index, Prediction prediction) {
+                            if (!_isMetroPrediction(prediction)) {
+                              return const SizedBox.shrink();
+                            }
 
-                        itemBuilder: (context, index, Prediction prediction) {
-                          return Column(
-                            children: [
-                              InkWell(
-                                onTap: () {
-                                  FocusScope.of(context).unfocus();
-                                  handlePredictionSelection(
-                                    prediction.description,
-                                  );
-                                },
-                                child: Container(
-                                  color: AppColors.locaionWhite,
-                                  padding: EdgeInsets.symmetric(
-                                    vertical: sizer.h(12),
-                                    horizontal: sizer.w(16),
-                                  ),
-                                  child: Row(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.center,
-                                    children: [
-                                      SvgPicture.asset(
-                                        AppSvgs.locationOnIcon,
-                                        width: sizer.w(20),
-                                        height: sizer.w(20),
-                                        colorFilter: ColorFilter.mode(
-                                          AppColors.greyText,
-                                          BlendMode.srcIn,
+                            return Column(
+                              children: [
+                                InkWell(
+                                  onTap: () {
+                                    FocusScope.of(context).unfocus();
+                                    _handlePredictionSelection(
+                                      context,
+                                      prediction.description,
+                                    );
+                                  },
+                                  child: Container(
+                                    color: AppColors.locaionWhite,
+                                    padding: EdgeInsets.symmetric(
+                                      vertical: sizer.h(12),
+                                      horizontal: sizer.w(16),
+                                    ),
+                                    child: Row(
+                                      children: [
+                                        SvgPicture.asset(
+                                          AppSvgs.locationOnIcon,
+                                          width: sizer.w(20),
+                                          height: sizer.w(20),
+                                          colorFilter: ColorFilter.mode(
+                                            AppColors.greyText,
+                                            BlendMode.srcIn,
+                                          ),
                                         ),
-                                      ),
-                                      SizedBox(width: sizer.w(12)),
-                                      Expanded(
-                                        child: Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: [
-                                            AppText(
-                                              text:
-                                                  (prediction
-                                                              .structuredFormatting
-                                                              ?.mainText ??
-                                                          "")
-                                                      .trim(),
-                                              color: AppColors.blackText,
-                                              fontSize: sizer.w(14),
-                                              fontWeight: FontWeight.w600,
-                                            ),
-                                            SizedBox(height: sizer.h(4)),
-                                            AppText(
-                                              text:
-                                                  (prediction
-                                                              .structuredFormatting
-                                                              ?.secondaryText ??
-                                                          prediction
-                                                              .description ??
-                                                          "")
-                                                      .trim(),
-                                              color: AppColors.greyText,
-                                              fontSize: sizer.w(11),
-                                              fontWeight: FontWeight.w400,
-                                            ),
-                                          ],
+                                        SizedBox(width: sizer.w(12)),
+                                        Expanded(
+                                          child: Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: [
+                                              AppText(
+                                                text: prediction
+                                                        .structuredFormatting
+                                                        ?.mainText ??
+                                                    "",
+                                                fontSize: sizer.w(14),
+                                                fontWeight: FontWeight.w600,
+                                              ),
+                                              SizedBox(height: sizer.h(4)),
+                                              AppText(
+                                                text: prediction
+                                                        .structuredFormatting
+                                                        ?.secondaryText ??
+                                                    prediction.description ??
+                                                    "",
+                                                fontSize: sizer.w(11),
+                                                fontWeight: FontWeight.w400,
+                                              ),
+                                            ],
+                                          ),
                                         ),
-                                      ),
-                                    ],
+                                      ],
+                                    ),
                                   ),
                                 ),
-                              ),
-
-                              Container(
-                                height: 1,
-                                width: double.infinity,
-                                color: AppColors.greyBorder,
-                              ),
-                            ],
-                          );
-                        },
-
-                        debounceTime: 400,
-                        isLatLngRequired: true,
-                        isCrossBtnShown: true,
-                        textInputAction: TextInputAction.next,
-                        getPlaceDetailWithLatLng: (prediction) {},
-                        itemClick: (prediction) {
-                          FocusScope.of(context).unfocus();
-                          handlePredictionSelection(prediction.description);
-                        },
+                                Container(
+                                  height: 1,
+                                  color: AppColors.greyBorder,
+                                ),
+                              ],
+                            );
+                          },
+                          debounceTime: 400,
+                          isLatLngRequired: true,
+                          isCrossBtnShown: true,
+                          textInputAction: TextInputAction.next,
+                          getPlaceDetailWithLatLng: (prediction) {},
+                          itemClick: (prediction) {
+                            if (!_isMetroPrediction(prediction)) {
+                              return;
+                            }
+                            FocusScope.of(context).unfocus();
+                            _handlePredictionSelection(
+                              context,
+                              prediction.description,
+                            );
+                          },
+                        ),
                       ),
                     ),
                   ],
@@ -190,8 +224,8 @@ class SelectLocationScreen extends StatelessWidget {
           children: [
             ListTile(
               onTap: () async {
-                final selectedLocation = await controller
-                    .requestLocationPermission();
+                final selectedLocation =
+                    await controller.requestLocationPermission();
                 if (selectedLocation != null && selectedLocation.isNotEmpty) {
                   if (context.canPop()) {
                     context.pop(selectedLocation);

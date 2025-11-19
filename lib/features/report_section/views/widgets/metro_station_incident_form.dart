@@ -45,7 +45,11 @@ class MetroStationIncidentForm extends StatelessWidget {
             ],
           ),
           SizedBox(height: sizer.w(13)),
-          LocationSelector(controller: controller, sizer: sizer),
+          LocationSelector(
+            controller: controller,
+            sizer: sizer,
+            isMetroMode: true,
+          ),
           SizedBox(height: sizer.w(13)),
           AppText(
             text: AppStrings.incidentType(context),

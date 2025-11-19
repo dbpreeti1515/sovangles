@@ -110,8 +110,7 @@ class AppStrings {
   static String trackYourContributionsAndSafetyImpact(BuildContext context) =>
       _translate(context, 'trackYourContributionsAndSafetyImpact');
   static String logout(BuildContext context) => _translate(context, 'logout');
-  static String deleteAccount(BuildContext context) =>
-      _translate(context, 'deleteAccount');
+
   static String logoutDesc(BuildContext context) =>
       _translate(context, 'logoutDesc');
   static String deleteAccountDesc(BuildContext context) =>
@@ -139,8 +138,8 @@ class AppStrings {
   static String notification(BuildContext context) =>
       _translate(context, 'notification');
   static String logOut(BuildContext context) => _translate(context, 'logOut');
-  static String deletedAccount(BuildContext context) =>
-      _translate(context, 'deletedAccount');
+  static String deleteAccount(BuildContext context) =>
+      _translate(context, 'deleteAccount');
   static String setting(BuildContext context) => _translate(context, 'setting');
   static String accountSetting(BuildContext context) =>
       _translate(context, 'accountSetting');
