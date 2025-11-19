@@ -411,6 +411,17 @@ class MapScreen extends StatelessWidget {
       return;
     }
 
+    final alreadySelected = controller.isRouteSelected(selectedHit.polylineId);
+    controller.selectRoute(selectedHit.polylineId);
+
+    if (!alreadySelected) {
+      Fluttertoast.showToast(
+        msg: "Route selected. Tap again to report an incident.",
+        toastLength: Toast.LENGTH_SHORT,
+      );
+      return;
+    }
+
     await showModalBottomSheet(
       context: context,
       isScrollControlled: true,

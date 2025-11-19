@@ -7,7 +7,6 @@ import 'package:get/get.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:permission_handler/permission_handler.dart';
-import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_image_png.dart';
 
 class MapController extends GetxController {
@@ -38,6 +37,7 @@ class MapController extends GetxController {
   final Map<String, List<LatLng>> _routePoints = {};
   final Map<String, Polyline> _basePolylines = {};
   final RxSet<Circle> _incidentCircles = <Circle>{}.obs;
+  final RxString selectedRouteId = "".obs;
 
   // Rx variable to hold the custom icon
   Rx<BitmapDescriptor?> customIcon = Rx<BitmapDescriptor?>(null);
@@ -215,15 +215,6 @@ class MapController extends GetxController {
       final Map<String, List<LatLng>> newRoutePoints = {};
       final Map<String, Polyline> newBasePolylines = {};
 
-      // Different colors for routes
-      final colors = [
-        AppColors.blueText3,
-        // Colors.green,
-        // Colors.orange,
-        // Colors.red,
-        // Colors.purple,
-      ];
-
       int colorIndex = 0;
 
       for (var route in routes) {
@@ -232,15 +223,28 @@ class MapController extends GetxController {
         final id = "route_$colorIndex";
 
         newRoutePoints[id] = decodedPoints;
+        // newBasePolylines[id] = Polyline(
+        //   polylineId: PolylineId(id),
+        //   points: decodedPoints,
+        //   width: 6,
+        //   color: colors[colorIndex % colors.length],
+        //   zIndex: 1,
+        // );
+
         newBasePolylines[id] = Polyline(
           polylineId: PolylineId(id),
           points: decodedPoints,
           width: 6,
-          color: colors[colorIndex % colors.length],
-          zIndex: 1,
+          color: Colors.grey,
+          consumeTapEvents: false,
+          onTap: () => selectRoute(id),
         );
 
         colorIndex++;
+      }
+
+      if (selectedRouteId.value.isEmpty && newBasePolylines.isNotEmpty) {
+        selectedRouteId.value = newBasePolylines.keys.first;
       }
 
       _routePoints
@@ -266,11 +270,43 @@ class MapController extends GetxController {
     }
   }
 
+  // void _rebuildPolylineSet() {
+  //   polylines
+  //     ..clear()
+  //     ..addAll(_basePolylines.values)
+  //     ..addAll(_incidentPolylines);
+  //   polylines.refresh();
+  // }
+
+  void selectRoute(String routeId) {
+    if (!_basePolylines.containsKey(routeId)) return;
+    selectedRouteId.value = routeId;
+    _rebuildPolylineSet();
+  }
+
+  bool isRouteSelected(String routeId) => selectedRouteId.value == routeId;
+
   void _rebuildPolylineSet() {
+    final newPolylines = <Polyline>{};
+
+    _basePolylines.forEach((id, route) {
+      final isSelected = selectedRouteId.value == id;
+
+      newPolylines.add(
+        route.copyWith(
+          colorParam: isSelected ? Colors.blue : Colors.grey,
+          widthParam: isSelected ? 7 : 5,
+          zIndexParam: isSelected ? 2 : 1,
+        ),
+      );
+    });
+
+    // keep incident highlights
+    newPolylines.addAll(_incidentPolylines);
+
     polylines
       ..clear()
-      ..addAll(_basePolylines.values)
-      ..addAll(_incidentPolylines);
+      ..addAll(newPolylines);
     polylines.refresh();
   }
 
