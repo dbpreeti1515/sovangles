@@ -3,11 +3,9 @@ name: Flutter CI
 on:
   push:
     branches:
-      - main
       - dev
   pull_request:
     branches:
-      - main`
       - dev
 
 jobs:
@@ -34,10 +32,10 @@ jobs:
         run: flutter test || true
 
       - name: Build APK (dummy build)
-        run: flutter build apk --debug
+        run: flutter build apk --release
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: debug-apk
-          path: build/app/outputs/flutter-apk/app-debug.apk
+          path: build/app/outputs/flutter-apk/app-release.apk

@@ -134,3 +134,7 @@ class AppLocalStorage {
 // // // Clear all data
 // // localStorage.clearAll();
 
+
+
+
+
