@@ -289,6 +289,9 @@
     "acceptedChat": "Chat aceptado",
     "startChat": "Iniciar chat",
     "noRequestsFound": "No se encontraron solicitudes",
-    "sosChat": "Chat SOS"
+    "sosChat": "Chat SOS",
+
+    "report": "Reportar",
+    "block": "Bloquear"
 }
 

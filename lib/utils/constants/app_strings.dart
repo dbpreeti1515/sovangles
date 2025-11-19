@@ -566,4 +566,8 @@ class AppStrings {
       _translate(context, 'startChat');
   static String noRequestsFound(BuildContext context) =>
       _translate(context, 'noRequestsFound');
+
+  // --- Chat Detail Screen ---
+  static String report(BuildContext context) => _translate(context, 'report');
+  static String block(BuildContext context) => _translate(context, 'block');
 }
