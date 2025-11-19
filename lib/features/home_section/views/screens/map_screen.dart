@@ -73,16 +73,16 @@ class MapScreen extends StatelessWidget {
                 ),
               );
             }
-    
+
             final currentLocale =
                 languageController.appLocale.value.languageCode;
-    
+
             return GoogleMap(
               onMapCreated: (controller) {
                 mapController.setMapController(controller);
                 debugPrint("Google Map reloaded with locale: $currentLocale");
               },
-    
+
               onCameraMove: mapController.onCameraMove,
               onTap: (position) =>
                   _handleMapTap(context, mapController, position),
@@ -375,6 +375,17 @@ class MapScreen extends StatelessWidget {
     if (selectedHit == null) {
       Fluttertoast.showToast(
         msg: "Tap closer to the route to report an incident.",
+        toastLength: Toast.LENGTH_SHORT,
+      );
+      return;
+    }
+
+    final alreadySelected = controller.isRouteSelected(selectedHit.polylineId);
+    controller.selectRoute(selectedHit.polylineId);
+
+    if (!alreadySelected) {
+      Fluttertoast.showToast(
+        msg: "Route selected. Tap again to report an incident.",
         toastLength: Toast.LENGTH_SHORT,
       );
       return;

@@ -7,7 +7,6 @@ import 'package:get/get.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:permission_handler/permission_handler.dart';
-import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_image_png.dart';
 
 class MapController extends GetxController {
@@ -216,15 +215,6 @@ class MapController extends GetxController {
       final Map<String, List<LatLng>> newRoutePoints = {};
       final Map<String, Polyline> newBasePolylines = {};
 
-      // Different colors for routes
-      final colors = [
-        AppColors.blueText3,
-        // Colors.green,
-        // Colors.orange,
-        // Colors.red,
-        // Colors.purple,
-      ];
-
       int colorIndex = 0;
 
       for (var route in routes) {
@@ -246,11 +236,8 @@ class MapController extends GetxController {
           points: decodedPoints,
           width: 6,
           color: Colors.grey,
-          consumeTapEvents: true,
-          onTap: () {
-            selectedRouteId.value = id;
-            _rebuildPolylineSet();
-          },
+          consumeTapEvents: false,
+          onTap: () => selectRoute(id),
         );
 
         colorIndex++;
@@ -290,6 +277,14 @@ class MapController extends GetxController {
   //     ..addAll(_incidentPolylines);
   //   polylines.refresh();
   // }
+
+  void selectRoute(String routeId) {
+    if (!_basePolylines.containsKey(routeId)) return;
+    selectedRouteId.value = routeId;
+    _rebuildPolylineSet();
+  }
+
+  bool isRouteSelected(String routeId) => selectedRouteId.value == routeId;
 
   void _rebuildPolylineSet() {
     final newPolylines = <Polyline>{};
