@@ -38,12 +38,10 @@ class ChatScreen extends StatelessWidget {
             onSelected: (ChatMenuAction action) {
               switch (action) {
                 case ChatMenuAction.report:
-                  // TODO: Implement report functionality
-                  Fluttertoast.showToast(msg: 'Reported successfully');
+                  controller.reportUser(context);
                   break;
                 case ChatMenuAction.block:
-                  // TODO: Implement block functionality
-                  Fluttertoast.showToast(msg: 'Blocked successfully');
+                  controller.blockUser(context);
                   break;
               }
             },
