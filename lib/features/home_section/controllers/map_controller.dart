@@ -38,6 +38,7 @@ class MapController extends GetxController {
   final Map<String, List<LatLng>> _routePoints = {};
   final Map<String, Polyline> _basePolylines = {};
   final RxSet<Circle> _incidentCircles = <Circle>{}.obs;
+  final RxString selectedRouteId = "".obs;
 
   // Rx variable to hold the custom icon
   Rx<BitmapDescriptor?> customIcon = Rx<BitmapDescriptor?>(null);
@@ -232,15 +233,31 @@ class MapController extends GetxController {
         final id = "route_$colorIndex";
 
         newRoutePoints[id] = decodedPoints;
+        // newBasePolylines[id] = Polyline(
+        //   polylineId: PolylineId(id),
+        //   points: decodedPoints,
+        //   width: 6,
+        //   color: colors[colorIndex % colors.length],
+        //   zIndex: 1,
+        // );
+
         newBasePolylines[id] = Polyline(
           polylineId: PolylineId(id),
           points: decodedPoints,
           width: 6,
-          color: colors[colorIndex % colors.length],
-          zIndex: 1,
+          color: Colors.grey,
+          consumeTapEvents: true,
+          onTap: () {
+            selectedRouteId.value = id;
+            _rebuildPolylineSet();
+          },
         );
 
         colorIndex++;
+      }
+
+      if (selectedRouteId.value.isEmpty && newBasePolylines.isNotEmpty) {
+        selectedRouteId.value = newBasePolylines.keys.first;
       }
 
       _routePoints
@@ -266,11 +283,35 @@ class MapController extends GetxController {
     }
   }
 
+  // void _rebuildPolylineSet() {
+  //   polylines
+  //     ..clear()
+  //     ..addAll(_basePolylines.values)
+  //     ..addAll(_incidentPolylines);
+  //   polylines.refresh();
+  // }
+
   void _rebuildPolylineSet() {
+    final newPolylines = <Polyline>{};
+
+    _basePolylines.forEach((id, route) {
+      final isSelected = selectedRouteId.value == id;
+
+      newPolylines.add(
+        route.copyWith(
+          colorParam: isSelected ? Colors.blue : Colors.grey,
+          widthParam: isSelected ? 7 : 5,
+          zIndexParam: isSelected ? 2 : 1,
+        ),
+      );
+    });
+
+    // keep incident highlights
+    newPolylines.addAll(_incidentPolylines);
+
     polylines
       ..clear()
-      ..addAll(_basePolylines.values)
-      ..addAll(_incidentPolylines);
+      ..addAll(newPolylines);
     polylines.refresh();
   }
 
