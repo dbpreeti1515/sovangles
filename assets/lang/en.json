@@ -290,6 +290,8 @@
     "startChat": "Start Chat",
     "noRequestsFound": "No requests found",
 
-    "sosChat": "SOS chat"
-    
+    "sosChat": "SOS chat",
+
+    "report": "Report",
+    "block": "Block"
   }

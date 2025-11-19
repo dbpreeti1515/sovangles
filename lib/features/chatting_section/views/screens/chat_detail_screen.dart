@@ -1,14 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:sovangels/features/chatting_section/controllers/chat_detail_screen_controller.dart';
 import 'package:sovangels/features/chatting_section/views/widget/chat_bubble.dart';
 import 'package:sovangels/utils/components/appbar/simple_app_bar.dart';
+import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:sovangels/utils/components/textfields/app_textfield.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
+import 'package:sovangels/utils/constants/app_strings.dart';
 import 'package:sovangels/utils/constants/app_svgs.dart';
+
+enum ChatMenuAction { report, block }
 
 class ChatScreen extends StatelessWidget {
   ChatScreen({super.key});
@@ -25,7 +30,58 @@ class ChatScreen extends StatelessWidget {
         showBackButton: true,
         centerTitle: false,
         showShadow: true,
-        actions: [IconButton(onPressed: () {}, icon: Icon(Icons.more_vert))],
+        actions: [
+          PopupMenuButton<ChatMenuAction>(
+            padding: EdgeInsets.only(right: sizer.w(15)),
+            color: AppColors.white,
+            icon: Icon(Icons.more_vert),
+            onSelected: (ChatMenuAction action) {
+              switch (action) {
+                case ChatMenuAction.report:
+                  // TODO: Implement report functionality
+                  Fluttertoast.showToast(msg: 'Reported successfully');
+                  break;
+                case ChatMenuAction.block:
+                  // TODO: Implement block functionality
+                  Fluttertoast.showToast(msg: 'Blocked successfully');
+                  break;
+              }
+            },
+            itemBuilder: (BuildContext context) =>
+                <PopupMenuEntry<ChatMenuAction>>[
+                  PopupMenuItem<ChatMenuAction>(
+                    value: ChatMenuAction.report,
+                    child: Row(
+                      children: [
+                        Icon(Icons.report_gmailerrorred, size: 20),
+                        SizedBox(width: sizer.w(5)),
+                        AppText(
+                          text: AppStrings.report(context),
+                          fontSize: sizer.w(12),
+                          fontWeight: FontWeight.w400,
+                          color: AppColors.black,
+                        ),
+                      ],
+                    ),
+                  ),
+                  PopupMenuItem<ChatMenuAction>(
+                    value: ChatMenuAction.block,
+                    child: Row(
+                      children: [
+                        Icon(Icons.block, size: 20),
+                        SizedBox(width: sizer.w(5)),
+                        AppText(
+                          text: AppStrings.block(context),
+                          fontSize: sizer.w(12),
+                          fontWeight: FontWeight.w400,
+                          color: AppColors.black,
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+          ),
+        ],
       ),
       backgroundColor: AppColors.white1,
       body: Stack(
