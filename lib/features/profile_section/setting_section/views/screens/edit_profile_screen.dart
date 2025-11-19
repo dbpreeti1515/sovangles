@@ -139,7 +139,7 @@ class EditProfileScreen extends StatelessWidget {
                 const SizedBox(height: 16),
                 _label(AppStrings.phoneNum(context), appSizer),
                 const SizedBox(height: 8),
-                PhoneFormField(
+                PhoneFormField(              
                   validator: PhoneValidator.compose([
                     PhoneValidator.required(context),
                     PhoneValidator.validMobile(context),
@@ -152,8 +152,7 @@ class EditProfileScreen extends StatelessWidget {
                     ),
                   ),
                   initialValue: PhoneNumber.parse('+34'),
-                  style: TextStyle(
-                    fontFamily: GoogleFonts.montserrat().fontFamily,
+                  style: GoogleFonts.montserrat(
                     fontSize: appSizer.w(14),
                     fontWeight: FontWeight.w600,
                     color: AppColors.black,
@@ -162,8 +161,7 @@ class EditProfileScreen extends StatelessWidget {
                     filled: true,
                     fillColor: AppColors.white,
                     hintText: AppStrings.enterPhoneNum(context),
-                    hintStyle: TextStyle(
-                      fontFamily: GoogleFonts.montserrat().fontFamily,
+                    hintStyle: GoogleFonts.montserrat(
                       fontWeight: FontWeight.w500,
                       fontSize: appSizer.w(15),
                       color: AppColors.shelterGrey,

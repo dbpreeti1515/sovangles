@@ -56,6 +56,7 @@ class HomeScreen extends StatelessWidget {
                 mapController.setMapController(controller);
                 print("Google Map reloaded with locale: $currentLocale");
               },
+
               initialCameraPosition: CameraPosition(
                 target: mapController.initialPosition,
                 zoom: mapController.zoom,
@@ -65,10 +66,8 @@ class HomeScreen extends StatelessWidget {
               myLocationButtonEnabled: false,
               compassEnabled: false,
               zoomControlsEnabled: true,
-
               onCameraMove: mapController.onCameraMove,
               markers: mapController.markers,
-
               heatmaps: {
                 Heatmap(
                   heatmapId: const HeatmapId('heatmap'),
@@ -88,7 +87,6 @@ class HomeScreen extends StatelessWidget {
                       AppColors.heatmapRed.withAlpha((.5 * 255).round()),
                       0.05,
                     ),
-                    // HeatmapGradientColor(AppColors.redAlert, 1.0),
                   ], colorMapSize: 256),
                 ),
               },

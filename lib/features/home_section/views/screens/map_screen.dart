@@ -73,16 +73,16 @@ class MapScreen extends StatelessWidget {
                 ),
               );
             }
-    
+
             final currentLocale =
                 languageController.appLocale.value.languageCode;
-    
+
             return GoogleMap(
               onMapCreated: (controller) {
                 mapController.setMapController(controller);
                 debugPrint("Google Map reloaded with locale: $currentLocale");
               },
-    
+
               onCameraMove: mapController.onCameraMove,
               onTap: (position) =>
                   _handleMapTap(context, mapController, position),
@@ -137,8 +137,13 @@ class MapScreen extends StatelessWidget {
     MapController mapController,
     BuildContext context,
   ) {
+    final LanguageController languageController =
+        Get.find<LanguageController>();
     print(
       "----------------------------------------------------------${dotenv.env['GOOGLE_MAPS_API_KEY']}",
+    );
+    print(
+      "------------------------------------------------------${languageController.appLocale.value.languageCode}",
     );
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: sizer.w(16)),
@@ -202,74 +207,87 @@ class MapScreen extends StatelessWidget {
                     children: [
                       SizedBox(
                         height: sizer.h(40),
-                        child: GooglePlaceAutoCompleteTextField(
-                          boxDecoration: BoxDecoration(),
-                          focusNode: mapController.pickupFocusNode,
-                          textEditingController: mapController.pickupController,
-                          googleAPIKey: dotenv.env['GOOGLE_MAPS_API_KEY'] ?? '',
-                          textStyle: GoogleFonts.montserrat(
-                            color: AppColors.blueText3,
-                          ),
-                          inputDecoration: InputDecoration(
-                            hintText: AppStrings.yourLocation(context),
-                            alignLabelWithHint: true,
-                            border: InputBorder.none,
-                            enabledBorder: InputBorder.none,
-                            prefix: SizedBox(width: sizer.w(10)),
-                            hintStyle: GoogleFonts.montserrat(
+                        child: Obx(
+                          () => GooglePlaceAutoCompleteTextField(
+                            language:
+                                languageController.appLocale.value.languageCode,
+
+                            boxDecoration: BoxDecoration(),
+                            focusNode: mapController.pickupFocusNode,
+                            textEditingController:
+                                mapController.pickupController,
+                            googleAPIKey:
+                                dotenv.env['GOOGLE_MAPS_API_KEY'] ?? '',
+                            textStyle: GoogleFonts.montserrat(
                               color: AppColors.blueText3,
+                              fontSize: sizer.w(15),
                             ),
-                          ),
-                          // ⭐ Custom suggestion tile UI
-                          itemBuilder: (context, index, Prediction prediction) {
-                            return Container(
-                              padding: EdgeInsets.symmetric(
-                                vertical: sizer.h(12),
-                                horizontal: sizer.w(16),
+                            inputDecoration: InputDecoration(
+                              hintText: AppStrings.yourLocation(context),
+                              alignLabelWithHint: true,
+                              border: InputBorder.none,
+                              enabledBorder: InputBorder.none,
+                              prefix: SizedBox(width: sizer.w(10)),
+                              hintStyle: GoogleFonts.montserrat(
+                                color: AppColors.blueText3,
+                                fontSize: sizer.w(15),
                               ),
-                              decoration: BoxDecoration(
-                                color: AppColors.white,
-                                border: Border(
-                                  bottom: BorderSide(color: AppColors.grey2),
-                                ),
-                              ),
-                              child: Row(
-                                crossAxisAlignment: CrossAxisAlignment.center,
-                                children: [
-                                  Icon(
-                                    Icons.location_on,
-                                    color: AppColors.red,
-                                    size: sizer.w(20),
-                                  ),
-                                  SizedBox(width: sizer.w(10)),
-                                  Expanded(
-                                    child: AppText(
-                                      text: prediction.description ?? "",
-                                      color: AppColors.blackText,
-                                      fontSize: sizer.w(13),
-                                      fontWeight: FontWeight.w500,
+                            ),
+                            // ⭐ Custom suggestion tile UI
+                            itemBuilder:
+                                (context, index, Prediction prediction) {
+                                  return Container(
+                                    padding: EdgeInsets.symmetric(
+                                      vertical: sizer.h(12),
+                                      horizontal: sizer.w(16),
                                     ),
-                                  ),
-                                ],
-                              ),
-                            );
-                          },
-                          debounceTime: 400,
-                          isLatLngRequired: true,
-                          isCrossBtnShown: true,
-                          textInputAction: TextInputAction.next,
-                          getPlaceDetailWithLatLng: (dynamic prediction) {
-                            final lat = double.parse(prediction.lat!);
-                            final lng = double.parse(prediction.lng!);
-                            mapController.setPickupLocation(LatLng(lat, lng));
-                          },
-                          itemClick: (dynamic prediction) {
-                            mapController.pickupController.text =
-                                prediction.description!;
-                            mapController.pickupFocusNode.unfocus();
-                            mapController.destinationFocusNode.unfocus();
-                            FocusScope.of(context).unfocus();
-                          },
+                                    decoration: BoxDecoration(
+                                      color: AppColors.white,
+                                      border: Border(
+                                        bottom: BorderSide(
+                                          color: AppColors.grey2,
+                                        ),
+                                      ),
+                                    ),
+                                    child: Row(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.center,
+                                      children: [
+                                        Icon(
+                                          Icons.location_on,
+                                          color: AppColors.red,
+                                          size: sizer.w(20),
+                                        ),
+                                        SizedBox(width: sizer.w(10)),
+                                        Expanded(
+                                          child: AppText(
+                                            text: prediction.description ?? "",
+                                            color: AppColors.blackText,
+                                            fontSize: sizer.w(13),
+                                            fontWeight: FontWeight.w500,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  );
+                                },
+                            debounceTime: 400,
+                            isLatLngRequired: true,
+                            isCrossBtnShown: true,
+                            textInputAction: TextInputAction.next,
+                            getPlaceDetailWithLatLng: (dynamic prediction) {
+                              final lat = double.parse(prediction.lat!);
+                              final lng = double.parse(prediction.lng!);
+                              mapController.setPickupLocation(LatLng(lat, lng));
+                            },
+                            itemClick: (dynamic prediction) {
+                              mapController.pickupController.text =
+                                  prediction.description!;
+                              mapController.pickupFocusNode.unfocus();
+                              mapController.destinationFocusNode.unfocus();
+                              FocusScope.of(context).unfocus();
+                            },
+                          ),
                         ),
                       ),
                       SizedBox(height: sizer.h(10)),
@@ -281,76 +299,89 @@ class MapScreen extends StatelessWidget {
                       SizedBox(height: sizer.h(10)),
                       SizedBox(
                         height: sizer.h(40),
-                        child: GooglePlaceAutoCompleteTextField(
-                          boxDecoration: BoxDecoration(),
-                          focusNode: mapController.destinationFocusNode,
-                          textInputAction: TextInputAction.done,
-                          textEditingController:
-                              mapController.destinationController,
-                          googleAPIKey: dotenv.env['GOOGLE_MAPS_API_KEY'] ?? '',
-                          inputDecoration: InputDecoration(
-                            hintText: "Destination",
-                            alignLabelWithHint: true,
-                            border: InputBorder.none,
-                            enabledBorder: InputBorder.none,
-                            prefix: SizedBox(width: sizer.w(10)),
-                            hintStyle: GoogleFonts.montserrat(
-                              color: AppColors.greyText,
+                        child: Obx(
+                          () => GooglePlaceAutoCompleteTextField(
+                            boxDecoration: BoxDecoration(),
+                            language:
+                                languageController.appLocale.value.languageCode,
+                            focusNode: mapController.destinationFocusNode,
+                            textInputAction: TextInputAction.done,
+                            textEditingController:
+                                mapController.destinationController,
+                            textStyle: GoogleFonts.montserrat(
+                              fontSize: sizer.w(15),
                             ),
-                          ),
+                            googleAPIKey:
+                                dotenv.env['GOOGLE_MAPS_API_KEY'] ?? '',
+                            inputDecoration: InputDecoration(
+                              hintText: "Destination",
+                              alignLabelWithHint: true,
+                              border: InputBorder.none,
+                              enabledBorder: InputBorder.none,
+                              prefix: SizedBox(width: sizer.w(10)),
+                              hintStyle: GoogleFonts.montserrat(
+                                color: AppColors.greyText,
+                                fontSize: sizer.w(15),
+                              ),
+                            ),
 
-                          itemBuilder: (context, index, Prediction prediction) {
-                            return Container(
-                              padding: EdgeInsets.symmetric(
-                                vertical: sizer.h(12),
-                                horizontal: sizer.w(16),
-                              ),
-                              decoration: BoxDecoration(
-                                color: AppColors.white,
-                                border: Border(
-                                  bottom: BorderSide(color: AppColors.grey2),
-                                ),
-                              ),
-                              child: Row(
-                                crossAxisAlignment: CrossAxisAlignment.center,
-                                children: [
-                                  Icon(
-                                    Icons.location_on,
-                                    color: AppColors.red,
-                                    size: sizer.w(20),
-                                  ),
-                                  SizedBox(width: sizer.w(10)),
-                                  Expanded(
-                                    child: AppText(
-                                      text: prediction.description ?? "",
-                                      color: AppColors.blackText,
-                                      fontSize: sizer.w(13),
-                                      fontWeight: FontWeight.w500,
+                            itemBuilder:
+                                (context, index, Prediction prediction) {
+                                  return Container(
+                                    padding: EdgeInsets.symmetric(
+                                      vertical: sizer.h(12),
+                                      horizontal: sizer.w(16),
                                     ),
-                                  ),
-                                ],
-                              ),
-                            );
-                          },
+                                    decoration: BoxDecoration(
+                                      color: AppColors.white,
+                                      border: Border(
+                                        bottom: BorderSide(
+                                          color: AppColors.grey2,
+                                        ),
+                                      ),
+                                    ),
+                                    child: Row(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.center,
+                                      children: [
+                                        Icon(
+                                          Icons.location_on,
+                                          color: AppColors.red,
+                                          size: sizer.w(20),
+                                        ),
+                                        SizedBox(width: sizer.w(10)),
+                                        Expanded(
+                                          child: AppText(
+                                            text: prediction.description ?? "",
+                                            color: AppColors.blackText,
+                                            fontSize: sizer.w(13),
+                                            fontWeight: FontWeight.w500,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  );
+                                },
 
-                          debounceTime: 400,
-                          isCrossBtnShown: true,
-                          isLatLngRequired: true,
-                          getPlaceDetailWithLatLng: (dynamic prediction) {
-                            final lat = double.parse(prediction.lat!);
-                            final lng = double.parse(prediction.lng!);
-                            mapController.setDestinationLocation(
-                              LatLng(lat, lng),
-                            );
-                          },
-                          itemClick: (dynamic prediction) {
-                            // <-- dynamic here
-                            mapController.destinationController.text =
-                                prediction.description!;
-                            mapController.pickupFocusNode.unfocus();
-                            mapController.destinationFocusNode.unfocus();
-                            FocusScope.of(context).unfocus();
-                          },
+                            debounceTime: 400,
+                            isCrossBtnShown: true,
+                            isLatLngRequired: true,
+                            getPlaceDetailWithLatLng: (dynamic prediction) {
+                              final lat = double.parse(prediction.lat!);
+                              final lng = double.parse(prediction.lng!);
+                              mapController.setDestinationLocation(
+                                LatLng(lat, lng),
+                              );
+                            },
+                            itemClick: (dynamic prediction) {
+                              // <-- dynamic here
+                              mapController.destinationController.text =
+                                  prediction.description!;
+                              mapController.pickupFocusNode.unfocus();
+                              mapController.destinationFocusNode.unfocus();
+                              FocusScope.of(context).unfocus();
+                            },
+                          ),
                         ),
                       ),
                       SizedBox(height: sizer.h(10)),

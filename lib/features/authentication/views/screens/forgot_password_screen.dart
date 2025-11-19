@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -10,11 +9,8 @@ import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/routes/app_constants.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
-import 'package:sovangels/utils/constants/app_svgs.dart';
 import 'package:sovangels/utils/components/buttons/app_button.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
-import 'package:sovangels/utils/components/textfields/app_textfield.dart';
-import 'package:sovangels/utils/validators/validators.dart';
 
 class ForgotPasswordScreen extends StatelessWidget {
   ForgotPasswordScreen({super.key});
@@ -70,8 +66,7 @@ class ForgotPasswordScreen extends StatelessWidget {
                       ),
                     ),
                     initialValue: PhoneNumber.parse('+34'),
-                    style: TextStyle(
-                      fontFamily: GoogleFonts.montserrat().fontFamily,
+                    style: GoogleFonts.montserrat(
                       fontSize: appSizer.w(14),
                       fontWeight: FontWeight.w600,
                       color: AppColors.black,

@@ -84,7 +84,6 @@ class _MyAppState extends State<MyApp> {
           Locale('es', ''),
         ],
 
-        // 👇 Reactive locale from controller
         locale: languageController.appLocale.value,
 
         localizationsDelegates: const [

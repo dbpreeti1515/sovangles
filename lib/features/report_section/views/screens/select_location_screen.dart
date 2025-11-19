@@ -7,6 +7,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:google_places_flutter/google_places_flutter.dart';
 import 'package:google_places_flutter/model/prediction.dart';
 import 'package:sovangels/features/report_section/controller/select_location_controller.dart';
+import 'package:sovangels/features/profile_section/setting_section/controllers/language_controller.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
@@ -23,6 +24,8 @@ class SelectLocationScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final sizer = AppSizer(context);
+    final LanguageController languageController =
+        Get.find<LanguageController>();
 
     void handlePredictionSelection(String? value) {
       final selectedLocation = value?.trim() ?? '';
@@ -61,6 +64,12 @@ class SelectLocationScreen extends StatelessWidget {
                     SizedBox(width: sizer.w(10)),
                     Expanded(
                       child: GooglePlaceAutoCompleteTextField(
+                        language: languageController
+                            .appLocale
+                            .value
+                            .languageCode
+                            .toLowerCase(),
+
                         textEditingController: controller.searchController,
                         googleAPIKey: dotenv.env['GOOGLE_MAPS_API_KEY'] ?? '',
                         boxDecoration: BoxDecoration(),
@@ -123,9 +132,7 @@ class SelectLocationScreen extends StatelessWidget {
                                               fontSize: sizer.w(14),
                                               fontWeight: FontWeight.w600,
                                             ),
-
                                             SizedBox(height: sizer.h(4)),
-
                                             AppText(
                                               text:
                                                   (prediction
@@ -147,7 +154,6 @@ class SelectLocationScreen extends StatelessWidget {
                                 ),
                               ),
 
-                              // Divider
                               Container(
                                 height: 1,
                                 width: double.infinity,
@@ -184,8 +190,8 @@ class SelectLocationScreen extends StatelessWidget {
           children: [
             ListTile(
               onTap: () async {
-                final selectedLocation =
-                    await controller.requestLocationPermission();
+                final selectedLocation = await controller
+                    .requestLocationPermission();
                 if (selectedLocation != null && selectedLocation.isNotEmpty) {
                   if (context.canPop()) {
                     context.pop(selectedLocation);
