@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 class AppLocalizations {
-  final Locale locale; //Stores the current locale (e.g., en, ar).
+  final Locale locale;
 
   AppLocalizations(this.locale);
   static final Map<String, Map<String, String>> _localizedValues = {};

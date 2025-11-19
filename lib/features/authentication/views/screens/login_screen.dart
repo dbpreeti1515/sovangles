@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart'; // Import this for SystemUiOverlayStyle
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -14,10 +14,8 @@ import 'package:sovangels/utils/validators/validators.dart';
 import '../../../../utils/constants/app_colors.dart';
 import '../../../../utils/routes/app_constants.dart';
 import '../../../../utils/constants/app_strings.dart';
-import '../../../../utils/constants/app_svgs.dart';
 import '../../../../utils/components/buttons/app_button.dart';
 import '../../../../utils/components/text/app_text.dart';
-import '../../../../utils/components/textfields/app_textfield.dart';
 
 class LoginScreen extends StatelessWidget {
   LoginScreen({super.key});
