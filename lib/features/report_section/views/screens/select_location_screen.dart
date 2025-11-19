@@ -45,14 +45,7 @@ class _SelectLocationScreenState extends State<SelectLocationScreen> {
     final desc = (prediction.description ?? '').toLowerCase();
     if (desc.isEmpty) return false;
 
-    const keywords = [
-      'metro',
-      'metro station',
-      'subway',
-      'subway station',
-      'underground',
-      'transit_station',
-    ];
+    const keywords = ['metro', 'metro station', 'subway'];
 
     return keywords.any((keyword) => desc.contains(keyword));
   }
@@ -69,6 +62,9 @@ class _SelectLocationScreenState extends State<SelectLocationScreen> {
 
   @override
   Widget build(BuildContext context) {
+    print(
+      "------------------------------------------------------${widget.metroOnly}",
+    );
     final sizer = AppSizer(context);
     final LanguageController languageController =
         Get.find<LanguageController>();
@@ -119,8 +115,7 @@ class _SelectLocationScreenState extends State<SelectLocationScreen> {
                               fontWeight: FontWeight.w500,
                             ),
                           ),
-                          itemBuilder:
-                              (context, index, Prediction prediction) {
+                          itemBuilder: (context, index, Prediction prediction) {
                             if (!_isMetroPrediction(prediction)) {
                               return const SizedBox.shrink();
                             }
@@ -159,7 +154,8 @@ class _SelectLocationScreenState extends State<SelectLocationScreen> {
                                                 CrossAxisAlignment.start,
                                             children: [
                                               AppText(
-                                                text: prediction
+                                                text:
+                                                    prediction
                                                         .structuredFormatting
                                                         ?.mainText ??
                                                     "",
@@ -168,7 +164,8 @@ class _SelectLocationScreenState extends State<SelectLocationScreen> {
                                               ),
                                               SizedBox(height: sizer.h(4)),
                                               AppText(
-                                                text: prediction
+                                                text:
+                                                    prediction
                                                         .structuredFormatting
                                                         ?.secondaryText ??
                                                     prediction.description ??
@@ -224,8 +221,8 @@ class _SelectLocationScreenState extends State<SelectLocationScreen> {
           children: [
             ListTile(
               onTap: () async {
-                final selectedLocation =
-                    await controller.requestLocationPermission();
+                final selectedLocation = await controller
+                    .requestLocationPermission();
                 if (selectedLocation != null && selectedLocation.isNotEmpty) {
                   if (context.canPop()) {
                     context.pop(selectedLocation);

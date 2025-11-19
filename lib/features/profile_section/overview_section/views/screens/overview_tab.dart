@@ -8,10 +8,8 @@ import 'package:sovangels/utils/constants/app_strings.dart';
 import 'package:sovangels/utils/routes/app_constants.dart';
 import 'package:sovangels/utils/constants/app_image_png.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
-import 'package:sovangels/utils/constants/app_svgs.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:sovangels/features/profile_section/common_controller/profile_controller.dart';
-import 'package:sovangels/features/profile_section/overview_section/views/widgets/achievement_card.dart';
 import 'package:sovangels/utils/components/dashed_border/dashed_border.dart';
 import 'package:sovangels/features/profile_section/overview_section/views/widgets/reports_container.dart';
 
@@ -344,28 +342,29 @@ class OverviewTab extends StatelessWidget {
               ],
             ),
             SizedBox(height: mq.height * 0.02),
-            AchievementCard(
-              title: AppStrings.achievement(context),
-              achievements: [
-                AchievementItem(
-                  title: 'First Report',
-                  subtitle: 'Submitted your first safety report',
-                  isEarned: true,
-                  imageUrl: AppSvgs.earnIcon,
-                ),
-                AchievementItem(
-                  title: 'First Report',
-                  subtitle: 'Submitted your first safety report',
-                  imageUrl: AppSvgs.earnIcon,
-                ),
-                AchievementItem(
-                  title: 'Super Verifier',
-                  subtitle: 'Verified 50 Reports',
-                  imageUrl: AppSvgs.earnIcon,
-                ),
-              ],
-            ),
-            SizedBox(height: mq.height * 0.02),
+            // AchievementCard(
+            //   title: AppStrings.achievement(context),
+            //   achievements: [
+            //     AchievementItem(
+            //       title: 'First Report',
+            //       subtitle: 'Submitted your first safety report',
+            //       isEarned: true,
+            //       imageUrl: AppSvgs.earnIcon,
+            //     ),
+            //     AchievementItem(
+            //       title: 'First Report',
+            //       subtitle: 'Submitted your first safety report',
+            //       imageUrl: AppSvgs.earnIcon,
+            //     ),
+            //     AchievementItem(
+            //       title: 'Super Verifier',
+            //       subtitle: 'Verified 50 Reports',
+            //       imageUrl: AppSvgs.earnIcon,
+            //     ),
+            //   ],
+            // ),
+
+            // SizedBox(height: mq.height * 0.02),
             // // App Branding
             Align(
               alignment: Alignment.bottomCenter,

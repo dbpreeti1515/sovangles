@@ -10,8 +10,20 @@ import 'package:sovangels/features/profile_section/setting_section/controllers/l
 import 'package:sovangels/utils/constants/app_strings.dart';
 import 'package:sovangels/utils/routes/app_constants.dart';
 
-class LogoutPopup extends StatelessWidget {
-  const LogoutPopup({super.key});
+class CustomAlertPopup extends StatelessWidget {
+  final IconData? icon;
+  final String? title;
+  final String? description;
+  final String? onTapText;
+  final VoidCallback? onTap;
+  const CustomAlertPopup({
+    super.key,
+    this.icon,
+    this.title,
+    this.description,
+    this.onTapText,
+    this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -39,7 +51,7 @@ class LogoutPopup extends StatelessWidget {
                 borderRadius: BorderRadius.circular(sizer.w(50)),
               ),
               child: Icon(
-                Icons.logout,
+                icon ?? Icons.logout,
                 size: sizer.w(32),
                 color: AppColors.red,
               ),
@@ -49,7 +61,7 @@ class LogoutPopup extends StatelessWidget {
 
             // Title
             AppText(
-              text: AppStrings.logout(context),
+              text: title ?? AppStrings.logout(context),
               fontWeight: FontWeight.w700,
               color: AppColors.black,
               fontSize: sizer.w(20),
@@ -59,7 +71,7 @@ class LogoutPopup extends StatelessWidget {
 
             // Message
             AppText(
-              text: AppStrings.logoutDesc(context),
+              text: description ?? AppStrings.logoutDesc(context),
               fontWeight: FontWeight.w400,
               color: AppColors.grey1,
               fontSize: sizer.w(14),
@@ -90,7 +102,7 @@ class LogoutPopup extends StatelessWidget {
                     () => ReusableButton(
                       text: controller.isLoggingOut
                           ? '....'
-                          : AppStrings.logout(context),
+                          : onTapText ?? AppStrings.logout(context),
                       buttonColor: AppColors.red,
                       textColor: AppColors.white,
                       fontSize: sizer.w(14),
@@ -100,11 +112,12 @@ class LogoutPopup extends StatelessWidget {
                       height: sizer.h(44),
                       onTap: controller.isLoggingOut
                           ? null
-                          : () {
-                              Get.deleteAll();
-                              context.go(AppConstants.loginRoute);
-                              Get.put(LanguageController());
-                            },
+                          : onTap ??
+                                () {
+                                  Get.deleteAll();
+                                  context.go(AppConstants.loginRoute);
+                                  Get.put(LanguageController());
+                                },
                     ),
                   ),
                 ),

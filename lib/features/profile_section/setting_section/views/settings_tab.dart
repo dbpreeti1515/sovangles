@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:sovangels/features/profile_section/setting_section/views/widgets/delete_account_popup.dart';
+import 'package:sovangels/features/profile_section/setting_section/controllers/language_controller.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:sovangels/features/profile_section/common_controller/profile_controller.dart';
-import 'package:sovangels/features/profile_section/setting_section/views/widgets/logout_popup.dart';
+import 'package:sovangels/features/profile_section/setting_section/views/widgets/custom_alert_popup.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/routes/app_constants.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
@@ -196,8 +197,17 @@ class SettingsTab extends StatelessWidget {
                     onTap: () {
                       showDialog(
                         context: context,
-                        builder: (context) => const LogoutPopup(),
-                        barrierDismissible: true,
+                        builder: (context) => CustomAlertPopup(
+                          icon: Icons.logout,
+                          title: AppStrings.logOut(context),
+                          description: AppStrings.logoutDesc(context),
+                          onTapText: AppStrings.yes(context),
+                          onTap: () {
+                            Get.deleteAll();
+                            context.go(AppConstants.signupRoute);
+                            Get.put(LanguageController());
+                          },
+                        ),
                       );
                     },
                     context: context,
@@ -210,7 +220,19 @@ class SettingsTab extends StatelessWidget {
                         onTap: () {
                           showDialog(
                             context: context,
-                            builder: (context) => const DeleteAccountPopup(),
+                            builder: (context) => CustomAlertPopup(
+                              icon: Icons.delete,
+                              title: AppStrings.deleteAccount(context),
+                              description: AppStrings.deleteAccountDesc(
+                                context,
+                              ),
+                              onTapText: AppStrings.yes(context),
+                              onTap: () {
+                                Get.deleteAll();
+                                context.go(AppConstants.signupRoute);
+                                Get.put(LanguageController());
+                              },
+                            ),
                             barrierDismissible: true,
                           );
                         },
