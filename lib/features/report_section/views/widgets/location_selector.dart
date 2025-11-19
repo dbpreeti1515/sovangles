@@ -2,22 +2,25 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sovangels/features/report_section/controller/reports_controller.dart';
+import 'package:sovangels/features/report_section/controller/select_location_controller.dart';
+import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
 import 'package:sovangels/utils/constants/app_svgs.dart';
-import 'package:sovangels/utils/components/text/app_text.dart';
-import 'package:sovangels/features/report_section/controller/reports_controller.dart';
 import 'package:sovangels/utils/routes/app_constants.dart';
 
 class LocationSelector extends StatelessWidget {
   final ReportsController controller;
   final AppSizer sizer;
+  final bool isMetroMode;
 
   const LocationSelector({
     super.key,
     required this.controller,
     required this.sizer,
+    this.isMetroMode = false,
   });
 
   @override
@@ -85,12 +88,23 @@ class LocationSelector extends StatelessWidget {
                 ),
                 GestureDetector(
                   onTap: () async {
+                    final previousLocation = controller.location.value;
+                    controller.setLocation('');
+
+                    if (Get.isRegistered<SelectLocationController>()) {
+                      Get.delete<SelectLocationController>();
+                    }
+
                     final selectedLocation = await context.push<String?>(
                       AppConstants.selectLocationRoute,
+                      extra: isMetroMode,
                     );
+
                     if (selectedLocation != null &&
                         selectedLocation.trim().isNotEmpty) {
                       controller.setLocation(selectedLocation.trim());
+                    } else {
+                      controller.setLocation(previousLocation);
                     }
                   },
                   child: Container(
