@@ -205,7 +205,7 @@ class AppRoutes {
       GoRoute(
         path: AppConstants.chatScreenRoute,
         pageBuilder: (context, state) =>
-            _buildTransitionPage(context, state, ChatScreen()),
+            _buildTransitionPage(context, state, ChatDetailScreen()),
       ),
       GoRoute(
         path: AppConstants.selectLocationRoute,

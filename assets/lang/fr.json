@@ -291,6 +291,13 @@
     "sosChat": "Chat SOS",
 
     "report": "Signaler",
-    "block": "Bloquer" 
+    "block": "Bloquer",
+
+    "areYouSureYouWantToBlockThisUser": "Voulez-vous vraiment bloquer cet utilisateur ?",
+    "reasonForReport": "Raison du rapport",
+    "writeYourReasonHere": "Écrivez votre raison ici ...",
+    "reportsAreConfidential": "Les rapports sont confidentiels. Notre équipe examinera les informations que vous fournissez et prendra les mesures appropriées.",
+    "reportUser": "Signaler l'utilisateur",
+    "blockUser": "Bloquer l'utilisateur"
 }
 
