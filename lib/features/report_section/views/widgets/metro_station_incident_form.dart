@@ -160,7 +160,7 @@ class MetroStationIncidentForm extends StatelessWidget {
             onPressed: () {
               final controller = Get.find<BottomBarController>();
 
-              AppBottomSheet.showDeleteAccountBottomSheet(
+              AppBottomSheet.showCustomBottomSheet(
                 context,
                 imageUrl: AppSvgs.tickIcon,
                 title: AppStrings.thankYouForReporting(context),

@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lottie/lottie.dart';
 import 'package:sovangels/features/sos_section/views/widgets/emergency_snackbar.dart';
+import 'package:sovangels/utils/components/bottom_sheet/app_bottom_sheet.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_json_image.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
@@ -82,7 +83,6 @@ void showEmergencyAlertDialog(BuildContext context) {
 
                   SizedBox(height: as.h(10)),
 
-
                   // Countdown
                   // AppText(
                   //   text: "${secondsLeft.value}",
@@ -95,7 +95,6 @@ void showEmergencyAlertDialog(BuildContext context) {
                     transitionBuilder:
                         (Widget child, Animation<double> animation) {
                           final inAnimation = Tween<Offset>(
-
                             begin: const Offset(0, 1), // from bottom
                             end: Offset.zero,
                           ).animate(animation);
@@ -449,14 +448,17 @@ void sendEmergencyAlert(BuildContext context) {
                     // ScaffoldMessenger.of(context).hideCurrentSnackBar();
                     // controller.isSnackBarActive.value = false;
                     // context.pop();
-                    controller.cancelSOSAlert(
+                    AppBottomSheet.showCustomBottomSheet(
                       context,
-                      onTapYes: () {
+                      submitTap: () {
                         ScaffoldMessenger.of(context).hideCurrentSnackBar();
                         controller.isSnackBarActive.value = false;
                         context.pop();
                         context.pop();
                       },
+                      yesText: AppStrings.yes(context),
+                      noText: AppStrings.no(context),
+                      message: AppStrings.iAmSafeDescription(context),
                     );
                   },
                   buttonColor: AppColors.grey2,

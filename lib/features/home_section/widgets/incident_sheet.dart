@@ -10,7 +10,6 @@ import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
 
-// Incident data model
 class IncidentReport {
   final String userName;
   final String profileImageUrl;
@@ -29,10 +28,7 @@ class IncidentReport {
   });
 }
 
-Widget incidentSheet(
-  BuildContext context, {
-  VoidCallback? onReportSubmitted,
-}) {
+Widget incidentSheet(BuildContext context, {VoidCallback? onReportSubmitted}) {
   final sizer = AppSizer(context);
   final controller = Get.put(IncidentSheetController());
 
@@ -207,7 +203,6 @@ Widget incidentSheet(
                     ReusableButton(
                       onTap: () {},
                       height: sizer.h(24),
-                      // width: sizer.w(240),
                       text: AppStrings.idNotVerifiedPleaseVerifyFirst(context),
                       textColor: AppColors.goldenAmber3,
                       fontSize: sizer.w(12),

@@ -245,12 +245,7 @@ class HomeScreen extends StatelessWidget {
   Widget _buildEmergencyButton(AppSizer sizer, BuildContext context) {
     return GestureDetector(
       onTap: () {
-        showModalBottomSheet(
-          context: context,
-          isScrollControlled: true,
-          backgroundColor: Colors.transparent,
-          builder: (context) => alertBottomsheet(context),
-        );
+        AlertBottomSheet.showAlertBottomSheet(context);
       },
       child: Container(
         padding: EdgeInsets.symmetric(

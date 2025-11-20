@@ -114,6 +114,7 @@ void showAddEmergencyContactDialogue(
                       ),
                       SizedBox(height: sizer.h(5)),
                       PhoneFormField(
+                        controller: controller.phoneNumberController,
                         validator: PhoneValidator.compose([
                           PhoneValidator.required(
                             context,
@@ -135,7 +136,6 @@ void showAddEmergencyContactDialogue(
                             // right: sizer.w(12),
                           ),
                         ),
-                        initialValue: PhoneNumber.parse('+34'),
                         style: TextStyle(
                           fontFamily: GoogleFonts.montserrat().fontFamily,
                           fontSize: sizer.w(14),

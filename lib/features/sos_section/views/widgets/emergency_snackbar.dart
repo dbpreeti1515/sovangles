@@ -31,7 +31,6 @@ void emergencySnackBar({
             crossAxisAlignment: CrossAxisAlignment.center,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              // Leading Colored Bar
               SizedBox(
                 width: width * 0.1,
                 child: Lottie.asset(

@@ -9,7 +9,7 @@ import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
 
 class AppBottomSheet {
-  static void showDeleteAccountBottomSheet(
+  static void showCustomBottomSheet(
     BuildContext context, {
     Function()? submitTap,
     String? title,
@@ -18,6 +18,8 @@ class AppBottomSheet {
     bool isButtons = true,
     String? imageUrl,
     String? navigateTo,
+    String? yesText,
+    String? noText,
   }) {
     final sizer = AppSizer(context);
 
@@ -103,7 +105,7 @@ class AppBottomSheet {
                     children: [
                       Expanded(
                         child: AppButton(
-                          text: AppStrings.remove(context),
+                          text: yesText ?? AppStrings.remove(context),
                           onPressed: submitTap,
                           color: AppColors.redButton,
                           textColor: AppColors.white,
@@ -115,7 +117,7 @@ class AppBottomSheet {
                       SizedBox(width: sizer.w(12)),
                       Expanded(
                         child: AppButton(
-                          text: AppStrings.no(context),
+                          text: noText ?? AppStrings.no(context),
                           // ✅ Close using sheetContext
                           onPressed: () => Navigator.of(sheetContext).pop(),
                           color: AppColors.white,

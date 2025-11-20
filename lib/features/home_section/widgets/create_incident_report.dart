@@ -174,7 +174,7 @@ void createIncidentReport(
                   reportsController.submitReport();
                   mapController.isSearchLocation.value = false;
                   onReportSubmitted?.call();
-                  AppBottomSheet.showDeleteAccountBottomSheet(
+                  AppBottomSheet.showCustomBottomSheet(
                     context,
                     imageUrl: AppSvgs.tickIcon,
                     title: AppStrings.thankYouForReporting(context),

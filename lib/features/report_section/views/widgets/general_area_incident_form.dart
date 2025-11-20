@@ -123,7 +123,7 @@ class GeneralAreaIncidentForm extends StatelessWidget {
             text: AppStrings.post(context),
             onPressed: () {
               final bottomBarController = Get.find<BottomBarController>();
-              AppBottomSheet.showDeleteAccountBottomSheet(
+              AppBottomSheet.showCustomBottomSheet(
                 context,
                 imageUrl: AppSvgs.tickIcon,
                 title: AppStrings.thankYouForReporting(context),

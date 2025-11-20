@@ -57,6 +57,33 @@ class AlertController extends GetxController {
       distance: '0.3 km away',
       respondingCount: 10,
     ),
+    EmergencyAlert(
+      name: 'Savannah Nguyen',
+      profileImageUrl: '', // Add your image asset path here
+      trustPercentage: 17.0,
+      status: AppStrings.resolved(context),
+      location: '1901 Thornridge Cir. Shiloh, Hawaii 81063',
+      distance: '0.3 km away',
+      respondingCount: 10,
+    ),
+    EmergencyAlert(
+      name: 'Savannah Nguyen',
+      profileImageUrl: '', // Add your image asset path here
+      trustPercentage: 17.0,
+      status: AppStrings.resolved(context),
+      location: '1901 Thornridge Cir. Shiloh, Hawaii 81063',
+      distance: '0.3 km away',
+      respondingCount: 10,
+    ),
+     EmergencyAlert(
+      name: 'Savannah Nguyen',
+      profileImageUrl: '', // Add your image asset path here
+      trustPercentage: 17.0,
+      status: AppStrings.resolved(context),
+      location: '1901 Thornridge Cir. Shiloh, Hawaii 81063',
+      distance: '0.3 km away',
+      respondingCount: 10,
+    ),
   ];
 }
 
