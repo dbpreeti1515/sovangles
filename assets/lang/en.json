@@ -303,5 +303,7 @@
     "areYouSureYouWantToBlockThisUser": "Are you sure you want to block this user?",
     "userBlockedSuccessfully": "User blocked successfully",
 
-    "whereTo": "Where to?"
+    "whereTo": "Where to?",
+
+    "iAmSafeDescription": "Are you sure you want to cancel this SOS Alert."
   }

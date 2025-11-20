@@ -83,11 +83,41 @@ void showEmergencyAlertDialog(BuildContext context) {
                   SizedBox(height: as.h(10)),
 
                   // Countdown
-                  AppText(
-                    text: "${secondsLeft.value}",
-                    fontSize: as.w(40),
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.red,
+                  // AppText(
+                  //   text: "${secondsLeft.value}",
+                  //   fontSize: as.w(40),
+                  //   fontWeight: FontWeight.bold,
+                  //   color: AppColors.red,
+                  // ),
+                  AnimatedSwitcher(
+                    duration: const Duration(milliseconds: 300),
+                    transitionBuilder:
+                        (Widget child, Animation<double> animation) {
+                          final inAnimation = Tween<Offset>(
+                            begin: const Offset(0, 1), // from bottom
+                            end: Offset.zero,
+                          ).animate(animation);
+                          final outAnimation = Tween<Offset>(
+                            begin: const Offset(1, 0),
+                            end: const Offset(1, 0), // exits to top
+                          ).animate(animation);
+
+                          return ClipRect(
+                            child: SlideTransition(
+                              position: child.key == ValueKey(secondsLeft.value)
+                                  ? inAnimation
+                                  : outAnimation,
+                              child: child,
+                            ),
+                          );
+                        },
+                    child: AppText(
+                      text: "${secondsLeft.value}",
+                      key: ValueKey(secondsLeft.value),
+                      fontSize: as.w(40),
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.red,
+                    ),
                   ),
                   AppText(
                     text: AppStrings.emergencyCountdown(context),
@@ -414,9 +444,18 @@ void sendEmergencyAlert(BuildContext context) {
                 ReusableButton(
                   text: AppStrings.iAmSafe(context),
                   onTap: () {
-                    ScaffoldMessenger.of(context).hideCurrentSnackBar();
-                    controller.isSnackBarActive.value = false;
-                    context.pop();
+                    // ScaffoldMessenger.of(context).hideCurrentSnackBar();
+                    // controller.isSnackBarActive.value = false;
+                    // context.pop();
+                    controller.cancelSOSAlert(
+                      context,
+                      onTapYes: () {
+                        ScaffoldMessenger.of(context).hideCurrentSnackBar();
+                        controller.isSnackBarActive.value = false;
+                        context.pop();
+                        context.pop();
+                      },
+                    );
                   },
                   buttonColor: AppColors.grey2,
                   textColor: AppColors.black1,

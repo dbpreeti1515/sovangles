@@ -586,4 +586,7 @@ class AppStrings {
       _translate(context, 'userBlockedSuccessfully');
 
   static String whereTo(BuildContext context) => _translate(context, 'whereTo');
+
+  static String iAmSafeDescription(BuildContext context) =>
+      _translate(context, 'iAmSafeDescription');
 }
