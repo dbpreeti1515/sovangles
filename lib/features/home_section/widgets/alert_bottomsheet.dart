@@ -25,14 +25,14 @@ Widget alertBottomsheet(BuildContext context) {
     builder: (context, scrollController) {
       return Container(
         decoration: BoxDecoration(
-          color: AppColors.white,
+          color: AppColors.white1,
           borderRadius: BorderRadius.only(
             topLeft: Radius.circular(sizer.w(20)),
             topRight: Radius.circular(sizer.w(20)),
           ),
           boxShadow: [
             BoxShadow(
-              color: AppColors.black.withOpacity(0.1),
+              color: AppColors.black.withAlpha((0.1 * 255).round()),
               blurRadius: 10,
               spreadRadius: 0,
               offset: const Offset(0, -2),
@@ -40,6 +40,7 @@ Widget alertBottomsheet(BuildContext context) {
           ],
         ),
         child: Column(
+          mainAxisSize: MainAxisSize.min,
           children: [
             // Header
             Padding(
@@ -113,7 +114,6 @@ Widget _buildAlertCard(
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // Profile, Name, Trust, Status row
         Row(
           children: [
             // Profile picture

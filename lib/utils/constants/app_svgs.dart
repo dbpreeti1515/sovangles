@@ -65,11 +65,11 @@ class AppSvgs {
   static const String arrowDownIcon = '$svgURL/arrow_down.svg';
   static const String editIcon = '$svgURL/edit.svg';
   static const String deleteIcon = '$svgURL/delete.svg';
+  static const String searchIcon = '$svgURL/search_icon.svg';
 
   // -----------------------------Routes Section Icons -----------------------------
-  static const String homeRouute = 'assets/svgs/home_route.svg';
-  static const String locationRoutelack =
-      'assets/svgs/location_route_black.svg';
+  static const String homeRouute = '$svgURL/home_route.svg';
+  static const String locationRoutelack = '$svgURL/location_route_black.svg';
 
   static const String dangerIcon = '$svgURL/danger.svg';
   static const String selectChatIcon = '$svgURL/tb_chat_select.svg';

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
@@ -15,6 +16,7 @@ import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:sovangels/features/home_section/controllers/home_controller.dart';
+import 'package:sovangels/utils/constants/app_svgs.dart';
 import 'package:sovangels/utils/routes/app_constants.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -147,12 +149,12 @@ class HomeScreen extends StatelessWidget {
               ),
               child: Row(
                 children: [
-                  Icon(
-                    Icons.search,
-                    color: AppColors.primary,
-                    size: sizer.w(20),
+                  SvgPicture.asset(
+                    AppSvgs.searchIcon,
+                    width: sizer.w(20),
+                    height: sizer.h(20),
                   ),
-                  SizedBox(width: sizer.w(12)),
+                  SizedBox(width: sizer.w(6)),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -161,16 +163,11 @@ class HomeScreen extends StatelessWidget {
                           text: AppStrings.whereTo(context),
                           fontSize: sizer.w(14),
                           fontWeight: FontWeight.w500,
-                          color: AppColors.primary,
+                          color: AppColors.greyText7,
                         ),
                       ],
                     ),
                   ),
-                  // SvgPicture.asset(
-                  //   AppSvgs.microphoneIcon,
-                  //   width: sizer.w(20),
-                  //   height: sizer.h(20),
-                  // ),
                 ],
               ),
             ),
