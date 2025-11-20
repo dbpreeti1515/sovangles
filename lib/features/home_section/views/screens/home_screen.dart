@@ -160,8 +160,8 @@ class HomeScreen extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         AppText(
-                          text: 'Where to?',
-                          fontSize: sizer.w(16),
+                          text: AppStrings.whereTo(context),
+                          fontSize: sizer.w(14),
                           fontWeight: FontWeight.w500,
                           color: AppColors.greyText7,
                         ),
