@@ -293,6 +293,12 @@
     "report": "Reportar",
     "block": "Bloquear",
 
+
+    "userBlockedSuccessfully": "Usuario bloqueado con éxito",
+
+    "whereTo": "¿A dónde?",
+
+    "iAmSafeDescription": "¿Estás seguro de querer cancelar esta alerta de SOS?"
     "areYouSureYouWantToBlockThisUser": "¿Seguro que deseas bloquear este usuario?",
     "reasonForReport": "Razón para reportar",
     "writeYourReasonHere": "Escribe tu razón aquí ...",

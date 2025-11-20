@@ -293,6 +293,11 @@
     "report": "Signaler",
     "block": "Bloquer",
 
+    "userBlockedSuccessfully": "Utilisateur bloqué avec succès",
+
+    "whereTo": "Où ?",
+
+    "iAmSafeDescription": "Êtes-vous sûr de vouloir annuler cette alerte de SOS ?"
     "areYouSureYouWantToBlockThisUser": "Voulez-vous vraiment bloquer cet utilisateur ?",
     "reasonForReport": "Raison du rapport",
     "writeYourReasonHere": "Écrivez votre raison ici ...",

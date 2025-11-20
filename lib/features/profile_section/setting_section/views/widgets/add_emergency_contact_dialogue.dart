@@ -115,8 +115,18 @@ void showAddEmergencyContactDialogue(
                       SizedBox(height: sizer.h(5)),
                       PhoneFormField(
                         validator: PhoneValidator.compose([
-                          PhoneValidator.required(context),
-                          PhoneValidator.validMobile(context),
+                          PhoneValidator.required(
+                            context,
+                            errorText: AppStrings.pleaseEnterValidContactNo(
+                              context,
+                            ),
+                          ),
+                          PhoneValidator.validMobile(
+                            context,
+                            errorText: AppStrings.pleaseEnterValidContactNo(
+                              context,
+                            ),
+                          ),
                         ]),
                         countryButtonStyle: CountryButtonStyle(
                           flagSize: sizer.w(22),
@@ -143,7 +153,8 @@ void showAddEmergencyContactDialogue(
                             color: AppColors.shelterGrey,
                           ),
                           contentPadding: const EdgeInsets.symmetric(
-                            vertical: 16,
+                            vertical: 14,
+                            horizontal: 16,
                           ),
                           enabledBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(10),
