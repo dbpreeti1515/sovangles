@@ -569,4 +569,21 @@ class AppStrings {
   // --- Chat Detail Screen ---
   static String report(BuildContext context) => _translate(context, 'report');
   static String block(BuildContext context) => _translate(context, 'block');
+
+  static String reportUser(BuildContext context) =>
+      _translate(context, 'reportUser');
+  static String reasonForReport(BuildContext context) =>
+      _translate(context, 'reasonForReport');
+  static String writeYourReasonHere(BuildContext context) =>
+      _translate(context, 'writeYourReasonHere');
+  static String reportsAreConfidential(BuildContext context) =>
+      _translate(context, 'reportsAreConfidential');
+  static String blockUser(BuildContext context) =>
+      _translate(context, 'blockUser');
+  static String areYouSureYouWantToBlockThisUser(BuildContext context) =>
+      _translate(context, 'areYouSureYouWantToBlockThisUser');
+  static String userBlockedSuccessfully(BuildContext context) =>
+      _translate(context, 'userBlockedSuccessfully');
+
+  static String whereTo(BuildContext context) => _translate(context, 'whereTo');
 }

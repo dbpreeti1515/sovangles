@@ -293,5 +293,15 @@
     "sosChat": "SOS chat",
 
     "report": "Report",
-    "block": "Block"
+    "block": "Block",
+
+    "reportUser": "Report User",
+    "reasonForReport": "Reason for Report",
+    "writeYourReasonHere": "Write your reason here ...",
+    "reportsAreConfidential": "Reports are confidential. Our team will review the information you provide and take appropriate action.",
+    "blockUser": "Block User",
+    "areYouSureYouWantToBlockThisUser": "Are you sure you want to block this user?",
+    "userBlockedSuccessfully": "User blocked successfully",
+
+    "whereTo": "Where to?"
   }

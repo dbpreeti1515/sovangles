@@ -55,8 +55,18 @@ class ForgotPasswordScreen extends StatelessWidget {
                   key: authController.formKey,
                   child: PhoneFormField(
                     validator: PhoneValidator.compose([
-                      PhoneValidator.required(context),
-                      PhoneValidator.validMobile(context),
+                      PhoneValidator.required(
+                        context,
+                        errorText: AppStrings.pleaseEnterValidContactNo(
+                          context,
+                        ),
+                      ),
+                      PhoneValidator.validMobile(
+                        context,
+                        errorText: AppStrings.pleaseEnterValidContactNo(
+                          context,
+                        ),
+                      ),
                     ]),
                     countryButtonStyle: CountryButtonStyle(
                       flagSize: appSizer.w(22),
@@ -81,7 +91,10 @@ class ForgotPasswordScreen extends StatelessWidget {
                         fontSize: appSizer.w(15),
                         color: AppColors.shelterGrey,
                       ),
-                      contentPadding: const EdgeInsets.symmetric(vertical: 16),
+                      contentPadding: const EdgeInsets.symmetric(
+                        vertical: 14,
+                        horizontal: 16,
+                      ),
                       enabledBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(10),
                         borderSide: BorderSide(color: AppColors.greyBorder),

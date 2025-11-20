@@ -120,8 +120,20 @@ class LoginScreen extends StatelessWidget {
                             // ),
                             PhoneFormField(
                               validator: PhoneValidator.compose([
-                                PhoneValidator.required(context),
-                                PhoneValidator.validMobile(context),
+                                PhoneValidator.required(
+                                  context,
+                                  errorText:
+                                      AppStrings.pleaseEnterValidContactNo(
+                                        context,
+                                      ),
+                                ),
+                                PhoneValidator.validMobile(
+                                  context,
+                                  errorText:
+                                      AppStrings.pleaseEnterValidContactNo(
+                                        context,
+                                      ),
+                                ),
                               ]),
                               countryButtonStyle: CountryButtonStyle(
                                 flagSize: sizer.w(22),
@@ -149,7 +161,8 @@ class LoginScreen extends StatelessWidget {
                                   color: AppColors.shelterGrey,
                                 ),
                                 contentPadding: const EdgeInsets.symmetric(
-                                  vertical: 16,
+                                  vertical: 14,
+                                  horizontal: 16,
                                 ),
                                 enabledBorder: OutlineInputBorder(
                                   borderRadius: BorderRadius.circular(10),

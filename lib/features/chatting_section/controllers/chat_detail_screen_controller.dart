@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -13,7 +12,6 @@ import 'package:sovangels/utils/constants/app_strings.dart';
 class ChatDetailScreenController extends GetxController {
   final TextEditingController messageController = TextEditingController();
   void reportUser(BuildContext context) {
-    // TODO: Implement report functionality
     showModalBottomSheet(
       backgroundColor: AppColors.white,
       enableDrag: true,
@@ -25,7 +23,6 @@ class ChatDetailScreenController extends GetxController {
   }
 
   void blockUser(BuildContext context) {
-    // TODO: Implement block functionality
     showDialog(context: context, builder: (context) => BlockUserDialog());
   }
 }
@@ -45,7 +42,7 @@ class ReportUserBottomSheet extends StatelessWidget {
           child: Column(
             children: [
               AppText(
-                text: 'Report User',
+                text: AppStrings.reportUser(context),
                 fontSize: sizer.w(16),
                 fontWeight: FontWeight.w600,
                 color: AppColors.primary,
@@ -54,20 +51,20 @@ class ReportUserBottomSheet extends StatelessWidget {
               Align(
                 alignment: AlignmentGeometry.centerLeft,
                 child: AppText(
-                  text: 'Reason for Report',
+                  text: AppStrings.reasonForReport(context),
                   fontSize: sizer.w(12),
                   fontWeight: FontWeight.w500,
                 ),
               ),
               SizedBox(height: sizer.h(8)),
-              AppTextfield(maxLines: 2, hintText: 'write your reason here ...'),
+              AppTextfield(maxLines: 2, hintText: AppStrings.writeYourReasonHere(context)),
               SizedBox(height: 10),
               AppText(
                 textAlign: TextAlign.center,
                 fontSize: sizer.w(10),
                 color: AppColors.grey1,
                 text:
-                    'Reports are confidential. Our team will review the information you provide and take appropriate action.',
+                    AppStrings.reportsAreConfidential(context),
               ),
               SizedBox(height: sizer.h(20)),
               Row(
@@ -91,7 +88,7 @@ class ReportUserBottomSheet extends StatelessWidget {
                     child: ReusableButton(
                       onTap: () => context.pop(),
                       height: sizer.h(44),
-                      text: 'Report User',
+                      text: AppStrings.reportUser(context),
                       textColor: AppColors.white,
                       fontSize: sizer.w(14),
                       fontWeight: FontWeight.w600,
@@ -140,7 +137,7 @@ class BlockUserDialog extends StatelessWidget {
 
             // Title
             AppText(
-              text: 'Block User',
+              text: AppStrings.blockUser(context),
               fontWeight: FontWeight.w700,
               color: AppColors.black,
               fontSize: sizer.w(20),
@@ -150,7 +147,7 @@ class BlockUserDialog extends StatelessWidget {
 
             // Message
             AppText(
-              text: 'Are you sure you want to block this user?',
+              text: AppStrings.areYouSureYouWantToBlockThisUser(context),
               fontWeight: FontWeight.w400,
               color: AppColors.grey1,
               fontSize: sizer.w(14),
@@ -178,7 +175,7 @@ class BlockUserDialog extends StatelessWidget {
                 SizedBox(width: sizer.w(12)),
                 Expanded(
                   child: ReusableButton(
-                    text: 'Block User',
+                    text: AppStrings.blockUser(context),
                     buttonColor: AppColors.red,
                     textColor: AppColors.white,
                     fontSize: sizer.w(14),
@@ -188,7 +185,7 @@ class BlockUserDialog extends StatelessWidget {
                     height: sizer.h(44),
                     onTap: () {
                       context.pop();
-                      Fluttertoast.showToast(msg: 'User blocked successfully');
+                      Fluttertoast.showToast(msg: AppStrings.userBlockedSuccessfully(context));
                       context.pop();
                     },
                   ),
