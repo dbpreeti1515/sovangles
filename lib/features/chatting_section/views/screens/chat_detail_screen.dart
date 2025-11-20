@@ -2,9 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:sovangels/features/chatting_section/controllers/chat_detail_screen_controller.dart';
 import 'package:sovangels/features/chatting_section/views/widget/chat_bubble.dart';
+import 'package:sovangels/features/chatting_section/views/widget/report_bottom_sheet.dart';
+import 'package:sovangels/features/profile_section/setting_section/views/widgets/custom_alert_popup.dart';
 import 'package:sovangels/utils/components/appbar/simple_app_bar.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:sovangels/utils/components/textfields/app_textfield.dart';
@@ -15,11 +18,12 @@ import 'package:sovangels/utils/constants/app_svgs.dart';
 
 enum ChatMenuAction { report, block }
 
-class ChatScreen extends StatelessWidget {
-  ChatScreen({super.key});
+class ChatDetailScreen extends StatelessWidget {
+  ChatDetailScreen({super.key});
   final ChatDetailScreenController controller = Get.put(
     ChatDetailScreenController(),
   );
+
   @override
   Widget build(BuildContext context) {
     AppSizer sizer = AppSizer(context);
@@ -38,10 +42,26 @@ class ChatScreen extends StatelessWidget {
             onSelected: (ChatMenuAction action) {
               switch (action) {
                 case ChatMenuAction.report:
-                  controller.reportUser(context);
+                  ReportBottomSheet.showReportBottomSheet(
+                    context,
+                    title: AppStrings.report(context),
+                    onReportTap: (reason) {},
+                  );
                   break;
                 case ChatMenuAction.block:
-                  controller.blockUser(context);
+                  CustomAlertPopup.showCustomAlertPopup(
+                    context: context,
+                    icon: Icons.block,
+                    title: AppStrings.blockUser(context),
+                    description: AppStrings.areYouSureYouWantToBlockThisUser(
+                      context,
+                    ),
+                    onTapText: AppStrings.yes(context),
+                    onTap: () {
+                      Fluttertoast.showToast(msg: 'User blocked successfully');
+                      context.pop();
+                    },
+                  );
                   break;
               }
             },

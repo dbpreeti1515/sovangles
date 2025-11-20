@@ -195,19 +195,17 @@ class SettingsTab extends StatelessWidget {
                     imageUrl: AppSvgs.logout,
                     title: AppStrings.logOut(context),
                     onTap: () {
-                      showDialog(
+                      CustomAlertPopup.showCustomAlertPopup(
                         context: context,
-                        builder: (context) => CustomAlertPopup(
-                          icon: Icons.logout,
-                          title: AppStrings.logOut(context),
-                          description: AppStrings.logoutDesc(context),
-                          onTapText: AppStrings.yes(context),
-                          onTap: () {
-                            Get.deleteAll();
-                            context.go(AppConstants.signupRoute);
-                            Get.put(LanguageController());
-                          },
-                        ),
+                        icon: Icons.logout,
+                        title: AppStrings.logOut(context),
+                        description: AppStrings.logoutDesc(context),
+                        onTapText: AppStrings.yes(context),
+                        onTap: () {
+                          Get.deleteAll();
+                          context.go(AppConstants.signupRoute);
+                          Get.put(LanguageController());
+                        },
                       );
                     },
                     context: context,
@@ -218,22 +216,17 @@ class SettingsTab extends StatelessWidget {
                     children: [
                       GestureDetector(
                         onTap: () {
-                          showDialog(
+                          CustomAlertPopup.showCustomAlertPopup(
                             context: context,
-                            builder: (context) => CustomAlertPopup(
-                              icon: Icons.delete,
-                              title: AppStrings.deleteAccount(context),
-                              description: AppStrings.deleteAccountDesc(
-                                context,
-                              ),
-                              onTapText: AppStrings.yes(context),
-                              onTap: () {
-                                Get.deleteAll();
-                                context.go(AppConstants.signupRoute);
-                                Get.put(LanguageController());
-                              },
-                            ),
-                            barrierDismissible: true,
+                            icon: Icons.delete,
+                            title: AppStrings.deleteAccount(context),
+                            description: AppStrings.deleteAccountDesc(context),
+                            onTapText: AppStrings.yes(context),
+                            onTap: () {
+                              Get.deleteAll();
+                              context.go(AppConstants.signupRoute);
+                              Get.put(LanguageController());
+                            },
                           );
                         },
                         child: AppText(
