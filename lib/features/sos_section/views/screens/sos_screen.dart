@@ -81,14 +81,37 @@ void showEmergencyAlertDialog(BuildContext context) {
                   ),
 
                   SizedBox(height: as.h(10)),
-
-                  // Countdown
-                  AppText(
-                    text: "${secondsLeft.value}",
-                    fontSize: as.w(40),
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.red,
+                  AnimatedSwitcher(
+                    duration: const Duration(milliseconds: 300),
+                    transitionBuilder:
+                        (Widget child, Animation<double> animation) {
+                          final inAnimation = Tween<Offset>(
+                            begin: const Offset(0, 1),
+                            end: Offset.zero,
+                          ).animate(animation);
+                          final outAnimation = Tween<Offset>(
+                            begin: const Offset(1, 0),
+                            end: const Offset(1, 0),
+                          ).animate(animation);
+                          print(secondsLeft.value);
+                          return ClipRect(
+                            child: SlideTransition(
+                              position: child.key == ValueKey(secondsLeft.value)
+                                  ? inAnimation
+                                  : outAnimation,
+                              child: child,
+                            ),
+                          );
+                        },
+                    child: AppText(
+                      text: "${secondsLeft.value}",
+                      key: ValueKey(secondsLeft.value),
+                      fontSize: as.w(40),
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.red,
+                    ),
                   ),
+
                   AppText(
                     text: AppStrings.emergencyCountdown(context),
                     fontSize: as.w(13),
@@ -430,16 +453,26 @@ void sendEmergencyAlert(BuildContext context) {
 
                 SizedBox(height: as.h(10)),
                 GestureDetector(
-                  onTap: () {
-                    Future.delayed(const Duration(milliseconds: 200), () {
-                      emergencySnackBar(
-                        context: GoRouter.of(
-                          context,
-                        ).routerDelegate.navigatorKey.currentContext!,
-                        title: AppStrings.alertSentSuccessfully(context),
-                      );
-                      context.pop();
-                    });
+                  onTap: () async {
+                    final snackbarContext = GoRouter.of(
+                      context,
+                    ).routerDelegate.navigatorKey.currentContext;
+                    final alertTitle = AppStrings.alertSentSuccessfully(
+                      context,
+                    );
+
+                    context.pop();
+
+                    if (snackbarContext != null) {
+                      Future.delayed(const Duration(milliseconds: 200), () {
+                        emergencySnackBar(
+                          context: snackbarContext,
+                          title: alertTitle,
+                        );
+                      });
+                    }
+
+                    await controller.shareCurrentLocationToWhatsApp();
                   },
 
                   child: AppText(

@@ -62,6 +62,7 @@ class AppColors {
   static const Color blackChatBubble = Color(0xFF333333);
   static const Color greyChatBubble = Color(0xFFF4F4F4);
   static const Color blueText5 = Color(0xFF00898D);
+  static const Color greyText7 = Color(0xFF7B7B7B);
 
   // -------------------------------Map Colors--------------------------------
   static const Color mapPurpleAlert = Color(0XFF9747FF);

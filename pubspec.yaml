@@ -73,6 +73,7 @@ dependencies:
   shimmer: ^3.0.0
   http: ^1.6.0
   phone_form_field: ^10.0.14
+  share_plus: ^10.1.2
 
 dev_dependencies:
   flutter_test:

@@ -237,6 +237,9 @@ class _SelectLocationScreenState extends State<SelectLocationScreen> {
               ),
             ),
             ListTile(
+              onTap: () async {
+                // await controller.shareCurrentLocationToWhatsApp();
+              },
               leading: SvgPicture.asset(AppSvgs.chooseOnMapIcon),
               title: AppText(
                 text: AppStrings.chooseOnMap(context),

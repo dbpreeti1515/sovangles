@@ -36,12 +36,12 @@ class SignUpScreen extends StatelessWidget {
           child: SingleChildScrollView(
             child: Column(
               children: [
-                SizedBox(height: sizer.h(71)),
+                SizedBox(height: sizer.h(20)),
                 Align(
                   alignment: Alignment.topCenter,
-                  child: Image.asset(AppImagesPng.logo, width: sizer.w(112)),
+                  child: Image.asset(AppImagesPng.logo, width: sizer.w(100)),
                 ),
-                SizedBox(height: sizer.h(7)),
+                SizedBox(height: sizer.h(20)),
                 Container(
                   constraints: BoxConstraints(minHeight: sizer.h(710)),
                   decoration: BoxDecoration(
@@ -128,41 +128,31 @@ class SignUpScreen extends StatelessWidget {
                                 color: AppColors.shelterBlack,
                               ),
                               SizedBox(height: sizer.h(5)),
-                              // AppTextfield(
-                              //   validator: (value) =>
-                              //       Validator.validateContactNo(value, context),
-                              //   keyboardType: TextInputType.phone,
-                              //   controller: signUpController.phoneController,
-                              //   hintText: AppStrings.enterPhoneNum(context),
-                              //   prefixIcon: Padding(
-                              //     padding: EdgeInsets.only(
-                              //       top: sizer.h(16),
-                              //       bottom: sizer.h(16),
-                              //       left: sizer.w(20),
-                              //       right: sizer.w(12),
-                              //     ),
-                              //     child: SvgPicture.asset(
-                              //       AppSvgs.callIcon,
-                              //       width: sizer.w(20),
-                              //     ),
-                              //   ),
-                              // ),
+
                               PhoneFormField(
                                 validator: PhoneValidator.compose([
-                                  PhoneValidator.required(context),
-                                  PhoneValidator.validMobile(context),
+                                  PhoneValidator.required(
+                                    context,
+                                    errorText:
+                                        AppStrings.pleaseEnterValidContactNo(
+                                          context,
+                                        ),
+                                  ),
+                                  PhoneValidator.validMobile(
+                                    context,
+                                    errorText:
+                                        AppStrings.pleaseEnterValidContactNo(
+                                          context,
+                                        ),
+                                  ),
                                 ]),
+
                                 countryButtonStyle: CountryButtonStyle(
                                   flagSize: sizer.w(22),
-                                  padding: EdgeInsets.only(
-                                    left: sizer.w(20),
-                                    // right: sizer.w(12),
-                                  ),
+                                  padding: EdgeInsets.only(left: sizer.w(20)),
                                 ),
                                 initialValue: PhoneNumber.parse('+34'),
-                                style: TextStyle(
-                                  fontFamily:
-                                      GoogleFonts.montserrat().fontFamily,
+                                style: GoogleFonts.montserrat(
                                   fontSize: sizer.w(14),
                                   fontWeight: FontWeight.w600,
                                   color: AppColors.black,
@@ -171,15 +161,20 @@ class SignUpScreen extends StatelessWidget {
                                   filled: true,
                                   fillColor: AppColors.white,
                                   hintText: AppStrings.enterPhoneNum(context),
-                                  hintStyle: TextStyle(
-                                    fontFamily:
-                                        GoogleFonts.montserrat().fontFamily,
+                                  hintStyle: GoogleFonts.montserrat(
                                     fontWeight: FontWeight.w500,
                                     fontSize: sizer.w(15),
                                     color: AppColors.shelterGrey,
                                   ),
                                   contentPadding: const EdgeInsets.symmetric(
-                                    vertical: 16,
+                                    vertical: 14,
+                                    horizontal: 16,
+                                  ),
+                                  errorStyle: GoogleFonts.montserrat(
+                                    fontWeight: FontWeight.w500,
+                                    fontSize: sizer.w(12),
+                                    color: AppColors.redAlert,
+                                    height: 1.5,
                                   ),
                                   enabledBorder: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(10),
