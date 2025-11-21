@@ -5,7 +5,12 @@ import 'package:phone_form_field/phone_form_field.dart';
 class SignUpController extends GetxController {
   // TextEditingControllers
   final TextEditingController nameController = TextEditingController();
-  final PhoneController phoneController = PhoneController();
+  final PhoneController phoneController = PhoneController(
+    initialValue: const PhoneNumber(
+      isoCode: IsoCode.ES,
+      nsn: '',
+    ),
+  );
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
 
