@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart'; // Ensure this is imported
 import 'package:get/get.dart';
+import 'package:phone_form_field/phone_form_field.dart';
 import 'package:sovangels/features/profile_section/setting_section/models/emargency_contact_model.dart';
 import 'package:sovangels/utils/components/dropdown/app_drop_down.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
@@ -8,7 +9,8 @@ import 'package:sovangels/utils/constants/app_strings.dart';
 class EmerancyContactController extends GetxController {
   // --------------------------------Controllers ------------------------------
   final fullNameController = TextEditingController();
-  final phoneNumberController = TextEditingController();
+  final phoneNumberController = PhoneController();
+  // final phoneNumberController = TextEditingController();
   final relationshipController = DropdownController();
   final formKey = GlobalKey<FormState>();
 
@@ -26,36 +28,27 @@ class EmerancyContactController extends GetxController {
   static const int maxContacts = 3;
   bool get canAddContact => contacts.length < maxContacts;
 
-  // String get dialogTitle => contactToEditIndex.value != null
-  //     ? AppStrings.emergencyContact(context)
-  //     : AppStrings.addEmergencyContact(context);
-
-  // ------------------------------ Core Logic ---------------------------------
-
-  /// Saves or updates a contact based on the current form state and edit index.
-
   void saveContact() {
     if (fullNameController.text.isEmpty ||
-        phoneNumberController.text.isEmpty ||
+        !phoneNumberController.value.isValid() ||
         relationshipController.valueSelected.value.isEmpty) {
       return;
     }
 
     final newContactData = EmergencyContactModel(
       name: fullNameController.text,
-      phoneNumber: phoneNumberController.text,
+      phoneNumber:
+          "+${phoneNumberController.value.countryCode}-${phoneNumberController.value.nsn}",
       relation: relationshipController.valueSelected.value,
     );
 
     if (contactToEditIndex.value != null) {
-      // Update the existing contact at the tracked index.
       final index = contactToEditIndex.value!;
       contacts[index] = newContactData;
       Fluttertoast.showToast(
         msg: "${newContactData.name} updated successfully.",
       );
     } else {
-      // Add a new contact if the limit is not reached.
       if (canAddContact) {
         contacts.add(newContactData);
         Fluttertoast.showToast(
@@ -65,16 +58,15 @@ class EmerancyContactController extends GetxController {
         Fluttertoast.showToast(
           msg: "Maximum of $maxContacts contacts already added.",
         );
-        return; // Do not clear the form if adding failed due to limit
+        return;
       }
     }
     clearForm();
   }
 
-  /// Sets up the form fields for editing a specific contact.
   void prepareForEdit(EmergencyContactModel contact, int index) {
     fullNameController.text = contact.name;
-    phoneNumberController.text = contact.phoneNumber;
+    phoneNumberController.value = PhoneNumber.parse(contact.phoneNumber);
     relationshipController.valueSelected.value = contact.relation;
     contactToEditIndex.value = index;
     if (relationshipController.isOpen.value) {
@@ -82,7 +74,6 @@ class EmerancyContactController extends GetxController {
     }
   }
 
-  /// Removes a contact from the list.
   void removeContact(int index) {
     if (index >= 0 && index < contacts.length) {
       contacts.removeAt(index);
@@ -91,21 +82,16 @@ class EmerancyContactController extends GetxController {
     }
   }
 
-  /// Clears form fields and resets the edit state.
   void clearForm() {
     fullNameController.clear();
-    phoneNumberController.clear();
+    phoneNumberController.value = PhoneNumber(
+      isoCode: phoneNumberController.value.isoCode,
+      nsn: '',
+    );
     relationshipController.valueSelected.value = '';
-    contactToEditIndex.value = null; // Reset edit state
-    // Important: Force close dropdown state when closing the dialog
+    contactToEditIndex.value = null;
     if (relationshipController.isOpen.value) {
       relationshipController.closeDropdown();
     }
   }
-
-  // @override
-  // void onInit() {
-  //   super.onInit();
-  //   relationshipController.initializeButtonStates(relationshipList(context));
-  // }
 }

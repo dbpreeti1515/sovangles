@@ -163,7 +163,7 @@ class EmergencyContactScreen extends StatelessWidget {
                           );
                         },
                         onDelete: () {
-                          AppBottomSheet.showDeleteAccountBottomSheet(
+                          AppBottomSheet.showCustomBottomSheet(
                             context,
                             submitTap: () {
                               controller.removeContact(index);

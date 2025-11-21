@@ -410,6 +410,7 @@ class AppStrings {
       _translate(context, 'nearbyAlerts');
   static String chooseYourLocation(BuildContext context) =>
       _translate(context, 'chooseYourLocation');
+  static String whereTo(BuildContext context) => _translate(context, 'whereTo');
 
   // --- Location Access Screen ---
   static String giveSovangelsAccessToYourPreciseLocation(
@@ -567,6 +568,8 @@ class AppStrings {
       _translate(context, 'noRequestsFound');
 
   // --- Chat Detail Screen ---
+  static String iAmSafeDescription(BuildContext context) =>
+      _translate(context, 'iAmSafeDescription');
   static String report(BuildContext context) => _translate(context, 'report');
   static String reasonForReport(BuildContext context) =>
       _translate(context, 'reasonForReport');

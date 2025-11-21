@@ -130,6 +130,7 @@ class SignUpScreen extends StatelessWidget {
                               SizedBox(height: sizer.h(5)),
 
                               PhoneFormField(
+                                controller: signUpController.phoneController,
                                 validator: PhoneValidator.compose([
                                   PhoneValidator.required(
                                     context,
@@ -151,7 +152,6 @@ class SignUpScreen extends StatelessWidget {
                                   flagSize: sizer.w(22),
                                   padding: EdgeInsets.only(left: sizer.w(20)),
                                 ),
-                                initialValue: PhoneNumber.parse('+34'),
                                 style: GoogleFonts.montserrat(
                                   fontSize: sizer.w(14),
                                   fontWeight: FontWeight.w600,
@@ -318,9 +318,8 @@ class SignUpScreen extends StatelessWidget {
                                       context.push(
                                         AppConstants.verifyOtpRoute,
                                         extra: {
-                                          'number': signUpController
-                                              .phoneController
-                                              .text,
+                                          'number':
+                                              "+${signUpController.phoneController.value.countryCode}-${signUpController.phoneController.value.nsn}",
                                           'origin': "SignUp",
                                         },
                                       );
