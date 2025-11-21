@@ -98,27 +98,9 @@ class LoginScreen extends StatelessWidget {
                               color: AppColors.shelterBlack,
                             ),
                             SizedBox(height: 5),
-                            // AppTextfield(
-                            //   validator: (value) =>
-                            //       Validator.validateContactNo(value, context),
-                            //   keyboardType: TextInputType.phone,
-                            //   controller: loginScreenController.phoneController,
-                            //   maxLines: 1,
-                            //   hintText: AppStrings.enterPhoneNum(context),
-                            //   prefixIcon: Padding(
-                            //     padding: EdgeInsets.only(
-                            //       top: sizer.h(16),
-                            //       bottom: sizer.h(16),
-                            //       left: sizer.w(20),
-                            //       right: sizer.w(12),
-                            //     ),
-                            //     child: SvgPicture.asset(
-                            //       AppSvgs.callIcon,
-                            //       width: sizer.w(20),
-                            //     ),
-                            //   ),
-                            // ),
+
                             PhoneFormField(
+                              controller: loginScreenController.phoneController,
                               validator: PhoneValidator.compose([
                                 PhoneValidator.required(
                                   context,
@@ -142,7 +124,6 @@ class LoginScreen extends StatelessWidget {
                                   // right: sizer.w(12),
                                 ),
                               ),
-                              initialValue: PhoneNumber.parse('+34'),
                               style: TextStyle(
                                 fontFamily: GoogleFonts.montserrat().fontFamily,
                                 fontSize: sizer.w(14),

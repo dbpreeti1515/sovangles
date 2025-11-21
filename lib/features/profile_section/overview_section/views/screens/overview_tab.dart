@@ -21,10 +21,10 @@ class OverviewTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    log('isVerified: ${controller.isVerified}');
+    log('isVerified: ${controller.profile.value?.isVerified}');
     final mq = MediaQuery.of(context).size;
     return Obx(() {
-      if (controller.isLoading) {
+      if (controller.isLoading.value) {
         return const Center(
           child: CircularProgressIndicator(
             valueColor: AlwaysStoppedAnimation<Color>(AppColors.goldenAmber),
@@ -32,7 +32,7 @@ class OverviewTab extends StatelessWidget {
         );
       }
 
-      if (controller.profile == null) {
+      if (controller.profile.value == null) {
         return Center(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -105,7 +105,7 @@ class OverviewTab extends StatelessWidget {
                                     MainAxisAlignment.spaceBetween,
                                 children: [
                                   AppText(
-                                    text: controller.userName,
+                                    text: controller.profile.value?.name ?? '',
                                     fontSize: sizer.w(18),
                                     fontWeight: FontWeight.w500,
                                     color: AppColors.shelterBlack,
@@ -120,7 +120,12 @@ class OverviewTab extends StatelessWidget {
                                         vertical: sizer.h(4),
                                       ),
                                       decoration: BoxDecoration(
-                                        color: controller.isVerified
+                                        color:
+                                            controller
+                                                    .profile
+                                                    .value
+                                                    ?.isVerified ??
+                                                false
                                             ? AppColors.green.withAlpha(
                                                 (.1 * 255).round(),
                                               )
@@ -138,7 +143,11 @@ class OverviewTab extends StatelessWidget {
                                             CrossAxisAlignment.center,
                                         spacing: sizer.w(4),
                                         children: [
-                                          controller.isVerified
+                                          controller
+                                                      .profile
+                                                      .value
+                                                      ?.isVerified ??
+                                                  false
                                               ? Image.asset(
                                                   AppImagesPng.notVerified,
                                                   width: sizer.w(16),
@@ -155,14 +164,24 @@ class OverviewTab extends StatelessWidget {
                                                   fit: BoxFit.contain,
                                                 ),
                                           AppText(
-                                            text: controller.isVerified
+                                            text:
+                                                controller
+                                                        .profile
+                                                        .value
+                                                        ?.isVerified ??
+                                                    false
                                                 ? AppStrings.verified(context)
                                                 : AppStrings.notVerified(
                                                     context,
                                                   ),
                                             fontSize: sizer.w(12),
                                             fontWeight: FontWeight.w400,
-                                            color: controller.isVerified
+                                            color:
+                                                controller
+                                                        .profile
+                                                        .value
+                                                        ?.isVerified ??
+                                                    false
                                                 ? AppColors.green
                                                 : AppColors.goldenAmber2,
                                           ),
@@ -174,7 +193,8 @@ class OverviewTab extends StatelessWidget {
                               ),
                               SizedBox(height: sizer.h(5)),
                               AppText(
-                                text: 'Member since ${controller.memberSince}',
+                                text:
+                                    'Member since ${controller.profile.value?.memberSinceFormatted ?? ''}',
                                 fontSize: sizer.w(14),
                                 fontWeight: FontWeight.w400,
                                 color: AppColors.grey1,
@@ -195,7 +215,7 @@ class OverviewTab extends StatelessWidget {
                         ),
                         Spacer(),
                         AppText(
-                          text: '${controller.profile?.trustScore}/100',
+                          text: '${controller.profile.value?.trustScore}/100',
                           fontSize: mq.width * 0.032,
                           fontWeight: FontWeight.w400,
                           color: AppColors.green,
@@ -230,7 +250,8 @@ class OverviewTab extends StatelessWidget {
                     SizedBox(height: mq.height * 0.02),
                     LinearProgressIndicator(
                       minHeight: mq.width * .02,
-                      value: controller.trustScorePercentage,
+                      value:
+                          controller.profile.value?.trustScorePercentage ?? 0.0,
                       backgroundColor: AppColors.white2,
                       valueColor: const AlwaysStoppedAnimation<Color>(
                         AppColors.black,
@@ -329,15 +350,16 @@ class OverviewTab extends StatelessWidget {
                   icon: Icons.thumb_up_alt_outlined,
                   iconColor: Colors.green,
                   title: AppStrings.helpfulVotes(context),
-                  value: '${controller.helpfulVotes}',
+                  value: '${controller.profile.value?.helpfulVotes ?? 0}',
                   description: 'From community',
                 ),
                 ReportsContainer(
                   icon: Icons.warning_amber_sharp,
                   iconColor: Colors.orange,
                   title: 'Reports',
-                  value: '${controller.reportsCount}',
-                  description: '${controller.verifiedReportsCount} verified',
+                  value: '${controller.profile.value?.reportsCount ?? 0}',
+                  description:
+                      '${controller.profile.value?.verifiedReportsCount ?? 0} verified',
                 ),
               ],
             ),

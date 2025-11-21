@@ -1,13 +1,13 @@
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:phone_form_field/phone_form_field.dart';
 
 class LoginScreenController extends GetxController {
   // ------------------------------- Form Keys -------------------------------
   final formKey = GlobalKey<FormState>();
 
   // ------------------------------- Text Fields Controllers -----------------
-  final TextEditingController phoneController = TextEditingController();
+  final PhoneController phoneController = PhoneController();
   final TextEditingController passwordController = TextEditingController();
 
   // ---------------------Variables---------------------

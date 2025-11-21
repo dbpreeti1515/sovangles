@@ -64,7 +64,7 @@ class MapScreen extends StatelessWidget {
       body: Stack(
         children: [
           Obx(() {
-            if (mapController.isLoading) {
+            if (mapController.isLoading.value) {
               return Positioned.fill(
                 child: Shimmer.fromColors(
                   baseColor: Colors.grey.shade300,
@@ -87,8 +87,8 @@ class MapScreen extends StatelessWidget {
               onTap: (position) =>
                   _handleMapTap(context, mapController, position),
               initialCameraPosition: CameraPosition(
-                target: mapController.initialPosition,
-                zoom: mapController.zoom,
+                target: mapController.userLocation.value ?? LatLng(0, 0),
+                zoom: mapController.zoom.value,
               ),
               webCameraControlPosition: WebCameraControlPosition.bottomLeft,
               myLocationEnabled: true,
@@ -100,7 +100,9 @@ class MapScreen extends StatelessWidget {
             );
           }),
           Obx(() {
-            if (!mapController.isRouteLoading) return const SizedBox.shrink();
+            if (!mapController.isRouteLoading.value) {
+              return const SizedBox.shrink();
+            }
             return Container(
               color: Colors.black26,
               alignment: Alignment.center,
@@ -422,18 +424,11 @@ class MapScreen extends StatelessWidget {
       return;
     }
 
-    await showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (sheetContext) {
-        return incidentSheet(
-          sheetContext,
-          onReportSubmitted: () {
-            controller.markRouteIncident(selectedHit);
-            controller.addMarker(selectedHit.point);
-          },
-        );
+    InsidentBottomSheet.incidentSheet(
+      context,
+      onReportSubmitted: () {
+        controller.markRouteIncident(selectedHit);
+        controller.addMarker(selectedHit.point);
       },
     );
   }

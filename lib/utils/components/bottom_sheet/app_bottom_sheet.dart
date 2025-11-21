@@ -139,4 +139,50 @@ class AppBottomSheet {
       },
     );
   }
+
+  static void showImageSourceBottomSheet(
+    BuildContext context, {
+    required Function()? cameraTap,
+    required Function()? galleryTap,
+  }) {
+    final sizer = AppSizer(context);
+
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: AppColors.white,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(sizer.w(20))),
+      ),
+      builder: (context) {
+        return SafeArea(
+          child: Padding(
+            padding: EdgeInsets.all(sizer.w(20)),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                ListTile(
+                  leading: const Icon(Icons.camera_alt),
+                  title: AppText(
+                    text: AppStrings.camera(context),
+                    fontSize: sizer.w(16),
+                    fontWeight: FontWeight.w500,
+                  ),
+                  onTap: cameraTap,
+                ),
+                ListTile(
+                  leading: const Icon(Icons.photo_library),
+                  title: AppText(
+                    text: AppStrings.gallery(context),
+                    fontSize: sizer.w(16),
+                    fontWeight: FontWeight.w500,
+                  ),
+                  onTap: galleryTap,
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
 }

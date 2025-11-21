@@ -10,7 +10,7 @@ class ProfileService {
       id: userId,
       name: 'Jane Doe',
       email: 'jane.doe@example.com',
-      phone: '+1 (555) 123-4567',
+      phone: '+33 6 69 69 41 60',
       memberSince: DateTime(2024, 3, 15),
       isVerified: false,
       trustScore: 15,

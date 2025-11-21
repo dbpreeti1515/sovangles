@@ -14,6 +14,16 @@ class IncidentSheetController extends GetxController {
     "High Risk",
     "🗣️ Harassment",
     "👜 Theft/ Robber",
+    "�‍♂️ Assault",
+    "👮‍♂️ Rape",
+    "👮‍♂️ Kidnapping",
+    "👮‍♂️ Human Trafficking",
+    "�‍♂️ Drug Trafficking",
+    "👮‍♂️ Terrorism",
+    "👮‍♂️ Cybercrime",
+    "�‍♂️ Organized Crime",
+    "👮‍♂️ Corruption",
+    "👮‍♂️ Other",
   ].obs;
 
   // Incident reports list

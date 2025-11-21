@@ -14,10 +14,10 @@ class LocationAccessScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final appSizer = AppSizer(context);
-    return Scaffold(
-      backgroundColor: AppColors.primary,
-      body: SafeArea(
-        child: Padding(
+    return SafeArea(
+      child: Scaffold(
+        backgroundColor: AppColors.primary,
+        body: Padding(
           padding: EdgeInsets.symmetric(horizontal: appSizer.w(20)),
           child: Column(
             children: [
@@ -48,23 +48,23 @@ class LocationAccessScreen extends StatelessWidget {
             ],
           ),
         ),
-      ),
-      bottomNavigationBar: SafeArea(
-        child: Padding(
-          padding: EdgeInsets.symmetric(
-            horizontal: appSizer.w(20),
-            vertical: appSizer.h(30),
-          ),
-          child: AppButton(
-            borderRadius: appSizer.w(10),
-            color: AppColors.goldenAmber2,
-            textColor: AppColors.white,
-            fontWeight: FontWeight.w700,
-            height: appSizer.h(50),
-            onPressed: () {
-              context.go(AppConstants.bottomBarRoute);
-            },
-            text: AppStrings.continueText(context),
+        bottomNavigationBar: SafeArea(
+          child: Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal: appSizer.w(20),
+              vertical: appSizer.h(30),
+            ),
+            child: AppButton(
+              borderRadius: appSizer.w(10),
+              color: AppColors.goldenAmber2,
+              textColor: AppColors.white,
+              fontWeight: FontWeight.w700,
+              height: appSizer.h(50),
+              onPressed: () {
+                context.go(AppConstants.bottomBarRoute);
+              },
+              text: AppStrings.continueText(context),
+            ),
           ),
         ),
       ),
