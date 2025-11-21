@@ -1,3 +1,4 @@
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
@@ -11,34 +12,21 @@ class HomeScreenController extends GetxController {
   HomeScreenController({required this.context});
 
   // ------------------- Google Map controller -----------------
-  final Rx<GoogleMapController?> _googleMapController =
-      Rx<GoogleMapController?>(null);
-
-  // ------------------- Observable states -----------------
-  final Rx<LatLng> _initialPosition = const LatLng(
-    51.5074,
-    -0.1278,
-  ).obs; // Default London
-  final RxDouble _zoom = 14.0.obs;
+  final Rx<GoogleMapController?> googleMapController = Rx<GoogleMapController?>(
+    null,
+  );
+  final Rx<LatLng> initialPosition = LatLng(51.5074, -0.1278).obs;
+  final RxDouble zoom = 14.0.obs;
 
   //---------------------------- for markers ----------------------------------
-  final RxSet<Marker> _markers = <Marker>{}.obs;
-  final RxBool _isLoading = false.obs;
-  final RxString _currentLocation = ''.obs;
-  final Rx<LatLng?> _userLocation = Rx<LatLng?>(null);
+  final RxSet<Marker> markers = <Marker>{}.obs;
+  final RxBool isLoading = false.obs;
+  final RxString currentLocation = ''.obs;
+  final Rx<LatLng?> userLocation = Rx<LatLng?>(null);
   final RxBool isSearchLocation = false.obs;
 
   // Rx variable to hold the custom icon
   Rx<BitmapDescriptor?> customIcon = Rx<BitmapDescriptor?>(null);
-
-  // ------------------- Getters -----------------
-  GoogleMapController? get mapController => _googleMapController.value;
-  LatLng get initialPosition => _initialPosition.value;
-  double get zoom => _zoom.value;
-  Set<Marker> get markers => _markers;
-  bool get isLoading => _isLoading.value;
-  String get currentLocation => _currentLocation.value;
-  LatLng? get userLocation => _userLocation.value;
 
   // ------------------- Initialization -----------------
   @override
@@ -59,9 +47,9 @@ class HomeScreenController extends GetxController {
       customIcon.value = icon;
       print("Custom marker icon loaded successfully.");
       // If markers are added before this, we need to refresh them
-      if (_userLocation.value != null) {
-        addUserLocationMarker(); // Update the user's marker with the new icon
-        addHeatmapMarkers(); // Update heatmap markers
+      if (userLocation.value != null) {
+        addUserLocationMarker();
+        addHeatmapMarkers();
       }
     } catch (e) {
       print("Error loading custom marker icon: $e");
@@ -77,10 +65,8 @@ class HomeScreenController extends GetxController {
     if (status.isGranted) {
       _getCurrentLocation();
     } else {
-      Get.snackbar(
-        'Permission Denied',
-        'Location permission is required to show your position.',
-        snackPosition: SnackPosition.BOTTOM,
+      Fluttertoast.showToast(
+        msg: 'Location permission is required to show your position.',
       );
     }
   }
@@ -88,14 +74,14 @@ class HomeScreenController extends GetxController {
   // ------------------- Get current location -----------------
   Future<void> _getCurrentLocation() async {
     try {
-      _isLoading.value = true;
+      isLoading.value = true;
       final position = await Geolocator.getCurrentPosition(
         desiredAccuracy: LocationAccuracy.high,
       );
       final latLng = LatLng(position.latitude, position.longitude);
-      _userLocation.value = latLng;
-      _initialPosition.value = latLng;
-      _currentLocation.value =
+      userLocation.value = latLng;
+      initialPosition.value = latLng;
+      currentLocation.value =
           'Lat: ${latLng.latitude.toStringAsFixed(4)}, Lng: ${latLng.longitude.toStringAsFixed(4)}';
 
       addUserLocationMarker();
@@ -106,25 +92,25 @@ class HomeScreenController extends GetxController {
       print("Error: $e");
       print("StackTrace: $stackTrace");
     } finally {
-      _isLoading.value = false;
+      isLoading.value = false;
     }
   }
 
   // ------------------- Add user location marker -----------------
   void addUserLocationMarker() {
-    if (_userLocation.value == null) return;
+    if (userLocation.value == null) return;
 
-    _markers.removeWhere((m) => m.markerId.value == 'user_location');
+    markers.removeWhere((m) => m.markerId.value == 'user_location');
 
     final marker = Marker(
       markerId: const MarkerId('user_location'),
-      position: _userLocation.value!,
+      position: userLocation.value!,
       icon:
           customIcon.value ??
           BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueAzure),
       infoWindow: const InfoWindow(title: 'My Current Location'),
     );
-    _markers.add(marker);
+    markers.add(marker);
   }
 
   // ------------------- Add Heatmap Data Markers -----------------
@@ -134,7 +120,7 @@ class HomeScreenController extends GetxController {
       const LatLng(22.710403, 75.850994),
     ];
 
-    _markers.removeWhere((m) => m.markerId.value.startsWith('heatmap_point'));
+    markers.removeWhere((m) => m.markerId.value.startsWith('heatmap_point'));
 
     // 2. Iterate and create a marker for each point
     for (int i = 0; i < fixedHeatmapPoints.length; i++) {
@@ -151,13 +137,13 @@ class HomeScreenController extends GetxController {
             BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueRed),
         infoWindow: InfoWindow(title: title),
       );
-      _markers.add(marker);
+      markers.add(marker);
     }
   }
 
   // ------------------- On camera move -----------------
   void onCameraMove(CameraPosition position) {
-    _zoom.value = position.zoom;
+    zoom.value = position.zoom;
     update();
   }
 
@@ -174,15 +160,15 @@ class HomeScreenController extends GetxController {
 
   // ------------------- Set map controller -----------------
   void setMapController(GoogleMapController controller) {
-    _googleMapController.value = controller;
+    googleMapController.value = controller;
   }
 
   // ------------------- Animate to user location -----------------
   Future<void> animateToUserLocation() async {
-    if (_userLocation.value != null && _googleMapController.value != null) {
-      await _googleMapController.value!.animateCamera(
+    if (userLocation.value != null && googleMapController.value != null) {
+      await googleMapController.value!.animateCamera(
         CameraUpdate.newCameraPosition(
-          CameraPosition(target: _userLocation.value!, zoom: _zoom.value),
+          CameraPosition(target: userLocation.value!, zoom: zoom.value),
         ),
       );
     }
@@ -198,12 +184,12 @@ class HomeScreenController extends GetxController {
       icon: BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueRed),
       infoWindow: InfoWindow(title: title),
     );
-    _markers.add(marker);
+    markers.add(marker);
   }
 
   // ------------------- Clear emergency markers -----------------
   void clearEmergencyMarkers() {
-    _markers.removeWhere((m) => m.markerId.value.startsWith('emergency_'));
+    markers.removeWhere((m) => m.markerId.value.startsWith('emergency_'));
   }
 
   // ------------------- Refresh location -----------------

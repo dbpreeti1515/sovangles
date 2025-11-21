@@ -41,7 +41,7 @@ class HomeScreen extends StatelessWidget {
       body: Stack(
         children: [
           Obx(() {
-            if (mapController.isLoading) {
+            if (mapController.isLoading.value) {
               return Positioned.fill(
                 child: Shimmer.fromColors(
                   baseColor: Colors.grey.shade300,
@@ -60,8 +60,8 @@ class HomeScreen extends StatelessWidget {
               },
 
               initialCameraPosition: CameraPosition(
-                target: mapController.initialPosition,
-                zoom: mapController.zoom,
+                target: mapController.initialPosition.value,
+                zoom: mapController.zoom.value,
               ),
               webCameraControlPosition: WebCameraControlPosition.bottomLeft,
               myLocationEnabled: false,
@@ -75,14 +75,14 @@ class HomeScreen extends StatelessWidget {
                   heatmapId: const HeatmapId('heatmap'),
                   data: [
                     WeightedLatLng(
-                      mapController.userLocation ?? LatLng(0, 0),
+                      mapController.userLocation.value ?? LatLng(0, 0),
                       weight: 1.0,
                     ),
                     WeightedLatLng(LatLng(22.6987, 75.8817), weight: 1.0),
                     WeightedLatLng(LatLng(22.710403, 75.850994), weight: 1.0),
                   ],
                   radius: HeatmapRadius.fromPixels(
-                    mapController.getDynamicRadius(mapController.zoom),
+                    mapController.getDynamicRadius(mapController.zoom.value),
                   ),
                   gradient: HeatmapGradient([
                     HeatmapGradientColor(
