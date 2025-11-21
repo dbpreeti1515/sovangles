@@ -99,6 +99,9 @@ class CreateIncidentReport {
                         PhotoEvidencePicker(
                           sizer: sizer,
                           controller: reportsController,
+                          selectedImages:
+                              reportsController.selectedGeneralAreaImages,
+                          isMetro: false,
                         ),
                         SizedBox(height: sizer.h(12)),
                         AppText(

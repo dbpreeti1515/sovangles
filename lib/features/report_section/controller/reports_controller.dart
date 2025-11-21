@@ -17,8 +17,10 @@ class ReportsController extends GetxController {
   final RxString location = ''.obs;
   final RxString description = ''.obs;
 
-  final RxList<XFile> selectedImages = <XFile>[].obs;
-  final RxString selectedImagePath = ''.obs;
+  final RxList<XFile> selectedGeneralAreaImages = <XFile>[].obs;
+  final RxList<XFile> selectedMetroStationImages = <XFile>[].obs;
+  final RxString selectedGeneralAreaImagePath = ''.obs;
+  final RxString selectedMetroStationImagePath = ''.obs;
 
   // --------------------------- Methods ------------------------------
 
@@ -41,10 +43,8 @@ class ReportsController extends GetxController {
 
   void toggleMetroLocation(String location) {
     if (selectedMetroLocations.contains(location)) {
-      // Deselect if already selected
       selectedMetroLocations.remove(location);
     } else {
-      // Clear all previous selections and select only this one
       selectedMetroLocations.clear();
       selectedMetroLocations.add(location);
     }
@@ -59,23 +59,30 @@ class ReportsController extends GetxController {
   }
 
   // ---------------------------- Image Picker ------------------------------
-  Future<void> pickImages(ImageSource source) async {
+  Future<void> pickImages(ImageSource source, {required bool isMetro}) async {
     try {
+      final targetList = isMetro
+          ? selectedMetroStationImages
+          : selectedGeneralAreaImages;
+
+      final targetPath = isMetro
+          ? selectedMetroStationImagePath
+          : selectedGeneralAreaImagePath;
+
       if (source == ImageSource.camera) {
-        // Camera picks ONE image
         final XFile? image = await imagePicker.pickImage(
           source: ImageSource.camera,
         );
         if (image != null) {
-          selectedImages.add(image);
-          selectedImagePath.value = image.path;
+          targetList.add(image);
+          targetPath.value = image.path;
         }
       } else {
         final List<XFile> images = await imagePicker.pickMultiImage();
 
         if (images.isNotEmpty) {
-          selectedImages.addAll(images);
-          selectedImagePath.value = images.first.path; // store first image
+          targetList.addAll(images);
+          targetPath.value = images.first.path;
         }
       }
     } catch (e) {
@@ -84,8 +91,12 @@ class ReportsController extends GetxController {
   }
 
   // Remove specific image
-  void removeImage(int index) {
-    selectedImages.removeAt(index);
+  void removeImage(int index, {required bool isMetro}) {
+    if (isMetro) {
+      selectedMetroStationImages.removeAt(index);
+    } else {
+      selectedGeneralAreaImages.removeAt(index);
+    }
   }
 
   void submitReport() {}
