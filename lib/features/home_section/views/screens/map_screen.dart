@@ -95,7 +95,6 @@ class MapScreen extends StatelessWidget {
               myLocationButtonEnabled: false,
               zoomControlsEnabled: true,
               polylines: Set<Polyline>.from(mapController.polylines),
-              circles: mapController.incidentCircles,
               markers: mapController.locationMarkers,
             );
           }),
@@ -129,6 +128,8 @@ class MapScreen extends StatelessWidget {
         children: [
           SizedBox(height: sizer.h(25)),
           _buildLocationInfo(sizer, mapController, context),
+          Spacer(),
+          _buildBottomControls(sizer, mapController, context),
         ],
       ),
     );
@@ -394,6 +395,65 @@ class MapScreen extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _buildBottomControls(
+    AppSizer sizer,
+    MapController mapController,
+    BuildContext context,
+  ) {
+    return Padding(
+      padding: EdgeInsets.all(sizer.w(16)),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Row(
+            children: [
+              _buildMapControlButton(
+                sizer,
+                Icons.my_location,
+                AppStrings.myLocation(context),
+                () => mapController.animateToUserLocation(),
+              ),
+              SizedBox(width: sizer.w(12)),
+              _buildMapControlButton(
+                sizer,
+                Icons.refresh,
+                'Refresh',
+                () => mapController.refreshLocation(),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildMapControlButton(
+    AppSizer sizer,
+    IconData icon,
+    String tooltip,
+    VoidCallback onTap,
+  ) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        width: sizer.w(40),
+        height: sizer.h(40),
+        decoration: BoxDecoration(
+          color: AppColors.white,
+          borderRadius: BorderRadius.circular(sizer.w(8)),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.1),
+              blurRadius: 5,
+              spreadRadius: 1,
+            ),
+          ],
+        ),
+        child: Icon(icon, color: AppColors.primary, size: sizer.w(20)),
       ),
     );
   }

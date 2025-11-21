@@ -24,9 +24,7 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final HomeScreenController mapController = Get.put(
-      HomeScreenController(context: context),
-    );
+    final HomeScreenController mapController = Get.put(HomeScreenController());
     final SosController sosController = Get.put(SosController());
     final LanguageController languageController =
         Get.find<LanguageController>();
