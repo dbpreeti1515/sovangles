@@ -159,7 +159,7 @@ class MapController extends GetxController {
     try {
       await googleMapController.value!.animateCamera(
         CameraUpdate.newCameraPosition(
-          CameraPosition(target: userLocation.value!, zoom: zoom.value),
+          CameraPosition(target: userLocation.value!, zoom: 15),
         ),
       );
     } catch (e) {
@@ -497,7 +497,7 @@ class MapController extends GetxController {
   Future<void> loadCustomMarkerIcon() async {
     try {
       final icon = await BitmapDescriptor.asset(
-        const ImageConfiguration(size: Size(40, 40)),
+        const ImageConfiguration(size: Size(20, 20)),
         AppImagesPng.dangerImage,
       );
       customIcon.value = icon;

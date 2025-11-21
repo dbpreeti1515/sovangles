@@ -5,28 +5,27 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:flutter/widgets.dart';
 import 'package:sovangels/utils/constants/app_image_png.dart';
-import 'package:sovangels/utils/constants/app_sizer.dart';
 
 class HomeScreenController extends GetxController {
-  BuildContext context;
-  HomeScreenController({required this.context});
-
   // ------------------- Google Map controller -----------------
   final Rx<GoogleMapController?> googleMapController = Rx<GoogleMapController?>(
     null,
   );
-  final Rx<LatLng> initialPosition = LatLng(51.5074, -0.1278).obs;
-  final RxDouble zoom = 14.0.obs;
 
-  //---------------------------- for markers ----------------------------------
-  final RxSet<Marker> markers = <Marker>{}.obs;
+  //---------------------------- Rx Variables ----------------------------------
+  final RxSet<Marker> markers = <Marker>{}.obs; // markers for the map
   final RxBool isLoading = false.obs;
-  final RxString currentLocation = ''.obs;
-  final Rx<LatLng?> userLocation = Rx<LatLng?>(null);
-  final RxBool isSearchLocation = false.obs;
+  final RxString currentLocation = ''.obs; // store current location
+  final Rx<LatLng?> userLocation = Rx<LatLng?>(null); // user location
+  final RxBool isSearchLocation = false.obs; // is search location
+  final Rx<LatLng> initialPosition = LatLng(
+    51.5074,
+    -0.1278,
+  ).obs; // initial position
+  final RxDouble zoom = 14.0.obs; // zoom
 
   // Rx variable to hold the custom icon
-  Rx<BitmapDescriptor?> customIcon = Rx<BitmapDescriptor?>(null);
+  Rx<BitmapDescriptor?> customIcon = Rx<BitmapDescriptor?>(null); // custom icon
 
   // ------------------- Initialization -----------------
   @override
@@ -39,10 +38,10 @@ class HomeScreenController extends GetxController {
   // ------------------- Load Custom Marker Icon -----------------
   Future<void> loadCustomMarkerIcon() async {
     try {
-      final AppSizer sizer = AppSizer(context);
       final icon = await BitmapDescriptor.asset(
-        ImageConfiguration(size: Size(sizer.w(20), sizer.h(20))),
+        ImageConfiguration(size: Size(20, 20)),
         AppImagesPng.dangerImage,
+        bitmapScaling: MapBitmapScaling.auto,
       );
       customIcon.value = icon;
       print("Custom marker icon loaded successfully.");
