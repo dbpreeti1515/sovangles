@@ -1,32 +1,35 @@
 import 'package:get/get.dart';
+import 'package:image_picker/image_picker.dart';
 
 class ReportsController extends GetxController {
-  // Selected tab: 0 = General Area, 1 = Metro Station
+  // ---------------------------- Dependency Injection ------------------------------
+  final ImagePicker imagePicker = ImagePicker();
+
+  // --------------------------- Rx Variables ------------------------------
   final RxInt selectedTab = 0.obs;
+  final RxSet<String> selectedIncidentTypes =
+      <String>{}.obs; // Selected incident types
 
-  // Selected incident types
-  final RxSet<String> selectedIncidentTypes = <String>{}.obs;
-
-  // Metro station specific fields
-  final RxSet<String> selectedMetroLocations = <String>{}.obs;
+  final RxSet<String> selectedMetroLocations =
+      <String>{}.obs; // Metro station specific fields
   final RxDouble severityLevel = 0.0.obs;
 
-  // Form fields
   final RxString location = ''.obs;
   final RxString description = ''.obs;
+
+  final RxList<XFile> selectedImages = <XFile>[].obs;
   final RxString selectedImagePath = ''.obs;
 
-  // Methods
+  // --------------------------- Methods ------------------------------
+
   void changeTab(int index) {
     selectedTab.value = index;
   }
 
   void toggleIncidentType(String type) {
     if (selectedIncidentTypes.contains(type)) {
-      // Deselect if already selected
       selectedIncidentTypes.remove(type);
     } else {
-      // Clear all previous selections and select only this one
       selectedIncidentTypes.clear();
       selectedIncidentTypes.add(type);
     }
@@ -51,20 +54,38 @@ class ReportsController extends GetxController {
     return selectedMetroLocations.contains(location);
   }
 
-  void setSeverityLevel(double level) {
-    severityLevel.value = level;
-  }
-
   void setLocation(String loc) {
     location.value = loc;
   }
 
-  void setDescription(String desc) {
-    description.value = desc;
+  // ---------------------------- Image Picker ------------------------------
+  Future<void> pickImages(ImageSource source) async {
+    try {
+      if (source == ImageSource.camera) {
+        // Camera picks ONE image
+        final XFile? image = await imagePicker.pickImage(
+          source: ImageSource.camera,
+        );
+        if (image != null) {
+          selectedImages.add(image);
+          selectedImagePath.value = image.path;
+        }
+      } else {
+        final List<XFile> images = await imagePicker.pickMultiImage();
+
+        if (images.isNotEmpty) {
+          selectedImages.addAll(images);
+          selectedImagePath.value = images.first.path; // store first image
+        }
+      }
+    } catch (e) {
+      print("Image pick error: $e");
+    }
   }
 
-  void setImagePath(String? path) {
-    selectedImagePath.value = path ?? '';
+  // Remove specific image
+  void removeImage(int index) {
+    selectedImages.removeAt(index);
   }
 
   void submitReport() {}

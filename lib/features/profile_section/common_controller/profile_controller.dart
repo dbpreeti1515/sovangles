@@ -5,30 +5,11 @@ import 'package:sovangels/features/profile_section/common_model/profile_service.
 
 class ProfileController extends GetxController {
   // Observable profile data
-  final Rx<ProfileModel?> _profile = Rx<ProfileModel?>(null);
-  final RxBool _isLoading = false.obs;
-  final RxBool _isUpdating = false.obs;
-  final RxInt _selectedTab = 0.obs;
-  // Getters
-  ProfileModel? get profile => _profile.value;
-  bool get isLoading => _isLoading.value;
-  bool get isUpdating => _isUpdating.value;
-  int get selectedTab => _selectedTab.value;
+  final Rx<ProfileModel?> profile = Rx<ProfileModel?>(null);
 
-  // Profile getters
-  String get userName => _profile.value?.name ?? 'User';
-  String get userEmail => _profile.value?.email ?? '';
-  String get userPhone => _profile.value?.phone ?? '';
-  String get userBio => _profile.value?.bio ?? '';
-  String get profileImage => _profile.value?.profileImage ?? '';
-  bool get isVerified => _profile.value?.isVerified ?? false;
-  int get trustScore => _profile.value?.trustScore ?? 0;
-  int get reportsCount => _profile.value?.reportsCount ?? 0;
-  int get verifiedReportsCount => _profile.value?.verifiedReportsCount ?? 0;
-  int get helpfulVotes => _profile.value?.helpfulVotes ?? 0;
-  String get memberSince => _profile.value?.memberSinceFormatted ?? '';
-  double get trustScorePercentage =>
-      _profile.value?.trustScorePercentage ?? 0.0;
+  final RxBool isLoading = false.obs;
+  final RxBool isUpdating = false.obs;
+  final RxInt selectedTab = 0.obs;
 
   @override
   void onInit() {
@@ -40,21 +21,21 @@ class ProfileController extends GetxController {
 
   // Change tab
   void changeTab(int index) {
-    _selectedTab.value = index;
+    selectedTab.value = index;
   }
 
   // Load profile data
   Future<void> _loadProfile() async {
-    _isLoading.value = true;
+    isLoading.value = true;
 
     try {
       final profile = await ProfileService.fetchProfile('1');
-      _profile.value = profile;
+      this.profile.value = profile;
     } catch (e) {
       // print error
       print('Failed to load profile: $e');
     } finally {
-      _isLoading.value = false;
+      isLoading.value = false;
     }
   }
 
@@ -65,16 +46,16 @@ class ProfileController extends GetxController {
     String? phone,
     String? bio,
   }) async {
-    if (_profile.value == null) {
+    if (profile.value == null) {
       // print error
       print('Profile not loaded');
       return;
     }
 
-    _isUpdating.value = true;
+    isUpdating.value = true;
 
     try {
-      final updatedProfile = _profile.value!.copyWith(
+      final updatedProfile = profile.value!.copyWith(
         name: name,
         email: email,
         phone: phone,
@@ -82,41 +63,41 @@ class ProfileController extends GetxController {
       );
 
       await ProfileService.updateProfile(updatedProfile);
-      _profile.value = updatedProfile;
+      profile.value = updatedProfile;
       // print success
       print('Profile updated successfully');
     } catch (e) {
       // print error
       print(e);
     } finally {
-      _isUpdating.value = false;
+      isUpdating.value = false;
     }
   }
 
   // Verify ID
   Future<void> verifyId() async {
-    _profile.value = _profile.value?.copyWith(isVerified: true);
+    profile.value = profile.value?.copyWith(isVerified: true);
 
-    if (_profile.value == null) {
+    if (profile.value == null) {
       // print error
       print('Profile not loaded');
       return;
     }
 
-    _isUpdating.value = true;
+    isUpdating.value = true;
 
     try {
-      final success = await ProfileService.verifyId(_profile.value!.id);
+      final success = await ProfileService.verifyId(profile.value!.id);
 
       if (success) {
-        _profile.value = _profile.value!.copyWith(isVerified: true);
+        profile.value = profile.value!.copyWith(isVerified: true);
         Fluttertoast.showToast(msg: 'ID verification completed!');
       }
     } catch (e) {
       // print error
       print(e);
     } finally {
-      _isUpdating.value = false;
+      isUpdating.value = false;
     }
   }
 

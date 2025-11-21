@@ -50,7 +50,7 @@ class GeneralAreaIncidentForm extends StatelessWidget {
           DescriptionField(controller: controller, sizer: sizer),
           SizedBox(height: sizer.h(13)),
 
-          PhotoEvidencePicker(sizer: sizer),
+          PhotoEvidencePicker(sizer: sizer, controller: controller),
           SizedBox(height: sizer.w(13)),
           AppText(
             text: AppStrings.incidentType(context),

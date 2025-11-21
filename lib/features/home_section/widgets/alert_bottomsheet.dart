@@ -47,54 +47,50 @@ class AlertBottomSheet {
                 ],
               ),
 
-              child: SingleChildScrollView(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    // Header
-                    Padding(
-                      padding: EdgeInsets.all(sizer.w(16)),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          AppText(
-                            text: AppStrings.nearbyEmergencyAlert(context),
-                            fontSize: sizer.w(16),
-                            fontWeight: FontWeight.w600,
-                            color: AppColors.black1,
+              child: Column(
+                children: [
+                  // Header
+                  Padding(
+                    padding: EdgeInsets.all(sizer.w(16)),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        AppText(
+                          text: AppStrings.nearbyEmergencyAlert(context),
+                          fontSize: sizer.w(16),
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.black1,
+                        ),
+                        GestureDetector(
+                          onTap: () => context.pop(),
+                          child: Icon(
+                            CupertinoIcons.xmark_circle,
+                            size: sizer.w(24),
+                            color: AppColors.primary,
                           ),
-                          GestureDetector(
-                            onTap: () => context.pop(),
-                            child: Icon(
-                              CupertinoIcons.xmark_circle,
-                              size: sizer.w(24),
-                              color: AppColors.primary,
-                            ),
-                          ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
+                  ),
 
-                    // alerts area
-                    Flexible(
-                      child: ListView.builder(
-                        shrinkWrap: true,
-                        physics: NeverScrollableScrollPhysics(),
-                        padding: EdgeInsets.symmetric(horizontal: sizer.w(20)),
-                        itemCount: alertController.alerts(context).length,
-                        itemBuilder: (context, index) {
-                          return _buildAlertCard(
-                            context,
-                            sizer,
-                            alertController.alerts(context)[index],
-                            index,
-                            alertController,
-                          );
-                        },
-                      ),
+                  // alerts area
+                  Flexible(
+                    child: ListView.builder(
+                      shrinkWrap: true,
+                      padding: EdgeInsets.symmetric(horizontal: sizer.w(20)),
+                      itemCount: alertController.alerts(context).length,
+                      itemBuilder: (context, index) {
+                        return _buildAlertCard(
+                          context,
+                          sizer,
+                          alertController.alerts(context)[index],
+                          index,
+                          alertController,
+                        );
+                      },
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
             ),
           ),

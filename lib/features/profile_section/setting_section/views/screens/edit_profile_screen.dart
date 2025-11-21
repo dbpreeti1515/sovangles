@@ -1,11 +1,16 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:phone_form_field/phone_form_field.dart';
 import 'package:sovangels/utils/components/appbar/simple_app_bar.dart';
+import 'package:sovangels/utils/components/bottom_sheet/app_bottom_sheet.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
+import 'package:sovangels/utils/constants/app_image_png.dart';
 import 'package:sovangels/utils/constants/app_svgs.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:sovangels/utils/components/textfields/app_textfield.dart';
@@ -88,27 +93,54 @@ class EditProfileScreen extends StatelessWidget {
                       CircleAvatar(
                         radius: appSizer.w(50),
                         backgroundColor: Colors.grey.shade200,
-                        child: Icon(
-                          Icons.person,
-                          size: appSizer.w(44),
-                          color: AppColors.grey1,
+                        child: Obx(
+                          () => ClipOval(
+                            child: (controller.profileImagePath.isNotEmpty)
+                                ? Image.file(
+                                    File(controller.profileImagePath.value),
+                                    width: 200,
+                                    height: 200,
+                                    fit: BoxFit.cover,
+                                  )
+                                : Image.asset(
+                                    AppImagesPng.profileUser,
+                                    width: 90,
+                                    height: 90,
+                                    fit: BoxFit.cover,
+                                  ),
+                          ),
                         ),
                       ),
-                      Container(
-                        padding: EdgeInsets.all(appSizer.w(6)),
-                        height: appSizer.h(28),
-                        width: appSizer.w(28),
-                        decoration: BoxDecoration(
-                          color: AppColors.goldenAmber2,
-                          shape: BoxShape.circle,
-                        ),
-                        child: SvgPicture.asset(
-                          AppSvgs.editIcon,
-                          fit: BoxFit.scaleDown,
+                      InkWell(
+                        onTap: () {
+                          AppBottomSheet.showImageSourceBottomSheet(
+                            context,
+                            cameraTap: () {
+                              context.pop();
+                              controller.pickImages(ImageSource.camera);
+                            },
+                            galleryTap: () {
+                              context.pop();
+                              controller.pickImages(ImageSource.gallery);
+                            },
+                          );
+                        },
+                        child: Container(
+                          padding: EdgeInsets.all(appSizer.w(6)),
+                          height: appSizer.h(28),
+                          width: appSizer.w(28),
+                          decoration: BoxDecoration(
+                            color: AppColors.goldenAmber2,
+                            shape: BoxShape.circle,
+                          ),
+                          child: SvgPicture.asset(
+                            AppSvgs.editIcon,
+                            fit: BoxFit.scaleDown,
 
-                          colorFilter: ColorFilter.mode(
-                            AppColors.white,
-                            BlendMode.srcIn,
+                            colorFilter: ColorFilter.mode(
+                              AppColors.white,
+                              BlendMode.srcIn,
+                            ),
                           ),
                         ),
                       ),
@@ -140,6 +172,7 @@ class EditProfileScreen extends StatelessWidget {
                 _label(AppStrings.phoneNum(context), appSizer),
                 const SizedBox(height: 8),
                 PhoneFormField(
+                  controller: controller.phoneController,
                   validator: PhoneValidator.compose([
                     PhoneValidator.required(
                       context,
@@ -157,7 +190,6 @@ class EditProfileScreen extends StatelessWidget {
                       // right: sizer.w(12),
                     ),
                   ),
-                  initialValue: PhoneNumber.parse('+34'),
                   style: GoogleFonts.montserrat(
                     fontSize: appSizer.w(14),
                     fontWeight: FontWeight.w600,

@@ -10,144 +10,169 @@ import 'package:permission_handler/permission_handler.dart';
 import 'package:sovangels/utils/constants/app_image_png.dart';
 
 class MapController extends GetxController {
-  // ------------------- Google Map controller -----------------
-  final Rx<GoogleMapController?> _googleMapController =
-      Rx<GoogleMapController?>(null);
+  // --------------Instance Variables --------------
   final Dio dio = Dio();
-  // ------------------- Text Editing Controllers -----------------
-  final pickupController = TextEditingController();
-  final destinationController = TextEditingController();
-  final FocusNode pickupFocusNode = FocusNode();
-  final FocusNode destinationFocusNode = FocusNode();
 
-  // ------------------- Observable States -----------------
-  final Rx<LatLng> _initialPosition = const LatLng(
-    51.5074,
-    -0.1278,
-  ).obs; // Default: London
-  final RxDouble _zoom = 15.0.obs;
-  final RxBool _isLoading = false.obs;
-  final Rx<LatLng?> _userLocation = Rx<LatLng?>(null);
-  final RxBool _isRouteLoading = false.obs;
-  final Rx<LatLng?> pickupLocation = Rx<LatLng?>(null);
-  final Rx<LatLng?> destinationLocation = Rx<LatLng?>(null);
-  final RxSet<Polyline> polylines = <Polyline>{}.obs;
-  final RxSet<Marker> _locationMarkers = <Marker>{}.obs;
-  final RxSet<Polyline> _incidentPolylines = <Polyline>{}.obs;
-  final Map<String, List<LatLng>> _routePoints = {};
-  final Map<String, Polyline> _basePolylines = {};
-  final RxSet<Circle> _incidentCircles = <Circle>{}.obs;
-  final RxString selectedRouteId = "".obs;
+  // --------------------------Controllers --------------------------
 
-  // Rx variable to hold the custom icon
-  Rx<BitmapDescriptor?> customIcon = Rx<BitmapDescriptor?>(null);
+  final Rx<GoogleMapController?> googleMapController = Rx<GoogleMapController?>(
+    null,
+  );
 
-  // ------------------- Getters -----------------
-  GoogleMapController? get mapController => _googleMapController.value;
-  LatLng get initialPosition => _initialPosition.value;
-  double get zoom => _zoom.value;
-  bool get isLoading => _isLoading.value;
-  LatLng? get userLocation => _userLocation.value;
-  bool get isRouteLoading => _isRouteLoading.value;
-  Set<Circle> get incidentCircles => _incidentCircles;
-  Set<Marker> get locationMarkers => _locationMarkers;
+  // ---------------------------Text Editing Controllers --------------------------
+  final pickupController = TextEditingController(); // for start Location
+  final destinationController = TextEditingController(); // for end Location
 
-  // ------------------- Lifecycle -----------------
-  @override
-  void onInit() {
-    super.onInit();
-    loadCustomMarkerIcon();
-    _requestLocationPermission();
-  }
+  // ---------------------------Focus Nodes --------------------------
+  final FocusNode pickupFocusNode = FocusNode(); // for start Location
+  final FocusNode destinationFocusNode = FocusNode(); // for end Location
 
-  @override
-  void onClose() {
-    pickupController.dispose();
-    destinationController.dispose();
-    pickupFocusNode.dispose();
-    destinationFocusNode.dispose();
-    super.onClose();
-  }
+  // ---------------------------Observable States --------------------------
 
-  // ------------------- Request location permission -----------------
+  final RxDouble zoom = 15.0.obs; // Current map zoom level
+  final RxBool isLoading = false.obs; // for loading state
+  final RxBool isRouteLoading = false.obs; // Loading state for route fetching
+
+  final Rx<LatLng?> userLocation = Rx<LatLng?>(null); // Current user location
+  final Rx<LatLng?> pickupLocation = Rx<LatLng?>(null); // start location cor.
+  final Rx<LatLng?> destinationLocation = Rx<LatLng?>(null); // End location.
+
+  final RxSet<Polyline> polylines = <Polyline>{}.obs; // blue line start to end
+  final RxSet<Marker> locationMarkers = <Marker>{}.obs; // blue and red markers
+
+  final RxSet<Polyline> incidentPolylines = <Polyline>{}.obs; // red edge report
+  final RxSet<Circle> incidentCircles = <Circle>{}.obs; // red circle in report
+
+  final RxString selectedRouteId = ''.obs; // ID of the currently selected route
+
+  Rx<BitmapDescriptor?> customIcon = Rx<BitmapDescriptor?>(null); // Alert Icon
+
+  final Map<String, List<LatLng>> routePoints =
+      {}; // Map of route IDs to their decoded coordinate points
+  final Map<String, Polyline> basePolylines =
+      {}; // Map of route IDs to their base polyline objects
+
+  // ******************************** Helper Methods ********************************
+
+  // location permission
   Future<void> _requestLocationPermission() async {
-    final status = await Permission.location.request();
-    if (status.isGranted) {
-      _getCurrentLocation();
-    } else {
+    try {
+      final status = await Permission.location.request();
+      if (status.isGranted) {
+        await _getCurrentLocation();
+      } else {
+        Fluttertoast.showToast(
+          msg: 'Location permission is required to show your current position.',
+          toastLength: Toast.LENGTH_SHORT,
+          gravity: ToastGravity.BOTTOM,
+        );
+      }
+    } catch (e) {
+      debugPrint('Error requesting location permission: $e');
       Fluttertoast.showToast(
-        msg: 'Location permission is required to show your current position.',
+        msg: 'Failed to request location permission.',
         toastLength: Toast.LENGTH_SHORT,
         gravity: ToastGravity.BOTTOM,
       );
     }
   }
 
-  // ------------------- Get current location -----------------
+  // get current location
   Future<void> _getCurrentLocation() async {
     try {
-      _isLoading.value = true;
+      isLoading.value = true;
 
       final position = await Geolocator.getCurrentPosition(
         desiredAccuracy: LocationAccuracy.high,
       );
 
       final latLng = LatLng(position.latitude, position.longitude);
-      _userLocation.value = latLng;
-      _initialPosition.value = latLng;
+      userLocation.value = latLng;
+      // _initialPosition.value = latLng;
 
-      // ⭐ Reverse Geocode here
-      await _setCurrentAddress(latLng);
+      await _setCurrentAddress(latLng); // for prefilled location
 
+      // Set pickup location if not already set
       _ensurePickupDefaults(latLng);
     } catch (e) {
-      print("Error: $e");
+      debugPrint('Error getting current location: $e');
+      Fluttertoast.showToast(
+        msg: 'Failed to get current location. Please try again.',
+        toastLength: Toast.LENGTH_SHORT,
+        gravity: ToastGravity.BOTTOM,
+      );
     } finally {
-      _isLoading.value = false;
+      isLoading.value = false;
     }
   }
 
-  // ⭐ NEW METHOD
+  // set current address into textfield
   Future<void> _setCurrentAddress(LatLng position) async {
-    List<Placemark> placemarks = await placemarkFromCoordinates(
-      position.latitude,
-      position.longitude,
-    );
+    try {
+      final placemarks = await placemarkFromCoordinates(
+        position.latitude,
+        position.longitude,
+      );
 
-    if (placemarks.isNotEmpty) {
-      final place = placemarks.first;
-      final address =
-          "${place.street}, ${place.subLocality}, ${place.locality}";
-
-      pickupController.text = address; // Pre-fill textfield 🎉
+      if (placemarks.isNotEmpty) {
+        final place = placemarks.first;
+        final address =
+            "${place.street}, ${place.subLocality}, ${place.locality}";
+        pickupController.text = address;
+      }
+    } catch (e) {
+      debugPrint('Error reverse geocoding: $e');
     }
   }
 
-  // ------------------- Set map controller -----------------
-  void setMapController(GoogleMapController controller) {
-    _googleMapController.value = controller;
+  /// Sets pickup location to current position if not already set
+  void _ensurePickupDefaults(LatLng position) {
+    if (pickupLocation.value != null) return;
+
+    pickupLocation.value = position;
+    _upsertLocationMarker(
+      markerId: 'pickup_location',
+      position: position,
+      hue: BitmapDescriptor.hueBlue,
+      title: 'Start',
+    );
+    _fetchRoutesIfReady();
   }
 
+  // set map controller
+  void setMapController(GoogleMapController controller) {
+    googleMapController.value = controller;
+  }
+
+  /// Called when camera moves - updates zoom and incident circle radii
   void onCameraMove(CameraPosition position) {
-    _zoom.value = position.zoom;
+    zoom.value = position.zoom;
     _updateIncidentCircleRadii();
   }
 
-  // ------------------- Animate camera to user location -----------------
+  /// Animates camera to user's current location
   Future<void> animateToUserLocation() async {
-    if (_userLocation.value != null && _googleMapController.value != null) {
-      await _googleMapController.value!.animateCamera(
+    if (userLocation.value == null || googleMapController.value == null) {
+      return;
+    }
+
+    try {
+      await googleMapController.value!.animateCamera(
         CameraUpdate.newCameraPosition(
-          CameraPosition(target: _userLocation.value!, zoom: _zoom.value),
+          CameraPosition(target: userLocation.value!, zoom: zoom.value),
         ),
       );
+    } catch (e) {
+      debugPrint('Error animating to user location: $e');
     }
   }
 
-  // ------------------- Manual refresh -----------------
-  Future<void> refreshLocation() async => _getCurrentLocation();
+  /// Manually refreshes the current location
+  Future<void> refreshLocation() async {
+    await _getCurrentLocation();
+  }
 
-  // ------------------- Update locations -----------------
+  /// Sets the start location and adds a marker
   void setPickupLocation(LatLng pos) {
     pickupLocation.value = pos;
     _upsertLocationMarker(
@@ -159,6 +184,7 @@ class MapController extends GetxController {
     _fetchRoutesIfReady();
   }
 
+  /// Sets the end location and adds a marker
   void setDestinationLocation(LatLng pos) {
     destinationLocation.value = pos;
     _upsertLocationMarker(
@@ -170,66 +196,77 @@ class MapController extends GetxController {
     _fetchRoutesIfReady();
   }
 
-  // --------------------------------------------------------------------
-  // 🔥 Fetch all possible routes using Directions API with "alternatives=true"
-  // --------------------------------------------------------------------
+  // -------------------------- Route Management --------------------------
+
+  // get all possible routes
   Future<void> getAllRoutes() async {
     if (pickupLocation.value == null ||
         destinationLocation.value == null ||
         pickupController.text.isEmpty ||
         destinationController.text.isEmpty) {
       Fluttertoast.showToast(
-        msg: "Missing Location",
+        msg: 'Please select both pickup and destination locations.',
         toastLength: Toast.LENGTH_SHORT,
         gravity: ToastGravity.BOTTOM,
       );
       return;
     }
 
-    _isRouteLoading.value = true;
+    isRouteLoading.value = true;
 
     try {
       final origin =
-          "${pickupLocation.value!.latitude},${pickupLocation.value!.longitude}";
+          '${pickupLocation.value!.latitude},${pickupLocation.value!.longitude}';
       final destination =
-          "${destinationLocation.value!.latitude},${destinationLocation.value!.longitude}";
+          '${destinationLocation.value!.latitude},${destinationLocation.value!.longitude}';
       final apiKey = dotenv.env['GOOGLE_MAPS_API_KEY'];
 
+      if (apiKey == null || apiKey.isEmpty) {
+        throw Exception('Google Maps API key is not configured');
+      }
+
       final url =
-          "https://maps.googleapis.com/maps/api/directions/json?"
-          "origin=$origin&destination=$destination&alternatives=true&key=$apiKey";
+          'https://maps.googleapis.com/maps/api/directions/json?'
+          'origin=$origin&destination=$destination&alternatives=true&key=$apiKey';
 
       final response = await dio.get(url);
       final data = response.data;
 
       if (data['status'] != 'OK') {
+        final errorMsg = data['status'] ?? 'Unknown error';
         Fluttertoast.showToast(
-          msg: data['status'],
+          msg: 'Failed to fetch routes: $errorMsg',
           toastLength: Toast.LENGTH_SHORT,
           gravity: ToastGravity.BOTTOM,
         );
         return;
       }
 
-      final List routes = data['routes'];
+      final List routes = data['routes'] ?? [];
+      if (routes.isEmpty) {
+        Fluttertoast.showToast(
+          msg: 'No routes found between the selected locations.',
+          toastLength: Toast.LENGTH_SHORT,
+          gravity: ToastGravity.BOTTOM,
+        );
+        return;
+      }
+
+      // Process routes
       final Map<String, List<LatLng>> newRoutePoints = {};
       final Map<String, Polyline> newBasePolylines = {};
 
       int colorIndex = 0;
 
       for (var route in routes) {
-        final polylinePoints = route['overview_polyline']['points'];
-        final decodedPoints = _decodePolyline(polylinePoints);
-        final id = "route_$colorIndex";
+        final polylinePoints = route['overview_polyline']?['points'];
+        if (polylinePoints == null) continue;
 
+        final decodedPoints = _decodePolyline(polylinePoints);
+        if (decodedPoints.isEmpty) continue;
+
+        final id = 'route_$colorIndex';
         newRoutePoints[id] = decodedPoints;
-        // newBasePolylines[id] = Polyline(
-        //   polylineId: PolylineId(id),
-        //   points: decodedPoints,
-        //   width: 6,
-        //   color: colors[colorIndex % colors.length],
-        //   zIndex: 1,
-        // );
 
         newBasePolylines[id] = Polyline(
           polylineId: PolylineId(id),
@@ -243,53 +280,59 @@ class MapController extends GetxController {
         colorIndex++;
       }
 
-      if (selectedRouteId.value.isEmpty && newBasePolylines.isNotEmpty) {
+      if (newBasePolylines.isEmpty) {
+        Fluttertoast.showToast(
+          msg: 'No valid routes could be decoded.',
+          toastLength: Toast.LENGTH_SHORT,
+          gravity: ToastGravity.BOTTOM,
+        );
+        return;
+      }
+
+      // Update state
+      if (selectedRouteId.value.isEmpty) {
         selectedRouteId.value = newBasePolylines.keys.first;
       }
 
-      _routePoints
+      routePoints
         ..clear()
         ..addAll(newRoutePoints);
-      _basePolylines
+      basePolylines
         ..clear()
         ..addAll(newBasePolylines);
-      _incidentPolylines.clear();
-      _incidentCircles.clear();
+      incidentPolylines.clear();
+      incidentCircles.clear();
 
       _rebuildPolylineSet();
-
-      _fitBoundsToRoutes(_basePolylines.values.toSet());
+      _fitBoundsToRoutes(basePolylines.values.toSet());
     } catch (e) {
+      debugPrint('Error fetching routes: $e');
       Fluttertoast.showToast(
-        msg: "Failed to fetch routes",
+        msg:
+            'Failed to fetch routes. Please check your connection and try again.',
         toastLength: Toast.LENGTH_SHORT,
         gravity: ToastGravity.BOTTOM,
       );
     } finally {
-      _isRouteLoading.value = false;
+      isRouteLoading.value = false;
     }
   }
 
-  // void _rebuildPolylineSet() {
-  //   polylines
-  //     ..clear()
-  //     ..addAll(_basePolylines.values)
-  //     ..addAll(_incidentPolylines);
-  //   polylines.refresh();
-  // }
-
+  // select a route from the available alternatives
   void selectRoute(String routeId) {
-    if (!_basePolylines.containsKey(routeId)) return;
+    if (!basePolylines.containsKey(routeId)) return;
     selectedRouteId.value = routeId;
     _rebuildPolylineSet();
   }
 
+  // check if a route is currently selected
   bool isRouteSelected(String routeId) => selectedRouteId.value == routeId;
 
+  // change color of selected route
   void _rebuildPolylineSet() {
     final newPolylines = <Polyline>{};
 
-    _basePolylines.forEach((id, route) {
+    basePolylines.forEach((id, route) {
       final isSelected = selectedRouteId.value == id;
 
       newPolylines.add(
@@ -301,8 +344,8 @@ class MapController extends GetxController {
       );
     });
 
-    // keep incident highlights
-    newPolylines.addAll(_incidentPolylines);
+    // add incident highlight polylines
+    newPolylines.addAll(incidentPolylines);
 
     polylines
       ..clear()
@@ -310,16 +353,28 @@ class MapController extends GetxController {
     polylines.refresh();
   }
 
+  // fetch routes when both start and end location are set
+  void _fetchRoutesIfReady() {
+    if (isRouteLoading.value ||
+        pickupLocation.value == null ||
+        destinationLocation.value == null) {
+      return;
+    }
+    getAllRoutes();
+  }
+
+  // ******************************** Incident Management ********************************
+  // The threshold defaults to 60m to make tapping easier on high-density routes.
   RoutePointHit? findNearestRoutePoint(
     LatLng tapPosition, {
-    double thresholdInMeters = 40,
+    double thresholdInMeters = 60,
   }) {
-    if (_routePoints.isEmpty) return null;
+    if (routePoints.isEmpty) return null;
 
     RoutePointHit? closestHit;
     double minDistance = thresholdInMeters;
 
-    _routePoints.forEach((polylineId, points) {
+    routePoints.forEach((polylineId, points) {
       for (var i = 0; i < points.length; i++) {
         final point = points[i];
         final distance = Geolocator.distanceBetween(
@@ -343,13 +398,15 @@ class MapController extends GetxController {
     return closestHit;
   }
 
+  // Danger line created when reports are created
   void markRouteIncident(RoutePointHit hit) {
-    final points = _routePoints[hit.polylineId];
+    final points = routePoints[hit.polylineId];
     if (points == null || points.isEmpty) return;
 
     int startIndex = hit.pointIndex;
     int endIndex = hit.pointIndex;
 
+    // expand segment to include adjacent points for better visibility
     if (startIndex > 0) {
       startIndex -= 1;
     }
@@ -358,6 +415,7 @@ class MapController extends GetxController {
       endIndex += 1;
     }
 
+    // handle edge cases
     if (startIndex == endIndex && points.length >= 2) {
       startIndex = (hit.pointIndex == 0) ? 0 : hit.pointIndex - 1;
       endIndex = (hit.pointIndex == points.length - 1)
@@ -370,13 +428,13 @@ class MapController extends GetxController {
     final highlightedSegment = points.sublist(startIndex, endIndex + 1);
 
     final highlightId =
-        "incident_${hit.polylineId}_${hit.pointIndex}_${hit.point.latitude}_${hit.point.longitude}";
+        'incident_${hit.polylineId}_${hit.pointIndex}_${hit.point.latitude}_${hit.point.longitude}';
 
-    _incidentPolylines.removeWhere(
+    // remove blue edge and convert into red edge
+    incidentPolylines.removeWhere(
       (polyline) => polyline.polylineId.value == highlightId,
     );
-
-    _incidentPolylines.add(
+    incidentPolylines.add(
       Polyline(
         polylineId: PolylineId(highlightId),
         points: highlightedSegment,
@@ -386,55 +444,77 @@ class MapController extends GetxController {
       ),
     );
 
-    // _addIncidentCircle(hit.point);
-
     _rebuildPolylineSet();
   }
 
-  // --------------------------------------------------------------------
-  // 📌 Decode polyline string into LatLng list
-  // --------------------------------------------------------------------
-  List<LatLng> _decodePolyline(String encoded) {
-    List<LatLng> poly = [];
-    int index = 0, len = encoded.length;
-    int lat = 0, lng = 0;
-
-    while (index < len) {
-      int b, shift = 0, result = 0;
-
-      do {
-        b = encoded.codeUnitAt(index++) - 63;
-        result |= (b & 0x1F) << shift;
-        shift += 5;
-      } while (b >= 0x20);
-
-      int dlat = ((result & 1) != 0) ? ~(result >> 1) : (result >> 1);
-      lat += dlat;
-
-      shift = 0;
-      result = 0;
-
-      do {
-        b = encoded.codeUnitAt(index++) - 63;
-        result |= (b & 0x1F) << shift;
-        shift += 5;
-      } while (b >= 0x20);
-
-      int dlng = ((result & 1) != 0) ? ~(result >> 1) : (result >> 1);
-      lng += dlng;
-
-      poly.add(LatLng(lat / 1E5, lng / 1E5));
-    }
-
-    return poly;
+  // add marker for danger zone
+  void addMarker(LatLng center) {
+    final markerId = MarkerId(
+      'marker_${center.latitude}_${center.longitude}_${DateTime.now().millisecondsSinceEpoch}',
+    );
+    locationMarkers.add(
+      Marker(
+        markerId: markerId,
+        position: center,
+        icon:
+            customIcon.value ??
+            BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueRed),
+        infoWindow: const InfoWindow(title: 'Incident'),
+      ),
+    );
+    locationMarkers.refresh();
+    googleMapController.value?.animateCamera(
+      CameraUpdate.newLatLngZoom(center, 15),
+    );
   }
 
-  // --------------------------------------------------------------------
-  // 🗺️ Fit all routes inside map view
-  // --------------------------------------------------------------------
+  // ******************************** Marker Management ********************************
+
+  // update or insert a start or end location marker
+  void _upsertLocationMarker({
+    required String markerId,
+    required LatLng position,
+    required double hue,
+    required String title,
+  }) {
+    final marker = Marker(
+      markerId: MarkerId(markerId),
+      position: position,
+      icon: BitmapDescriptor.defaultMarkerWithHue(hue),
+      infoWindow: InfoWindow(title: title),
+    );
+
+    locationMarkers.removeWhere(
+      (existing) => existing.markerId.value == markerId,
+    );
+    locationMarkers
+      ..add(marker)
+      ..refresh();
+  }
+
+  // ********************************* Custom marker ********************************
+  /// Loads the custom marker icon from assets
+  Future<void> loadCustomMarkerIcon() async {
+    try {
+      final icon = await BitmapDescriptor.asset(
+        const ImageConfiguration(size: Size(40, 40)),
+        AppImagesPng.dangerImage,
+      );
+      customIcon.value = icon;
+      debugPrint('Custom marker icon loaded successfully in MapController.');
+    } catch (e) {
+      debugPrint('Error loading custom marker icon: $e');
+      customIcon.value = BitmapDescriptor.defaultMarkerWithHue(
+        BitmapDescriptor.hueRed,
+      );
+    }
+  }
+
+  // ******************************** Map Utilities ********************************
+  // fit camera bounds to show all routes
   void _fitBoundsToRoutes([Set<Polyline>? source]) {
     final Set<Polyline> routes = source ?? polylines.toSet();
-    if (routes.isEmpty) return;
+    if (routes.isEmpty || googleMapController.value == null) return;
 
     LatLngBounds? bounds;
 
@@ -466,10 +546,32 @@ class MapController extends GetxController {
     }
 
     if (bounds != null) {
-      mapController?.animateCamera(CameraUpdate.newLatLngBounds(bounds, 60));
+      try {
+        googleMapController.value?.animateCamera(
+          CameraUpdate.newLatLngBounds(bounds, 60),
+        );
+      } catch (e) {
+        debugPrint('Error fitting bounds: $e');
+      }
     }
   }
 
+  // update incident circle radii based on current zoom level
+  void _updateIncidentCircleRadii() {
+    if (incidentCircles.isEmpty) return;
+
+    final updatedRadius = _getIncidentCircleRadius(zoom.value);
+    final updatedCircles = incidentCircles
+        .map((circle) => circle.copyWith(radiusParam: updatedRadius))
+        .toSet();
+
+    incidentCircles
+      ..clear()
+      ..addAll(updatedCircles);
+    incidentCircles.refresh();
+  }
+
+  // get the appropriate circle radius based on zoom level
   double _getIncidentCircleRadius(double zoomLevel) {
     if (zoomLevel >= 20) return 15;
     if (zoomLevel >= 18) return 20;
@@ -480,113 +582,61 @@ class MapController extends GetxController {
     return 160;
   }
 
-  // ------------------- Load Custom Marker Icon -----------------
-  Future<void> loadCustomMarkerIcon() async {
-    try {
-      final icon = await BitmapDescriptor.asset(
-        const ImageConfiguration(size: Size(40, 40)),
-        AppImagesPng.dangerImage,
-      );
-      customIcon.value = icon;
-      print("Custom marker icon loaded successfully in MapController.");
-    } catch (e) {
-      print("Error loading custom marker icon: $e");
-      customIcon.value = BitmapDescriptor.defaultMarkerWithHue(
-        BitmapDescriptor.hueRed,
-      );
+  // ******************************** Polyline Decoding ********************************
+
+  // decode a Google Maps encoded polyline string into a list of LatLng coordinates
+  List<LatLng> _decodePolyline(String encoded) {
+    List<LatLng> poly = [];
+    int index = 0, len = encoded.length;
+    int lat = 0, lng = 0;
+
+    while (index < len) {
+      int b, shift = 0, result = 0;
+
+      // Decode latitude
+      do {
+        b = encoded.codeUnitAt(index++) - 63;
+        result |= (b & 0x1F) << shift;
+        shift += 5;
+      } while (b >= 0x20);
+
+      int dlat = ((result & 1) != 0) ? ~(result >> 1) : (result >> 1);
+      lat += dlat;
+
+      // Decode longitude
+      shift = 0;
+      result = 0;
+
+      do {
+        b = encoded.codeUnitAt(index++) - 63;
+        result |= (b & 0x1F) << shift;
+        shift += 5;
+      } while (b >= 0x20);
+
+      int dlng = ((result & 1) != 0) ? ~(result >> 1) : (result >> 1);
+      lng += dlng;
+
+      poly.add(LatLng(lat / 1E5, lng / 1E5));
     }
+
+    return poly;
   }
 
-  void addMarker(LatLng center) {
-    final markerId = MarkerId(
-      'marker_${center.latitude}_${center.longitude}_${DateTime.now().millisecondsSinceEpoch}',
-    );
-    _locationMarkers.add(
-      Marker(
-        markerId: markerId,
-        position: center,
-        icon:
-            customIcon.value ??
-            BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueRed),
-        infoWindow: InfoWindow(title: 'Incident'),
-      ),
-    );
-    _locationMarkers.refresh();
-    mapController?.animateCamera(CameraUpdate.newLatLngZoom(center, 15));
+  // ------------------------- Life cycle methods -------------------------
+  @override
+  void onInit() {
+    super.onInit();
+    loadCustomMarkerIcon();
+    _requestLocationPermission();
   }
 
-  // void _addIncidentCircle(LatLng center) {
-  //   final circleId = CircleId(
-  //     'incident_circle_${center.latitude}_${center.longitude}_${DateTime.now().millisecondsSinceEpoch}',
-  //   );
-
-  //   _incidentCircles.add(
-  //     Circle(
-  //       circleId: circleId,
-  //       center: center,
-  //       radius: _getIncidentCircleRadius(_zoom.value),
-  //       strokeWidth: 1,
-  //       strokeColor: AppColors.red.withAlpha((0.7 * 255).round()),
-  //       fillColor: AppColors.red.withAlpha((0.2 * 255).round()),
-  //     ),
-  //   );
-  //   _incidentCircles.refresh();
-  // }
-
-  void _updateIncidentCircleRadii() {
-    if (_incidentCircles.isEmpty) return;
-
-    final updatedRadius = _getIncidentCircleRadius(_zoom.value);
-    final updatedCircles = _incidentCircles
-        .map((circle) => circle.copyWith(radiusParam: updatedRadius))
-        .toSet();
-
-    _incidentCircles
-      ..clear()
-      ..addAll(updatedCircles);
-    _incidentCircles.refresh();
-  }
-
-  void _fetchRoutesIfReady() {
-    if (_isRouteLoading.value ||
-        pickupLocation.value == null ||
-        destinationLocation.value == null) {
-      return;
-    }
-    getAllRoutes();
-  }
-
-  void _upsertLocationMarker({
-    required String markerId,
-    required LatLng position,
-    required double hue,
-    required String title,
-  }) {
-    final marker = Marker(
-      markerId: MarkerId(markerId),
-      position: position,
-      icon: BitmapDescriptor.defaultMarkerWithHue(hue),
-      infoWindow: InfoWindow(title: title),
-    );
-
-    _locationMarkers.removeWhere(
-      (existing) => existing.markerId.value == markerId,
-    );
-    _locationMarkers
-      ..add(marker)
-      ..refresh();
-  }
-
-  void _ensurePickupDefaults(LatLng position) {
-    if (pickupLocation.value != null) return;
-    pickupLocation.value = position;
-    _upsertLocationMarker(
-      markerId: 'pickup_location',
-      position: position,
-      hue: BitmapDescriptor.hueBlue,
-      title: 'Start',
-    );
-    _fetchRoutesIfReady();
+  @override
+  void onClose() {
+    pickupController.dispose();
+    destinationController.dispose();
+    pickupFocusNode.dispose();
+    destinationFocusNode.dispose();
+    super.onClose();
   }
 }
 

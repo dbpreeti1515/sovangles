@@ -7,12 +7,12 @@ import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:get/get.dart';
 
 Widget buildIncidentCard(
-  BuildContext context,
-  AppSizer sizer,
-  IncidentSheetController controller,
-  IncidentReport incident,
-  int index,
-) {
+  BuildContext context, {
+  required AppSizer sizer,
+  required IncidentSheetController controller,
+  required IncidentReport incident,
+  required int index,
+}) {
   return Container(
     margin: EdgeInsets.only(bottom: sizer.h(16)),
     child: Column(
