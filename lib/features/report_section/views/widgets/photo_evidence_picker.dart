@@ -14,11 +14,15 @@ import 'package:sovangels/utils/components/dashed_border/dashed_border.dart';
 class PhotoEvidencePicker extends StatelessWidget {
   final AppSizer sizer;
   final dynamic controller;
+  final RxList<XFile> selectedImages;
+  final bool isMetro;
 
   const PhotoEvidencePicker({
     super.key,
     required this.sizer,
     required this.controller,
+    required this.selectedImages,
+    required this.isMetro,
   });
 
   void _chooseSource(BuildContext context) {
@@ -26,11 +30,11 @@ class PhotoEvidencePicker extends StatelessWidget {
       context,
       cameraTap: () {
         Navigator.pop(context);
-        controller.pickImages(ImageSource.camera);
+        controller.pickImages(ImageSource.camera, isMetro: isMetro);
       },
       galleryTap: () {
         Navigator.pop(context);
-        controller.pickImages(ImageSource.gallery);
+        controller.pickImages(ImageSource.gallery, isMetro: isMetro);
       },
     );
   }
@@ -52,9 +56,7 @@ class PhotoEvidencePicker extends StatelessWidget {
         SizedBox(height: sizer.h(4)),
 
         Obx(() {
-          final images = controller.selectedImages;
-
-          return images.isNotEmpty
+          return selectedImages.isNotEmpty
               ? Row(
                   children: [
                     /// ➕ ADD MORE Button
@@ -99,7 +101,9 @@ class PhotoEvidencePicker extends StatelessWidget {
                       child: SingleChildScrollView(
                         scrollDirection: Axis.horizontal,
                         child: Row(
-                          children: List.generate(images.length, (index) {
+                          children: List.generate(selectedImages.length, (
+                            index,
+                          ) {
                             return Padding(
                               padding: EdgeInsets.only(right: sizer.w(8)),
                               child: Stack(
@@ -110,7 +114,7 @@ class PhotoEvidencePicker extends StatelessWidget {
                                       sizer.w(12),
                                     ),
                                     child: Image.file(
-                                      File(images[index].path),
+                                      File(selectedImages[index].path),
                                       width: imageSize,
                                       height: imageSize,
                                       fit: BoxFit.cover,
@@ -121,8 +125,10 @@ class PhotoEvidencePicker extends StatelessWidget {
                                     top: sizer.w(4),
                                     right: sizer.w(4),
                                     child: GestureDetector(
-                                      onTap: () =>
-                                          controller.removeImage(index),
+                                      onTap: () => controller.removeImage(
+                                        index,
+                                        isMetro: isMetro,
+                                      ),
                                       child: Container(
                                         width: sizer.w(20),
                                         height: sizer.w(20),

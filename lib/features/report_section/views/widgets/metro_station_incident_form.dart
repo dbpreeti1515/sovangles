@@ -153,7 +153,12 @@ class MetroStationIncidentForm extends StatelessWidget {
           SizedBox(height: sizer.h(20)),
           DescriptionField(controller: controller, sizer: sizer),
           SizedBox(height: sizer.h(13)),
-          PhotoEvidencePicker(sizer: sizer, controller: controller),
+          PhotoEvidencePicker(
+            sizer: sizer,
+            controller: controller,
+            selectedImages: controller.selectedMetroStationImages,
+            isMetro: true,
+          ),
           SizedBox(height: sizer.w(16)),
           AppButton(
             text: AppStrings.post(context),

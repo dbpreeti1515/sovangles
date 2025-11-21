@@ -1,3 +1,5 @@
+// ignore_for_file: use_build_context_synchronously
+
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_svg/svg.dart';
@@ -236,17 +238,19 @@ class _SelectLocationScreenState extends State<SelectLocationScreen> {
                 fontWeight: FontWeight.w500,
               ),
             ),
-            ListTile(
-              onTap: () async {
-                // await controller.shareCurrentLocationToWhatsApp();
-              },
-              leading: SvgPicture.asset(AppSvgs.chooseOnMapIcon),
-              title: AppText(
-                text: AppStrings.chooseOnMap(context),
-                fontSize: sizer.w(16),
-                fontWeight: FontWeight.w500,
-              ),
-            ),
+            widget.metroOnly
+                ? SizedBox.shrink()
+                : ListTile(
+                    onTap: () async {
+                      // await controller.shareCurrentLocationToWhatsApp();
+                    },
+                    leading: SvgPicture.asset(AppSvgs.chooseOnMapIcon),
+                    title: AppText(
+                      text: AppStrings.chooseOnMap(context),
+                      fontSize: sizer.w(16),
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
 
             ListView.separated(
               separatorBuilder: (context, index) {
