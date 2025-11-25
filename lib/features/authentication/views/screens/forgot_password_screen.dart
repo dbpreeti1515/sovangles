@@ -54,6 +54,7 @@ class ForgotPasswordScreen extends StatelessWidget {
                 Form(
                   key: authController.formKey,
                   child: PhoneFormField(
+                    controller: authController.phoneController,
                     validator: PhoneValidator.compose([
                       PhoneValidator.required(
                         context,
@@ -75,7 +76,6 @@ class ForgotPasswordScreen extends StatelessWidget {
                         // right: sizer.w(12),
                       ),
                     ),
-                    initialValue: PhoneNumber.parse('+34'),
                     style: GoogleFonts.montserrat(
                       fontSize: appSizer.w(14),
                       fontWeight: FontWeight.w600,
@@ -138,7 +138,8 @@ class ForgotPasswordScreen extends StatelessWidget {
                 context.push(
                   AppConstants.verifyOtpRoute,
                   extra: {
-                    'number': authController.phoneController.text.trim(),
+                    'number':
+                        "+${authController.phoneController.value.countryCode}-${authController.phoneController.value.nsn}",
                     'origin': "ForgotPassword",
                   },
                 );

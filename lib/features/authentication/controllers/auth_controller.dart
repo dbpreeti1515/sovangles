@@ -1,6 +1,7 @@
 // otp_controller.dart
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:phone_form_field/phone_form_field.dart';
 
 class AuthController extends GetxController {
   // ------------------------------- Form Keys -------------------------------
@@ -11,7 +12,9 @@ class AuthController extends GetxController {
   final TextEditingController passwordController = TextEditingController();
   final TextEditingController confirmPasswordController =
       TextEditingController();
-  final TextEditingController phoneController = TextEditingController();
+  final PhoneController phoneController = PhoneController(
+    initialValue: const PhoneNumber(isoCode: IsoCode.ES, nsn: ''),
+  );
 
   // ---------------------Variables---------------------
   final RxBool obscurePassword = true.obs;

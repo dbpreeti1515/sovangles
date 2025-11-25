@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sovangels/utils/components/buttons/app_button.dart';
+import 'package:sovangels/utils/components/snackbar/app_snackbar.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:sovangels/utils/components/textfields/app_textfield.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
@@ -92,6 +93,10 @@ class ReportBottomSheet {
                           child: ReusableButton(
                             onTap: () {
                               context.pop();
+                              AppSnackBar.showSnackbar(
+                                context: context,
+                                message: 'Report submited successfully',
+                              );
                             },
                             height: sizer.h(44),
                             text: AppStrings.reportUser(context),

@@ -10,19 +10,20 @@ import 'package:sovangels/utils/constants/app_strings.dart';
 import 'package:sovangels/utils/constants/app_svgs.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:sovangels/utils/components/dashed_border/dashed_border.dart';
+import 'package:sovangels/features/report_section/controller/reports_controller.dart';
 
 class PhotoEvidencePicker extends StatelessWidget {
   final AppSizer sizer;
   final dynamic controller;
   final RxList<XFile> selectedImages;
-  final bool isMetro;
+  final ReportCategory category;
 
   const PhotoEvidencePicker({
     super.key,
     required this.sizer,
     required this.controller,
     required this.selectedImages,
-    required this.isMetro,
+    required this.category,
   });
 
   void _chooseSource(BuildContext context) {
@@ -30,11 +31,11 @@ class PhotoEvidencePicker extends StatelessWidget {
       context,
       cameraTap: () {
         Navigator.pop(context);
-        controller.pickImages(ImageSource.camera, isMetro: isMetro);
+        controller.pickImages(ImageSource.camera, category: category);
       },
       galleryTap: () {
         Navigator.pop(context);
-        controller.pickImages(ImageSource.gallery, isMetro: isMetro);
+        controller.pickImages(ImageSource.gallery, category: category);
       },
     );
   }
@@ -127,7 +128,7 @@ class PhotoEvidencePicker extends StatelessWidget {
                                     child: GestureDetector(
                                       onTap: () => controller.removeImage(
                                         index,
-                                        isMetro: isMetro,
+                                        category: category,
                                       ),
                                       child: Container(
                                         width: sizer.w(20),

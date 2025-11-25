@@ -9,4 +9,11 @@ class MobileStatusBar {
         statusBarIconBrightness: Brightness.light,
         statusBarBrightness: Brightness.dark,
       );
+
+  static final SystemUiOverlayStyle lightBackgroundStyle =
+      const SystemUiOverlayStyle(
+        statusBarColor: Colors.transparent,
+        statusBarIconBrightness: Brightness.dark,
+        statusBarBrightness: Brightness.dark,
+      );
 }
