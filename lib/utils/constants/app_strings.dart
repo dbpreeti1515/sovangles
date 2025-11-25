@@ -585,4 +585,16 @@ class AppStrings {
       _translate(context, 'areYouSureYouWantToBlockThisUser');
   static String blockUser(BuildContext context) =>
       _translate(context, 'blockUser');
+
+  // --- Map Screen ---
+  static String tapCloserToRouteToReportIncident(BuildContext context) =>
+      _translate(context, 'tapCloserToRouteToReportIncident');
+  static String routeChangedNavigationUpdated(BuildContext context) =>
+      _translate(context, 'routeChangedNavigationUpdated');
+  static String routeSelectedTapAgainToReportIncident(BuildContext context) =>
+      _translate(context, 'routeSelectedTapAgainToReportIncident');
+  static String failedToRequestLocationPermission(BuildContext context) =>
+      _translate(context, 'failedToRequestLocationPermission');
+  static String locationPermissionRequired(BuildContext context) =>
+      _translate(context, 'locationPermissionRequired');
 }

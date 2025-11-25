@@ -297,12 +297,17 @@
 
     "whereTo": "Où ?",
 
-    "iAmSafeDescription": "Êtes-vous sûr de vouloir annuler cette alerte de SOS ?"
+    "iAmSafeDescription": "Êtes-vous sûr de vouloir annuler cette alerte de SOS ?",
     "areYouSureYouWantToBlockThisUser": "Voulez-vous vraiment bloquer cet utilisateur ?",
     "reasonForReport": "Raison du rapport",
     "writeYourReasonHere": "Écrivez votre raison ici ...",
     "reportsAreConfidential": "Les rapports sont confidentiels. Notre équipe examinera les informations que vous fournissez et prendra les mesures appropriées.",
     "reportUser": "Signaler l'utilisateur",
-    "blockUser": "Bloquer l'utilisateur"
+    "blockUser": "Bloquer l'utilisateur",
+    "tapCloserToRouteToReportIncident": "Tapez plus près de la route pour signaler un incident.",
+    "routeChangedNavigationUpdated": "Itinéraire changé. Navigation mise à jour.",
+    "routeSelectedTapAgainToReportIncident": "Itinéraire sélectionné. Tapez à nouveau pour signaler un incident.",
+    "failedToRequestLocationPermission": "Erreur lors de la demande de permission de localisation.",
+    "locationPermissionRequired": "Permission de localisation requise pour afficher votre position actuelle."
 }
 

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
@@ -52,6 +53,20 @@ class MapController extends GetxController {
   final Map<String, Polyline> basePolylines =
       {}; // Map of route IDs to their base polyline objects
 
+  // Getter to check if routes are available
+  bool get hasRoutes => basePolylines.isNotEmpty;
+
+  // --------------------------- Route Tracking Variables --------------------------
+  StreamSubscription<Position>? _positionStreamSubscription;
+  final RxBool isNavigating = false.obs; // Whether user is currently navigating
+  final RxInt currentProgressIndex =
+      0.obs; // Current progress index on selected route
+  static const double _wrongRouteThreshold =
+      100.0; // meters - distance threshold for wrong route detection
+  static const double _progressThreshold =
+      30.0; // meters - distance threshold for progress update
+  DateTime? _lastWrongRouteNotification; // To avoid spamming notifications
+
   // ******************************** Helper Methods ********************************
 
   // location permission
@@ -94,6 +109,13 @@ class MapController extends GetxController {
 
       // Set pickup location if not already set
       _ensurePickupDefaults(latLng);
+
+      // Auto-start tracking if routes are available
+      if (selectedRouteId.value.isNotEmpty &&
+          basePolylines.isNotEmpty &&
+          !isNavigating.value) {
+        _startAutomaticTracking();
+      }
     } catch (e) {
       debugPrint('Error getting current location: $e');
       Fluttertoast.showToast(
@@ -305,6 +327,16 @@ class MapController extends GetxController {
 
       _rebuildPolylineSet();
       _fitBoundsToRoutes(basePolylines.values.toSet());
+
+      // Auto-start tracking if routes are available and user location is set
+      if (selectedRouteId.value.isNotEmpty &&
+          userLocation.value != null &&
+          !isNavigating.value) {
+        // Small delay to ensure UI is ready
+        Future.delayed(const Duration(milliseconds: 500), () {
+          _startAutomaticTracking();
+        });
+      }
     } catch (e) {
       debugPrint('Error fetching routes: $e');
       Fluttertoast.showToast(
@@ -319,29 +351,217 @@ class MapController extends GetxController {
   }
 
   // select a route from the available alternatives
-  void selectRoute(String routeId) {
-    if (!basePolylines.containsKey(routeId)) return;
+  void selectRoute(
+    String routeId, {
+    bool showError = true,
+    BuildContext? context,
+  }) {
+    // Check if routes are available
+    if (basePolylines.isEmpty) {
+      if (showError) {
+        if (context != null) {
+          _showNoRoutesDialog(context);
+        } else {
+          Fluttertoast.showToast(
+            msg:
+                'No routes available. Please select pickup and destination locations first.',
+            toastLength: Toast.LENGTH_SHORT,
+            gravity: ToastGravity.BOTTOM,
+          );
+        }
+      }
+      return;
+    }
+
+    if (!basePolylines.containsKey(routeId)) {
+      if (showError) {
+        if (context != null) {
+          _showNoRoutesDialog(context);
+        } else {
+          Fluttertoast.showToast(
+            msg: 'Selected route is no longer available.',
+            toastLength: Toast.LENGTH_SHORT,
+            gravity: ToastGravity.BOTTOM,
+          );
+        }
+      }
+      return;
+    }
+
+    final previousRouteId = selectedRouteId.value;
     selectedRouteId.value = routeId;
+
+    // If currently navigating and route changed, reset progress
+    if (isNavigating.value &&
+        previousRouteId != routeId &&
+        previousRouteId.isNotEmpty) {
+      // If changing route during journey, reset progress for new route
+      currentProgressIndex.value = 0;
+      _lastWrongRouteNotification = null;
+
+      // Initialize progress for new route based on current location
+      if (userLocation.value != null) {
+        final points = routePoints[routeId];
+        if (points != null && points.isNotEmpty) {
+          int closestIndex = 0;
+          double minDist = double.maxFinite;
+          for (int i = 0; i < points.length; i++) {
+            final dist = Geolocator.distanceBetween(
+              userLocation.value!.latitude,
+              userLocation.value!.longitude,
+              points[i].latitude,
+              points[i].longitude,
+            );
+            if (dist < minDist) {
+              minDist = dist;
+              closestIndex = i;
+            }
+          }
+          currentProgressIndex.value = closestIndex;
+        }
+      }
+    }
+
     _rebuildPolylineSet();
+  }
+
+  /// Shows a dialog when no routes are available
+  void _showNoRoutesDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (BuildContext dialogContext) {
+        return AlertDialog(
+          title: const Text('No Routes Available'),
+          content: const Text(
+            'No routes are available for the selected locations. Please select pickup and destination locations first.',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(),
+              child: const Text('OK'),
+            ),
+          ],
+        );
+      },
+    );
   }
 
   // check if a route is currently selected
   bool isRouteSelected(String routeId) => selectedRouteId.value == routeId;
 
-  // change color of selected route
+  // Get list of available route IDs
+  List<String> get availableRouteIds => basePolylines.keys.toList();
+
+  // change color of selected route with progress tracking
   void _rebuildPolylineSet() {
     final newPolylines = <Polyline>{};
 
     basePolylines.forEach((id, route) {
       final isSelected = selectedRouteId.value == id;
+      final points = routePoints[id];
 
-      newPolylines.add(
-        route.copyWith(
-          colorParam: isSelected ? Colors.blue : Colors.grey,
-          widthParam: isSelected ? 7 : 5,
-          zIndexParam: isSelected ? 2 : 1,
-        ),
-      );
+      if (points == null || points.isEmpty) {
+        // Fallback to original behavior if no points available
+        newPolylines.add(
+          route.copyWith(
+            colorParam: isSelected ? Colors.blue : Colors.grey,
+            widthParam: isSelected ? 7 : 5,
+            zIndexParam: isSelected ? 2 : 1,
+          ),
+        );
+        return;
+      }
+
+      // If navigating and this is the selected route, split into segments
+      if (isNavigating.value && isSelected) {
+        final progressIndex = currentProgressIndex.value.clamp(
+          0,
+          points.length - 1,
+        );
+
+        // Split route into completed (grey) and remaining (blue) segments
+        if (progressIndex > 0 && progressIndex < points.length - 1) {
+          // Completed segment - grey (from start to current position)
+          final completedPoints = points.sublist(0, progressIndex + 1);
+          if (completedPoints.length > 1) {
+            newPolylines.add(
+              Polyline(
+                polylineId: PolylineId('${id}_completed'),
+                points: completedPoints,
+                width: 8,
+                color: Colors.grey,
+                zIndex: 3,
+                consumeTapEvents: false,
+              ),
+            );
+          }
+
+          // Remaining segment - blue (from current position to destination)
+          final remainingPoints = points.sublist(progressIndex);
+          if (remainingPoints.length > 1) {
+            newPolylines.add(
+              Polyline(
+                polylineId: PolylineId('${id}_remaining'),
+                points: remainingPoints,
+                width: 7,
+                color: Colors.blue,
+                zIndex: 2,
+                consumeTapEvents: false,
+              ),
+            );
+          }
+        } else if (progressIndex == 0) {
+          // At start of route - show entire route in blue
+          newPolylines.add(
+            Polyline(
+              polylineId: PolylineId('${id}_navigating'),
+              points: points,
+              width: 7,
+              color: Colors.blue,
+              zIndex: 2,
+              consumeTapEvents: false,
+            ),
+          );
+        } else {
+          // At or near end of route - show mostly completed
+          final completedPoints = points.sublist(0, progressIndex + 1);
+          if (completedPoints.length > 1) {
+            newPolylines.add(
+              Polyline(
+                polylineId: PolylineId('${id}_completed'),
+                points: completedPoints,
+                width: 8,
+                color: Colors.grey,
+                zIndex: 3,
+                consumeTapEvents: false,
+              ),
+            );
+          }
+
+          final remainingPoints = points.sublist(progressIndex);
+          if (remainingPoints.length > 1) {
+            newPolylines.add(
+              Polyline(
+                polylineId: PolylineId('${id}_remaining'),
+                points: remainingPoints,
+                width: 7,
+                color: Colors.blue,
+                zIndex: 2,
+                consumeTapEvents: false,
+              ),
+            );
+          }
+        }
+      } else {
+        // Not navigating - show default colors (blue for selected, grey for others)
+        newPolylines.add(
+          route.copyWith(
+            colorParam: isSelected ? Colors.blue : Colors.grey,
+            widthParam: isSelected ? 7 : 5,
+            zIndexParam: isSelected ? 2 : 1,
+          ),
+        );
+      }
     });
 
     // add incident highlight polylines
@@ -367,7 +587,7 @@ class MapController extends GetxController {
   // The threshold defaults to 60m to make tapping easier on high-density routes.
   RoutePointHit? findNearestRoutePoint(
     LatLng tapPosition, {
-    double thresholdInMeters = 60,
+    double thresholdInMeters = 100,
   }) {
     if (routePoints.isEmpty) return null;
 
@@ -490,6 +710,210 @@ class MapController extends GetxController {
     locationMarkers
       ..add(marker)
       ..refresh();
+  }
+
+  // ******************************** Route Navigation Tracking ********************************
+
+  /// Automatically starts tracking when routes are available and user is moving
+  Future<void> _startAutomaticTracking() async {
+    if (selectedRouteId.value.isEmpty || basePolylines.isEmpty) {
+      return;
+    }
+
+    if (isNavigating.value) {
+      return;
+    }
+
+    // Request location permission if needed
+    final status = await Permission.location.request();
+    if (!status.isGranted) {
+      return;
+    }
+
+    isNavigating.value = true;
+
+    // Initialize progress based on user's current location
+    if (userLocation.value != null) {
+      final routeId = selectedRouteId.value;
+      final points = routePoints[routeId];
+      if (points != null && points.isNotEmpty) {
+        // Find the closest starting point on the route
+        int closestIndex = 0;
+        double minDist = double.maxFinite;
+        for (int i = 0; i < points.length; i++) {
+          final dist = Geolocator.distanceBetween(
+            userLocation.value!.latitude,
+            userLocation.value!.longitude,
+            points[i].latitude,
+            points[i].longitude,
+          );
+          if (dist < minDist) {
+            minDist = dist;
+            closestIndex = i;
+          }
+        }
+        currentProgressIndex.value = closestIndex;
+      } else {
+        currentProgressIndex.value = 0;
+      }
+    } else {
+      currentProgressIndex.value = 0;
+    }
+
+      // Start location stream
+      _startLocationTracking();
+      _rebuildPolylineSet();
+  }
+
+  /// Stops navigation tracking (called automatically on cleanup)
+  void _stopNavigation() {
+    if (!isNavigating.value) return;
+
+    isNavigating.value = false;
+    _positionStreamSubscription?.cancel();
+    _positionStreamSubscription = null;
+    currentProgressIndex.value = 0;
+    _lastWrongRouteNotification = null;
+
+    _rebuildPolylineSet();
+  }
+
+  /// Starts continuous location tracking for navigation
+  void _startLocationTracking() {
+    const LocationSettings locationSettings = LocationSettings(
+      accuracy: LocationAccuracy.high,
+      distanceFilter: 10, // Update every 10 meters
+    );
+
+    _positionStreamSubscription =
+        Geolocator.getPositionStream(locationSettings: locationSettings).listen(
+          (Position position) {
+            final userLatLng = LatLng(position.latitude, position.longitude);
+            userLocation.value = userLatLng;
+
+            // If routes are available but tracking not started, start it
+            if (!isNavigating.value &&
+                selectedRouteId.value.isNotEmpty &&
+                basePolylines.isNotEmpty) {
+              _startAutomaticTracking();
+            }
+
+            if (isNavigating.value && selectedRouteId.value.isNotEmpty) {
+              _updateRouteProgress(userLatLng);
+            }
+          },
+          onError: (error) {
+            debugPrint('Error in location stream: $error');
+            if (error is LocationServiceDisabledException) {
+              Fluttertoast.showToast(
+                msg: 'Location services are disabled. Please enable them.',
+                toastLength: Toast.LENGTH_SHORT,
+                gravity: ToastGravity.BOTTOM,
+              );
+            }
+          },
+        );
+  }
+
+  /// Updates route progress based on user's current location
+  void _updateRouteProgress(LatLng userLocation) {
+    final routeId = selectedRouteId.value;
+    final points = routePoints[routeId];
+
+    if (points == null || points.isEmpty) return;
+
+    // Find the nearest point on the route
+    int nearestIndex = 0;
+    double minDistance = double.maxFinite;
+
+    // Search for nearest point, prioritizing points ahead of current progress
+    for (int i = currentProgressIndex.value; i < points.length; i++) {
+      final distance = Geolocator.distanceBetween(
+        userLocation.latitude,
+        userLocation.longitude,
+        points[i].latitude,
+        points[i].longitude,
+      );
+
+      if (distance < minDistance) {
+        minDistance = distance;
+        nearestIndex = i;
+      }
+    }
+
+    // Also check points before current progress in case user went backward
+    for (int i = 0; i < currentProgressIndex.value && i < points.length; i++) {
+      final distance = Geolocator.distanceBetween(
+        userLocation.latitude,
+        userLocation.longitude,
+        points[i].latitude,
+        points[i].longitude,
+      );
+
+      if (distance < minDistance) {
+        minDistance = distance;
+        nearestIndex = i;
+      }
+    }
+
+    // Check if user is going wrong way (too far from any route point)
+    bool isWrongRoute = minDistance > _wrongRouteThreshold;
+    
+    // Show toast if user is going wrong way (throttle notifications)
+    if (isWrongRoute) {
+      final now = DateTime.now();
+      if (_lastWrongRouteNotification == null ||
+          now.difference(_lastWrongRouteNotification!) >
+              const Duration(seconds: 10)) {
+        _lastWrongRouteNotification = now;
+        Fluttertoast.showToast(
+          msg:
+              'You are going the wrong way. No route available to your destination.',
+          toastLength: Toast.LENGTH_SHORT,
+          gravity: ToastGravity.BOTTOM,
+        );
+      }
+    }
+
+    // Update progress index if user is close enough to route
+    bool progressUpdated = false;
+
+    if (!isWrongRoute) {
+      // User is on route - update progress if moving forward
+      if (nearestIndex > currentProgressIndex.value) {
+        // Check distance to ensure user is close enough to that point
+        final distanceToProgressPoint = Geolocator.distanceBetween(
+          userLocation.latitude,
+          userLocation.longitude,
+          points[nearestIndex].latitude,
+          points[nearestIndex].longitude,
+        );
+
+        if (distanceToProgressPoint <= _progressThreshold) {
+          currentProgressIndex.value = nearestIndex;
+          progressUpdated = true;
+        }
+      } else if (nearestIndex < currentProgressIndex.value) {
+        // User went backward, but only update if significantly behind
+        final distanceToProgressPoint = Geolocator.distanceBetween(
+          userLocation.latitude,
+          userLocation.longitude,
+          points[nearestIndex].latitude,
+          points[nearestIndex].longitude,
+        );
+
+        // Only allow backward progress if user is very close to a previous point
+        if (distanceToProgressPoint <= _progressThreshold * 0.5) {
+          currentProgressIndex.value = nearestIndex;
+          progressUpdated = true;
+        }
+      }
+    }
+
+    // Rebuild polylines if progress updated (always use blue and grey colors)
+    if (progressUpdated) {
+      _rebuildPolylineSet();
+    }
   }
 
   // ********************************* Custom marker ********************************
@@ -632,10 +1056,15 @@ class MapController extends GetxController {
 
   @override
   void onClose() {
+    // Stop navigation tracking
+    _stopNavigation();
+
+    // Dispose controllers
     pickupController.dispose();
     destinationController.dispose();
     pickupFocusNode.dispose();
     destinationFocusNode.dispose();
+
     super.onClose();
   }
 }

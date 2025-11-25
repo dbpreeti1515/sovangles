@@ -33,6 +33,7 @@ class AppSvgs {
   static const String selectProfileIcon = 'assets/svgs/active_profile.svg';
 
   // ¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬ Prashant Dev¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬
+  static const String verifyId = '$svgURL/verify_id.svg';
   static const String achievementIcon = '$svgURL/achievement.svg';
   static const String earnIcon = '$svgURL/earn_icon.svg';
   static const String bottomImage = 'assets/svgs/bottom_image.svg';

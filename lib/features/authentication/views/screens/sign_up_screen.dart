@@ -332,6 +332,15 @@ class SignUpScreen extends StatelessWidget {
                                       );
                                     }
                                   }
+
+                                  // context.push(
+                                  //   AppConstants.verifyOtpRoute,
+                                  //   extra: {
+                                  //     'number':
+                                  //         "+${signUpController.phoneController.value.countryCode}-${signUpController.phoneController.value.nsn}",
+                                  //     'origin': "SignUp",
+                                  //   },
+                                  // );
                                 },
                               ),
                               SizedBox(height: sizer.h(12)),

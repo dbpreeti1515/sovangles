@@ -63,7 +63,7 @@ class AppSnackBar {
                     fontSize: mq.width * 0.037,
                     fontWeight: FontWeight.w500,
                     color: AppColors.black,
-                    maxLines: 1,
+                    // maxLines: 1,
                   ),
                 ),
               ],

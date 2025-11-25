@@ -304,6 +304,12 @@
     "writeYourReasonHere": "Write your reason here ...",
     "reportsAreConfidential": "Reports are confidential. Our team will review the information you provide and take appropriate action.",
     "reportUser": "Report User",
-    "blockUser": "Block User"
+    "blockUser": "Block User",
+
+    "tapCloserToRouteToReportIncident": "Tap closer to the route to report an incident.",
+    "routeChangedNavigationUpdated": "Route changed. Navigation updated.",
+    "routeSelectedTapAgainToReportIncident": "Route selected. Tap again to report an incident.",
+    "failedToRequestLocationPermission": "Failed to request location permission.",
+    "locationPermissionRequired": "Location permission is required to show your current position."
 
   }

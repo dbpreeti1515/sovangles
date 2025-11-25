@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -14,6 +13,7 @@ import 'package:sovangels/features/home_section/widgets/incident_sheet.dart';
 import 'package:sovangels/features/home_section/widgets/shimmer_card.dart';
 import 'package:sovangels/features/profile_section/setting_section/controllers/language_controller.dart';
 import 'package:sovangels/utils/components/dashed_border/dashed_border.dart';
+import 'package:sovangels/utils/components/snackbar/app_snackbar.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
@@ -412,17 +412,15 @@ class MapScreen extends StatelessWidget {
           Row(
             children: [
               _buildMapControlButton(
-                sizer,
-                Icons.my_location,
-                AppStrings.myLocation(context),
-                () => mapController.animateToUserLocation(),
+                sizer: sizer,
+                icon: Icons.my_location,
+                onTap: () => mapController.animateToUserLocation(),
               ),
               SizedBox(width: sizer.w(12)),
               _buildMapControlButton(
-                sizer,
-                Icons.refresh,
-                'Refresh',
-                () => mapController.refreshLocation(),
+                sizer: sizer,
+                icon: Icons.refresh,
+                onTap: () => mapController.refreshLocation(),
               ),
             ],
           ),
@@ -431,12 +429,11 @@ class MapScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildMapControlButton(
-    AppSizer sizer,
-    IconData icon,
-    String tooltip,
-    VoidCallback onTap,
-  ) {
+  Widget _buildMapControlButton({
+    required AppSizer sizer,
+    required IconData icon,
+    required VoidCallback onTap,
+  }) {
     return GestureDetector(
       onTap: onTap,
       child: Container(
@@ -466,24 +463,32 @@ class MapScreen extends StatelessWidget {
     final selectedHit = controller.findNearestRoutePoint(position);
 
     if (selectedHit == null) {
-      Fluttertoast.showToast(
-        msg: "Tap closer to the route to report an incident.",
-        toastLength: Toast.LENGTH_SHORT,
+      AppSnackBar.showSnackbar(
+        context: context,
+        message: AppStrings.tapCloserToRouteToReportIncident(context),
+        // message: "Tap closer to the route to report an incident.",
       );
       return;
     }
 
     final alreadySelected = controller.isRouteSelected(selectedHit.polylineId);
-    controller.selectRoute(selectedHit.polylineId);
 
+    // If changing route during navigation, update it
     if (!alreadySelected) {
-      Fluttertoast.showToast(
-        msg: "Route selected. Tap again to report an incident.",
-        toastLength: Toast.LENGTH_SHORT,
-      );
+      controller.selectRoute(selectedHit.polylineId, context: context);
+      if (controller.isNavigating.value) {
+        AppSnackBar.showSnackbar(
+          context: context,
+          message: AppStrings.routeChangedNavigationUpdated(context),
+        );
+      } else {
+        AppSnackBar.showSnackbar(
+          context: context,
+          message: AppStrings.routeSelectedTapAgainToReportIncident(context),
+        );
+      }
       return;
     }
-
     InsidentBottomSheet.incidentSheet(
       context,
       onReportSubmitted: () {
