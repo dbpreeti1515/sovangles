@@ -100,8 +100,8 @@ class CreateIncidentReport {
                           sizer: sizer,
                           controller: reportsController,
                           selectedImages:
-                              reportsController.selectedGeneralAreaImages,
-                          isMetro: false,
+                              reportsController.selectedCreateIncidentImages,
+                          category: ReportCategory.createIncident,
                         ),
                         SizedBox(height: sizer.h(12)),
                         AppText(

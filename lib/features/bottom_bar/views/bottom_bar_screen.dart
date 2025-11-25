@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:sovangels/features/chatting_section/views/screens/chat_list_screen.dart';
@@ -12,6 +13,7 @@ import 'package:sovangels/features/home_section/views/screens/home_screen.dart';
 import 'package:sovangels/features/report_section/views/screens/reports_screen.dart';
 import 'package:sovangels/features/profile_section/common_screen/views/settings_screen.dart';
 import 'package:sovangels/features/sos_section/views/screens/sos_screen.dart';
+import 'package:sovangels/utils/helper/mobile_status_bar.dart';
 
 class BottomBarScreen extends StatelessWidget {
   const BottomBarScreen({super.key});
@@ -29,72 +31,75 @@ class BottomBarScreen extends StatelessWidget {
     ];
     AppSizer sizer = AppSizer(context);
 
-    return Scaffold(
-      body: Obx(() {
-        int index = controller.currentIndex > 2
-            ? controller.currentIndex - 1
-            : controller.currentIndex;
-        return screens[index];
-      }),
-      bottomNavigationBar: Container(
-        decoration: BoxDecoration(
-          color: AppColors.white,
-          borderRadius: BorderRadius.only(
-            topLeft: Radius.circular(sizer.w(20)),
-            topRight: Radius.circular(sizer.w(20)),
-          ),
-          boxShadow: const [
-            BoxShadow(
-              color: Colors.black12,
-              offset: Offset(0, -1),
-              blurRadius: 4,
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: MobileStatusBar.lightBackgroundStyle,
+      child: Scaffold(
+        body: Obx(() {
+          int index = controller.currentIndex > 2
+              ? controller.currentIndex - 1
+              : controller.currentIndex;
+          return screens[index];
+        }),
+        bottomNavigationBar: Container(
+          decoration: BoxDecoration(
+            color: AppColors.white,
+            borderRadius: BorderRadius.only(
+              topLeft: Radius.circular(sizer.w(20)),
+              topRight: Radius.circular(sizer.w(20)),
             ),
-          ],
-        ),
-        child: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: [
-                _buildTabItem(
-                  controller: controller,
-                  index: 0,
-                  activeIcon: AppSvgs.activeHomeIcon,
-                  unActiveIcon: AppSvgs.unActiveHomeIcon,
-                  label: AppStrings.home(context),
-                  color: AppColors.goldenAmber,
-                  context: context,
-                ),
-                _buildTabItem(
-                  controller: controller,
-                  index: 1,
-                  activeIcon: AppSvgs.selectChatIcon,
-                  unActiveIcon: AppSvgs.unSelectChatIcon,
-                  label: AppStrings.chat(context),
-                  color: AppColors.goldenAmber,
-                  context: context,
-                ),
-                _buildSosButton(context, sizer),
-                _buildTabItem(
-                  controller: controller,
-                  index: 2,
-                  activeIcon: AppSvgs.selectReportIcon,
-                  unActiveIcon: AppSvgs.unSelectReportIcon,
-                  label: AppStrings.reports(context),
-                  color: AppColors.goldenAmber,
-                  context: context,
-                ),
-                _buildTabItem(
-                  controller: controller,
-                  index: 3,
-                  activeIcon: AppSvgs.selectProfileIcon,
-                  unActiveIcon: AppSvgs.unSelectProfileIcon,
-                  label: AppStrings.profile(context),
-                  color: AppColors.goldenAmber,
-                  context: context,
-                ),
-              ],
+            boxShadow: const [
+              BoxShadow(
+                color: Colors.black12,
+                offset: Offset(0, -1),
+                blurRadius: 4,
+              ),
+            ],
+          ),
+          child: SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                children: [
+                  _buildTabItem(
+                    controller: controller,
+                    index: 0,
+                    activeIcon: AppSvgs.activeHomeIcon,
+                    unActiveIcon: AppSvgs.unActiveHomeIcon,
+                    label: AppStrings.home(context),
+                    color: AppColors.goldenAmber,
+                    context: context,
+                  ),
+                  _buildTabItem(
+                    controller: controller,
+                    index: 1,
+                    activeIcon: AppSvgs.selectChatIcon,
+                    unActiveIcon: AppSvgs.unSelectChatIcon,
+                    label: AppStrings.chat(context),
+                    color: AppColors.goldenAmber,
+                    context: context,
+                  ),
+                  _buildSosButton(context, sizer),
+                  _buildTabItem(
+                    controller: controller,
+                    index: 2,
+                    activeIcon: AppSvgs.selectReportIcon,
+                    unActiveIcon: AppSvgs.unSelectReportIcon,
+                    label: AppStrings.reports(context),
+                    color: AppColors.goldenAmber,
+                    context: context,
+                  ),
+                  _buildTabItem(
+                    controller: controller,
+                    index: 3,
+                    activeIcon: AppSvgs.selectProfileIcon,
+                    unActiveIcon: AppSvgs.unSelectProfileIcon,
+                    label: AppStrings.profile(context),
+                    color: AppColors.goldenAmber,
+                    context: context,
+                  ),
+                ],
+              ),
             ),
           ),
         ),

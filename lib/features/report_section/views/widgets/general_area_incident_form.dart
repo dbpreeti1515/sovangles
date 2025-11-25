@@ -54,7 +54,7 @@ class GeneralAreaIncidentForm extends StatelessWidget {
             sizer: sizer,
             controller: controller,
             selectedImages: controller.selectedGeneralAreaImages,
-            isMetro: false,
+            category: ReportCategory.general,
           ),
           SizedBox(height: sizer.w(13)),
           AppText(

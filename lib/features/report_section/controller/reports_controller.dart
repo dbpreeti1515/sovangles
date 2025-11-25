@@ -1,6 +1,8 @@
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 
+enum ReportCategory { general, metro, createIncident }
+
 class ReportsController extends GetxController {
   // ---------------------------- Dependency Injection ------------------------------
   final ImagePicker imagePicker = ImagePicker();
@@ -17,10 +19,16 @@ class ReportsController extends GetxController {
   final RxString location = ''.obs;
   final RxString description = ''.obs;
 
-  final RxList<XFile> selectedGeneralAreaImages = <XFile>[].obs;
-  final RxList<XFile> selectedMetroStationImages = <XFile>[].obs;
+  final RxList<XFile> selectedGeneralAreaImages =
+      <XFile>[].obs; // Image list for General Area Incident
+  final RxList<XFile> selectedMetroStationImages =
+      <XFile>[].obs; // Image List for Metro Station
+  final RxList<XFile> selectedCreateIncidentImages =
+      <XFile>[].obs; // Image List for Create Incident Report
+
   final RxString selectedGeneralAreaImagePath = ''.obs;
   final RxString selectedMetroStationImagePath = ''.obs;
+  final RxString selectedCreateIncidentImagePath = ''.obs;
 
   // --------------------------- Methods ------------------------------
 
@@ -59,15 +67,28 @@ class ReportsController extends GetxController {
   }
 
   // ---------------------------- Image Picker ------------------------------
-  Future<void> pickImages(ImageSource source, {required bool isMetro}) async {
+  Future<void> pickImages(
+    ImageSource source, {
+    required ReportCategory category,
+  }) async {
     try {
-      final targetList = isMetro
-          ? selectedMetroStationImages
-          : selectedGeneralAreaImages;
+      RxList<XFile> targetList;
+      RxString targetPath;
 
-      final targetPath = isMetro
-          ? selectedMetroStationImagePath
-          : selectedGeneralAreaImagePath;
+      switch (category) {
+        case ReportCategory.metro:
+          targetList = selectedMetroStationImages;
+          targetPath = selectedMetroStationImagePath;
+          break;
+        case ReportCategory.createIncident:
+          targetList = selectedCreateIncidentImages;
+          targetPath = selectedCreateIncidentImagePath;
+          break;
+        case ReportCategory.general:
+          targetList = selectedGeneralAreaImages;
+          targetPath = selectedGeneralAreaImagePath;
+          break;
+      }
 
       if (source == ImageSource.camera) {
         final XFile? image = await imagePicker.pickImage(
@@ -79,7 +100,6 @@ class ReportsController extends GetxController {
         }
       } else {
         final List<XFile> images = await imagePicker.pickMultiImage();
-
         if (images.isNotEmpty) {
           targetList.addAll(images);
           targetPath.value = images.first.path;
@@ -91,11 +111,17 @@ class ReportsController extends GetxController {
   }
 
   // Remove specific image
-  void removeImage(int index, {required bool isMetro}) {
-    if (isMetro) {
-      selectedMetroStationImages.removeAt(index);
-    } else {
-      selectedGeneralAreaImages.removeAt(index);
+  void removeImage(int index, {required ReportCategory category}) {
+    switch (category) {
+      case ReportCategory.metro:
+        selectedMetroStationImages.removeAt(index);
+        break;
+      case ReportCategory.createIncident:
+        selectedCreateIncidentImages.removeAt(index);
+        break;
+      case ReportCategory.general:
+        selectedGeneralAreaImages.removeAt(index);
+        break;
     }
   }
 

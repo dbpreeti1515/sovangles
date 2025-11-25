@@ -18,10 +18,8 @@ Widget buildIncidentCard(
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // User info row
         Row(
           children: [
-            // Profile picture
             Container(
               width: sizer.w(40),
               height: sizer.w(40),

@@ -58,6 +58,10 @@ class ChatDetailScreen extends StatelessWidget {
                     ),
                     onTapText: AppStrings.yes(context),
                     onTap: () {
+                      // AppSnackBar.showSnackbar(
+                      //   context: context,
+                      //   message: 'User blocked successfully',
+                      // );
                       Fluttertoast.showToast(msg: 'User blocked successfully');
                       context.pop();
                     },

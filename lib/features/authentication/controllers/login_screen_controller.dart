@@ -7,7 +7,9 @@ class LoginScreenController extends GetxController {
   final formKey = GlobalKey<FormState>();
 
   // ------------------------------- Text Fields Controllers -----------------
-  final PhoneController phoneController = PhoneController();
+  final PhoneController phoneController = PhoneController(
+    initialValue: const PhoneNumber(isoCode: IsoCode.ES, nsn: ''),
+  );
   final TextEditingController passwordController = TextEditingController();
 
   // ---------------------Variables---------------------

@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sovangels/utils/constants/app_image_png.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
+import 'package:sovangels/utils/helper/mobile_status_bar.dart';
 import 'package:sovangels/utils/routes/app_constants.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/components/buttons/app_button.dart';
@@ -14,11 +16,15 @@ class LocationAccessScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final appSizer = AppSizer(context);
-    return SafeArea(
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: MobileStatusBar.darkBackgroundStyle,
       child: Scaffold(
         backgroundColor: AppColors.primary,
         body: Padding(
-          padding: EdgeInsets.symmetric(horizontal: appSizer.w(20)),
+          padding: EdgeInsets.symmetric(
+            horizontal: appSizer.w(20),
+            vertical: appSizer.h(20),
+          ),
           child: Column(
             children: [
               SizedBox(height: appSizer.h(40.72)),

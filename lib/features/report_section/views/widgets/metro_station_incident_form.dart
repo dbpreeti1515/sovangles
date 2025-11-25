@@ -157,14 +157,13 @@ class MetroStationIncidentForm extends StatelessWidget {
             sizer: sizer,
             controller: controller,
             selectedImages: controller.selectedMetroStationImages,
-            isMetro: true,
+            category: ReportCategory.metro,
           ),
           SizedBox(height: sizer.w(16)),
           AppButton(
             text: AppStrings.post(context),
             onPressed: () {
               final controller = Get.find<BottomBarController>();
-
               AppBottomSheet.showCustomBottomSheet(
                 context,
                 imageUrl: AppSvgs.tickIcon,

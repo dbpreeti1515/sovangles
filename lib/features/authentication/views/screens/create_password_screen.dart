@@ -89,7 +89,7 @@ class CreatePasswordScreen extends StatelessWidget {
           child: Padding(
             padding: EdgeInsets.symmetric(
               horizontal: appSizer.w(20),
-              vertical: appSizer.h(25),
+              vertical: appSizer.h(30),
             ),
             child: AppButton(
               borderRadius: appSizer.w(10),
