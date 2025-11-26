@@ -304,6 +304,8 @@
     "writeYourReasonHere": "Write your reason here ...",
     "reportsAreConfidential": "Reports are confidential. Our team will review the information you provide and take appropriate action.",
     "reportUser": "Report User",
-    "blockUser": "Block User"
+    "blockUser": "Block User",
+    "nameMustBeAtLeast3CharactersLong": "Name must be at least 3 characters long",
+    "passwordMustBeLessThan16CharactersLong": "Password must be less than 16 characters long"
 
   }
