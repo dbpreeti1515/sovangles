@@ -236,143 +236,145 @@ class _SelectLocationScreenState extends State<SelectLocationScreen> {
           horizontal: sizer.w(12),
           vertical: sizer.h(16),
         ),
-        child: Column(
-          children: [
-            ListTile(
-              onTap: () async {
-                final selectedLocation = await controller
-                    .requestLocationPermission();
-                if (selectedLocation != null && selectedLocation.isNotEmpty) {
-                  if (context.canPop()) {
-                    context.pop(selectedLocation);
+        child: SingleChildScrollView(
+          child: Column(
+            children: [
+              ListTile(
+                onTap: () async {
+                  final selectedLocation = await controller
+                      .requestLocationPermission();
+                  if (selectedLocation != null && selectedLocation.isNotEmpty) {
+                    if (context.canPop()) {
+                      context.pop(selectedLocation);
+                    }
                   }
-                }
-              },
-              leading: SvgPicture.asset(AppSvgs.currentLocation),
-              title: AppText(
-                text: AppStrings.chooseCurrentLocation(context),
-                fontSize: sizer.w(16),
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-            widget.metroOnly
-                ? SizedBox.shrink()
-                : ListTile(
-                    onTap: () async {
-                      // await controller.shareCurrentLocationToWhatsApp();
-                    },
-                    leading: SvgPicture.asset(AppSvgs.chooseOnMapIcon),
-                    title: AppText(
-                      text: AppStrings.chooseOnMap(context),
-                      fontSize: sizer.w(16),
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-            Obx(() {
-              if (controller.predictions.isEmpty) {
-                return const SizedBox.shrink();
-              }
-
-              return ListView.separated(
-                shrinkWrap: true,
-                // physics: NeverScrollableScrollPhysics(),
-                itemCount: controller.predictions.length,
-                separatorBuilder: (_, __) =>
-                    Divider(color: AppColors.greyBorder),
-                itemBuilder: (context, index) {
-                  final p = controller.predictions[index];
-
-                  return InkWell(
-                    onTap: () {
-                      FocusScope.of(context).unfocus();
-                      controller.searchController.text = p.description ?? "";
-
-                      if (context.canPop()) {
-                        context.pop(p.description);
-                      }
-                    },
-                    child: Padding(
-                      padding: EdgeInsets.symmetric(
-                        vertical: sizer.h(12),
-                        horizontal: sizer.w(16),
-                      ),
-                      child: Row(
-                        children: [
-                          SvgPicture.asset(
-                            AppSvgs.locationOnIcon,
-                            width: sizer.w(20),
-                            height: sizer.w(20),
-                            colorFilter: ColorFilter.mode(
-                              AppColors.greyText,
-                              BlendMode.srcIn,
-                            ),
-                          ),
-                          SizedBox(width: sizer.w(12)),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                AppText(
-                                  text: p.structuredFormatting?.mainText ?? "",
-                                  fontSize: sizer.w(14),
-                                  fontWeight: FontWeight.w600,
-                                ),
-                                SizedBox(height: sizer.h(4)),
-                                AppText(
-                                  text:
-                                      p.structuredFormatting?.secondaryText ??
-                                      p.description ??
-                                      "",
-                                  fontSize: sizer.w(11),
-                                  fontWeight: FontWeight.w400,
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  );
                 },
-              );
-            }),
-
-            // ListView.separated(
-            //   separatorBuilder: (context, index) {
-            //     return Divider(color: AppColors.greyBorder, height: 1);
-            //   },
-            //   itemCount: 3,
-            //   shrinkWrap: true,
-            //   physics: NeverScrollableScrollPhysics(),
-            //   padding: EdgeInsets.zero,
-            //   itemBuilder: (context, index) {
-            //     return ListTile(
-            //       leading: SvgPicture.asset(AppSvgs.historyIcon),
-            //       title: AppText(
-            //         text: 'London, UK',
-            //         fontSize: sizer.w(16),
-            //         fontWeight: FontWeight.w500,
-            //         color: AppColors.shelterBlack,
-            //       ),
-            //       subtitle: AppText(
-            //         text: '12:00 PM, 18th November 2025',
-            //         fontSize: sizer.w(12),
-            //         fontWeight: FontWeight.w400,
-            //         color: AppColors.shelterGrey,
-            //       ),
-            //     );
-            //   },
-            // ),
-
-            // SizedBox(height: sizer.h(20)),
-
-            // AppText(
-            //   text: AppStrings.moreFromRecentHistory(context),
-            //   fontSize: sizer.w(12),
-            //   fontWeight: FontWeight.w600,
-            //   color: AppColors.blueText5,
-            // ),
-          ],
+                leading: SvgPicture.asset(AppSvgs.currentLocation),
+                title: AppText(
+                  text: AppStrings.chooseCurrentLocation(context),
+                  fontSize: sizer.w(16),
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+              widget.metroOnly
+                  ? SizedBox.shrink()
+                  : ListTile(
+                      onTap: () async {
+                        // await controller.shareCurrentLocationToWhatsApp();
+                      },
+                      leading: SvgPicture.asset(AppSvgs.chooseOnMapIcon),
+                      title: AppText(
+                        text: AppStrings.chooseOnMap(context),
+                        fontSize: sizer.w(16),
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+              Obx(() {
+                if (controller.predictions.isEmpty) {
+                  return const SizedBox.shrink();
+                }
+          
+                return ListView.separated(
+                  shrinkWrap: true,
+                  // physics: NeverScrollableScrollPhysics(),
+                  itemCount: controller.predictions.length,
+                  separatorBuilder: (_, __) =>
+                      Divider(color: AppColors.greyBorder),
+                  itemBuilder: (context, index) {
+                    final p = controller.predictions[index];
+          
+                    return InkWell(
+                      onTap: () {
+                        FocusScope.of(context).unfocus();
+                        controller.searchController.text = p.description ?? "";
+          
+                        if (context.canPop()) {
+                          context.pop(p.description);
+                        }
+                      },
+                      child: Padding(
+                        padding: EdgeInsets.symmetric(
+                          vertical: sizer.h(12),
+                          horizontal: sizer.w(16),
+                        ),
+                        child: Row(
+                          children: [
+                            SvgPicture.asset(
+                              AppSvgs.locationOnIcon,
+                              width: sizer.w(20),
+                              height: sizer.w(20),
+                              colorFilter: ColorFilter.mode(
+                                AppColors.greyText,
+                                BlendMode.srcIn,
+                              ),
+                            ),
+                            SizedBox(width: sizer.w(12)),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  AppText(
+                                    text: p.structuredFormatting?.mainText ?? "",
+                                    fontSize: sizer.w(14),
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                  SizedBox(height: sizer.h(4)),
+                                  AppText(
+                                    text:
+                                        p.structuredFormatting?.secondaryText ??
+                                        p.description ??
+                                        "",
+                                    fontSize: sizer.w(11),
+                                    fontWeight: FontWeight.w400,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    );
+                  },
+                );
+              }),
+          
+              // ListView.separated(
+              //   separatorBuilder: (context, index) {
+              //     return Divider(color: AppColors.greyBorder, height: 1);
+              //   },
+              //   itemCount: 3,
+              //   shrinkWrap: true,
+              //   physics: NeverScrollableScrollPhysics(),
+              //   padding: EdgeInsets.zero,
+              //   itemBuilder: (context, index) {
+              //     return ListTile(
+              //       leading: SvgPicture.asset(AppSvgs.historyIcon),
+              //       title: AppText(
+              //         text: 'London, UK',
+              //         fontSize: sizer.w(16),
+              //         fontWeight: FontWeight.w500,
+              //         color: AppColors.shelterBlack,
+              //       ),
+              //       subtitle: AppText(
+              //         text: '12:00 PM, 18th November 2025',
+              //         fontSize: sizer.w(12),
+              //         fontWeight: FontWeight.w400,
+              //         color: AppColors.shelterGrey,
+              //       ),
+              //     );
+              //   },
+              // ),
+          
+              // SizedBox(height: sizer.h(20)),
+          
+              // AppText(
+              //   text: AppStrings.moreFromRecentHistory(context),
+              //   fontSize: sizer.w(12),
+              //   fontWeight: FontWeight.w600,
+              //   color: AppColors.blueText5,
+              // ),
+            ],
+          ),
         ),
       ),
     );
