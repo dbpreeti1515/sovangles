@@ -159,7 +159,7 @@ class LoginScreen extends StatelessWidget {
                                 ),
                                 errorBorder: OutlineInputBorder(
                                   borderRadius: BorderRadius.circular(10),
-                                  borderSide: BorderSide(color: AppColors.red),
+                                  borderSide: BorderSide(color: AppColors.red.withRed(255)),
                                 ),
                                 border: OutlineInputBorder(
                                   borderRadius: BorderRadius.circular(10),
