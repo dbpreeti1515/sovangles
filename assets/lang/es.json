@@ -129,6 +129,7 @@
     "photoEvidenceOptional": "Evidencia fotográfica (opcional)",
     "addPhotoOfIncident": "Agregar foto del incidente.",
     "incidentType": "Tipo de incidente",
+    "incidentArea": "Área del incidente",
     "post": "Publicar",
     "anonymousAndSecure": "Anónimo y seguro",
     "anonymousAndSecureDesc": "Tu reporte es anónimo y ayuda a construir rutas más seguras para todos. Nunca se comparte información personal públicamente.",
@@ -305,6 +306,15 @@
     "reportsAreConfidential": "Los reportes son confidenciales. Nuestro equipo revisará la información que proporciones y tomará las medidas apropiadas.",
     "reportUser": "Reportar usuario",
     "blockUser": "Bloquear usuario",
+    "tapCloserToRouteToReportIncident": "Toca más cerca de la ruta para reportar un incidente.",
+    "routeChangedNavigationUpdated": "Ruta cambiada. Navegación actualizada.",
+    "routeSelectedTapAgainToReportIncident": "Ruta seleccionada. Toca nuevamente para reportar un incidente.",
+    "failedToRequestLocationPermission": "Error al solicitar permiso de ubicación.",
+    "locationPermissionRequired": "Se requiere permiso de ubicación para mostrar tu posición actual.",
+    "alertIsAlreadyActivated": "La alerta ya está activada.",
+    "refreshLocation": "Actualizar ubicación",
+    "idVerified": "Documento verificado",
+    "noResultsFound": "No se encontraron resultados"
     "nameMustBeAtLeast3CharactersLong": "El nombre debe tener al menos 3 caracteres",
     "passwordMustBeLessThan16CharactersLong": "La contraseña debe tener menos de 16 caracteres"
 }

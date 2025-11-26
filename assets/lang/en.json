@@ -130,6 +130,7 @@
     "photoEvidenceOptional": "Photo Evidence (Optional)",
     "addPhotoOfIncident": "Add Photo of incident.",
     "incidentType": "Incident Type",
+    "incidentArea": "Incident Area",
     "post": "Post",
     "anonymousAndSecure": "Anonymous & Secure",
     "anonymousAndSecureDesc": "Your report is anonymous and helps build safer routes for everyone. Personal information is never shared publicly.",
@@ -305,6 +306,16 @@
     "reportsAreConfidential": "Reports are confidential. Our team will review the information you provide and take appropriate action.",
     "reportUser": "Report User",
     "blockUser": "Block User",
+
+    "tapCloserToRouteToReportIncident": "Tap closer to the route to report an incident.",
+    "routeChangedNavigationUpdated": "Route changed. Navigation updated.",
+    "routeSelectedTapAgainToReportIncident": "Route selected. Tap again to report an incident.",
+    "failedToRequestLocationPermission": "Failed to request location permission.",
+    "locationPermissionRequired": "Location permission is required to show your current position.",
+    "alertIsAlreadyActivated": "Alert is already activated.",
+    "refreshLocation": "Refresh Location",
+    "idVerified": "ID Verified",
+    "noResultsFound": "No results found"
     "nameMustBeAtLeast3CharactersLong": "Name must be at least 3 characters long",
     "passwordMustBeLessThan16CharactersLong": "Password must be less than 16 characters long"
 

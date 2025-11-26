@@ -268,6 +268,8 @@ class AppStrings {
       _translate(context, 'addPhotoOfIncident');
   static String incidentType(BuildContext context) =>
       _translate(context, 'incidentType');
+  static String incidentArea(BuildContext context) =>
+      _translate(context, 'incidentArea');
   static String post(BuildContext context) => _translate(context, 'post');
   static String anonymousAndSecure(BuildContext context) =>
       _translate(context, 'anonymousAndSecure');
@@ -586,6 +588,26 @@ class AppStrings {
   static String blockUser(BuildContext context) =>
       _translate(context, 'blockUser');
 
+  // --- Map Screen ---
+  static String tapCloserToRouteToReportIncident(BuildContext context) =>
+      _translate(context, 'tapCloserToRouteToReportIncident');
+  static String routeChangedNavigationUpdated(BuildContext context) =>
+      _translate(context, 'routeChangedNavigationUpdated');
+  static String routeSelectedTapAgainToReportIncident(BuildContext context) =>
+      _translate(context, 'routeSelectedTapAgainToReportIncident');
+  static String failedToRequestLocationPermission(BuildContext context) =>
+      _translate(context, 'failedToRequestLocationPermission');
+  static String locationPermissionRequired(BuildContext context) =>
+      _translate(context, 'locationPermissionRequired');
+  static String alertIsAlreadyActivated(BuildContext context) =>
+      _translate(context, 'alertIsAlreadyActivated');
+  static String refreshLocation(BuildContext context) =>
+      _translate(context, 'refreshLocation');
+  static String idVerified(BuildContext context) =>
+      _translate(context, 'idVerified');
+  static String noResultsFound(BuildContext context) =>
+      _translate(context, 'noResultsFound');
+}
   static String nameMustBeAtLeast3CharactersLong(BuildContext context) =>
       _translate(context, 'nameMustBeAtLeast3CharactersLong');
   static String passwordMustBeLessThan16CharactersLong(BuildContext context) =>

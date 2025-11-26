@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:sovangels/features/home_section/controllers/incident_sheet_controller.dart';
 import 'package:sovangels/features/home_section/widgets/create_incident_report.dart';
 import 'package:sovangels/features/home_section/widgets/incident_card.dart';
+import 'package:sovangels/features/profile_section/common_controller/profile_controller.dart';
 import 'package:sovangels/utils/components/buttons/app_button.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
@@ -36,7 +37,7 @@ class InsidentBottomSheet {
   }) {
     final sizer = AppSizer(context);
     final controller = Get.put(IncidentSheetController());
-
+    final profileController = Get.put(ProfileController());
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -221,17 +222,21 @@ class InsidentBottomSheet {
                           borderRadius: sizer.w(12),
                         ),
                         SizedBox(height: sizer.h(9)),
-                        ReusableButton(
-                          onTap: () {},
-                          height: sizer.h(24),
-                          text: AppStrings.idNotVerifiedPleaseVerifyFirst(
-                            context,
-                          ),
-                          textColor: AppColors.goldenAmber3,
+                        AppText(
+                          text:
+                              profileController.profile.value?.isVerified ??
+                                  false
+                              ? AppStrings.idVerified(context)
+                              : AppStrings.idNotVerifiedPleaseVerifyFirst(
+                                  context,
+                                ),
                           fontSize: sizer.w(12),
-                          buttonColor: AppColors.goldenAmber3.withValues(
-                            alpha: 0.1,
-                          ),
+                          fontWeight: FontWeight.w500,
+                          color:
+                              profileController.profile.value?.isVerified ??
+                                  true
+                              ? AppColors.green
+                              : AppColors.goldenAmber3,
                         ),
                       ],
                     ),

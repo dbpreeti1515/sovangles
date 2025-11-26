@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_svg/svg.dart';
@@ -32,7 +34,7 @@ class HomeScreen extends StatelessWidget {
     AppSizer sizer = AppSizer(context);
 
     String apiKey = dotenv.env['GOOGLE_MAPS_API_KEY'] ?? '';
-    print("API Key: $apiKey");
+    log("API Key: $apiKey");
 
     return Scaffold(
       backgroundColor: AppColors.white1,
@@ -54,7 +56,7 @@ class HomeScreen extends StatelessWidget {
             return GoogleMap(
               onMapCreated: (controller) {
                 mapController.setMapController(controller);
-                print("Google Map reloaded with locale: $currentLocale");
+                log("Google Map reloaded with locale: $currentLocale");
               },
 
               initialCameraPosition: CameraPosition(
@@ -310,7 +312,7 @@ class HomeScreen extends StatelessWidget {
           borderRadius: BorderRadius.circular(sizer.w(8)),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.1),
+              color: Colors.black.withAlpha((0.1 * 255).round()),
               blurRadius: 5,
               spreadRadius: 1,
             ),

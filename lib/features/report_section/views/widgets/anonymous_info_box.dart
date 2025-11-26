@@ -29,7 +29,10 @@ class AnonymousInfoBox extends StatelessWidget {
             SvgPicture.asset(
               AppSvgs.shieldIcon,
               width: sizer.w(10),
-              color: AppColors.greenContainerText,
+              colorFilter: ColorFilter.mode(
+                AppColors.greenContainerText,
+                BlendMode.srcIn,
+              ),
             ),
             SizedBox(width: sizer.w(8)),
             // Text

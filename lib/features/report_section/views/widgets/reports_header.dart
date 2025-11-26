@@ -32,11 +32,14 @@ class ReportsHeader extends StatelessWidget {
           bottomRight: Radius.circular(sizer.w(20)),
         ),
         border: Border(
-          bottom: BorderSide(width: 1, color: AppColors.grey1.withOpacity(0.3)),
+          bottom: BorderSide(
+            width: 1,
+            color: AppColors.grey1.withAlpha((0.3 * 255).round()),
+          ),
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.1),
+            color: Colors.black.withAlpha((0.1 * 255).round()),
             blurRadius: 10,
             offset: const Offset(0, 2),
           ),

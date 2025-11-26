@@ -143,25 +143,21 @@ class OverviewTab extends StatelessWidget {
                                             CrossAxisAlignment.center,
                                         spacing: sizer.w(4),
                                         children: [
-                                          controller
-                                                      .profile
-                                                      .value
-                                                      ?.isVerified ??
-                                                  false
+                                          controller.profile.value!.isVerified
                                               ? Image.asset(
+                                                  AppImagesPng.verified,
+                                                  width: sizer.w(16),
+                                                  height: sizer.h(16),
+                                                  color: AppColors.green,
+                                                  fit: BoxFit.contain,
+                                                )
+                                              : Image.asset(
                                                   AppImagesPng.notVerified,
                                                   width: sizer.w(16),
                                                   height: sizer.h(16),
                                                   fit: BoxFit.contain,
-                                                  color: AppColors.green,
                                                   colorBlendMode:
                                                       BlendMode.srcIn,
-                                                )
-                                              : Image.asset(
-                                                  AppImagesPng.verified,
-                                                  width: sizer.w(16),
-                                                  height: sizer.h(16),
-                                                  fit: BoxFit.contain,
                                                 ),
                                           AppText(
                                             text:
@@ -275,70 +271,76 @@ class OverviewTab extends StatelessWidget {
 
             // Trust Score Section
             SizedBox(height: mq.height * 0.02),
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: mq.width * 0.02),
-              child: GestureDetector(
-                onTap: () {
-                  context.push(
-                    AppConstants.residenceRoutes,
-                    extra: "Profile_Flow",
-                  );
-                },
-                child: Container(
-                  height: mq.height * 0.05,
-                  decoration: BoxDecoration(
-                    color: AppColors.grey2,
-                    borderRadius: BorderRadius.circular(mq.width * 0.015),
-                  ),
-                  child: CustomPaint(
-                    painter: DashedBorderPainter(
-                      color: Colors.grey.shade400,
-                      strokeWidth: mq.width * 0.005,
-                      dashWidth: mq.width * 0.01,
-                      dashSpace: mq.width * 0.01,
-                      radius: mq.width * 0.015,
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        Padding(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: mq.width * 0.04,
+            controller.profile.value!.isVerified
+                ? SizedBox.shrink()
+                : Padding(
+                    padding: EdgeInsets.symmetric(horizontal: mq.width * 0.02),
+                    child: GestureDetector(
+                      onTap: () {
+                        context.push(
+                          AppConstants.residenceRoutes,
+                          extra: "Profile_Flow",
+                        );
+                      },
+                      child: Container(
+                        height: mq.height * 0.05,
+                        decoration: BoxDecoration(
+                          color: AppColors.grey2,
+                          borderRadius: BorderRadius.circular(mq.width * 0.015),
+                        ),
+                        child: CustomPaint(
+                          painter: DashedBorderPainter(
+                            color: Colors.grey.shade400,
+                            strokeWidth: mq.width * 0.005,
+                            dashWidth: mq.width * 0.01,
+                            dashSpace: mq.width * 0.01,
+                            radius: mq.width * 0.015,
                           ),
-                          child: AppText(
-                            text: AppStrings.verifyId(context),
-                            fontSize: mq.width * 0.032,
-                            fontWeight: FontWeight.w500,
-                            color: AppColors.grey1,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            children: [
+                              Padding(
+                                padding: EdgeInsets.symmetric(
+                                  horizontal: mq.width * 0.04,
+                                ),
+                                child: AppText(
+                                  text: AppStrings.verifyId(context),
+                                  fontSize: mq.width * 0.032,
+                                  fontWeight: FontWeight.w500,
+                                  color: AppColors.grey1,
+                                ),
+                              ),
+                              Padding(
+                                padding: EdgeInsets.symmetric(
+                                  horizontal: mq.width * 0.04,
+                                ),
+                                child: Icon(
+                                  Icons.arrow_forward_ios,
+                                  size: 16,
+                                  color: Colors.grey,
+                                ),
+                              ),
+                            ],
                           ),
                         ),
-                        Padding(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: mq.width * 0.04,
-                          ),
-                          child: Icon(
-                            Icons.arrow_forward_ios,
-                            size: 16,
-                            color: Colors.grey,
-                          ),
-                        ),
-                      ],
+                      ),
                     ),
                   ),
-                ),
-              ),
-            ),
             SizedBox(height: mq.height * 0.01),
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: mq.width * 0.02),
-              child: AppText(
-                text: AppStrings.yourIdIsNotVerifiedPleaseVerifyYourId(context),
-                fontSize: mq.width * 0.032,
-                fontWeight: FontWeight.w500,
-                color: AppColors.greyText,
-              ),
-            ),
+            controller.profile.value!.isVerified
+                ? SizedBox.shrink()
+                : Padding(
+                    padding: EdgeInsets.symmetric(horizontal: mq.width * 0.02),
+                    child: AppText(
+                      text: AppStrings.yourIdIsNotVerifiedPleaseVerifyYourId(
+                        context,
+                      ),
+                      fontSize: mq.width * 0.032,
+                      fontWeight: FontWeight.w500,
+                      color: AppColors.greyText,
+                    ),
+                  ),
 
             SizedBox(height: mq.height * 0.02),
 

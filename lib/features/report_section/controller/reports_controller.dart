@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 
@@ -106,7 +108,7 @@ class ReportsController extends GetxController {
         }
       }
     } catch (e) {
-      print("Image pick error: $e");
+      log("Image pick error: $e");
     }
   }
 

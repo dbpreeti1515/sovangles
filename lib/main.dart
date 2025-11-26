@@ -5,7 +5,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:sovangels/core/localization/applocalizationdelegate.dart';
-import 'package:sovangels/core/localization/customMaterialLocalizationsDelegate.dart';
+import 'package:sovangels/core/localization/custom_material_localizations_delegate.dart';
 import 'package:sovangels/core/localization/custom_cupertino_localizations.dart';
 import 'package:sovangels/features/profile_section/setting_section/controllers/language_controller.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';

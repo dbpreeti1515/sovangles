@@ -52,7 +52,7 @@ class MetroStationIncidentForm extends StatelessWidget {
           ),
           SizedBox(height: sizer.w(13)),
           AppText(
-            text: AppStrings.incidentType(context),
+            text: AppStrings.incidentArea(context),
             fontSize: sizer.w(14),
             fontWeight: FontWeight.w500,
           ),

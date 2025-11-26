@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:developer';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
@@ -24,17 +25,17 @@ class AuthInterceptor extends Interceptor {
       try {
         final headers = await UserPreferences().getHeader();
         options.headers.addAll(headers);
-        print("Dio Request Headers Added: ${headers.keys}");
+        log("Dio Request Headers Added: ${headers.keys}");
       } catch (e) {
-        print("Error fetching headers: $e");
+        log("Error fetching headers: $e");
       }
     } else {
       options.headers['Accept'] = 'application/json';
     }
 
-    print('🌐 URI: ${options.uri}');
-    print('📦 Body: ${options.data}');
-    print('🧾 Query: ${options.queryParameters}');
+    log('🌐 URI: ${options.uri}');
+    log('📦 Body: ${options.data}');
+    log('🧾 Query: ${options.queryParameters}');
 
     handler.next(options);
   }
@@ -101,7 +102,7 @@ class DioNetworkApiServices {
       Fluttertoast.showToast(msg: "Request timed out. Please try again later.");
       throw FetchDataException("Request timed out. Please try again later.");
     } catch (e) {
-      print('❌ Error occurred: $e');
+      log('❌ Error occurred: $e');
       throw FetchDataException("An unexpected error occurred: ${e.toString()}");
     }
   }
@@ -142,8 +143,8 @@ class DioNetworkApiServices {
     final responseData = response.data;
     final statusCode = response.statusCode;
 
-    print("📬 Status Code: $statusCode");
-    print("📨 Parsed Response Data: $responseData");
+    log("📬 Status Code: $statusCode");
+    log("📨 Parsed Response Data: $responseData");
 
     // The core logic from your original handleApiResponse (2xx check)
     if (statusCode != null && statusCode >= 200 && statusCode < 300) {
