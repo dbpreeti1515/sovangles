@@ -1,6 +1,9 @@
+// ignore_for_file: use_build_context_synchronously
+
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lottie/lottie.dart';
@@ -473,27 +476,37 @@ void sendEmergencyAlert(BuildContext context) {
 
                 SizedBox(height: as.h(10)),
                 GestureDetector(
-                  onTap: () async {
-                    final snackbarContext = GoRouter.of(
-                      context,
-                    ).routerDelegate.navigatorKey.currentContext;
-                    final alertTitle = AppStrings.alertSentSuccessfully(
-                      context,
-                    );
+                  onTap: controller.isSnackBarActive.value
+                      ? () {
+                          // the alert is alredy activated
+                          Navigator.pop(context);
+                          Fluttertoast.showToast(
+                            msg: AppStrings.alertIsAlreadyActivated(context),
+                          );
+                        }
+                      : () async {
+                          final snackbarContext = GoRouter.of(
+                            context,
+                          ).routerDelegate.navigatorKey.currentContext;
+                          final alertTitle = AppStrings.alertSentSuccessfully(
+                            context,
+                          );
 
-                    context.pop();
+                          context.pop();
 
-                    if (snackbarContext != null) {
-                      Future.delayed(const Duration(milliseconds: 200), () {
-                        emergencySnackBar(
-                          context: snackbarContext,
-                          title: alertTitle,
-                        );
-                      });
-                    }
-
-                    await controller.shareCurrentLocationToWhatsApp();
-                  },
+                          if (snackbarContext != null) {
+                            Future.delayed(
+                              const Duration(milliseconds: 200),
+                              () {
+                                emergencySnackBar(
+                                  context: snackbarContext,
+                                  title: alertTitle,
+                                );
+                              },
+                            );
+                          }
+                          await controller.shareCurrentLocationToWhatsApp();
+                        },
 
                   child: AppText(
                     text: AppStrings.keepAlertActiveAndClose(context),

@@ -129,6 +129,7 @@
     "photoEvidenceOptional": "Evidencia fotográfica (opcional)",
     "addPhotoOfIncident": "Agregar foto del incidente.",
     "incidentType": "Tipo de incidente",
+    "incidentArea": "Área del incidente",
     "post": "Publicar",
     "anonymousAndSecure": "Anónimo y seguro",
     "anonymousAndSecureDesc": "Tu reporte es anónimo y ayuda a construir rutas más seguras para todos. Nunca se comparte información personal públicamente.",
@@ -309,6 +310,10 @@
     "routeChangedNavigationUpdated": "Ruta cambiada. Navegación actualizada.",
     "routeSelectedTapAgainToReportIncident": "Ruta seleccionada. Toca nuevamente para reportar un incidente.",
     "failedToRequestLocationPermission": "Error al solicitar permiso de ubicación.",
-    "locationPermissionRequired": "Se requiere permiso de ubicación para mostrar tu posición actual."
+    "locationPermissionRequired": "Se requiere permiso de ubicación para mostrar tu posición actual.",
+    "alertIsAlreadyActivated": "La alerta ya está activada.",
+    "refreshLocation": "Actualizar ubicación",
+    "idVerified": "Documento verificado",
+    "noResultsFound": "No se encontraron resultados"
 }
 

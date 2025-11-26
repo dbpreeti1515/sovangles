@@ -109,7 +109,9 @@ class TermsAndConditionsScreen extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: AppColors.white,
                   borderRadius: BorderRadius.circular(sizer.w(8)),
-                  border: Border.all(color: AppColors.grey1.withOpacity(0.3)),
+                  border: Border.all(
+                    color: AppColors.grey1.withAlpha((0.3 * 255).round()),
+                  ),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,

@@ -1,5 +1,7 @@
 // ignore_for_file: use_build_context_synchronously
 
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_svg/svg.dart';
@@ -47,7 +49,18 @@ class _SelectLocationScreenState extends State<SelectLocationScreen> {
     final desc = (prediction.description ?? '').toLowerCase();
     if (desc.isEmpty) return false;
 
-    const keywords = ['metro', 'metro station', 'subway'];
+    const keywords = [
+      'metro station',
+      'subway station',
+      'underground station',
+      'rapid transit station',
+      'tube station',
+      'rail transit station',
+      'mass transit station',
+      'mrt station', // Singapore / Asia
+      'lrt station', // Light rail
+      'uen station',
+    ];
 
     return keywords.any((keyword) => desc.contains(keyword));
   }
@@ -64,9 +77,10 @@ class _SelectLocationScreenState extends State<SelectLocationScreen> {
 
   @override
   Widget build(BuildContext context) {
-    print(
+    log(
       "------------------------------------------------------${widget.metroOnly}",
     );
+    var hasShownNoResultsTile = false;
     final sizer = AppSizer(context);
     final LanguageController languageController =
         Get.find<LanguageController>();
@@ -119,7 +133,45 @@ class _SelectLocationScreenState extends State<SelectLocationScreen> {
                           ),
                           itemBuilder: (context, index, Prediction prediction) {
                             if (!_isMetroPrediction(prediction)) {
-                              return const SizedBox.shrink();
+                              if (hasShownNoResultsTile) {
+                                return const SizedBox.shrink();
+                              }
+                              hasShownNoResultsTile = true;
+                              return Column(
+                                children: [
+                                  Container(
+                                    color: AppColors.locaionWhite,
+                                    padding: EdgeInsets.symmetric(
+                                      vertical: sizer.h(12),
+                                      horizontal: sizer.w(16),
+                                    ),
+                                    child: Row(
+                                      children: [
+                                        Icon(
+                                          Icons.location_off,
+                                          color: AppColors.greyText6,
+                                          size: sizer.w(20),
+                                        ),
+                                        SizedBox(width: sizer.w(12)),
+                                        Expanded(
+                                          child: AppText(
+                                            text: AppStrings.noResultsFound(
+                                              context,
+                                            ),
+                                            fontSize: sizer.w(14),
+                                            fontWeight: FontWeight.w500,
+                                            color: AppColors.greyText6,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                  Container(
+                                    height: 1,
+                                    color: AppColors.greyBorder,
+                                  ),
+                                ],
+                              );
                             }
 
                             return Column(

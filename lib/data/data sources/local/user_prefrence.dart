@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'storage_utility.dart';
 
 class UserPreferences {
@@ -40,7 +42,7 @@ class UserPreferences {
   // -- Remove login status (logout)
   Future<void> removeIsLoggedIn() async {
     await _storage.removeData('isLoggedIn');
-    print("Login Status Removed");
+    log("Login Status Removed");
   }
 
   //------------------------------------ Token Management ------------------------------------//
@@ -48,7 +50,7 @@ class UserPreferences {
   // -- Set token (auth token)
   Future<void> setToken(String authToken) async {
     await _storage.writeData('x-auth-token', authToken);
-    print("--> $authToken Token Saved");
+    log("--> $authToken Token Saved");
   }
 
   // -- Get token (auth token)
@@ -61,11 +63,11 @@ class UserPreferences {
     await _storage.removeData('x-auth-token');
   }
 
-  // -- Print token (auth token)
-  Future<void> printToken() async {
+  // -- log token (auth token)
+  Future<void> logToken() async {
     final token = await getToken();
     if (token != null) {
-      print("Token: $token");
+      log("Token: $token");
     }
   }
   //------------------------------------ User ID Management ------------------------------------//
@@ -80,7 +82,7 @@ class UserPreferences {
   // -- set device token
   Future<void> setDeviceToken(String deviceToken) async {
     await _storage.writeData('device_token', deviceToken);
-    print("--> $deviceToken DeviceToken Saved");
+    log("--> $deviceToken DeviceToken Saved");
   }
 
   // -- Get device token
@@ -93,11 +95,11 @@ class UserPreferences {
     await _storage.removeData('device_token');
   }
 
-  // -- Print device token
-  Future<void> printDeviceToken() async {
+  // -- log device token
+  Future<void> logDeviceToken() async {
     final deviceToken = await getDeviceToken();
     if (deviceToken != null) {
-      print("Device Token: $deviceToken");
+      log("Device Token: $deviceToken");
     }
   }
 

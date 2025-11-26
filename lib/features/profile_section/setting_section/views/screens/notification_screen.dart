@@ -94,7 +94,7 @@ class _NotificationTile extends StatelessWidget {
           Switch(
             value: valueListenable.value,
             onChanged: onChanged,
-            activeColor: AppColors.goldenAmber2,
+            activeThumbColor: AppColors.goldenAmber2,
           ),
         ],
       ),

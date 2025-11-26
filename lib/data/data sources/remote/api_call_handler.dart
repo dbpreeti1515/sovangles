@@ -1,11 +1,10 @@
+// ignore_for_file: use_build_context_synchronously
 
 import 'package:flutter/material.dart';
 import 'package:get/get_rx/src/rx_types/rx_types.dart';
 
-
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'dart:async';
-
 
 class ApiCallHandler {
   // Singleton instance
@@ -21,15 +20,19 @@ class ApiCallHandler {
   }
 
   void log(String message) {
-      // message.log("ApiCallHandler");
+    // message.log("ApiCallHandler");
   }
 
   void onErrorHandler(Object? error, StackTrace stackTrace) {
     log("$error $stackTrace");
   }
 
-  void handleApiError(BuildContext context, Object error, StackTrace stackTrace,
-      RxString errorMessage) {
+  void handleApiError(
+    BuildContext context,
+    Object error,
+    StackTrace stackTrace,
+    RxString errorMessage,
+  ) {
     // Update the error message
     errorMessage.value = error.toString();
 
@@ -54,7 +57,7 @@ class ApiCallHandler {
     required Future<T> Function() apiCall,
     required RxBool isLoading,
     void Function(T result)? onSuccess,
-     required RxString errorMessage, 
+    required RxString errorMessage,
     void Function(Object error, StackTrace stackTrace)? onError,
   }) async {
     try {
@@ -77,7 +80,7 @@ class ApiCallHandler {
     required Future<T> Function() apiCall,
     required RxBool isLoading,
     required void Function(T result) onSuccess,
-     required RxString errorMessage, 
+    required RxString errorMessage,
     void Function(Object error, StackTrace stackTrace)? onError,
   }) async {
     if (!await _isConnected()) {
@@ -100,8 +103,6 @@ class ApiCallHandler {
     );
   }
 }
-
-
 
 // class ApiCallHandler {
 //   void onErrorHandler(Object? error, StackTrace stackTrace) {

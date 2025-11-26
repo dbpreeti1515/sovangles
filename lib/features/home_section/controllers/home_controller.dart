@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:geolocator/geolocator.dart';
@@ -44,14 +46,14 @@ class HomeScreenController extends GetxController {
         bitmapScaling: MapBitmapScaling.auto,
       );
       customIcon.value = icon;
-      print("Custom marker icon loaded successfully.");
+      log("Custom marker icon loaded successfully.");
       // If markers are added before this, we need to refresh them
       if (userLocation.value != null) {
         addUserLocationMarker();
         addHeatmapMarkers();
       }
     } catch (e) {
-      print("Error loading custom marker icon: $e");
+      log("Error loading custom marker icon: $e");
       customIcon.value = BitmapDescriptor.defaultMarkerWithHue(
         BitmapDescriptor.hueBlue,
       );
@@ -88,8 +90,8 @@ class HomeScreenController extends GetxController {
 
       await animateToUserLocation();
     } catch (e, stackTrace) {
-      print("Error: $e");
-      print("StackTrace: $stackTrace");
+      log("Error: $e");
+      log("StackTrace: $stackTrace");
     } finally {
       isLoading.value = false;
     }
@@ -148,7 +150,7 @@ class HomeScreenController extends GetxController {
 
   // ------------------- Get dynamic radius -----------------
   int getDynamicRadius(double zoom) {
-    print("Zoom: $zoom");
+    log("Zoom: $zoom");
     if (zoom >= 18) return 150;
     if (zoom >= 17) return 120;
     if (zoom >= 16) return 100;

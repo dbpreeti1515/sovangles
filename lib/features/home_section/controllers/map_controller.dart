@@ -63,14 +63,12 @@ class MapController extends GetxController {
       0.obs; // Current progress index on selected route
   static const double _wrongRouteThreshold =
       100.0; // meters - distance threshold for wrong route detection
-  static const double _progressThreshold =
-      30.0; // meters - distance threshold for progress update
   DateTime? _lastWrongRouteNotification; // To avoid spamming notifications
 
   // ******************************** Helper Methods ********************************
 
   // location permission
-  Future<void> _requestLocationPermission() async {
+  Future<void> requestLocationPermission() async {
     try {
       final status = await Permission.location.request();
       if (status.isGranted) {
@@ -103,7 +101,6 @@ class MapController extends GetxController {
 
       final latLng = LatLng(position.latitude, position.longitude);
       userLocation.value = latLng;
-      // _initialPosition.value = latLng;
 
       await _setCurrentAddress(latLng); // for prefilled location
 
@@ -216,6 +213,18 @@ class MapController extends GetxController {
       title: 'Destination',
     );
     _fetchRoutesIfReady();
+  }
+
+  /// Clears the pickup text field along with its map artifacts.
+  void clearPickupSelection() {
+    pickupController.clear();
+    _handlePickupCleared();
+  }
+
+  /// Clears the destination text field along with its map artifacts.
+  void clearDestinationSelection() {
+    destinationController.clear();
+    _handleDestinationCleared();
   }
 
   // -------------------------- Route Management --------------------------
@@ -395,7 +404,6 @@ class MapController extends GetxController {
     if (isNavigating.value &&
         previousRouteId != routeId &&
         previousRouteId.isNotEmpty) {
-      // If changing route during journey, reset progress for new route
       currentProgressIndex.value = 0;
       _lastWrongRouteNotification = null;
 
@@ -479,78 +487,33 @@ class MapController extends GetxController {
           points.length - 1,
         );
 
-        // Split route into completed (grey) and remaining (blue) segments
-        if (progressIndex > 0 && progressIndex < points.length - 1) {
-          // Completed segment - grey (from start to current position)
-          final completedPoints = points.sublist(0, progressIndex + 1);
-          if (completedPoints.length > 1) {
-            newPolylines.add(
-              Polyline(
-                polylineId: PolylineId('${id}_completed'),
-                points: completedPoints,
-                width: 8,
-                color: Colors.grey,
-                zIndex: 3,
-                consumeTapEvents: false,
-              ),
-            );
-          }
-
-          // Remaining segment - blue (from current position to destination)
-          final remainingPoints = points.sublist(progressIndex);
-          if (remainingPoints.length > 1) {
-            newPolylines.add(
-              Polyline(
-                polylineId: PolylineId('${id}_remaining'),
-                points: remainingPoints,
-                width: 7,
-                color: Colors.blue,
-                zIndex: 2,
-                consumeTapEvents: false,
-              ),
-            );
-          }
-        } else if (progressIndex == 0) {
-          // At start of route - show entire route in blue
+        // Always split at progressIndex; this gives Google-like snapping behavior
+        final completedPoints = points.sublist(0, progressIndex + 1);
+        if (completedPoints.length > 1) {
           newPolylines.add(
             Polyline(
-              polylineId: PolylineId('${id}_navigating'),
-              points: points,
+              polylineId: PolylineId('${id}_completed'),
+              points: completedPoints,
+              width: 8,
+              color: Colors.grey,
+              zIndex: 3,
+              consumeTapEvents: false,
+            ),
+          );
+        }
+
+        final remainingPoints = points.sublist(progressIndex);
+        if (remainingPoints.length > 1) {
+          newPolylines.add(
+            Polyline(
+              polylineId: PolylineId('${id}_remaining'),
+              points: remainingPoints,
               width: 7,
               color: Colors.blue,
               zIndex: 2,
               consumeTapEvents: false,
             ),
           );
-        } else {
-          // At or near end of route - show mostly completed
-          final completedPoints = points.sublist(0, progressIndex + 1);
-          if (completedPoints.length > 1) {
-            newPolylines.add(
-              Polyline(
-                polylineId: PolylineId('${id}_completed'),
-                points: completedPoints,
-                width: 8,
-                color: Colors.grey,
-                zIndex: 3,
-                consumeTapEvents: false,
-              ),
-            );
-          }
-
-          final remainingPoints = points.sublist(progressIndex);
-          if (remainingPoints.length > 1) {
-            newPolylines.add(
-              Polyline(
-                polylineId: PolylineId('${id}_remaining'),
-                points: remainingPoints,
-                width: 7,
-                color: Colors.blue,
-                zIndex: 2,
-                consumeTapEvents: false,
-              ),
-            );
-          }
         }
       } else {
         // Not navigating - show default colors (blue for selected, grey for others)
@@ -584,7 +547,7 @@ class MapController extends GetxController {
   }
 
   // ******************************** Incident Management ********************************
-  // The threshold defaults to 60m to make tapping easier on high-density routes.
+  // The threshold defaults to 100m to make tapping easier on high-density routes.
   RoutePointHit? findNearestRoutePoint(
     LatLng tapPosition, {
     double thresholdInMeters = 100,
@@ -660,7 +623,8 @@ class MapController extends GetxController {
         points: highlightedSegment,
         width: 8,
         color: Colors.red,
-        zIndex: 2,
+        zIndex: 9999, // ALWAYS on top
+        consumeTapEvents: false,
       ),
     );
 
@@ -712,6 +676,72 @@ class MapController extends GetxController {
       ..refresh();
   }
 
+  void _removeLocationMarkerById(String markerId) {
+    var removed = false;
+    locationMarkers.removeWhere((existing) {
+      final shouldRemove = existing.markerId.value == markerId;
+      removed = removed || shouldRemove;
+      return shouldRemove;
+    });
+    if (removed) {
+      locationMarkers.refresh();
+    }
+  }
+
+  void _handlePickupCleared() {
+    if (pickupController.text.trim().isNotEmpty) {
+      return;
+    }
+    final hadPickup = pickupLocation.value != null;
+    pickupLocation.value = null;
+    _removeLocationMarkerById('pickup_location');
+
+    if (hadPickup || basePolylines.isNotEmpty || polylines.isNotEmpty) {
+      _resetRouteState();
+    }
+  }
+
+  void _handleDestinationCleared() {
+    if (destinationController.text.trim().isNotEmpty) {
+      return;
+    }
+    final hadDestination = destinationLocation.value != null;
+    destinationLocation.value = null;
+    _removeLocationMarkerById('destination_location');
+
+    if (hadDestination || basePolylines.isNotEmpty || polylines.isNotEmpty) {
+      _resetRouteState();
+    }
+  }
+
+  void _resetRouteState() {
+    _stopNavigation();
+    selectedRouteId.value = '';
+    routePoints.clear();
+    basePolylines.clear();
+    incidentPolylines
+      ..clear()
+      ..refresh();
+    incidentCircles
+      ..clear()
+      ..refresh();
+    polylines
+      ..clear()
+      ..refresh();
+  }
+
+  void _onPickupTextChanged() {
+    if (pickupController.text.trim().isEmpty) {
+      _handlePickupCleared();
+    }
+  }
+
+  void _onDestinationTextChanged() {
+    if (destinationController.text.trim().isEmpty) {
+      _handleDestinationCleared();
+    }
+  }
+
   // ******************************** Route Navigation Tracking ********************************
 
   /// Automatically starts tracking when routes are available and user is moving
@@ -760,9 +790,9 @@ class MapController extends GetxController {
       currentProgressIndex.value = 0;
     }
 
-      // Start location stream
-      _startLocationTracking();
-      _rebuildPolylineSet();
+    // Start location stream
+    _startLocationTracking();
+    _rebuildPolylineSet();
   }
 
   /// Stops navigation tracking (called automatically on cleanup)
@@ -780,9 +810,13 @@ class MapController extends GetxController {
 
   /// Starts continuous location tracking for navigation
   void _startLocationTracking() {
-    const LocationSettings locationSettings = LocationSettings(
-      accuracy: LocationAccuracy.high,
-      distanceFilter: 10, // Update every 10 meters
+    // Use very frequent updates (every second) and zero distance filter to emulate Google Maps
+    final LocationSettings locationSettings = LocationSettings(
+      accuracy: LocationAccuracy.best,
+      distanceFilter: 0, // Report every location update
+      timeLimit: const Duration(
+        milliseconds: 1000,
+      ), // Android: at most every 1000ms
     );
 
     _positionStreamSubscription =
@@ -816,50 +850,58 @@ class MapController extends GetxController {
   }
 
   /// Updates route progress based on user's current location
-  void _updateRouteProgress(LatLng userLocation) {
+  void _updateRouteProgress(LatLng userLoc) {
     final routeId = selectedRouteId.value;
     final points = routePoints[routeId];
 
     if (points == null || points.isEmpty) return;
 
-    // Find the nearest point on the route
+    // Find the nearest point on the route (search whole route for accuracy but prioritize nearby indices)
     int nearestIndex = 0;
     double minDistance = double.maxFinite;
 
-    // Search for nearest point, prioritizing points ahead of current progress
-    for (int i = currentProgressIndex.value; i < points.length; i++) {
-      final distance = Geolocator.distanceBetween(
-        userLocation.latitude,
-        userLocation.longitude,
+    // First check a window ahead & behind the current progress for efficiency
+    final int window = 30; // check +/- 30 points around current index first
+    final int start = (currentProgressIndex.value - window).clamp(
+      0,
+      points.length - 1,
+    );
+    final int end = (currentProgressIndex.value + window).clamp(
+      0,
+      points.length - 1,
+    );
+
+    for (int i = start; i <= end; i++) {
+      final d = Geolocator.distanceBetween(
+        userLoc.latitude,
+        userLoc.longitude,
         points[i].latitude,
         points[i].longitude,
       );
-
-      if (distance < minDistance) {
-        minDistance = distance;
+      if (d < minDistance) {
+        minDistance = d;
         nearestIndex = i;
       }
     }
 
-    // Also check points before current progress in case user went backward
-    for (int i = 0; i < currentProgressIndex.value && i < points.length; i++) {
-      final distance = Geolocator.distanceBetween(
-        userLocation.latitude,
-        userLocation.longitude,
-        points[i].latitude,
-        points[i].longitude,
-      );
-
-      if (distance < minDistance) {
-        minDistance = distance;
-        nearestIndex = i;
+    // If window search didn't find a close enough point, search entire route
+    if (minDistance > 50) {
+      for (int i = 0; i < points.length; i++) {
+        final d = Geolocator.distanceBetween(
+          userLoc.latitude,
+          userLoc.longitude,
+          points[i].latitude,
+          points[i].longitude,
+        );
+        if (d < minDistance) {
+          minDistance = d;
+          nearestIndex = i;
+        }
       }
     }
 
-    // Check if user is going wrong way (too far from any route point)
-    bool isWrongRoute = minDistance > _wrongRouteThreshold;
-    
-    // Show toast if user is going wrong way (throttle notifications)
+    // Determine wrong-route
+    final bool isWrongRoute = minDistance > _wrongRouteThreshold;
     if (isWrongRoute) {
       final now = DateTime.now();
       if (_lastWrongRouteNotification == null ||
@@ -875,43 +917,20 @@ class MapController extends GetxController {
       }
     }
 
-    // Update progress index if user is close enough to route
-    bool progressUpdated = false;
-
+    // ---- Google Maps style: snap to nearest point ALWAYS (no threshold). ----
+    // This produces immediate visual progress updates like Google Maps.
     if (!isWrongRoute) {
-      // User is on route - update progress if moving forward
-      if (nearestIndex > currentProgressIndex.value) {
-        // Check distance to ensure user is close enough to that point
-        final distanceToProgressPoint = Geolocator.distanceBetween(
-          userLocation.latitude,
-          userLocation.longitude,
-          points[nearestIndex].latitude,
-          points[nearestIndex].longitude,
-        );
-
-        if (distanceToProgressPoint <= _progressThreshold) {
-          currentProgressIndex.value = nearestIndex;
-          progressUpdated = true;
-        }
-      } else if (nearestIndex < currentProgressIndex.value) {
-        // User went backward, but only update if significantly behind
-        final distanceToProgressPoint = Geolocator.distanceBetween(
-          userLocation.latitude,
-          userLocation.longitude,
-          points[nearestIndex].latitude,
-          points[nearestIndex].longitude,
-        );
-
-        // Only allow backward progress if user is very close to a previous point
-        if (distanceToProgressPoint <= _progressThreshold * 0.5) {
-          currentProgressIndex.value = nearestIndex;
-          progressUpdated = true;
-        }
+      // Update progress index to nearest index (allow backward and forward movement)
+      if (nearestIndex != currentProgressIndex.value) {
+        currentProgressIndex.value = nearestIndex;
+        _rebuildPolylineSet();
+      } else {
+        // still update polylines occasionally to reflect very small moves
+        _rebuildPolylineSet();
       }
-    }
-
-    // Rebuild polylines if progress updated (always use blue and grey colors)
-    if (progressUpdated) {
+    } else {
+      // If wrong route, keep showing existing progress but still update visual if needed
+      // (do not advance progressIndex when off-route)
       _rebuildPolylineSet();
     }
   }
@@ -1051,13 +1070,18 @@ class MapController extends GetxController {
   void onInit() {
     super.onInit();
     loadCustomMarkerIcon();
-    _requestLocationPermission();
+    pickupController.addListener(_onPickupTextChanged);
+    destinationController.addListener(_onDestinationTextChanged);
+    requestLocationPermission();
   }
 
   @override
   void onClose() {
     // Stop navigation tracking
     _stopNavigation();
+
+    pickupController.removeListener(_onPickupTextChanged);
+    destinationController.removeListener(_onDestinationTextChanged);
 
     // Dispose controllers
     pickupController.dispose();

@@ -110,7 +110,6 @@ class ChangePasswordScreen extends StatelessWidget {
                     ? null
                     : () {
                         if (controller.formKey.currentState!.validate()) {
-                          // TODO: Submit password change
                           context.pop();
                         }
                       },

@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:sovangels/features/profile_section/common_model/profile_model.dart';
@@ -32,8 +34,8 @@ class ProfileController extends GetxController {
       final profile = await ProfileService.fetchProfile('1');
       this.profile.value = profile;
     } catch (e) {
-      // print error
-      print('Failed to load profile: $e');
+      // log error
+      log('Failed to load profile: $e');
     } finally {
       isLoading.value = false;
     }
@@ -47,8 +49,8 @@ class ProfileController extends GetxController {
     String? bio,
   }) async {
     if (profile.value == null) {
-      // print error
-      print('Profile not loaded');
+      // log error
+      log('Profile not loaded');
       return;
     }
 
@@ -64,11 +66,11 @@ class ProfileController extends GetxController {
 
       await ProfileService.updateProfile(updatedProfile);
       profile.value = updatedProfile;
-      // print success
-      print('Profile updated successfully');
+      // log success
+      log('Profile updated successfully');
     } catch (e) {
-      // print error
-      print(e);
+      // log error
+      log(e.toString());
     } finally {
       isUpdating.value = false;
     }
@@ -79,8 +81,8 @@ class ProfileController extends GetxController {
     profile.value = profile.value?.copyWith(isVerified: true);
 
     if (profile.value == null) {
-      // print error
-      print('Profile not loaded');
+      // log error
+      log('Profile not loaded');
       return;
     }
 
@@ -94,8 +96,8 @@ class ProfileController extends GetxController {
         Fluttertoast.showToast(msg: 'ID verification completed!');
       }
     } catch (e) {
-      // print error
-      print(e);
+      // log error
+      log(e.toString());
     } finally {
       isUpdating.value = false;
     }

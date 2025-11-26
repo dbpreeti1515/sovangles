@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
@@ -252,7 +254,7 @@ class AlertBottomSheet {
           if (isActive) ...[
             SizedBox(height: sizer.h(12)),
             Obx(() {
-              print(
+              log(
                 "********************${controller.isButtonTapped(alertIndex)}",
               );
               return controller.isButtonTapped(alertIndex)

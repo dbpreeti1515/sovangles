@@ -130,6 +130,7 @@
     "photoEvidenceOptional": "Photo Evidence (Optional)",
     "addPhotoOfIncident": "Add Photo of incident.",
     "incidentType": "Incident Type",
+    "incidentArea": "Incident Area",
     "post": "Post",
     "anonymousAndSecure": "Anonymous & Secure",
     "anonymousAndSecureDesc": "Your report is anonymous and helps build safer routes for everyone. Personal information is never shared publicly.",
@@ -310,6 +311,10 @@
     "routeChangedNavigationUpdated": "Route changed. Navigation updated.",
     "routeSelectedTapAgainToReportIncident": "Route selected. Tap again to report an incident.",
     "failedToRequestLocationPermission": "Failed to request location permission.",
-    "locationPermissionRequired": "Location permission is required to show your current position."
+    "locationPermissionRequired": "Location permission is required to show your current position.",
+    "alertIsAlreadyActivated": "Alert is already activated.",
+    "refreshLocation": "Refresh Location",
+    "idVerified": "ID Verified",
+    "noResultsFound": "No results found"
 
   }

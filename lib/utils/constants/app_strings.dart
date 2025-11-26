@@ -268,6 +268,8 @@ class AppStrings {
       _translate(context, 'addPhotoOfIncident');
   static String incidentType(BuildContext context) =>
       _translate(context, 'incidentType');
+  static String incidentArea(BuildContext context) =>
+      _translate(context, 'incidentArea');
   static String post(BuildContext context) => _translate(context, 'post');
   static String anonymousAndSecure(BuildContext context) =>
       _translate(context, 'anonymousAndSecure');
@@ -597,4 +599,12 @@ class AppStrings {
       _translate(context, 'failedToRequestLocationPermission');
   static String locationPermissionRequired(BuildContext context) =>
       _translate(context, 'locationPermissionRequired');
+  static String alertIsAlreadyActivated(BuildContext context) =>
+      _translate(context, 'alertIsAlreadyActivated');
+  static String refreshLocation(BuildContext context) =>
+      _translate(context, 'refreshLocation');
+  static String idVerified(BuildContext context) =>
+      _translate(context, 'idVerified');
+  static String noResultsFound(BuildContext context) =>
+      _translate(context, 'noResultsFound');
 }
