@@ -315,7 +315,7 @@
     "alertIsAlreadyActivated": "Alert is already activated.",
     "refreshLocation": "Refresh Location",
     "idVerified": "ID Verified",
-    "noResultsFound": "No results found"
+    "noResultsFound": "No results found",
     "nameMustBeAtLeast3CharactersLong": "Name must be at least 3 characters long",
     "passwordMustBeLessThan16CharactersLong": "Password must be less than 16 characters long"
 

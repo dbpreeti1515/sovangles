@@ -313,7 +313,7 @@
     "alertIsAlreadyActivated": "L'alerte est déjà activée.",
     "refreshLocation": "Actualiser la position",
     "idVerified": "Document vérifié",
-    "noResultsFound": "Aucun résultat trouvé"
+    "noResultsFound": "Aucun résultat trouvé",
     "nameMustBeAtLeast3CharactersLong": "Le nom doit contenir au moins 3 caractères",
     "passwordMustBeLessThan16CharactersLong": "Le mot de passe doit contenir moins de 16 caractères"
 }
