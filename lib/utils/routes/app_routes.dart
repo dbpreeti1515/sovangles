@@ -39,6 +39,49 @@ class AppRoutes {
   }
 
   static final router = GoRouter(
+    initialLocation: '/',
+    redirect: (BuildContext context, GoRouterState state) async {
+      final Uri uri = Uri.parse(state.uri.toString());
+     // final bool isLoggedIn = await _isUserLoggedIn();
+      //
+      // if (!isLoggedIn && (uri.path == AppRoutes.profileDetailsScreen || uri.path == AppRoutes.jobDetailsScreen)) {
+      //   return AppRoutes.login; // Redirect to login if not logged in
+      // }
+      //
+      // final serviceId = uri.queryParameters['serviceId'];
+      // final jobId = uri.queryParameters['jobId'];
+      // var fromWhereString = uri.queryParameters['fromWhere'];
+      //
+      // if (fromWhereString == null || fromWhereString.isEmpty) {
+      //   fromWhereString = serviceId == FirebaseAuth.instance.currentUser?.uid
+      //       ? FromWhere.fromMyListing.toString()
+      //       : FromWhere.fromVendorsList.toString();
+      // }
+      //
+      // if (uri.path == AppRoutes.partnerDetailsScreen) {
+      //   if (serviceId != null && jobId != null) {
+      //     return '/profile_details_screen?serviceId=$serviceId&fromWhere=$fromWhereString&serviceData=null';
+      //   }
+      // }
+      //
+      // if (uri.path == AppRoutes.jobDetailsScreen) {
+      //   final jobId = uri.queryParameters['jobId'];
+      //   final origin = uri.queryParameters['origin'];
+      //
+      //   if (jobId != null && origin != null) {
+      //     return '/job_details_screen?jobId=$jobId&origin=$origin';
+      //   }
+      // }
+
+      return null; // Default return if no condition is matched
+    },
+    errorBuilder: (BuildContext context, GoRouterState state) {
+      return Scaffold(
+        body: Center(
+          child: Text('Error page: ${state.error}'),
+        ),
+      );
+    },
     routes: [
       GoRoute(
         path: AppConstants.initialRoutes,

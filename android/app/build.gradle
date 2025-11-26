@@ -6,9 +6,9 @@ plugins {
 }
 
 android {
-    namespace "com.example.sovangels"
+    namespace "com.app.sovangles"
     compileSdkVersion flutter.compileSdkVersion
-            ndkVersion flutter.ndkVersion
+           // ndkVersion flutter.ndkVersion
 
             compileOptions {
                 sourceCompatibility JavaVersion.VERSION_11
@@ -20,7 +20,7 @@ android {
     }
 
     defaultConfig {
-        applicationId "com.example.sovangels"
+        applicationId "com.app.sovangles"
         minSdkVersion flutter.minSdkVersion
                 targetSdkVersion flutter.targetSdkVersion
                 versionCode flutter.versionCode

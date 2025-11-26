@@ -85,10 +85,14 @@ class SosController extends GetxController {
       }
 
       final mapsUrl =
-          'https://www.google.com/maps?q=${location.latitude},${location.longitude}';
+          //'https://www.google.com/maps?q=${location.latitude},${location.longitude}';
+      'https://sovangels.com//map_screen?/q=${location.latitude},${location.longitude}';
 
       final message = 'My current location: $mapsUrl';
       await Share.share(message, subject: 'My current location');
+
+    //https://gasta.ie/profile_details_screen?serviceId=${widget.serviceId}&jobId=${widget.jobId}&userId=${FirebaseAuth.instance.currentUser?.uid}
+
     } catch (e) {
       Fluttertoast.showToast(
         msg: 'Unable to share your location. Please try again.',
