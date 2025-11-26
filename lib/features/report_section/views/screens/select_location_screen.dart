@@ -252,41 +252,41 @@ class _SelectLocationScreenState extends State<SelectLocationScreen> {
                     ),
                   ),
 
-            ListView.separated(
-              separatorBuilder: (context, index) {
-                return Divider(color: AppColors.greyBorder, height: 1);
-              },
-              itemCount: 3,
-              shrinkWrap: true,
-              physics: NeverScrollableScrollPhysics(),
-              padding: EdgeInsets.zero,
-              itemBuilder: (context, index) {
-                return ListTile(
-                  leading: SvgPicture.asset(AppSvgs.historyIcon),
-                  title: AppText(
-                    text: 'London, UK',
-                    fontSize: sizer.w(16),
-                    fontWeight: FontWeight.w500,
-                    color: AppColors.shelterBlack,
-                  ),
-                  subtitle: AppText(
-                    text: '12:00 PM, 18th November 2025',
-                    fontSize: sizer.w(12),
-                    fontWeight: FontWeight.w400,
-                    color: AppColors.shelterGrey,
-                  ),
-                );
-              },
-            ),
+            // ListView.separated(
+            //   separatorBuilder: (context, index) {
+            //     return Divider(color: AppColors.greyBorder, height: 1);
+            //   },
+            //   itemCount: 3,
+            //   shrinkWrap: true,
+            //   physics: NeverScrollableScrollPhysics(),
+            //   padding: EdgeInsets.zero,
+            //   itemBuilder: (context, index) {
+            //     return ListTile(
+            //       leading: SvgPicture.asset(AppSvgs.historyIcon),
+            //       title: AppText(
+            //         text: 'London, UK',
+            //         fontSize: sizer.w(16),
+            //         fontWeight: FontWeight.w500,
+            //         color: AppColors.shelterBlack,
+            //       ),
+            //       subtitle: AppText(
+            //         text: '12:00 PM, 18th November 2025',
+            //         fontSize: sizer.w(12),
+            //         fontWeight: FontWeight.w400,
+            //         color: AppColors.shelterGrey,
+            //       ),
+            //     );
+            //   },
+            // ),
 
-            SizedBox(height: sizer.h(20)),
+            // SizedBox(height: sizer.h(20)),
 
-            AppText(
-              text: AppStrings.moreFromRecentHistory(context),
-              fontSize: sizer.w(12),
-              fontWeight: FontWeight.w600,
-              color: AppColors.blueText5,
-            ),
+            // AppText(
+            //   text: AppStrings.moreFromRecentHistory(context),
+            //   fontSize: sizer.w(12),
+            //   fontWeight: FontWeight.w600,
+            //   color: AppColors.blueText5,
+            // ),
           ],
         ),
       ),
