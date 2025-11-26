@@ -3,15 +3,12 @@
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:google_places_flutter/google_places_flutter.dart';
 import 'package:google_places_flutter/model/prediction.dart';
 import 'package:sovangels/features/report_section/controller/select_location_controller.dart';
-import 'package:sovangels/features/profile_section/setting_section/controllers/language_controller.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
@@ -50,29 +47,54 @@ class _SelectLocationScreenState extends State<SelectLocationScreen> {
     if (desc.isEmpty) return false;
 
     const keywords = [
-      'metro station',
-      'subway station',
-      'underground station',
-      'rapid transit station',
-      'tube station',
-      'rail transit station',
-      'mass transit station',
-      'mrt station', // Singapore / Asia
-      'lrt station', // Light rail
-      'uen station',
+      // universal
+      "metro",
+      "train station",
+      "railway station",
+      "subway",
+      "underground",
+      "metro station",
+      "subway station",
+      "transit station",
+      "public transit",
+      "rail station",
+      "metro stop",
+      "metro entrance",
+      "subway entrance",
+
+      // specific variations
+      "train stop",
+      "rail stop",
+      "underground station",
+      "tube station",
+
+      // spain (ES)
+      "estación de metro",
+      "estación",
+      "parada de metro",
+      "estación de tren",
+      "metro de madrid",
+      "metro de barcelona",
+
+      // france (FR)
+      "gare",
+      "gare métro",
+      "station métro",
+      "métro paris",
+      "station de métro",
+      "gare ferroviaire",
+
+      // usa (USA)
+      "subway NYC",
+      "MTA",
+      "BART station",
+      "metro washington",
+      "metro station DC",
+      "light rail station",
+      "commuter rail station",
     ];
 
     return keywords.any((keyword) => desc.contains(keyword));
-  }
-
-  void _handlePredictionSelection(BuildContext context, String? value) {
-    final selectedLocation = value?.trim() ?? '';
-    if (selectedLocation.isEmpty) return;
-
-    controller.searchController.text = selectedLocation;
-    if (context.canPop()) {
-      context.pop(selectedLocation);
-    }
   }
 
   @override
@@ -80,10 +102,7 @@ class _SelectLocationScreenState extends State<SelectLocationScreen> {
     log(
       "------------------------------------------------------${widget.metroOnly}",
     );
-    var hasShownNoResultsTile = false;
     final sizer = AppSizer(context);
-    final LanguageController languageController =
-        Get.find<LanguageController>();
 
     return Scaffold(
       backgroundColor: AppColors.white1,
@@ -125,157 +144,6 @@ class _SelectLocationScreenState extends State<SelectLocationScreen> {
                         ),
                       ),
                     ),
-
-                    /*   Expanded(
-                      child: Obx(
-                        () => GooglePlaceAutoCompleteTextField(
-                          language: languageController
-                              .appLocale
-                              .value
-                              .languageCode
-                              .toLowerCase(),
-                          textEditingController: controller.searchController,
-                          googleAPIKey: dotenv.env['GOOGLE_MAPS_API_KEY'] ?? '',
-                          boxDecoration: BoxDecoration(),
-                          containerHorizontalPadding: 0,
-                          inputDecoration: InputDecoration(
-                            hintText: AppStrings.chooseYourLocation(context),
-                            border: InputBorder.none,
-                            hintStyle: GoogleFonts.montserrat(
-                              color: AppColors.greyText6,
-                              fontSize: sizer.w(18),
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-                          itemBuilder: (context, index, Prediction prediction) {
-                            if (!_isMetroPrediction(prediction)) {
-                              if (hasShownNoResultsTile) {
-                                return const SizedBox.shrink();
-                              }
-                              hasShownNoResultsTile = true;
-                              return Column(
-                                children: [
-                                  Container(
-                                    color: AppColors.locaionWhite,
-                                    padding: EdgeInsets.symmetric(
-                                      vertical: sizer.h(12),
-                                      horizontal: sizer.w(16),
-                                    ),
-                                    child: Row(
-                                      children: [
-                                        Icon(
-                                          Icons.location_off,
-                                          color: AppColors.greyText6,
-                                          size: sizer.w(20),
-                                        ),
-                                        SizedBox(width: sizer.w(12)),
-                                        Expanded(
-                                          child: AppText(
-                                            text: AppStrings.noResultsFound(
-                                              context,
-                                            ),
-                                            fontSize: sizer.w(14),
-                                            fontWeight: FontWeight.w500,
-                                            color: AppColors.greyText6,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                  Container(
-                                    height: 1,
-                                    color: AppColors.greyBorder,
-                                  ),
-                                ],
-                              );
-                            }
-
-                            return Column(
-                              children: [
-                                InkWell(
-                                  onTap: () {
-                                    FocusScope.of(context).unfocus();
-                                    _handlePredictionSelection(
-                                      context,
-                                      prediction.description,
-                                    );
-                                  },
-                                  child: Container(
-                                    color: AppColors.locaionWhite,
-                                    padding: EdgeInsets.symmetric(
-                                      vertical: sizer.h(12),
-                                      horizontal: sizer.w(16),
-                                    ),
-                                    child: Row(
-                                      children: [
-                                        SvgPicture.asset(
-                                          AppSvgs.locationOnIcon,
-                                          width: sizer.w(20),
-                                          height: sizer.w(20),
-                                          colorFilter: ColorFilter.mode(
-                                            AppColors.greyText,
-                                            BlendMode.srcIn,
-                                          ),
-                                        ),
-                                        SizedBox(width: sizer.w(12)),
-                                        Expanded(
-                                          child: Column(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.start,
-                                            children: [
-                                              AppText(
-                                                text:
-                                                    prediction
-                                                        .structuredFormatting
-                                                        ?.mainText ??
-                                                    "",
-                                                fontSize: sizer.w(14),
-                                                fontWeight: FontWeight.w600,
-                                              ),
-                                              SizedBox(height: sizer.h(4)),
-                                              AppText(
-                                                text:
-                                                    prediction
-                                                        .structuredFormatting
-                                                        ?.secondaryText ??
-                                                    prediction.description ??
-                                                    "",
-                                                fontSize: sizer.w(11),
-                                                fontWeight: FontWeight.w400,
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ),
-                                Container(
-                                  height: 1,
-                                  color: AppColors.greyBorder,
-                                ),
-                              ],
-                            );
-                          },
-                          debounceTime: 400,
-                          isLatLngRequired: true,
-                          isCrossBtnShown: true,
-                          textInputAction: TextInputAction.next,
-                          getPlaceDetailWithLatLng: (prediction) {},
-                          itemClick: (prediction) {
-                            if (!_isMetroPrediction(prediction)) {
-                              return;
-                            }
-                            FocusScope.of(context).unfocus();
-                            _handlePredictionSelection(
-                              context,
-                              prediction.description,
-                            );
-                          },
-                        ),
-                      ),
-                    ),
-*/
                   ],
                 ),
               ),
@@ -322,24 +190,51 @@ class _SelectLocationScreenState extends State<SelectLocationScreen> {
                       ),
                     ),
               Obx(() {
-                if (controller.predictions.isEmpty) {
-                  return const SizedBox.shrink();
+                // Apply filter when metroOnly = true
+                final filteredList = widget.metroOnly
+                    ? controller.predictions.where(_isMetroPrediction).toList()
+                    : controller.predictions;
+
+                if (filteredList.isEmpty &&
+                    controller.searchController.text.isNotEmpty) {
+                  return ListTile(
+                    leading: Icon(Icons.location_off),
+                    title: AppText(
+                      text: AppStrings.chooseOnMap(context),
+                      fontSize: sizer.w(16),
+                      fontWeight: FontWeight.w500,
+                    ),
+                  );
                 }
-          
+                // CircleAvatar(
+                //   backgroundColor: AppColors.gre,
+                //   radius: sizer.w(16),
+                //   child: Icon(Icons.location_off),
+                // ),
+                // SizedBox(width: sizer.w(12)),
+                // Expanded(
+                //   child: AppText(
+                //     text: widget.metroOnly
+                //         ? "No Metro Stations Found"
+                //         : "No Results Found",
+                //     fontSize: sizer.w(14),
+                //     color: AppColors.greyText6,
+                //     fontWeight: FontWeight.w500,
+                //   ),
+                // ),
                 return ListView.separated(
                   shrinkWrap: true,
-                  // physics: NeverScrollableScrollPhysics(),
-                  itemCount: controller.predictions.length,
+                  physics: const NeverScrollableScrollPhysics(),
+                  itemCount: filteredList.length,
                   separatorBuilder: (_, __) =>
                       Divider(color: AppColors.greyBorder),
                   itemBuilder: (context, index) {
-                    final p = controller.predictions[index];
-          
+                    final p = filteredList[index];
+
                     return InkWell(
                       onTap: () {
                         FocusScope.of(context).unfocus();
                         controller.searchController.text = p.description ?? "";
-          
                         if (context.canPop()) {
                           context.pop(p.description);
                         }
@@ -366,7 +261,8 @@ class _SelectLocationScreenState extends State<SelectLocationScreen> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   AppText(
-                                    text: p.structuredFormatting?.mainText ?? "",
+                                    text:
+                                        p.structuredFormatting?.mainText ?? "",
                                     fontSize: sizer.w(14),
                                     fontWeight: FontWeight.w600,
                                   ),
@@ -389,7 +285,7 @@ class _SelectLocationScreenState extends State<SelectLocationScreen> {
                   },
                 );
               }),
-          
+
               // ListView.separated(
               //   separatorBuilder: (context, index) {
               //     return Divider(color: AppColors.greyBorder, height: 1);
@@ -416,9 +312,9 @@ class _SelectLocationScreenState extends State<SelectLocationScreen> {
               //     );
               //   },
               // ),
-          
+
               // SizedBox(height: sizer.h(20)),
-          
+
               // AppText(
               //   text: AppStrings.moreFromRecentHistory(context),
               //   fontSize: sizer.w(12),

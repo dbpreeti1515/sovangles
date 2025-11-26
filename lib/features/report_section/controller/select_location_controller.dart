@@ -1,5 +1,4 @@
-import 'dart:convert';
-
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -7,11 +6,11 @@ import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:google_places_flutter/model/prediction.dart';
-import 'package:http/http.dart' as http;
 import 'package:latlong2/latlong.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 class SelectLocationController extends GetxController {
+  final Dio dio = Dio();
   // ----------------------- Controllers -----------------------
   final TextEditingController searchController = TextEditingController();
 
@@ -39,15 +38,18 @@ class SelectLocationController extends GetxController {
     }
 
     final apiKey = dotenv.env['GOOGLE_MAPS_API_KEY'];
-    final url =
-        "https://maps.googleapis.com/maps/api/place/autocomplete/json?input=$input&key=$apiKey&components=country:in";
 
-    final response = await http.get(Uri.parse(url));
+    final url =
+        "https://maps.googleapis.com/maps/api/place/autocomplete/json"
+        "?input=$input"
+        "&types=subway_station"
+        "&keyword=metro|subway|underground"
+        "&key=$apiKey";
+
+    final response = await dio.get(url);
 
     if (response.statusCode == 200) {
-      final data = jsonDecode(response.body);
-      final list = data['predictions'] as List;
-
+      final list = response.data['predictions'] as List;
       predictions.value = list
           .map((item) => Prediction.fromJson(item))
           .toList();
