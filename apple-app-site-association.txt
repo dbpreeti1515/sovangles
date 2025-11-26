@@ -1,0 +1,17 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "NM4Q97G5YU.com.app.gasta",
+        "paths": [
+          "/map_screen/*",
+        ]
+      }
+    ]
+  },
+  "webcredentials": {
+      "apps": ["NM4Q97G5YU.com.app.gasta"]
+   },
+}
+
