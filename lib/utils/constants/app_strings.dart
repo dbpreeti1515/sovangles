@@ -585,4 +585,9 @@ class AppStrings {
       _translate(context, 'areYouSureYouWantToBlockThisUser');
   static String blockUser(BuildContext context) =>
       _translate(context, 'blockUser');
+
+  static String nameMustBeAtLeast3CharactersLong(BuildContext context) =>
+      _translate(context, 'nameMustBeAtLeast3CharactersLong');
+  static String passwordMustBeLessThan16CharactersLong(BuildContext context) =>
+      _translate(context, 'passwordMustBeLessThan16CharactersLong');
 }

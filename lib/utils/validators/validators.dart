@@ -21,9 +21,13 @@ class Validator {
   static String? validatePassword(String? value, BuildContext context) {
     if (value == null || value.isEmpty) {
       return AppStrings.passwordIsRequired(context);
-    } else if (value.length < 8) {
+    } else if (value.length < 8 ) {
       return AppStrings.passwordMustBeAtLeast8CharactersLong(context);
-    } else if (!RegExp(r'(?=.*[A-Z])').hasMatch(value)) {
+    }
+    else if (value.length > 16) {
+      return AppStrings.passwordMustBeLessThan16CharactersLong(context);
+    }
+     else if (!RegExp(r'(?=.*[A-Z])').hasMatch(value)) {
       return AppStrings.passwordMustContainAtLeastOneUppercaseLetter(context);
     } else if (!RegExp(r'(?=.*[a-z])').hasMatch(value)) {
       return AppStrings.passwordMustContainAtLeastOneLowercaseLetter(context);
@@ -140,7 +144,11 @@ class Validator {
       r'^[A-Za-z,.\-]+(?: [A-Za-z,.\-]+)*$',
     ).hasMatch(value.trim())) {
       return AppStrings.pleaseEnterValidName(context);
-    } else {
+    } 
+    else if (value.length <= 3) {
+      return AppStrings.nameMustBeAtLeast3CharactersLong(context);
+    }
+    else {
       return null;
     }
   }
