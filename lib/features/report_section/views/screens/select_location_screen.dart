@@ -97,6 +97,22 @@ class _SelectLocationScreenState extends State<SelectLocationScreen> {
                     ),
                     SizedBox(width: sizer.w(10)),
                     Expanded(
+                      child: TextField(
+                        controller: controller.searchController,
+                        onChanged: controller.fetchPredictions,
+                        decoration: InputDecoration(
+                          border: InputBorder.none,
+                          hintText: AppStrings.chooseYourLocation(context),
+                        ),
+                        style: GoogleFonts.montserrat(
+                          fontSize: sizer.w(18),
+                          color: AppColors.greyText6,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ),
+
+                    /*   Expanded(
                       child: Obx(
                         () => GooglePlaceAutoCompleteTextField(
                           language: languageController
@@ -207,6 +223,7 @@ class _SelectLocationScreenState extends State<SelectLocationScreen> {
                         ),
                       ),
                     ),
+*/
                   ],
                 ),
               ),
@@ -251,6 +268,74 @@ class _SelectLocationScreenState extends State<SelectLocationScreen> {
                       fontWeight: FontWeight.w500,
                     ),
                   ),
+            Obx(() {
+              if (controller.predictions.isEmpty) {
+                return const SizedBox.shrink();
+              }
+
+              return ListView.separated(
+                shrinkWrap: true,
+                // physics: NeverScrollableScrollPhysics(),
+                itemCount: controller.predictions.length,
+                separatorBuilder: (_, __) =>
+                    Divider(color: AppColors.greyBorder),
+                itemBuilder: (context, index) {
+                  final p = controller.predictions[index];
+
+                  return InkWell(
+                    onTap: () {
+                      FocusScope.of(context).unfocus();
+                      controller.searchController.text = p.description ?? "";
+
+                      if (context.canPop()) {
+                        context.pop(p.description);
+                      }
+                    },
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(
+                        vertical: sizer.h(12),
+                        horizontal: sizer.w(16),
+                      ),
+                      child: Row(
+                        children: [
+                          SvgPicture.asset(
+                            AppSvgs.locationOnIcon,
+                            width: sizer.w(20),
+                            height: sizer.w(20),
+                            colorFilter: ColorFilter.mode(
+                              AppColors.greyText,
+                              BlendMode.srcIn,
+                            ),
+                          ),
+                          SizedBox(width: sizer.w(12)),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                AppText(
+                                  text: p.structuredFormatting?.mainText ?? "",
+                                  fontSize: sizer.w(14),
+                                  fontWeight: FontWeight.w600,
+                                ),
+                                SizedBox(height: sizer.h(4)),
+                                AppText(
+                                  text:
+                                      p.structuredFormatting?.secondaryText ??
+                                      p.description ??
+                                      "",
+                                  fontSize: sizer.w(11),
+                                  fontWeight: FontWeight.w400,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  );
+                },
+              );
+            }),
 
             // ListView.separated(
             //   separatorBuilder: (context, index) {
