@@ -315,5 +315,7 @@
     "refreshLocation": "Actualizar ubicación",
     "idVerified": "Documento verificado",
     "noResultsFound": "No se encontraron resultados"
+    "nameMustBeAtLeast3CharactersLong": "El nombre debe tener al menos 3 caracteres",
+    "passwordMustBeLessThan16CharactersLong": "La contraseña debe tener menos de 16 caracteres"
 }
 

@@ -608,3 +608,8 @@ class AppStrings {
   static String noResultsFound(BuildContext context) =>
       _translate(context, 'noResultsFound');
 }
+  static String nameMustBeAtLeast3CharactersLong(BuildContext context) =>
+      _translate(context, 'nameMustBeAtLeast3CharactersLong');
+  static String passwordMustBeLessThan16CharactersLong(BuildContext context) =>
+      _translate(context, 'passwordMustBeLessThan16CharactersLong');
+}
