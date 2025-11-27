@@ -1,13 +1,17 @@
+import 'dart:developer';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
+import 'package:phone_form_field/phone_form_field.dart';
 import 'package:sovangels/core/localization/applocalizationdelegate.dart';
 import 'package:sovangels/core/localization/custom_material_localizations_delegate.dart';
 import 'package:sovangels/core/localization/custom_cupertino_localizations.dart';
 import 'package:sovangels/features/profile_section/setting_section/controllers/language_controller.dart';
+import 'package:sovangels/firebase_options.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/routes/app_routes.dart';
@@ -17,6 +21,15 @@ import 'package:timeago/timeago.dart' as timeago;
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  try {
+    await Firebase.initializeApp(
+      options: DefaultFirebaseOptions.currentPlatform,
+    );
+  } catch (e) {
+    log('🔥 Firebase init error: $e');
+  }
+
   await dotenv.load();
   await GetStorage.init();
   SystemChrome.setSystemUIOverlayStyle(
@@ -93,6 +106,7 @@ class _MyAppState extends State<MyApp> {
           GlobalCupertinoLocalizations.delegate,
           CustomMaterialLocalizationsDelegate(),
           CustomCupertinoLocalizationsDelegate(),
+          ...PhoneFieldLocalization.delegates,
         ],
 
         localeResolutionCallback: (locale, supportedLocales) {

@@ -11,6 +11,7 @@ import 'package:permission_handler/permission_handler.dart';
 
 class SelectLocationController extends GetxController {
   final Dio dio = Dio();
+
   // ----------------------- Controllers -----------------------
   final TextEditingController searchController = TextEditingController();
 
@@ -28,10 +29,11 @@ class SelectLocationController extends GetxController {
     super.onClose();
   }
 
-  // ----------------------- Google Map -----------------------
+  // ----------------------- Google Place Predictions -----------------------
   final RxList<Prediction> predictions = <Prediction>[].obs;
 
-  Future<void> fetchPredictions(String input) async {
+  /// FETCH PREDICTIONS (Metro Only / Normal)
+  Future<void> fetchPredictions(String input, {bool metroOnly = false}) async {
     if (input.isEmpty) {
       predictions.clear();
       return;
@@ -42,21 +44,56 @@ class SelectLocationController extends GetxController {
     final url =
         "https://maps.googleapis.com/maps/api/place/autocomplete/json"
         "?input=$input"
-        "&types=subway_station"
-        "&keyword=metro|subway|underground"
-        "&key=$apiKey";
+        "&key=$apiKey"
+        "&types=establishment"
+        "&radius=50000";
 
     final response = await dio.get(url);
 
     if (response.statusCode == 200) {
       final list = response.data['predictions'] as List;
-      predictions.value = list
-          .map((item) => Prediction.fromJson(item))
-          .toList();
+
+      final rawList = list.map((item) => Prediction.fromJson(item)).toList();
+
+      // If NOT metro-only → return all results.
+      if (!metroOnly) {
+        predictions.value = rawList;
+        return;
+      }
+
+      // ------------------------------
+      // 🚇 STRICT METRO FILTERING
+      // ------------------------------
+      const keywords = [
+        "metro",
+        "subway",
+        "underground",
+        "metro station",
+        "subway station",
+        "train station",
+        "railway station",
+        "transit station",
+        "tube station",
+        "metro stop",
+        "subway stop",
+
+        // INDIA
+        "delhi metro",
+        "mumbai metro",
+        "chennai metro",
+        "kolkata metro",
+        "bangalore metro",
+        "jaipur metro",
+      ];
+
+      final filtered = rawList.where((p) {
+        final desc = (p.description ?? "").toLowerCase();
+        return keywords.any((k) => desc.contains(k));
+      }).toList();
+
+      predictions.value = filtered;
     }
   }
-
-  // ----------------------- Methods -----------------------
 
   // ------------------- Request location permission -----------------
   Future<String?> requestLocationPermission() async {
@@ -91,6 +128,7 @@ class SelectLocationController extends GetxController {
     return null;
   }
 
+  // ------------------- Get Current Location -----------------
   Future<String?> _getCurrentLocation() async {
     try {
       isLoading.value = true;
@@ -103,7 +141,6 @@ class SelectLocationController extends GetxController {
       _userLocation.value = latLng;
       _initialPosition.value = latLng;
 
-      // ⭐ Reverse Geocode here
       return await _setCurrentAddress(latLng);
     } catch (e) {
       Fluttertoast.showToast(
@@ -118,30 +155,25 @@ class SelectLocationController extends GetxController {
     return null;
   }
 
+  // ------------------- Reverse Geocode -----------------
   Future<String?> _setCurrentAddress(LatLng position) async {
     final placemarks = await placemarkFromCoordinates(
       position.latitude,
       position.longitude,
     );
 
-    if (placemarks.isEmpty) {
-      return null;
-    }
+    if (placemarks.isEmpty) return null;
 
     final place = placemarks.first;
-    final street = place.street?.trim();
-    final subLocality = place.subLocality?.trim();
-    final locality = place.locality?.trim();
 
     final address = [
-      if (street != null && street.isNotEmpty) street,
-      if (subLocality != null && subLocality.isNotEmpty) subLocality,
-      if (locality != null && locality.isNotEmpty) locality,
+      if (place.street != null && place.street!.isNotEmpty) place.street!,
+      if (place.subLocality != null && place.subLocality!.isNotEmpty)
+        place.subLocality!,
+      if (place.locality != null && place.locality!.isNotEmpty) place.locality!,
     ].join(', ');
 
-    if (address.isEmpty) {
-      return null;
-    }
+    if (address.isEmpty) return null;
 
     searchController.text = address;
     return address;

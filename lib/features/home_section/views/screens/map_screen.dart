@@ -43,23 +43,17 @@ class MapScreen extends StatelessWidget {
         child: Container(
           padding: EdgeInsets.symmetric(
             vertical: sizer.h(10),
-            horizontal: sizer.w(10),
+            horizontal: sizer.w(12),
           ),
           decoration: BoxDecoration(
-            color: AppColors.blueBorder.withAlpha((.5 * 255).round()),
-            borderRadius: BorderRadius.circular(sizer.w(50)),
-            boxShadow: [
-              BoxShadow(
-                color: AppColors.black.withAlpha((.1 * 255).round()),
-                blurRadius: sizer.w(6),
-                offset: const Offset(0, 1),
-              ),
-            ],
+            color: AppColors.white,
+            borderRadius: BorderRadius.circular(sizer.w(10)),
           ),
           child: SvgPicture.asset(
             AppSvgs.arrowLeft,
             width: sizer.w(20),
             height: sizer.h(20),
+            colorFilter: ColorFilter.mode(AppColors.black, BlendMode.srcIn),
           ),
         ),
       ),
@@ -96,8 +90,9 @@ class MapScreen extends StatelessWidget {
               myLocationEnabled: true,
               myLocationButtonEnabled: false,
               zoomControlsEnabled: true,
-              polylines: Set<Polyline>.from(mapController.polylines),
-              markers: mapController.locationMarkers,
+              polylines: mapController.polylines.toSet(),
+              markers: mapController.locationMarkers.toSet(),
+              // mapType: MapType.satellite,
             );
           }),
           Obx(() {
@@ -128,7 +123,7 @@ class MapScreen extends StatelessWidget {
     return SafeArea(
       child: Column(
         children: [
-          SizedBox(height: sizer.h(25)),
+          SizedBox(height: sizer.h(42)),
           _buildLocationInfo(sizer, mapController, context),
           Spacer(),
           _buildBottomControls(sizer, mapController, context),
@@ -151,7 +146,7 @@ class MapScreen extends StatelessWidget {
       "------------------------------------------------------${languageController.appLocale.value.languageCode}",
     );
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: sizer.w(16)),
+      padding: EdgeInsets.symmetric(horizontal: sizer.w(18)),
       child: Container(
         alignment: Alignment.center,
         padding: EdgeInsets.symmetric(
@@ -223,7 +218,7 @@ class MapScreen extends StatelessWidget {
                                       .languageCode,
 
                                   boxDecoration: BoxDecoration(),
-                                  focusNode: mapController.pickupFocusNode,
+                                  // focusNode: mapController.pickupFocusNode,
                                   textEditingController:
                                       mapController.pickupController,
                                   googleAPIKey:

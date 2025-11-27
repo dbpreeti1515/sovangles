@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "461784323422",
+    "project_id": "sovangels-app",
+    "storage_bucket": "sovangels-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:461784323422:android:1c760939a48748781a6bcf",
+        "android_client_info": {
+          "package_name": "com.app.sovangles"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB8Z889ibhGg9LdDQSKkWFYwxpkiefMRT8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
