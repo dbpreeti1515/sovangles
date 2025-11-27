@@ -216,9 +216,7 @@ class MapScreen extends StatelessWidget {
                                       .appLocale
                                       .value
                                       .languageCode,
-
                                   boxDecoration: BoxDecoration(),
-                                  // focusNode: mapController.pickupFocusNode,
                                   textEditingController:
                                       mapController.pickupController,
                                   googleAPIKey:
@@ -321,6 +319,7 @@ class MapScreen extends StatelessWidget {
                                     mapController.animateToUserLocation();
                                   },
                                   icon: Icon(Icons.my_location),
+                                  tooltip: AppStrings.myLocation(context),
                                 ),
                               ),
                             ],
