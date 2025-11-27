@@ -5,6 +5,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:phone_form_field/phone_form_field.dart';
 import 'package:sovangels/features/authentication/controllers/auth_controller.dart';
 import 'package:sovangels/utils/components/appbar/simple_app_bar.dart';
+import 'package:sovangels/utils/components/textfields/phone_field.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/routes/app_constants.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
@@ -53,65 +54,9 @@ class ForgotPasswordScreen extends StatelessWidget {
                 SizedBox(height: appSizer.h(10)),
                 Form(
                   key: authController.formKey,
-                  child: PhoneFormField(
+                  child: PhoneInputField(
                     controller: authController.phoneController,
-                    validator: PhoneValidator.compose([
-                      PhoneValidator.required(
-                        context,
-                        errorText: AppStrings.pleaseEnterValidContactNo(
-                          context,
-                        ),
-                      ),
-                      PhoneValidator.validMobile(
-                        context,
-                        errorText: AppStrings.pleaseEnterValidContactNo(
-                          context,
-                        ),
-                      ),
-                    ]),
-                    countryButtonStyle: CountryButtonStyle(
-                      flagSize: appSizer.w(22),
-                      padding: EdgeInsets.only(
-                        left: appSizer.w(20),
-                        // right: sizer.w(12),
-                      ),
-                    ),
-                    style: GoogleFonts.montserrat(
-                      fontSize: appSizer.w(14),
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.black,
-                    ),
-                    decoration: InputDecoration(
-                      filled: true,
-                      fillColor: AppColors.white,
-                      hintText: AppStrings.enterPhoneNum(context),
-                      hintStyle: TextStyle(
-                        fontFamily: GoogleFonts.montserrat().fontFamily,
-                        fontWeight: FontWeight.w500,
-                        fontSize: appSizer.w(15),
-                        color: AppColors.shelterGrey,
-                      ),
-                      contentPadding: const EdgeInsets.symmetric(
-                        vertical: 14,
-                        horizontal: 16,
-                      ),
-                      enabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(10),
-                        borderSide: BorderSide(color: AppColors.greyBorder),
-                      ),
-                      focusedBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(10),
-                        borderSide: BorderSide(color: AppColors.white2),
-                      ),
-                      errorBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(10),
-                        borderSide: BorderSide(color: AppColors.red),
-                      ),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(10),
-                        borderSide: BorderSide(color: AppColors.greyBorder),
-                      ),
-                    ),
+                    hintText: AppStrings.enterPhoneNum(context),
                   ),
                 ),
 

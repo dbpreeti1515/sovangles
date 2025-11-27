@@ -4,9 +4,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:phone_form_field/phone_form_field.dart';
 import 'package:sovangels/utils/components/textfields/app_password_field.dart';
+import 'package:sovangels/utils/components/textfields/phone_field.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/helper/mobile_status_bar.dart';
 import 'package:sovangels/utils/routes/app_constants.dart';
@@ -128,79 +127,9 @@ class SignUpScreen extends StatelessWidget {
                                 color: AppColors.shelterBlack,
                               ),
                               SizedBox(height: sizer.h(5)),
-
-                              PhoneFormField(
+                              PhoneInputField(
                                 controller: signUpController.phoneController,
-                                validator: PhoneValidator.compose([
-                                  PhoneValidator.required(
-                                    context,
-                                    errorText:
-                                        AppStrings.pleaseEnterValidContactNo(
-                                          context,
-                                        ),
-                                  ),
-                                  PhoneValidator.validMobile(
-                                    context,
-                                    errorText:
-                                        AppStrings.pleaseEnterValidContactNo(
-                                          context,
-                                        ),
-                                  ),
-                                ]),
-
-                                countryButtonStyle: CountryButtonStyle(
-                                  flagSize: sizer.w(22),
-                                  padding: EdgeInsets.only(left: sizer.w(20)),
-                                ),
-                                style: GoogleFonts.montserrat(
-                                  fontSize: sizer.w(14),
-                                  fontWeight: FontWeight.w600,
-                                  color: AppColors.black,
-                                ),
-                                decoration: InputDecoration(
-                                  filled: true,
-                                  fillColor: AppColors.white,
-                                  hintText: AppStrings.enterPhoneNum(context),
-                                  hintStyle: GoogleFonts.montserrat(
-                                    fontWeight: FontWeight.w500,
-                                    fontSize: sizer.w(15),
-                                    color: AppColors.shelterGrey,
-                                  ),
-                                  contentPadding: const EdgeInsets.symmetric(
-                                    vertical: 14,
-                                    horizontal: 16,
-                                  ),
-                                  errorStyle: GoogleFonts.montserrat(
-                                    fontWeight: FontWeight.w500,
-                                    fontSize: sizer.w(12),
-                                    color: AppColors.redAlert,
-                                    height: 1.5,
-                                  ),
-                                  enabledBorder: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(10),
-                                    borderSide: BorderSide(
-                                      color: AppColors.greyBorder,
-                                    ),
-                                  ),
-                                  focusedBorder: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(10),
-                                    borderSide: BorderSide(
-                                      color: AppColors.white2,
-                                    ),
-                                  ),
-                                  errorBorder: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(10),
-                                    borderSide: BorderSide(
-                                      color: AppColors.red,
-                                    ),
-                                  ),
-                                  border: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(10),
-                                    borderSide: BorderSide(
-                                      color: AppColors.greyBorder,
-                                    ),
-                                  ),
-                                ),
+                                hintText: AppStrings.enterPhoneNum(context),
                               ),
                               SizedBox(height: sizer.h(8)),
                               AppText(
