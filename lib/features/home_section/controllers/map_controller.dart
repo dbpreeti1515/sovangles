@@ -8,6 +8,7 @@ import 'package:get/get.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_image_png.dart';
 
 class MapController extends GetxController {
@@ -227,6 +228,59 @@ class MapController extends GetxController {
     _handleDestinationCleared();
   }
 
+  void _handlePickupCleared() {
+    if (pickupController.text.trim().isNotEmpty) {
+      return;
+    }
+    final hadPickup = pickupLocation.value != null;
+    pickupLocation.value = null;
+    _removeLocationMarkerById('pickup_location');
+
+    if (hadPickup || basePolylines.isNotEmpty || polylines.isNotEmpty) {
+      _resetRouteState();
+    }
+  }
+
+  void _handleDestinationCleared() {
+    if (destinationController.text.trim().isNotEmpty) {
+      return;
+    }
+    final hadDestination = destinationLocation.value != null;
+    destinationLocation.value = null;
+    _removeLocationMarkerById('destination_location');
+
+    if (hadDestination || basePolylines.isNotEmpty || polylines.isNotEmpty) {
+      _resetRouteState();
+    }
+  }
+
+  void _removeLocationMarkerById(String markerId) {
+    var removed = false;
+    locationMarkers.removeWhere((existing) {
+      final shouldRemove = existing.markerId.value == markerId;
+      removed = removed || shouldRemove;
+      return shouldRemove;
+    });
+    if (removed) {
+      locationMarkers.refresh();
+    }
+  }
+
+  void _resetRouteState() {
+    _stopNavigation();
+    selectedRouteId.value = '';
+    routePoints.clear();
+    basePolylines.clear();
+    incidentPolylines
+      ..clear()
+      ..refresh();
+    incidentCircles
+      ..clear()
+      ..refresh();
+    polylines
+      ..clear()
+      ..refresh();
+  }
   // -------------------------- Route Management --------------------------
 
   // get all possible routes
@@ -464,71 +518,80 @@ class MapController extends GetxController {
   void _rebuildPolylineSet() {
     final newPolylines = <Polyline>{};
 
+    // 1) Add non-selected base routes first (background)
     basePolylines.forEach((id, route) {
       final isSelected = selectedRouteId.value == id;
       final points = routePoints[id];
 
       if (points == null || points.isEmpty) {
-        // Fallback to original behavior if no points available
         newPolylines.add(
           route.copyWith(
-            colorParam: isSelected ? Colors.blue : Colors.grey,
+            colorParam: isSelected ? AppColors.blueText1 : Colors.grey,
             widthParam: isSelected ? 7 : 5,
-            zIndexParam: isSelected ? 2 : 1,
+            zIndexParam: isSelected ? 4 : 1,
+          ),
+        );
+        return;
+      }
+
+      // If not selected, draw as simple background polyline
+      if (!isSelected || !isNavigating.value) {
+        newPolylines.add(
+          Polyline(
+            polylineId: PolylineId(id),
+            points: points,
+            width: isSelected ? 7 : 5,
+            color: isSelected ? AppColors.blueText1 : Colors.grey,
+            zIndex: isSelected ? 4 : 1,
+            consumeTapEvents: false,
+            onTap: () => selectRoute(id),
           ),
         );
         return;
       }
 
       // If navigating and this is the selected route, split into segments
-      if (isNavigating.value && isSelected) {
-        final progressIndex = currentProgressIndex.value.clamp(
-          0,
-          points.length - 1,
-        );
+      final progressIndex = currentProgressIndex.value.clamp(
+        0,
+        points.length - 1,
+      );
 
-        // Always split at progressIndex; this gives Google-like snapping behavior
-        final completedPoints = points.sublist(0, progressIndex + 1);
-        if (completedPoints.length > 1) {
-          newPolylines.add(
-            Polyline(
-              polylineId: PolylineId('${id}_completed'),
-              points: completedPoints,
-              width: 8,
-              color: Colors.grey,
-              zIndex: 3,
-              consumeTapEvents: false,
-            ),
-          );
-        }
-
-        final remainingPoints = points.sublist(progressIndex);
-        if (remainingPoints.length > 1) {
-          newPolylines.add(
-            Polyline(
-              polylineId: PolylineId('${id}_remaining'),
-              points: remainingPoints,
-              width: 7,
-              color: Colors.blue,
-              zIndex: 2,
-              consumeTapEvents: false,
-            ),
-          );
-        }
-      } else {
-        // Not navigating - show default colors (blue for selected, grey for others)
+      // Remaining segment - blue (from current position to destination)
+      final remainingPoints = points.sublist(progressIndex);
+      if (remainingPoints.length > 1) {
         newPolylines.add(
-          route.copyWith(
-            colorParam: isSelected ? Colors.blue : Colors.grey,
-            widthParam: isSelected ? 7 : 5,
-            zIndexParam: isSelected ? 2 : 1,
+          Polyline(
+            polylineId: PolylineId('${id}_remaining'),
+            points: remainingPoints,
+            width: 7,
+            color: AppColors.blueText1,
+            zIndex: 3,
+            consumeTapEvents: false,
+          ),
+        );
+      }
+
+      // Completed segment - grey (from start to current position) should be drawn ON TOP
+      final completedPoints = points.sublist(0, progressIndex + 1);
+      if (completedPoints.length > 1) {
+        newPolylines.add(
+          Polyline(
+            polylineId: PolylineId('${id}_completed'),
+            points: completedPoints,
+            width: 8,
+            color: Colors.grey,
+            zIndex: 5,
+            consumeTapEvents: false,
           ),
         );
       }
     });
 
-    // add incident highlight polylines
-    newPolylines.addAll(incidentPolylines);
+    // 2) Add incident highlight polylines last with high zIndex so they're always visible
+    final incidentAdjusted = incidentPolylines
+        .map((p) => p.copyWith(zIndexParam: 10))
+        .toSet();
+    newPolylines.addAll(incidentAdjusted);
 
     polylines
       ..clear()
@@ -613,21 +676,24 @@ class MapController extends GetxController {
     final highlightId =
         'incident_${hit.polylineId}_${hit.pointIndex}_${hit.point.latitude}_${hit.point.longitude}';
 
-    // remove blue edge and convert into red edge
+    // Ensure we remove any existing incident with same id
     incidentPolylines.removeWhere(
       (polyline) => polyline.polylineId.value == highlightId,
     );
+
+    // Add incident with a high zIndex so it stays visible even after rebuilding base polylines
     incidentPolylines.add(
       Polyline(
         polylineId: PolylineId(highlightId),
         points: highlightedSegment,
-        width: 8,
+        width: 10,
         color: Colors.red,
-        zIndex: 9999, // ALWAYS on top
-        consumeTapEvents: false,
+        zIndex: 10,
       ),
     );
 
+    // Keep incidentPolylines in sync and rebuild display
+    // removed invalid reassignment to RxSet (final). Not needed.
     _rebuildPolylineSet();
   }
 
@@ -674,72 +740,6 @@ class MapController extends GetxController {
     locationMarkers
       ..add(marker)
       ..refresh();
-  }
-
-  void _removeLocationMarkerById(String markerId) {
-    var removed = false;
-    locationMarkers.removeWhere((existing) {
-      final shouldRemove = existing.markerId.value == markerId;
-      removed = removed || shouldRemove;
-      return shouldRemove;
-    });
-    if (removed) {
-      locationMarkers.refresh();
-    }
-  }
-
-  void _handlePickupCleared() {
-    if (pickupController.text.trim().isNotEmpty) {
-      return;
-    }
-    final hadPickup = pickupLocation.value != null;
-    pickupLocation.value = null;
-    _removeLocationMarkerById('pickup_location');
-
-    if (hadPickup || basePolylines.isNotEmpty || polylines.isNotEmpty) {
-      _resetRouteState();
-    }
-  }
-
-  void _handleDestinationCleared() {
-    if (destinationController.text.trim().isNotEmpty) {
-      return;
-    }
-    final hadDestination = destinationLocation.value != null;
-    destinationLocation.value = null;
-    _removeLocationMarkerById('destination_location');
-
-    if (hadDestination || basePolylines.isNotEmpty || polylines.isNotEmpty) {
-      _resetRouteState();
-    }
-  }
-
-  void _resetRouteState() {
-    _stopNavigation();
-    selectedRouteId.value = '';
-    routePoints.clear();
-    basePolylines.clear();
-    incidentPolylines
-      ..clear()
-      ..refresh();
-    incidentCircles
-      ..clear()
-      ..refresh();
-    polylines
-      ..clear()
-      ..refresh();
-  }
-
-  void _onPickupTextChanged() {
-    if (pickupController.text.trim().isEmpty) {
-      _handlePickupCleared();
-    }
-  }
-
-  void _onDestinationTextChanged() {
-    if (destinationController.text.trim().isEmpty) {
-      _handleDestinationCleared();
-    }
   }
 
   // ******************************** Route Navigation Tracking ********************************
@@ -814,9 +814,8 @@ class MapController extends GetxController {
     final LocationSettings locationSettings = LocationSettings(
       accuracy: LocationAccuracy.best,
       distanceFilter: 0, // Report every location update
-      timeLimit: const Duration(
-        milliseconds: 1000,
-      ), // Android: at most every 1000ms
+      // timeInterval removed (not supported on iOS)
+      // Geolocator will still provide ~1s updates depending on platform // Android: at most every 1000ms
     );
 
     _positionStreamSubscription =
@@ -1070,8 +1069,6 @@ class MapController extends GetxController {
   void onInit() {
     super.onInit();
     loadCustomMarkerIcon();
-    pickupController.addListener(_onPickupTextChanged);
-    destinationController.addListener(_onDestinationTextChanged);
     requestLocationPermission();
   }
 
@@ -1079,9 +1076,6 @@ class MapController extends GetxController {
   void onClose() {
     // Stop navigation tracking
     _stopNavigation();
-
-    pickupController.removeListener(_onPickupTextChanged);
-    destinationController.removeListener(_onDestinationTextChanged);
 
     // Dispose controllers
     pickupController.dispose();

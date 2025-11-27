@@ -1,5 +1,4 @@
 import 'dart:developer';
-
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 
@@ -36,6 +35,7 @@ class ReportsController extends GetxController {
 
   void changeTab(int index) {
     selectedTab.value = index;
+    location.value = '';
   }
 
   void toggleIncidentType(String type) {

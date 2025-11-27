@@ -41,8 +41,8 @@ class AppRoutes {
   static final router = GoRouter(
     initialLocation: '/',
     redirect: (BuildContext context, GoRouterState state) async {
-      final Uri uri = Uri.parse(state.uri.toString());
-     // final bool isLoggedIn = await _isUserLoggedIn();
+      // final Uri uri = Uri.parse(state.uri.toString());
+      // final bool isLoggedIn = await _isUserLoggedIn();
       //
       // if (!isLoggedIn && (uri.path == AppRoutes.profileDetailsScreen || uri.path == AppRoutes.jobDetailsScreen)) {
       //   return AppRoutes.login; // Redirect to login if not logged in
@@ -76,11 +76,7 @@ class AppRoutes {
       return null; // Default return if no condition is matched
     },
     errorBuilder: (BuildContext context, GoRouterState state) {
-      return Scaffold(
-        body: Center(
-          child: Text('Error page: ${state.error}'),
-        ),
-      );
+      return Scaffold(body: Center(child: Text('Error page: ${state.error}')));
     },
     routes: [
       GoRoute(
@@ -108,20 +104,6 @@ class AppRoutes {
           );
         },
       ),
-
-      // Verify Forgot OTP route
-      // GoRoute(
-      //   path: AppConstants.forgotVerifyRoute,
-      //   pageBuilder: (context, state) {
-      //     final number = state.extra as String? ?? 'phone number';
-      //     return _buildTransitionPage(
-      //       context,
-      //       state,
-      //       ForgotVerifyScreen(number: number),
-      //     );
-      //   },
-      // ),
-
       // Residence route
       GoRoute(
         path: AppConstants.residenceRoutes,
@@ -165,21 +147,6 @@ class AppRoutes {
         pageBuilder: (context, state) =>
             _buildTransitionPage(context, state, BottomBarScreen()),
       ),
-
-      // GoRoute(
-      //   path: AppConstants.bottomBarRoute,
-      //   pageBuilder: (context, state) {
-      //     // Read index from 'extra'
-      //     final int index = (state.extra is int) ? state.extra as int : 0;
-
-      //     return _buildTransitionPage(
-      //       context,
-      //       state,
-      //       BottomBarScreen(initialIndex: index),
-      //     );
-      //   },
-      // ),
-
       // Edit Profile route
       GoRoute(
         path: AppConstants.editProfileRoute,
@@ -216,12 +183,6 @@ class AppRoutes {
         pageBuilder: (context, state) =>
             _buildTransitionPage(context, state, PrivacyPolicyScreen()),
       ),
-
-      // GoRoute(
-      //   path: AppConstants.identityVerificationRoute,
-      //   pageBuilder: (context, state) =>
-      //       _buildTransitionPage(context, state, IdentityVerificationScreen()),
-      // ),
       GoRoute(
         path: AppConstants.emergencyContactRoute,
         pageBuilder: (context, state) =>
@@ -257,9 +218,7 @@ class AppRoutes {
           return _buildTransitionPage(
             context,
             state,
-            SelectLocationScreen(
-              metroOnly: metroOnly,
-            ),
+            SelectLocationScreen(metroOnly: metroOnly),
           );
         },
       ),
