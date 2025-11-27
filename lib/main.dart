@@ -106,6 +106,10 @@ class _MyAppState extends State<MyApp> {
 
         theme: ThemeData(
           scaffoldBackgroundColor: AppColors.white1,
+
+          textSelectionTheme: const TextSelectionThemeData(
+            cursorColor: AppColors.goldenAmber,
+          ),
           primaryColor: AppColors.goldenAmber,
           appBarTheme: const AppBarTheme(
             backgroundColor: AppColors.white1,
@@ -116,6 +120,7 @@ class _MyAppState extends State<MyApp> {
               statusBarBrightness: Brightness.dark,
             ),
           ),
+
         ),
       ),
     );
