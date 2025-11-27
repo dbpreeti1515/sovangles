@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
+import 'package:sovangels/utils/constants/app_sizer.dart';
 
 class AppTextfield extends StatelessWidget {
   const AppTextfield({
@@ -36,6 +37,7 @@ class AppTextfield extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final w = MediaQuery.of(context).size.width;
+    final sizer = AppSizer(context);
     return SizedBox(
       height: height,
       child: TextFormField(
@@ -61,7 +63,7 @@ class AppTextfield extends StatelessWidget {
           hintStyle: TextStyle(
             fontFamily: GoogleFonts.montserrat().fontFamily,
             fontWeight: FontWeight.w500,
-            fontSize: hintFontSize ?? w * 0.0348,
+            fontSize: hintFontSize ?? sizer.w(14),
             color: AppColors.shelterGrey,
           ),
           contentPadding: const EdgeInsets.symmetric(
