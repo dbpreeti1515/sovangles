@@ -353,15 +353,15 @@ class OverviewTab extends StatelessWidget {
                   iconColor: Colors.green,
                   title: AppStrings.helpfulVotes(context),
                   value: '${controller.profile.value?.helpfulVotes ?? 0}',
-                  description: 'From community',
+                  description: AppStrings.fromCommunity(context),
                 ),
                 ReportsContainer(
                   icon: Icons.warning_amber_sharp,
                   iconColor: Colors.orange,
-                  title: 'Reports',
+                  title: AppStrings.reports(context),
                   value: '${controller.profile.value?.reportsCount ?? 0}',
                   description:
-                      '${controller.profile.value?.verifiedReportsCount ?? 0} verified',
+                      '${controller.profile.value?.verifiedReportsCount ?? 0} ${AppStrings.verified(context)}',
                 ),
               ],
             ),

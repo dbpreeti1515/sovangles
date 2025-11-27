@@ -62,8 +62,10 @@ class ChatTile extends StatelessWidget {
                 color: AppColors.green,
               ),
               trailing: Container(
-                width: sizer.w(90),
-                height: sizer.h(30),
+                width: sizer.w(95),
+                alignment: Alignment.center,
+                height: sizer.h(35),
+                padding: EdgeInsets.symmetric(horizontal: sizer.w(5)),
                 decoration: BoxDecoration(
                   color: AppColors.goldenAmber2,
                   borderRadius: BorderRadius.circular(sizer.w(5)),
@@ -74,6 +76,7 @@ class ChatTile extends StatelessWidget {
                     fontSize: sizer.w(12),
                     fontWeight: FontWeight.w400,
                     color: AppColors.white,
+                    textAlign: TextAlign.center,
                   ),
                 ),
               ),

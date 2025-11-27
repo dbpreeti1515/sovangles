@@ -157,6 +157,8 @@ class AppStrings {
   );
   static String helpfulVotes(BuildContext context) =>
       _translate(context, 'helpfulVotes');
+  static String fromCommunity(BuildContext context) =>
+      _translate(context, 'fromCommunity');
   static String achievement(BuildContext context) =>
       _translate(context, 'achievement');
   static String howCanWeHelpYou(BuildContext context) =>
