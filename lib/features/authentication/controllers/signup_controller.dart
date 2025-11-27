@@ -16,7 +16,7 @@ class SignUpController extends GetxController {
   final formKey = GlobalKey<FormState>();
 
   // ---------------------Variables---------------------
-  final RxBool obscurePassword = true.obs;
+  final RxBool obscurePassword = false.obs;
   final RxBool checkBox = false.obs;
 
   // ----------------------Helper Methods----------------------

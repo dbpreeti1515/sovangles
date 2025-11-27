@@ -54,8 +54,8 @@ class PhoneInputField extends StatelessWidget {
           fillColor: AppColors.white,
           hintText: hintText ?? AppStrings.enterPhoneNum(context),
           hintStyle: GoogleFonts.montserrat(
-            fontWeight: FontWeight.w500,
-            fontSize: sizer.w(15),
+            fontWeight: FontWeight.w400,
+            fontSize: sizer.w(14),
             color: AppColors.shelterGrey,
           ),
           contentPadding: EdgeInsets.symmetric(

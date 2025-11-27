@@ -10,6 +10,7 @@ import 'package:sovangels/utils/components/buttons/app_button.dart';
 import 'package:sovangels/utils/components/dropdown/app_drop_down.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:sovangels/utils/components/textfields/app_textfield.dart';
+import 'package:sovangels/utils/components/textfields/phone_field.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
@@ -113,66 +114,9 @@ void showAddEmergencyContactDialogue(
                         ),
                       ),
                       SizedBox(height: sizer.h(5)),
-                      PhoneFormField(
+                      PhoneInputField(
                         controller: controller.phoneNumberController,
-                        validator: PhoneValidator.compose([
-                          PhoneValidator.required(
-                            context,
-                            errorText: AppStrings.pleaseEnterValidContactNo(
-                              context,
-                            ),
-                          ),
-                          PhoneValidator.validMobile(
-                            context,
-                            errorText: AppStrings.pleaseEnterValidContactNo(
-                              context,
-                            ),
-                          ),
-                        ]),
-                        countryButtonStyle: CountryButtonStyle(
-                          flagSize: sizer.w(22),
-                          padding: EdgeInsets.only(
-                            left: sizer.w(20),
-                            // right: sizer.w(12),
-                          ),
-                        ),
-                        style: TextStyle(
-                          fontFamily: GoogleFonts.montserrat().fontFamily,
-                          fontSize: sizer.w(14),
-                          fontWeight: FontWeight.w600,
-                          color: AppColors.black,
-                        ),
-                        decoration: InputDecoration(
-                          filled: true,
-                          fillColor: AppColors.white,
-                          hintText: AppStrings.enterPhoneNum(context),
-                          hintStyle: TextStyle(
-                            fontFamily: GoogleFonts.montserrat().fontFamily,
-                            fontWeight: FontWeight.w500,
-                            fontSize: sizer.w(15),
-                            color: AppColors.shelterGrey,
-                          ),
-                          contentPadding: const EdgeInsets.symmetric(
-                            vertical: 14,
-                            horizontal: 16,
-                          ),
-                          enabledBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(10),
-                            borderSide: BorderSide(color: AppColors.greyBorder),
-                          ),
-                          focusedBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(10),
-                            borderSide: BorderSide(color: AppColors.white2),
-                          ),
-                          errorBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(10),
-                            borderSide: BorderSide(color: AppColors.red),
-                          ),
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(10),
-                            borderSide: BorderSide(color: AppColors.greyBorder),
-                          ),
-                        ),
+                        hintText: AppStrings.enterPhoneNum(context),
                       ),
                       SizedBox(height: sizer.h(12)),
                       // Relationship Dropdown
