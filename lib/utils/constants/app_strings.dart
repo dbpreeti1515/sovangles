@@ -293,6 +293,19 @@ class AppStrings {
       _translate(context, 'yourInputMakesSovangelsStrongerStaySafe');
   static String createIncidentReport(BuildContext context) =>
       _translate(context, 'createIncidentReport');
+  static String myCurrentLocation(BuildContext context) =>
+      _translate(context, 'myCurrentLocation');
+  static String unableToFetchCurrentLocation(BuildContext context) =>
+      _translate(context, 'unableToFetchCurrentLocation');
+  static String pleaseEnableLocationServicesToContinue(BuildContext context) =>
+      _translate(context, 'pleaseEnableLocationServicesToContinue');
+  static String pleaseEnableLocationPermissionFromSettings(
+    BuildContext context,
+  ) => _translate(context, 'pleaseEnableLocationPermissionFromSettings');
+  static String unableToShareLocation(BuildContext context) =>
+      _translate(context, 'unableToShareLocation');
+  static String somethingWentWrong(BuildContext context) =>
+      _translate(context, 'somethingWentWrong');
 
   // Incident Types
   static String harassment(BuildContext context) =>
@@ -589,6 +602,8 @@ class AppStrings {
       _translate(context, 'areYouSureYouWantToBlockThisUser');
   static String blockUser(BuildContext context) =>
       _translate(context, 'blockUser');
+  static String userBlockedSuccessfully(BuildContext context) =>
+      _translate(context, 'userBlockedSuccessfully');
 
   // --- Map Screen ---
   static String tapCloserToRouteToReportIncident(BuildContext context) =>
@@ -613,4 +628,27 @@ class AppStrings {
       _translate(context, 'nameMustBeAtLeast3CharactersLong');
   static String passwordMustBeLessThan16CharactersLong(BuildContext context) =>
       _translate(context, 'passwordMustBeLessThan16CharactersLong');
+  static String failedToGetCurrentLocation(BuildContext context) =>
+      _translate(context, 'failedToGetCurrentLocation');
+  static String pleaseSelectBothPickupAndDestinationLocations(
+    BuildContext context,
+  ) => _translate(context, 'pleaseSelectBothPickupAndDestinationLocations');
+  static String noRoutesFoundBetweenSelectedLocations(BuildContext context) =>
+      _translate(context, 'noRoutesFoundBetweenSelectedLocations');
+  static String failedToFetchRoutes(BuildContext context) =>
+      _translate(context, 'failedToFetchRoutes');
+  static String noRoutesAvailable(BuildContext context) =>
+      _translate(context, 'noRoutesAvailable');
+  static String selectedRouteIsNoLongerAvailable(BuildContext context) =>
+      _translate(context, 'selectedRouteIsNoLongerAvailable');
+  static String locationServicesDisabled(BuildContext context) =>
+      _translate(context, 'locationServicesDisabled');
+  static String routeUpdatedToMatchYourCurrentDirection(BuildContext context) =>
+      _translate(context, 'routeUpdatedToMatchYourCurrentDirection');
+  static String youAreGoingTheWrongWayNoRouteAvailableToYourDestination(
+    BuildContext context,
+  ) => _translate(
+    context,
+    'youAreGoingTheWrongWayNoRouteAvailableToYourDestination',
+  );
 }

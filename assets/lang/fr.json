@@ -313,9 +313,25 @@
     "locationPermissionRequired": "Permission de localisation requise pour afficher votre position actuelle.",
     "alertIsAlreadyActivated": "L'alerte est déjà activée.",
     "refreshLocation": "Actualiser la position",
+    "myCurrentLocation": "Ma position actuelle",
     "idVerified": "Document vérifié",
     "noResultsFound": "Aucun résultat trouvé",
     "nameMustBeAtLeast3CharactersLong": "Le nom doit contenir au moins 3 caractères",
-    "passwordMustBeLessThan16CharactersLong": "Le mot de passe doit contenir moins de 16 caractères"
+    "passwordMustBeLessThan16CharactersLong": "Le mot de passe doit contenir moins de 16 caractères",
+    "unableToFetchCurrentLocation": "Impossible de récupérer la position actuelle. Veuillez réessayer.",
+    "pleaseEnableLocationServicesToContinue": "Veuillez activer les services de localisation pour continuer.",
+    "pleaseEnableLocationPermissionFromSettings": "Veuillez activer la permission de localisation dans les paramètres.",
+    "unableToShareLocation": "Impossible de partager votre position. Veuillez réessayer.",
+    "somethingWentWrong": "Une erreur est survenue. Veuillez réessayer.",
+    "failedToGetCurrentLocation": "Impossible de récupérer la position actuelle. Veuillez réessayer.",
+    "pleaseSelectBothPickupAndDestinationLocations": "Veuillez sélectionner les deux emplacements de départ et d'arrivée.",
+    "noRoutesFoundBetweenSelectedLocations": "Aucun itinéraire trouvé entre les emplacements sélectionnés.",
+    "failedToFetchRoutes": "Impossible de récupérer les itinéraires. Veuillez vérifier votre connexion et réessayer.",
+    "noRoutesAvailable": "Aucun itinéraire disponible. Veuillez sélectionner les emplacements de départ et d'arrivée d'abord.",
+    "selectedRouteIsNoLongerAvailable": "L'itinéraire sélectionné n'est plus disponible.",
+    "locationServicesDisabled": "Les services de localisation sont désactivés. Veuillez les activer.",
+    "routeUpdatedToMatchYourCurrentDirection": "Itinéraire mis à jour pour correspondre à votre direction actuelle.",   
+    "youAreGoingTheWrongWayNoRouteAvailableToYourDestination": "Vous êtes sur la mauvaise voie. Aucun itinéraire disponible pour votre destination."
+
 }
 

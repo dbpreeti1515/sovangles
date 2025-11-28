@@ -209,6 +209,7 @@ class InsidentBottomSheet {
                       children: [
                         AppButton(
                           onPressed: () {
+                            context.pop();
                             CreateIncidentReport.createIncidentReport(
                               context,
                               onReportSubmitted: onReportSubmitted,
@@ -222,21 +223,23 @@ class InsidentBottomSheet {
                           borderRadius: sizer.w(12),
                         ),
                         SizedBox(height: sizer.h(9)),
-                        AppText(
-                          text:
-                              profileController.profile.value?.isVerified ??
-                                  false
-                              ? AppStrings.idVerified(context)
-                              : AppStrings.idNotVerifiedPleaseVerifyFirst(
-                                  context,
-                                ),
-                          fontSize: sizer.w(12),
-                          fontWeight: FontWeight.w500,
-                          color:
-                              profileController.profile.value?.isVerified ??
-                                  true
-                              ? AppColors.green
-                              : AppColors.goldenAmber3,
+                        Obx(
+                          () => AppText(
+                            text:
+                                profileController.profile.value?.isVerified ??
+                                    false
+                                ? AppStrings.idVerified(context)
+                                : AppStrings.idNotVerifiedPleaseVerifyFirst(
+                                    context,
+                                  ),
+                            fontSize: sizer.w(12),
+                            fontWeight: FontWeight.w500,
+                            color:
+                                profileController.profile.value?.isVerified ??
+                                    true
+                                ? AppColors.green
+                                : AppColors.goldenAmber3,
+                          ),
                         ),
                       ],
                     ),

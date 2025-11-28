@@ -314,9 +314,24 @@
     "locationPermissionRequired": "Se requiere permiso de ubicación para mostrar tu posición actual.",
     "alertIsAlreadyActivated": "La alerta ya está activada.",
     "refreshLocation": "Actualizar ubicación",
+    "myCurrentLocation": "Mi ubicación actual",
     "idVerified": "Documento verificado",
     "noResultsFound": "No se encontraron resultados",
     "nameMustBeAtLeast3CharactersLong": "El nombre debe tener al menos 3 caracteres",
-    "passwordMustBeLessThan16CharactersLong": "La contraseña debe tener menos de 16 caracteres"
+    "passwordMustBeLessThan16CharactersLong": "La contraseña debe tener menos de 16 caracteres",
+    "unableToFetchCurrentLocation": "No se pudo obtener la ubicación actual. Por favor intenta nuevamente.",
+    "pleaseEnableLocationServicesToContinue": "Por favor activa los servicios de ubicación para continuar.",
+    "pleaseEnableLocationPermissionFromSettings": "Por favor activa el permiso de ubicación en los ajustes.",
+    "unableToShareLocation": "No se pudo compartir tu ubicación. Por favor intenta nuevamente.",
+    "somethingWentWrong": "Ocurrió un error. Por favor intenta nuevamente.",
+    "failedToGetCurrentLocation": "No se pudo obtener la ubicación actual. Por favor intenta nuevamente.",
+    "pleaseSelectBothPickupAndDestinationLocations": "Por favor selecciona ambos puntos de inicio y fin.",
+    "noRoutesFoundBetweenSelectedLocations": "No se encontraron rutas entre los puntos seleccionados.",
+    "failedToFetchRoutes": "No se pudieron obtener las rutas. Por favor verifica tu conexión y vuelve a intentarlo.",
+    "noRoutesAvailable": "No hay rutas disponibles. Por favor selecciona los puntos de inicio y fin primero.",
+    "selectedRouteIsNoLongerAvailable": "La ruta seleccionada ya no está disponible.",
+    "locationServicesDisabled": "Los servicios de ubicación están desactivados. Por favor actívalos.",
+    "routeUpdatedToMatchYourCurrentDirection": "Ruta actualizada para coincidir con tu dirección actual.",
+    "youAreGoingTheWrongWayNoRouteAvailableToYourDestination": "Estás en la dirección incorrecta. No hay rutas disponibles para tu destino."
 }
 
