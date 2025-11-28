@@ -1,9 +1,13 @@
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:sovangels/utils/constants/app_strings.dart';
 
 class SosController extends GetxController {
+  BuildContext? context;
+  SosController({this.context});
   // Observable variable for SOS button state
   final RxBool _isSosActive = false.obs;
   final isSnackBarActive = false.obs;
@@ -26,7 +30,7 @@ class SosController extends GetxController {
     final serviceEnabled = await Geolocator.isLocationServiceEnabled();
     if (!serviceEnabled) {
       Fluttertoast.showToast(
-        msg: 'Please enable location services to continue.',
+        msg: AppStrings.pleaseEnableLocationServicesToContinue(context!),
         toastLength: Toast.LENGTH_SHORT,
         gravity: ToastGravity.BOTTOM,
       );
@@ -40,7 +44,7 @@ class SosController extends GetxController {
 
     if (permission == LocationPermission.denied) {
       Fluttertoast.showToast(
-        msg: 'Location permission is required to continue.',
+        msg: AppStrings.locationPermissionRequired(context!),
         toastLength: Toast.LENGTH_SHORT,
         gravity: ToastGravity.BOTTOM,
       );
@@ -49,7 +53,7 @@ class SosController extends GetxController {
 
     if (permission == LocationPermission.deniedForever) {
       Fluttertoast.showToast(
-        msg: 'Please enable location permission from settings.',
+        msg: AppStrings.pleaseEnableLocationPermissionFromSettings(context!),
         toastLength: Toast.LENGTH_SHORT,
         gravity: ToastGravity.BOTTOM,
       );
@@ -77,7 +81,7 @@ class SosController extends GetxController {
       final location = await _getCurrentLocation();
       if (location == null) {
         Fluttertoast.showToast(
-          msg: 'Unable to fetch current location. Please try again.',
+          msg: AppStrings.unableToFetchCurrentLocation(context!),
           toastLength: Toast.LENGTH_SHORT,
           gravity: ToastGravity.BOTTOM,
         );
@@ -85,17 +89,16 @@ class SosController extends GetxController {
       }
 
       final mapsUrl =
-          //'https://www.google.com/maps?q=${location.latitude},${location.longitude}';
-      'https://sovangels.com//map_screen?/q=${location.latitude},${location.longitude}';
+          'https://sovangels.com//map_screen?/q=${location.latitude},${location.longitude}';
 
-      final message = 'My current location: $mapsUrl';
-      await Share.share(message, subject: 'My current location');
-
-    //https://gasta.ie/profile_details_screen?serviceId=${widget.serviceId}&jobId=${widget.jobId}&userId=${FirebaseAuth.instance.currentUser?.uid}
-
+      final message = '${AppStrings.myCurrentLocation(context!)}: $mapsUrl';
+      await Share.share(
+        message,
+        subject: AppStrings.myCurrentLocation(context!),
+      );
     } catch (e) {
       Fluttertoast.showToast(
-        msg: 'Unable to share your location. Please try again.',
+        msg: AppStrings.somethingWentWrong(context!),
         toastLength: Toast.LENGTH_SHORT,
         gravity: ToastGravity.BOTTOM,
       );

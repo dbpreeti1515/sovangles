@@ -283,7 +283,7 @@ Widget _buildAlertPoint({
 }
 
 void sendEmergencyAlert(BuildContext context) {
-  final SosController controller = Get.put(SosController());
+  final SosController controller = Get.put(SosController(context: context));
 
   showDialog(
     context: context,

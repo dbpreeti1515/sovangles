@@ -182,7 +182,6 @@ class CreateIncidentReport {
                       text: AppStrings.post(context),
                       onPressed: () {
                         context.pop();
-                        context.pop();
                         reportsController.submitReport();
                         mapController.isSearchLocation.value = false;
                         onReportSubmitted?.call();

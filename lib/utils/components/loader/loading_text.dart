@@ -2,6 +2,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
+import 'package:sovangels/utils/constants/app_colors.dart';
+import 'package:sovangels/utils/constants/app_sizer.dart';
 
 class LoadingDotsController extends GetxController {
   RxInt dots = 0.obs;
@@ -25,13 +27,19 @@ class LoadingDotsController extends GetxController {
 class LoadingDots extends StatelessWidget {
   final String text;
   final double? fontSize;
-
-  LoadingDots({super.key, this.text = "Loading", this.fontSize}) {
+  final Color? textColor;
+  LoadingDots({
+    super.key,
+    this.text = "Loading",
+    this.fontSize,
+    this.textColor,
+  }) {
     Get.put(LoadingDotsController(), tag: text);
   }
 
   @override
   Widget build(BuildContext context) {
+    final sizer = AppSizer(context);
     final LoadingDotsController controller = Get.find<LoadingDotsController>(
       tag: text,
     );
@@ -39,8 +47,9 @@ class LoadingDots extends StatelessWidget {
     return Obx(() {
       return AppText(
         text: "$text${"." * controller.dots.value}",
-        fontSize: fontSize ?? 16,
-        fontWeight: FontWeight.w600,
+        fontSize: fontSize ?? sizer.w(14),
+        fontWeight: FontWeight.w500,
+        color: textColor ?? AppColors.goldenAmber,
       );
     });
   }

@@ -10,8 +10,13 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_image_png.dart';
+import 'package:sovangels/utils/constants/app_strings.dart';
 
 class MapController extends GetxController {
+  // -------------------------Context------------------------------
+  BuildContext? context;
+  MapController({this.context});
+
   // --------------Instance Variables --------------
   final Dio dio = Dio();
 
@@ -66,6 +71,10 @@ class MapController extends GetxController {
       100.0; // meters - distance threshold for wrong route detection
   DateTime? _lastWrongRouteNotification; // To avoid spamming notifications
 
+  static const Duration _wrongRouteToastCooldown = Duration(
+    seconds: 10,
+  ); // throttle for wrong-route toast
+
   // ******************************** Helper Methods ********************************
 
   // location permission
@@ -76,7 +85,7 @@ class MapController extends GetxController {
         await _getCurrentLocation();
       } else {
         Fluttertoast.showToast(
-          msg: 'Location permission is required to show your current position.',
+          msg: AppStrings.locationPermissionRequired(context!),
           toastLength: Toast.LENGTH_SHORT,
           gravity: ToastGravity.BOTTOM,
         );
@@ -84,7 +93,7 @@ class MapController extends GetxController {
     } catch (e) {
       debugPrint('Error requesting location permission: $e');
       Fluttertoast.showToast(
-        msg: 'Failed to request location permission.',
+        msg: AppStrings.failedToRequestLocationPermission(context!),
         toastLength: Toast.LENGTH_SHORT,
         gravity: ToastGravity.BOTTOM,
       );
@@ -117,7 +126,7 @@ class MapController extends GetxController {
     } catch (e) {
       debugPrint('Error getting current location: $e');
       Fluttertoast.showToast(
-        msg: 'Failed to get current location. Please try again.',
+        msg: AppStrings.failedToGetCurrentLocation(context!),
         toastLength: Toast.LENGTH_SHORT,
         gravity: ToastGravity.BOTTOM,
       );
@@ -290,7 +299,7 @@ class MapController extends GetxController {
         pickupController.text.isEmpty ||
         destinationController.text.isEmpty) {
       Fluttertoast.showToast(
-        msg: 'Please select both pickup and destination locations.',
+        msg: AppStrings.pleaseSelectBothPickupAndDestinationLocations(context!),
         toastLength: Toast.LENGTH_SHORT,
         gravity: ToastGravity.BOTTOM,
       );
@@ -330,7 +339,7 @@ class MapController extends GetxController {
       final List routes = data['routes'] ?? [];
       if (routes.isEmpty) {
         Fluttertoast.showToast(
-          msg: 'No routes found between the selected locations.',
+          msg: AppStrings.noRoutesFoundBetweenSelectedLocations(context!),
           toastLength: Toast.LENGTH_SHORT,
           gravity: ToastGravity.BOTTOM,
         );
@@ -404,7 +413,7 @@ class MapController extends GetxController {
       debugPrint('Error fetching routes: $e');
       Fluttertoast.showToast(
         msg:
-            'Failed to fetch routes. Please check your connection and try again.',
+            AppStrings.failedToFetchRoutes(context!),
         toastLength: Toast.LENGTH_SHORT,
         gravity: ToastGravity.BOTTOM,
       );
@@ -427,7 +436,7 @@ class MapController extends GetxController {
         } else {
           Fluttertoast.showToast(
             msg:
-                'No routes available. Please select pickup and destination locations first.',
+                AppStrings.noRoutesAvailable(context!),
             toastLength: Toast.LENGTH_SHORT,
             gravity: ToastGravity.BOTTOM,
           );
@@ -442,7 +451,7 @@ class MapController extends GetxController {
           _showNoRoutesDialog(context);
         } else {
           Fluttertoast.showToast(
-            msg: 'Selected route is no longer available.',
+            msg: AppStrings.selectedRouteIsNoLongerAvailable(context!),
             toastLength: Toast.LENGTH_SHORT,
             gravity: ToastGravity.BOTTOM,
           );
@@ -839,7 +848,7 @@ class MapController extends GetxController {
             debugPrint('Error in location stream: $error');
             if (error is LocationServiceDisabledException) {
               Fluttertoast.showToast(
-                msg: 'Location services are disabled. Please enable them.',
+                msg: AppStrings.locationServicesDisabled(context!),
                 toastLength: Toast.LENGTH_SHORT,
                 gravity: ToastGravity.BOTTOM,
               );
@@ -850,40 +859,103 @@ class MapController extends GetxController {
 
   /// Updates route progress based on user's current location
   void _updateRouteProgress(LatLng userLoc) {
-    final routeId = selectedRouteId.value;
-    final points = routePoints[routeId];
+    final currentRouteId = selectedRouteId.value;
+    final currentPoints = routePoints[currentRouteId];
 
-    if (points == null || points.isEmpty) return;
+    if (currentPoints == null || currentPoints.isEmpty) return;
 
-    // Find the nearest point on the route (search whole route for accuracy but prioritize nearby indices)
+    final _RouteSegmentMatch currentMatch = _findNearestPointOnRoute(
+      routeId: currentRouteId,
+      points: currentPoints,
+      userLoc: userLoc,
+      seedIndex: currentProgressIndex.value,
+    );
+
+    final bool isOffCurrentRoute = currentMatch.distance > _wrongRouteThreshold;
+
+    if (isOffCurrentRoute) {
+      final _RouteSegmentMatch? fallbackMatch = _findClosestRouteMatch(
+        userLoc,
+        excludeRouteId: currentRouteId,
+      );
+
+      final bool canSwitchToFallback =
+          fallbackMatch != null &&
+          fallbackMatch.distance <= _wrongRouteThreshold &&
+          fallbackMatch.routeId != currentRouteId;
+
+      if (canSwitchToFallback) {
+        selectRoute(fallbackMatch.routeId, showError: false);
+        Fluttertoast.showToast(
+          msg: AppStrings.routeUpdatedToMatchYourCurrentDirection(context!),
+          toastLength: Toast.LENGTH_SHORT,
+          gravity: ToastGravity.BOTTOM,
+        );
+        return;
+      }
+
+      _notifyWrongRoute();
+      _rebuildPolylineSet();
+      return;
+    }
+
+    if (currentMatch.pointIndex != currentProgressIndex.value) {
+      currentProgressIndex.value = currentMatch.pointIndex;
+      _rebuildPolylineSet();
+      return;
+    }
+
+    // still update polylines occasionally to reflect very small moves
+    _rebuildPolylineSet();
+  }
+
+  void _notifyWrongRoute() {
+    final now = DateTime.now();
+    if (_lastWrongRouteNotification == null ||
+        now.difference(_lastWrongRouteNotification!) >
+            _wrongRouteToastCooldown) {
+      _lastWrongRouteNotification = now;
+      Fluttertoast.showToast(
+        msg:
+            AppStrings.youAreGoingTheWrongWayNoRouteAvailableToYourDestination(context!),
+        toastLength: Toast.LENGTH_SHORT,
+        gravity: ToastGravity.BOTTOM,
+      );
+    }
+  }
+
+  _RouteSegmentMatch _findNearestPointOnRoute({
+    required String routeId,
+    required List<LatLng> points,
+    required LatLng userLoc,
+    int? seedIndex,
+  }) {
+    if (points.isEmpty) {
+      return _RouteSegmentMatch(routeId, 0, double.infinity);
+    }
+
     int nearestIndex = 0;
     double minDistance = double.maxFinite;
 
-    // First check a window ahead & behind the current progress for efficiency
-    final int window = 30; // check +/- 30 points around current index first
-    final int start = (currentProgressIndex.value - window).clamp(
-      0,
-      points.length - 1,
-    );
-    final int end = (currentProgressIndex.value + window).clamp(
-      0,
-      points.length - 1,
-    );
+    if (seedIndex != null) {
+      final int window = 30;
+      final int start = (seedIndex - window).clamp(0, points.length - 1);
+      final int end = (seedIndex + window).clamp(0, points.length - 1);
 
-    for (int i = start; i <= end; i++) {
-      final d = Geolocator.distanceBetween(
-        userLoc.latitude,
-        userLoc.longitude,
-        points[i].latitude,
-        points[i].longitude,
-      );
-      if (d < minDistance) {
-        minDistance = d;
-        nearestIndex = i;
+      for (int i = start; i <= end; i++) {
+        final d = Geolocator.distanceBetween(
+          userLoc.latitude,
+          userLoc.longitude,
+          points[i].latitude,
+          points[i].longitude,
+        );
+        if (d < minDistance) {
+          minDistance = d;
+          nearestIndex = i;
+        }
       }
     }
 
-    // If window search didn't find a close enough point, search entire route
     if (minDistance > 50) {
       for (int i = 0; i < points.length; i++) {
         final d = Geolocator.distanceBetween(
@@ -899,39 +971,31 @@ class MapController extends GetxController {
       }
     }
 
-    // Determine wrong-route
-    final bool isWrongRoute = minDistance > _wrongRouteThreshold;
-    if (isWrongRoute) {
-      final now = DateTime.now();
-      if (_lastWrongRouteNotification == null ||
-          now.difference(_lastWrongRouteNotification!) >
-              const Duration(seconds: 10)) {
-        _lastWrongRouteNotification = now;
-        Fluttertoast.showToast(
-          msg:
-              'You are going the wrong way. No route available to your destination.',
-          toastLength: Toast.LENGTH_SHORT,
-          gravity: ToastGravity.BOTTOM,
-        );
-      }
-    }
+    return _RouteSegmentMatch(routeId, nearestIndex, minDistance);
+  }
 
-    // ---- Google Maps style: snap to nearest point ALWAYS (no threshold). ----
-    // This produces immediate visual progress updates like Google Maps.
-    if (!isWrongRoute) {
-      // Update progress index to nearest index (allow backward and forward movement)
-      if (nearestIndex != currentProgressIndex.value) {
-        currentProgressIndex.value = nearestIndex;
-        _rebuildPolylineSet();
-      } else {
-        // still update polylines occasionally to reflect very small moves
-        _rebuildPolylineSet();
+  _RouteSegmentMatch? _findClosestRouteMatch(
+    LatLng userLoc, {
+    String? excludeRouteId,
+  }) {
+    _RouteSegmentMatch? closest;
+
+    routePoints.forEach((id, points) {
+      if (excludeRouteId != null && id == excludeRouteId) return;
+      if (points.isEmpty) return;
+
+      final match = _findNearestPointOnRoute(
+        routeId: id,
+        points: points,
+        userLoc: userLoc,
+      );
+
+      if (closest == null || match.distance < closest!.distance) {
+        closest = match;
       }
-    } else {
-      // If wrong route, keep showing existing progress but still update visual if needed
-      // (do not advance progressIndex when off-route)
-      _rebuildPolylineSet();
-    }
+    });
+
+    return closest;
   }
 
   // ********************************* Custom marker ********************************
@@ -1027,6 +1091,7 @@ class MapController extends GetxController {
   // ******************************** Polyline Decoding ********************************
 
   // decode a Google Maps encoded polyline string into a list of LatLng coordinates
+  
   List<LatLng> _decodePolyline(String encoded) {
     List<LatLng> poly = [];
     int index = 0, len = encoded.length;
@@ -1076,7 +1141,6 @@ class MapController extends GetxController {
   void onClose() {
     // Stop navigation tracking
     _stopNavigation();
-
     // Dispose controllers
     pickupController.dispose();
     destinationController.dispose();
@@ -1097,4 +1161,12 @@ class RoutePointHit {
   final String polylineId;
   final LatLng point;
   final int pointIndex;
+}
+
+class _RouteSegmentMatch {
+  _RouteSegmentMatch(this.routeId, this.pointIndex, this.distance);
+
+  final String routeId;
+  final int pointIndex;
+  final double distance;
 }

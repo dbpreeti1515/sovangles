@@ -27,7 +27,9 @@ class MapScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final MapController mapController = Get.put(MapController());
+    final MapController mapController = Get.put(
+      MapController(context: context),
+    );
     final LanguageController languageController =
         Get.find<LanguageController>();
 

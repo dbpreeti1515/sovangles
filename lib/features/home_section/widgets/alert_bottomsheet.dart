@@ -231,29 +231,6 @@ class AlertBottomSheet {
               ),
             ],
           ),
-
-          // SizedBox(height: sizer.h(12)),
-
-          // Responding count
-          // Row(
-          //   children: [
-          //     Icon(
-          //       Icons.thumb_up_outlined,
-          //       size: sizer.w(20),
-          //       color: AppColors.black1,
-          //     ),
-          //     SizedBox(width: sizer.w(6)),
-          //     AppText(
-          //       text:
-          //           '${alert.respondingCount} ${AppStrings.peopleResponding(context)}',
-          //       fontSize: sizer.w(12),
-          //       fontWeight: FontWeight.w400,
-          //       color: AppColors.black1,
-          //     ),
-          //   ],
-          // ),
-
-          // I Can Help button (only for active alerts)
           SizedBox(height: sizer.h(12)),
 
           Obx(() {

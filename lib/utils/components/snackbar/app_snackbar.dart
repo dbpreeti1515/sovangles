@@ -82,11 +82,8 @@ class AppSnackBar {
     ).then((_) => overlayEntry.remove());
   }
 
-  // ------------------------------- Special Snack Bar -------------------------------
-
-  static void showToast({
-    String message = 'Some thing went wrong. Please try again later.',
-  }) {
+  // Flutter toast
+  static void showToast({required String message}) {
     _toastDebouncer.run(() {
       Fluttertoast.showToast(
         msg: message,

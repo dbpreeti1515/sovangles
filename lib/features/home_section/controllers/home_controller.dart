@@ -7,9 +7,12 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:flutter/widgets.dart';
 import 'package:sovangels/utils/constants/app_image_png.dart';
+import 'package:sovangels/utils/constants/app_strings.dart';
 
 class HomeScreenController extends GetxController {
-  // ------------------- Google Map controller -----------------
+  BuildContext? context;
+  HomeScreenController({this.context});
+  // ------------------ Google Map controller -----------------
   final Rx<GoogleMapController?> googleMapController = Rx<GoogleMapController?>(
     null,
   );
@@ -67,7 +70,7 @@ class HomeScreenController extends GetxController {
       _getCurrentLocation();
     } else {
       Fluttertoast.showToast(
-        msg: 'Location permission is required to show your position.',
+        msg: AppStrings.locationPermissionRequired(context!),
       );
     }
   }
@@ -109,7 +112,7 @@ class HomeScreenController extends GetxController {
       icon:
           customIcon.value ??
           BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueAzure),
-      infoWindow: const InfoWindow(title: 'My Current Location'),
+      infoWindow: InfoWindow(title: AppStrings.myCurrentLocation(context!)),
     );
     markers.add(marker);
   }

@@ -9,7 +9,9 @@ import 'package:sovangels/utils/constants/app_strings.dart';
 class EmerancyContactController extends GetxController {
   // --------------------------------Controllers ------------------------------
   final fullNameController = TextEditingController();
-  final phoneNumberController = PhoneController();
+  final phoneNumberController = PhoneController(
+    initialValue: const PhoneNumber(isoCode: IsoCode.ES, nsn: ''),
+  );
   // final phoneNumberController = TextEditingController();
   final relationshipController = DropdownController();
   final formKey = GlobalKey<FormState>();

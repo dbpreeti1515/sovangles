@@ -79,6 +79,7 @@
     "userLevel": "User Level",
     "yourTrustScoreAffectsTheWeightOfYourReportsAndReviews": "Your trust score affects the weight of your reports and reviews",
     "helpfulVotes": "Helpful Votes",
+    "fromCommunity": "From Community",
     "achievement": "Achievement",
     "howCanWeHelpYou": "How can we help you?",
     "receiveNotificationsWhenANewMessageArrives": "Receive notifications when a new message arrives.",
@@ -314,9 +315,24 @@
     "locationPermissionRequired": "Location permission is required to show your current position.",
     "alertIsAlreadyActivated": "Alert is already activated.",
     "refreshLocation": "Refresh Location",
+    "myCurrentLocation": "My Current Location",
     "idVerified": "ID Verified",
     "noResultsFound": "No results found",
     "nameMustBeAtLeast3CharactersLong": "Name must be at least 3 characters long",
-    "passwordMustBeLessThan16CharactersLong": "Password must be less than 16 characters long"
+    "passwordMustBeLessThan16CharactersLong": "Password must be less than 16 characters long",
+    "unableToFetchCurrentLocation": "Unable to fetch current location. Please try again.",
+    "pleaseEnableLocationServicesToContinue": "Please enable location services to continue.",
+    "pleaseEnableLocationPermissionFromSettings": "Please enable location permission from settings.",
+    "unableToShareLocation": "Unable to share your location. Please try again.",
+    "somethingWentWrong": "Something went wrong. Please try again.",
+    "failedToGetCurrentLocation": "Failed to get current location. Please try again.",
+    "pleaseSelectBothPickupAndDestinationLocations": "Please select both pickup and destination locations.",
+    "noRoutesFoundBetweenSelectedLocations": "No routes found between the selected locations.",
+    "failedToFetchRoutes": "Failed to fetch routes. Please check your connection and try again.",
+    "noRoutesAvailable": "No routes available. Please select pickup and destination locations first.",
+    "selectedRouteIsNoLongerAvailable": "Selected route is no longer available.",
+    "locationServicesDisabled": "Location services are disabled. Please enable them.",
+    "routeUpdatedToMatchYourCurrentDirection": "Route updated to match your current direction.",
+    "youAreGoingTheWrongWayNoRouteAvailableToYourDestination": "You are going the wrong way. No route available to your destination."
 
   }
