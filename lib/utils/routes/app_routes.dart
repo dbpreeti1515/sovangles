@@ -38,8 +38,28 @@ class AppRoutes {
     );
   }
 
+  static Page signupTransitionPage(
+    BuildContext context,
+    GoRouterState state,
+    Widget child,
+  ) {
+    return CustomTransitionPage(
+      key: state.pageKey,
+      child: child,
+      transitionDuration: Duration(seconds: 2),
+      transitionsBuilder: (context, animation, secondaryAnimation, child) {
+        final tween = Tween(
+          begin: Offset(0, 1),
+          end: Offset(0, 0),
+        ).chain(CurveTween(curve: Curves.easeOut));
+
+        return SlideTransition(position: animation.drive(tween), child: child);
+      },
+    );
+  }
+
   static final router = GoRouter(
-    initialLocation: '/',
+    initialLocation: AppConstants.initialRoutes,
     redirect: (BuildContext context, GoRouterState state) async {
       // final Uri uri = Uri.parse(state.uri.toString());
       // final bool isLoggedIn = await _isUserLoggedIn();
@@ -88,8 +108,14 @@ class AppRoutes {
       GoRoute(
         path: AppConstants.signupRoute,
         pageBuilder: (context, state) =>
-            _buildTransitionPage(context, state, SignUpScreen()),
+            signupTransitionPage(context, state, SignUpScreen()),
       ),
+
+      // GoRoute(
+      //   path: AppConstants.signupRoute,
+      //   pageBuilder: (context, state) =>
+      //       _buildTransitionPage(context, state, SignUpScreen()),
+      // ),
       // Verify OTP route
       GoRoute(
         path: AppConstants.verifyOtpRoute,
