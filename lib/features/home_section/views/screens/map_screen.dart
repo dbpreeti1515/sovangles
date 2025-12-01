@@ -9,7 +9,6 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:google_places_flutter/google_places_flutter.dart';
 import 'package:google_places_flutter/model/prediction.dart';
-import 'package:shimmer/shimmer.dart';
 import 'package:sovangels/features/home_section/controllers/map_controller.dart';
 import 'package:sovangels/features/home_section/widgets/incident_sheet.dart';
 import 'package:sovangels/features/home_section/widgets/shimmer_card.dart';
@@ -64,11 +63,7 @@ class MapScreen extends StatelessWidget {
           Obx(() {
             if (mapController.isLoading.value) {
               return Positioned.fill(
-                child: Shimmer.fromColors(
-                  baseColor: Colors.grey.shade300,
-                  highlightColor: Colors.grey.shade100,
-                  child: buildWaveShimmer(),
-                ),
+                child: Stack(children: [buildWaveShimmer()]),
               );
             }
 
@@ -101,15 +96,7 @@ class MapScreen extends StatelessWidget {
             if (!mapController.isRouteLoading.value) {
               return const SizedBox.shrink();
             }
-            return Container(
-              color: Colors.black26,
-              alignment: Alignment.center,
-              child: Shimmer.fromColors(
-                baseColor: Colors.grey.shade300,
-                highlightColor: Colors.grey.shade100,
-                child: buildWaveShimmer(),
-              ),
-            );
+            return Stack(children: [buildWaveShimmer()]);
           }),
           _buildFloatingControls(sizer, mapController, context),
         ],
