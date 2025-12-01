@@ -64,14 +64,14 @@ class LoginScreen extends StatelessWidget {
                         children: [
                           AppText(
                             textAlign: TextAlign.center,
-                            text: AppStrings.createYourAccount(context),
+                            text: AppStrings.welcomeBack(context),
                             fontSize: sizer.w(24),
                             fontWeight: FontWeight.w700,
                             color: AppColors.primary,
                           ),
                           SizedBox(height: sizer.h(5)),
                           AppText(
-                            text: AppStrings.signupDesc(context),
+                            text: AppStrings.loginDesc(context),
                             textAlign: TextAlign.center,
                             fontSize: sizer.w(14),
                             fontWeight: FontWeight.w500,
