@@ -11,7 +11,7 @@ class SplashScreenController extends GetxController {
     Timer(duration ?? Duration(milliseconds: 2300), () async {
       await precacheImage(AssetImage(AppImagesPng.logo), context);
       Future.microtask(() {
-        context.go(AppConstants.signupRoute);
+        context.go(AppConstants.signupRoute, extra: {'fromSplash': true});
       });
     });
   }
