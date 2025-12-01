@@ -45,6 +45,7 @@ class AppRoutes {
   ) {
     return CustomTransitionPage(
       key: state.pageKey,
+      opaque: false,
       child: child,
       transitionDuration: Duration(seconds: 2),
       transitionsBuilder: (context, animation, secondaryAnimation, child) {
