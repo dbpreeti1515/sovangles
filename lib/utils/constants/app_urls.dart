@@ -1,8 +1,7 @@
 class AppUrls {
+  // base url is the url of the api this url directly pass on a dioNetworkmethod
+  static const String baseUrl = 'https://sovangels-7zaau.ondigitalocean.app';
 
- // base url is the url of the api this url directly pass on a dioNetworkmethod
-  static const String baseUrl = 'https://api.hooha-social.com';
-
- // does not need to any method or function for connecting a baseurl because of dio package
-  static const String login = "/api/auth/login";
+  // Authentication flow
+  static const String signUp = "/api/v1/auth/signup";
 }

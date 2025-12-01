@@ -36,7 +36,7 @@
     "login": "Login",
     "signup": "Signup",
     "welcomeBack": "Welcome Back",
-    "loginDesc": "Sign in to your account",
+    "loginDesc": "Sign in to continue",
     "enterRegisteredPhoneNumber": "Enter Registered Phone Number",
     "enterPhoneNumber": "Enter Phone Number",
     "sendOtp": "Send OTP",
