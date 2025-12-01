@@ -1,7 +1,16 @@
+import 'dart:developer';
+
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
+import 'package:loader_overlay/loader_overlay.dart';
 import 'package:phone_form_field/phone_form_field.dart';
+import 'package:sovangels/data/data%20sources/local/user_prefrence.dart';
+import 'package:sovangels/features/authentication/auth_repo/auth_repo.dart';
+import 'package:sovangels/features/authentication/models/sign_up_model.dart';
+import 'package:sovangels/utils/components/snackbar/app_snackbar.dart';
+import 'package:sovangels/utils/routes/app_constants.dart';
 
 class SignUpController extends GetxController {
   // TextEditingControllers
@@ -25,8 +34,46 @@ class SignUpController extends GetxController {
     obscurePassword.value = !obscurePassword.value;
   }
 
-  Future<void> signUp() async {
+  // ----------------------Repository----------------------
+  final AuthRepo authRepo = AuthRepo();
+  final UserPreferences prefs = UserPreferences();
+
+  Future<void> signUp(BuildContext context) async {
     final String token = await FirebaseMessaging.instance.getToken() ?? '';
-    print("Token: $token");
+    log("Token: $token");
+
+    try {
+      context.loaderOverlay.show();
+      final body = {
+        "fullName": nameController.text,
+        "email": emailController.text,
+        "phoneNo":
+            "+${phoneController.value.countryCode}${phoneController.value.nsn}",
+        "password": passwordController.text,
+      };
+      final response = await authRepo.signUp(body);
+      final model = SignUpModel.fromJson(response);
+      log("Model: ${model.user}");
+      if (model.success == true) {
+        AppSnackBar.showToast(message: model.message ?? '');
+        if (context.mounted) {
+          context.push(
+            AppConstants.verifyOtpRoute,
+            extra: {
+              'number':
+                  "+${phoneController.value.countryCode}${phoneController.value.nsn}",
+              'origin': "SignUp",
+            },
+          );
+        }
+      } else {
+        AppSnackBar.showToast(message: model.message ?? '');
+      }
+    } catch (e, stackTrace) {
+      log("Error: $e");
+      log("StackTrace: $stackTrace");
+    } finally {
+      context.loaderOverlay.hide();
+    }
   }
 }
