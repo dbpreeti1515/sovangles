@@ -108,8 +108,15 @@ class AppRoutes {
 
       GoRoute(
         path: AppConstants.signupRoute,
-        pageBuilder: (context, state) =>
-            signupTransitionPage(context, state, SignUpScreen()),
+        pageBuilder: (context, state) {
+          final fromSplash =
+              (state.extra as Map<String, dynamic>?)?['fromSplash'] == true;
+          if (fromSplash) {
+            return signupTransitionPage(context, state, SignUpScreen());
+          } else {
+            return _buildTransitionPage(context, state, SignUpScreen());
+          }
+        },
       ),
 
       // GoRoute(
