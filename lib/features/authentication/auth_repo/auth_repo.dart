@@ -2,6 +2,8 @@ import 'package:sovangels/data/data%20sources/remote/network_api_service.dart';
 import 'package:sovangels/utils/constants/app_urls.dart';
 import 'package:sovangels/utils/constants/enums.dart';
 
+import '../../../utils/constants/enums.dart';
+
 class AuthRepo {
   final services = DioNetworkApiServices(baseUrl: AppUrls.baseUrl);
 
