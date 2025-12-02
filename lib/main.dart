@@ -19,6 +19,7 @@ import 'package:sovangels/utils/routes/app_routes.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
 import 'package:sovangels/utils/validators/validators.dart';
 import 'package:timeago/timeago.dart' as timeago;
+import 'package:sovangels/data/data%20sources/local/storage_utility.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -33,6 +34,7 @@ Future<void> main() async {
 
   await dotenv.load();
   await GetStorage.init();
+  await AppLocalStorage.init('app_storage');
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
       statusBarColor: Colors.transparent,

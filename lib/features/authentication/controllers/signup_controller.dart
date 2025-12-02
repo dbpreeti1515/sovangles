@@ -56,6 +56,7 @@ class SignUpController extends GetxController {
       log("Model: ${model.user}");
       if (model.success == true) {
         AppSnackBar.showToast(message: model.message ?? '');
+        prefs.setIsLoggedIn(true);
         if (context.mounted) {
           context.push(
             AppConstants.verifyOtpRoute,
