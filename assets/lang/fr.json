@@ -37,7 +37,7 @@
     "login": "Connexion",
     "signup": "Inscription",
     "welcomeBack": "Bon retour",
-    "loginDesc": "Connectez-vous à votre compte",
+    "loginDesc": "Connectez-vous pour continuer",
     "enterRegisteredPhoneNumber": "Saisissez le numéro de téléphone enregistré",
     "enterPhoneNumber": "Saisissez le numéro de téléphone",
     "sendOtp": "Envoyer le code",

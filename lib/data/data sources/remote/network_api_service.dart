@@ -60,7 +60,7 @@ class DioNetworkApiServices {
   // --- Core Request Sender ---
   Future<MapSD> _sendRequest({
     required String path,
-    required HttpMethod method,
+    required DioMethod method,
     Map<String, dynamic>? body,
     Map<String, dynamic>? queryParams,
     Map<String, XFile>? files,
@@ -79,7 +79,7 @@ class DioNetworkApiServices {
       final formData = await _createFormData(body, files);
       requestData = formData;
       options.contentType = Headers.multipartFormDataContentType;
-    } else if (method != HttpMethod.get && body != null) {
+    } else if (method != DioMethod.get && body != null) {
       // Set content type for JSON body
       options.contentType = Headers.jsonContentType;
     }
@@ -203,8 +203,8 @@ class DioNetworkApiServices {
 
   /// Matches the original `sendHttpRequest`
   Future<MapSD> sendHttpRequest({
-    required Uri url,
-    required HttpMethod method,
+    required String url,
+    required DioMethod method,
     MapSS? body,
     MapSS? queryParams,
     Map<String, XFile>? files,
@@ -213,7 +213,7 @@ class DioNetworkApiServices {
     bool showToastOnError = true,
   }) async {
     // 1. Construct the path: Only use the path part of the Uri
-    String path = url.path;
+    String path = url;
     if (id != null && id.isNotEmpty) {
       path = '$path/$id';
     }
@@ -237,7 +237,7 @@ class DioNetworkApiServices {
 
   Future<dynamic> sendHttpRequest0({
     required String url,
-    required HttpMethod method,
+    required DioMethod method,
     Map<String, dynamic>? body,
     Map<String, dynamic>? queryParams,
     List<Map<String, dynamic>>? files,

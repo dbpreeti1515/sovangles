@@ -1,3 +1,3 @@
 enum SnackbarType { success, error, warning, info }
 
-enum HttpMethod { get, post, put, delete, patch }
+enum DioMethod { get, post, put, delete, patch }

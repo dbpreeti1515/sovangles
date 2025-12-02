@@ -6,6 +6,7 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
+import 'package:loader_overlay/loader_overlay.dart';
 import 'package:phone_form_field/phone_form_field.dart';
 import 'package:sovangels/core/localization/applocalizationdelegate.dart';
 import 'package:sovangels/core/localization/custom_material_localizations_delegate.dart';
@@ -18,6 +19,7 @@ import 'package:sovangels/utils/routes/app_routes.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
 import 'package:sovangels/utils/validators/validators.dart';
 import 'package:timeago/timeago.dart' as timeago;
+import 'package:sovangels/data/data%20sources/local/storage_utility.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -32,6 +34,7 @@ Future<void> main() async {
 
   await dotenv.load();
   await GetStorage.init();
+  await AppLocalStorage.init('app_storage');
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
       statusBarColor: Colors.transparent,
@@ -85,56 +88,65 @@ class _MyAppState extends State<MyApp> {
       DeviceOrientation.portraitDown,
     ]);
 
-    return Obx(
-      () => MaterialApp.router(
-        title: AppStrings.appName(context),
-        debugShowCheckedModeBanner: false,
-        routerConfig: AppRoutes.router,
+    return GlobalLoaderOverlay(
+      duration: Durations.medium4,
+      reverseDuration: Durations.medium4,
+      overlayColor: Colors.grey.withAlpha((0.6 * 255).round()),
+      overlayWidgetBuilder: (_) {
+        return Center(
+          child: CircularProgressIndicator(color: AppColors.primary),
+        );
+      },
+      child: Obx(
+        () => MaterialApp.router(
+          title: AppStrings.appName(context),
+          debugShowCheckedModeBanner: false,
+          routerConfig: AppRoutes.router,
 
-        supportedLocales: const [
-          Locale('en', ''),
-          Locale('fr', ''),
-          Locale('es', ''),
-        ],
+          supportedLocales: const [
+            Locale('en', ''),
+            Locale('fr', ''),
+            Locale('es', ''),
+          ],
 
-        locale: languageController.appLocale.value,
+          locale: languageController.appLocale.value,
 
-        localizationsDelegates: const [
-          AppLocalizationsDelegate(),
-          GlobalMaterialLocalizations.delegate,
-          GlobalWidgetsLocalizations.delegate,
-          GlobalCupertinoLocalizations.delegate,
-          CustomMaterialLocalizationsDelegate(),
-          CustomCupertinoLocalizationsDelegate(),
-          ...PhoneFieldLocalization.delegates,
-        ],
+          localizationsDelegates: const [
+            AppLocalizationsDelegate(),
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+            CustomMaterialLocalizationsDelegate(),
+            CustomCupertinoLocalizationsDelegate(),
+            ...PhoneFieldLocalization.delegates,
+          ],
 
-        localeResolutionCallback: (locale, supportedLocales) {
-          if (locale == null) return supportedLocales.first;
-          return supportedLocales.firstWhere(
-            (supportedLocale) =>
-                supportedLocale.languageCode == locale.languageCode,
-            orElse: () => supportedLocales.first,
-          );
-        },
+          localeResolutionCallback: (locale, supportedLocales) {
+            if (locale == null) return supportedLocales.first;
+            return supportedLocales.firstWhere(
+              (supportedLocale) =>
+                  supportedLocale.languageCode == locale.languageCode,
+              orElse: () => supportedLocales.first,
+            );
+          },
 
-        theme: ThemeData(
-          scaffoldBackgroundColor: AppColors.white1,
+          theme: ThemeData(
+            scaffoldBackgroundColor: AppColors.white1,
 
-          textSelectionTheme: const TextSelectionThemeData(
-            cursorColor: AppColors.goldenAmber,
-          ),
-          primaryColor: AppColors.goldenAmber,
-          appBarTheme: const AppBarTheme(
-            backgroundColor: AppColors.white1,
-            elevation: 0,
-            systemOverlayStyle: SystemUiOverlayStyle(
-              statusBarColor: Colors.transparent,
-              statusBarIconBrightness: Brightness.dark,
-              statusBarBrightness: Brightness.dark,
+            textSelectionTheme: const TextSelectionThemeData(
+              cursorColor: AppColors.goldenAmber,
+            ),
+            primaryColor: AppColors.goldenAmber,
+            appBarTheme: const AppBarTheme(
+              backgroundColor: AppColors.white1,
+              elevation: 0,
+              systemOverlayStyle: SystemUiOverlayStyle(
+                statusBarColor: Colors.transparent,
+                statusBarIconBrightness: Brightness.dark,
+                statusBarBrightness: Brightness.dark,
+              ),
             ),
           ),
-
         ),
       ),
     );

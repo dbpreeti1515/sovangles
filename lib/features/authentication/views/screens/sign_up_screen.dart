@@ -59,24 +59,26 @@ class SignUpScreen extends StatelessWidget {
                           left: sizer.w(30),
                           right: sizer.w(30),
                         ),
-                        child: Column(
-                          children: [
-                            AppText(
-                              textAlign: TextAlign.center,
-                              text: AppStrings.createYourAccount(context),
-                              fontSize: sizer.w(24),
-                              fontWeight: FontWeight.w700,
-                              color: AppColors.primary,
-                            ),
-                            SizedBox(height: sizer.h(5)),
-                            AppText(
-                              text: AppStrings.signupDesc(context),
-                              textAlign: TextAlign.center,
-                              fontSize: sizer.w(14),
-                              fontWeight: FontWeight.w500,
-                              color: AppColors.grey1,
-                            ),
-                          ],
+                        child: Center(
+                          child: Column(
+                            children: [
+                              AppText(
+                                textAlign: TextAlign.center,
+                                text: AppStrings.createYourAccount(context),
+                                fontSize: sizer.w(24),
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.primary,
+                              ),
+                              SizedBox(height: sizer.h(5)),
+                              AppText(
+                                text: AppStrings.signupDesc(context),
+                                textAlign: TextAlign.center,
+                                fontSize: sizer.w(14),
+                                fontWeight: FontWeight.w500,
+                                color: AppColors.grey1,
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                       Padding(
@@ -244,14 +246,15 @@ class SignUpScreen extends StatelessWidget {
                                       .validate()) {
                                     if (signUpController.checkBox.value ==
                                         true) {
-                                      context.push(
-                                        AppConstants.verifyOtpRoute,
-                                        extra: {
-                                          'number':
-                                              "+${signUpController.phoneController.value.countryCode}-${signUpController.phoneController.value.nsn}",
-                                          'origin': "SignUp",
-                                        },
-                                      );
+                                      // context.push(
+                                      //   AppConstants.verifyOtpRoute,
+                                      //   extra: {
+                                      //     'number':
+                                      //         "+${signUpController.phoneController.value.countryCode}-${signUpController.phoneController.value.nsn}",
+                                      //     'origin': "SignUp",
+                                      //   },
+                                      // );
+                                      signUpController.signUp(context);
                                     } else {
                                       Fluttertoast.showToast(
                                         msg:

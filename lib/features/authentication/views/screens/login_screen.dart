@@ -55,29 +55,27 @@ class LoginScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Padding(
-                      padding: EdgeInsets.only(
-                        top: sizer.h(30),
-                        left: sizer.w(30),
-                        right: sizer.w(30),
-                      ),
-                      child: Column(
-                        children: [
-                          AppText(
-                            textAlign: TextAlign.center,
-                            text: AppStrings.createYourAccount(context),
-                            fontSize: sizer.w(24),
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.primary,
-                          ),
-                          SizedBox(height: sizer.h(5)),
-                          AppText(
-                            text: AppStrings.signupDesc(context),
-                            textAlign: TextAlign.center,
-                            fontSize: sizer.w(14),
-                            fontWeight: FontWeight.w500,
-                            color: AppColors.grey1,
-                          ),
-                        ],
+                      padding: EdgeInsets.only(top: sizer.h(30)),
+                      child: Center(
+                        child: Column(
+                          children: [
+                            AppText(
+                              textAlign: TextAlign.center,
+                              text: AppStrings.welcomeBack(context),
+                              fontSize: sizer.w(24),
+                              fontWeight: FontWeight.w700,
+                              color: AppColors.primary,
+                            ),
+                            SizedBox(height: sizer.h(5)),
+                            AppText(
+                              text: AppStrings.loginDesc(context),
+                              textAlign: TextAlign.center,
+                              fontSize: sizer.w(14),
+                              fontWeight: FontWeight.w500,
+                              color: AppColors.grey1,
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                     Padding(
