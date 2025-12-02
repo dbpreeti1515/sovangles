@@ -31,4 +31,30 @@ class AuthRepo {
       rethrow;
     }
   }
+
+  Future<MapSD> verifyOtp(MapSD body) async {
+    try {
+      return await services.sendHttpRequest0(
+        url: AppUrls.verifyOtp,
+        method: DioMethod.post,
+        body: body,
+        useToken: false,
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<MapSD> login(MapSD body) async {
+    try {
+      return await services.sendHttpRequest0(
+        url: AppUrls.login,
+        method: DioMethod.post,
+        body: body,
+        useToken: false,
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
 }
