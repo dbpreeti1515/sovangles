@@ -278,7 +278,7 @@ class OverviewTab extends StatelessWidget {
                     child: GestureDetector(
                       onTap: () {
                         context.push(
-                          AppConstants.residenceRoutes,
+                          AppConstants.verifyIdScreen,
                           extra: "Profile_Flow",
                         );
                       },

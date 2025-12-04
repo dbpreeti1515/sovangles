@@ -4,7 +4,6 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sovangels/features/authentication/controllers/login_screen_controller.dart';
 import 'package:sovangels/features/profile_section/setting_section/controllers/language_controller.dart';
-import 'package:sovangels/utils/components/snackbar/app_snackbar.dart';
 import 'package:sovangels/utils/components/textfields/app_password_field.dart';
 import 'package:sovangels/utils/components/textfields/phone_field.dart';
 import 'package:sovangels/utils/constants/app_image_png.dart';
@@ -151,12 +150,12 @@ class LoginScreen extends StatelessWidget {
                                     .validate()) {
                                   loginScreenController.login(context);
                                   // context.push(AppConstants.locationAccesRoute);
-                                  AppSnackBar.showSnackbar(
-                                    context: context,
-                                    message: AppStrings.loginSuccessful(
-                                      context,
-                                    ),
-                                  );
+                                  // AppSnackBar.showSnackbar(
+                                  //   context: context,
+                                  //   message: AppStrings.loginSuccessful(
+                                  //     context,
+                                  //   ),
+                                  // );
                                 }
                               },
                             ),

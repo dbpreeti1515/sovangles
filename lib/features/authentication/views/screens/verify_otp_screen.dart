@@ -161,7 +161,7 @@ class VerifyOtpScreen extends StatelessWidget {
                           // Sign Up Flow Navigation
                           if (formKey.currentState!.validate()) {
                             context.push(
-                              AppConstants.residenceRoutes,
+                              AppConstants.verifyIdScreen,
                               extra: "Auth_FLow",
                             );
                             controller.otpController.clear();
