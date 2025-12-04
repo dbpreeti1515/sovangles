@@ -4,7 +4,7 @@ class AppConstants {
   static const String signupRoute = '/signup';
   static const String verifyOtpRoute = '/verify-otp1';
   // static const String forgotVerifyRoute = '/forgot-verify';
-  static const String residenceRoutes = '/residence-id';
+  static const String verifyIdScreen = '/verify-identity';
   static const String loginRoute = '/login';
   static const String forgotPassword = '/forgot_password';
   static const String changePasswordRoute = '/change-password';

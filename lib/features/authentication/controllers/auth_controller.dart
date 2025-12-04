@@ -45,7 +45,7 @@ class AuthController extends GetxController {
     log("Token: $token");
     try {
       context.loaderOverlay.show();
-      final body = {"email": email, "otp": otpController.text};
+      
     } catch (e, stackTrace) {
       log("Error: $e");
       log("StackTrace: $stackTrace");

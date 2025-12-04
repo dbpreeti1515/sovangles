@@ -246,14 +246,6 @@ class SignUpScreen extends StatelessWidget {
                                       .validate()) {
                                     if (signUpController.checkBox.value ==
                                         true) {
-                                      // context.push(
-                                      //   AppConstants.verifyOtpRoute,
-                                      //   extra: {
-                                      //     'number':
-                                      //         "+${signUpController.phoneController.value.countryCode}-${signUpController.phoneController.value.nsn}",
-                                      //     'origin': "SignUp",
-                                      //   },
-                                      // );
                                       signUpController.signUp(context);
                                     } else {
                                       Fluttertoast.showToast(

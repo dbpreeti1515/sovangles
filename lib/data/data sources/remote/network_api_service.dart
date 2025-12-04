@@ -4,8 +4,10 @@ import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:get/get.dart' hide FormData, MultipartFile, Response;
 import 'package:image_picker/image_picker.dart';
 
+import '../../../features/profile_section/setting_section/controllers/language_controller.dart';
 import '../../../utils/constants/enums.dart';
 import '../local/user_prefrence.dart';
 import '../../exceptions/app_exception.dart';
@@ -31,6 +33,22 @@ class AuthInterceptor extends Interceptor {
       }
     } else {
       options.headers['Accept'] = 'application/json';
+    }
+
+    try {
+      if (Get.isRegistered<LanguageController>()) {
+        final languageController = Get.find<LanguageController>();
+        final languageCode = languageController.appLocale.value.languageCode;
+
+        options.queryParameters['lang'] = languageCode;
+        log("🌍 Language parameter added: lang=$languageCode");
+      } else {
+        options.queryParameters['lang'] = 'en';
+        log("🌍 Language parameter added (fallback): lang=en");
+      }
+    } catch (e) {
+      options.queryParameters['lang'] = 'en';
+      log("Error accessing LanguageController, using default lang=en: $e");
     }
 
     log('🌐 URI: ${options.uri}');

@@ -8,6 +8,7 @@ import 'package:loader_overlay/loader_overlay.dart';
 import 'package:phone_form_field/phone_form_field.dart';
 import 'package:sovangels/data/data%20sources/local/user_prefrence.dart';
 import 'package:sovangels/features/authentication/auth_repo/auth_repo.dart';
+import 'package:sovangels/features/authentication/models/login_model.dart';
 import 'package:sovangels/utils/components/snackbar/app_snackbar.dart';
 import 'package:sovangels/utils/routes/app_constants.dart';
 
@@ -45,14 +46,27 @@ class LoginScreenController extends GetxController {
         "password": passwordController.text,
       };
       final response = await authRepo.login(body);
-      response["success"] = response["success"] ?? false;
-      response["message"] = response["message"] ?? 'Login successful';
-      if (response["success"] == true) {
-        AppSnackBar.showToast(message: response["message"] ?? '');
-        prefs.setIsLoggedIn(true);
-        if (context.mounted) {
+      final model = LoginModel.fromJson(response);
+
+      if (model.status == true) {
+        AppSnackBar.showToast(message: model.message ?? '');
+        if (model.data?.isVerified == true) {
           context.go(AppConstants.locationAccesRoute);
+          prefs.setIsLoggedIn(true);
+          AppSnackBar.showToast(message: model.message ?? '');
+        } else {
+          context.push(
+            AppConstants.verifyOtpRoute,
+            extra: {
+              'number':
+                  "+${phoneController.value.countryCode}${phoneController.value.nsn}",
+              'origin': "SignUp",
+            },
+          );
+          AppSnackBar.showToast(message: model.message ?? '');
         }
+      } else {
+        AppSnackBar.showToast(message: model.message ?? '');
       }
     } catch (e, stackTrace) {
       log("Error: $e");

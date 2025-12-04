@@ -12,7 +12,7 @@ import 'package:sovangels/features/authentication/views/screens/create_password_
 import 'package:sovangels/features/authentication/views/screens/forgot_password_screen.dart';
 import 'package:sovangels/features/authentication/views/screens/location_access_screen.dart';
 import 'package:sovangels/features/authentication/views/screens/login_screen.dart';
-import 'package:sovangels/features/authentication/views/screens/residence_screen.dart';
+import 'package:sovangels/features/authentication/views/screens/verify_id_screen.dart';
 import 'package:sovangels/features/authentication/views/screens/sign_up_screen.dart';
 import 'package:sovangels/features/authentication/views/screens/verify_otp_screen.dart';
 import 'package:sovangels/features/bottom_bar/views/bottom_bar_screen.dart';
@@ -62,38 +62,6 @@ class AppRoutes {
   static final router = GoRouter(
     initialLocation: AppConstants.initialRoutes,
     redirect: (BuildContext context, GoRouterState state) async {
-      // final Uri uri = Uri.parse(state.uri.toString());
-      // final bool isLoggedIn = await _isUserLoggedIn();
-      //
-      // if (!isLoggedIn && (uri.path == AppRoutes.profileDetailsScreen || uri.path == AppRoutes.jobDetailsScreen)) {
-      //   return AppRoutes.login; // Redirect to login if not logged in
-      // }
-      //
-      // final serviceId = uri.queryParameters['serviceId'];
-      // final jobId = uri.queryParameters['jobId'];
-      // var fromWhereString = uri.queryParameters['fromWhere'];
-      //
-      // if (fromWhereString == null || fromWhereString.isEmpty) {
-      //   fromWhereString = serviceId == FirebaseAuth.instance.currentUser?.uid
-      //       ? FromWhere.fromMyListing.toString()
-      //       : FromWhere.fromVendorsList.toString();
-      // }
-      //
-      // if (uri.path == AppRoutes.partnerDetailsScreen) {
-      //   if (serviceId != null && jobId != null) {
-      //     return '/profile_details_screen?serviceId=$serviceId&fromWhere=$fromWhereString&serviceData=null';
-      //   }
-      // }
-      //
-      // if (uri.path == AppRoutes.jobDetailsScreen) {
-      //   final jobId = uri.queryParameters['jobId'];
-      //   final origin = uri.queryParameters['origin'];
-      //
-      //   if (jobId != null && origin != null) {
-      //     return '/job_details_screen?jobId=$jobId&origin=$origin';
-      //   }
-      // }
-
       return null; // Default return if no condition is matched
     },
     errorBuilder: (BuildContext context, GoRouterState state) {
@@ -140,13 +108,13 @@ class AppRoutes {
       ),
       // Residence route
       GoRoute(
-        path: AppConstants.residenceRoutes,
+        path: AppConstants.verifyIdScreen,
         pageBuilder: (context, state) {
           final origin = state.extra as String;
           return _buildTransitionPage(
             context,
             state,
-            ResidenceScreen(origin: origin),
+            VerifyIdScreen(origin: origin),
           );
         },
       ),
