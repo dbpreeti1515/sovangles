@@ -1,11 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:go_router/go_router.dart';
-import 'package:sovangels/features/authentication/controllers/auth_controller.dart';
+import 'package:sovangels/features/authentication/controllers/forgot_password_controller.dart';
 import 'package:sovangels/utils/components/appbar/simple_app_bar.dart';
 import 'package:sovangels/utils/components/textfields/phone_field.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
-import 'package:sovangels/utils/routes/app_constants.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
 import 'package:sovangels/utils/components/buttons/app_button.dart';
@@ -14,7 +12,9 @@ import 'package:sovangels/utils/components/text/app_text.dart';
 class ForgotPasswordScreen extends StatelessWidget {
   ForgotPasswordScreen({super.key});
 
-  final AuthController authController = Get.put(AuthController());
+  final ForgotPasswordController controller = Get.put(
+    ForgotPasswordController(),
+  );
   @override
   Widget build(BuildContext context) {
     final appSizer = AppSizer(context);
@@ -51,9 +51,9 @@ class ForgotPasswordScreen extends StatelessWidget {
                 ),
                 SizedBox(height: appSizer.h(10)),
                 Form(
-                  key: authController.formKey,
+                  key: controller.formKey,
                   child: PhoneInputField(
-                    controller: authController.phoneController,
+                    controller: controller.phoneController,
                     hintText: AppStrings.enterPhoneNum(context),
                   ),
                 ),
@@ -77,15 +77,16 @@ class ForgotPasswordScreen extends StatelessWidget {
             fontWeight: FontWeight.w700,
             height: appSizer.h(44),
             onPressed: () {
-              if (authController.formKey.currentState!.validate()) {
-                context.push(
-                  AppConstants.verifyOtpRoute,
-                  extra: {
-                    'number':
-                        "+${authController.phoneController.value.countryCode}-${authController.phoneController.value.nsn}",
-                    'origin': "ForgotPassword",
-                  },
-                );
+              if (controller.formKey.currentState!.validate()) {
+                controller.forgotPassword(context);
+                // context.push(
+                //   AppConstants.verifyOtpRoute,
+                //   extra: {
+                //     'number':
+                //         "+${authController.phoneController.value.countryCode}-${authController.phoneController.value.nsn}",
+                //     'origin': "ForgotPassword",
+                //   },
+                // );
               }
             },
             text: AppStrings.sendOtp(context),

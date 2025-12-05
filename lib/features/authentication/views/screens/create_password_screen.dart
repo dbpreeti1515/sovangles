@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:sovangels/features/authentication/controllers/auth_controller.dart';
+import 'package:sovangels/features/authentication/controllers/forgot_password_controller.dart';
 import 'package:sovangels/utils/components/appbar/simple_app_bar.dart';
 import 'package:sovangels/utils/components/textfields/app_password_field.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
@@ -15,7 +15,7 @@ import 'package:sovangels/utils/validators/validators.dart';
 class CreatePasswordScreen extends StatelessWidget {
   CreatePasswordScreen({super.key});
 
-  final AuthController authController = Get.put(AuthController());
+  final ForgotPasswordController authController = Get.put(ForgotPasswordController());
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
   @override
   Widget build(BuildContext context) {
