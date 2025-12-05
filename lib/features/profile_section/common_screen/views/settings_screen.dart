@@ -115,7 +115,7 @@ class SettingsScreen extends StatelessWidget {
                                 onTap: () => controller.changeTab(0),
                                 child: Container(
                                   decoration: BoxDecoration(
-                                    color: controller.selectedTab == 0
+                                    color: controller.selectedTab.value == 0
                                         ? AppColors.goldenAmber
                                         : Colors.transparent,
                                     borderRadius: BorderRadius.circular(
@@ -125,10 +125,11 @@ class SettingsScreen extends StatelessWidget {
                                   child: Center(
                                     child: AppText(
                                       text: AppStrings.overview(context),
-                                      color: controller.selectedTab == 0
+                                      color: controller.selectedTab.value == 0
                                           ? AppColors.white
                                           : AppColors.black,
-                                      fontWeight: controller.selectedTab == 0
+                                      fontWeight:
+                                          controller.selectedTab.value == 0
                                           ? FontWeight.w500
                                           : FontWeight.w400,
                                       fontSize: sizer.w(14),
@@ -142,7 +143,7 @@ class SettingsScreen extends StatelessWidget {
                                 onTap: () => controller.changeTab(1),
                                 child: Container(
                                   decoration: BoxDecoration(
-                                    color: controller.selectedTab == 1
+                                    color: controller.selectedTab.value == 1
                                         ? AppColors.goldenAmber
                                         : Colors.transparent,
                                     borderRadius: BorderRadius.circular(
@@ -152,10 +153,11 @@ class SettingsScreen extends StatelessWidget {
                                   child: Center(
                                     child: AppText(
                                       text: AppStrings.settings(context),
-                                      color: controller.selectedTab == 1
+                                      color: controller.selectedTab.value == 1
                                           ? AppColors.white
                                           : AppColors.black1,
-                                      fontWeight: controller.selectedTab == 1
+                                      fontWeight:
+                                          controller.selectedTab.value == 1
                                           ? FontWeight.w500
                                           : FontWeight.w400,
                                       fontSize: sizer.w(14),
@@ -180,7 +182,7 @@ class SettingsScreen extends StatelessWidget {
             right: 0,
             bottom: 0,
             child: Obx(
-              () => controller.selectedTab == 0
+              () => controller.selectedTab.value == 0
                   ? OverviewTab(sizer: sizer, controller: controller)
                   : SettingsTab(
                       sizer: sizer,

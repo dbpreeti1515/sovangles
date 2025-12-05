@@ -202,8 +202,12 @@ class SettingsTab extends StatelessWidget {
                         title: AppStrings.logOut(context),
                         description: AppStrings.logoutDesc(context),
                         onTapText: AppStrings.yes(context),
-                        onTap: () {
+                        onTap: () async {
                           Get.deleteAll();
+                          await UserPreferences().clearAll();
+                          UserPreferences().removeIsLoggedIn();
+                          UserPreferences().removeToken();
+                          UserPreferences().removeUserData();
                           context.go(AppConstants.signupRoute);
                           Get.put(LanguageController());
                         },
@@ -223,11 +227,12 @@ class SettingsTab extends StatelessWidget {
                             title: AppStrings.deleteAccount(context),
                             description: AppStrings.deleteAccountDesc(context),
                             onTapText: AppStrings.yes(context),
-                            onTap: () {
+                            onTap: () async {
                               Get.deleteAll();
-                              UserPreferences().clearAll();
+                              await UserPreferences().clearAll();
                               UserPreferences().removeIsLoggedIn();
                               UserPreferences().removeToken();
+                              UserPreferences().removeUserData();
                               context.go(AppConstants.signupRoute);
                               Get.put(LanguageController());
                             },

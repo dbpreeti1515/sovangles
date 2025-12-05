@@ -448,9 +448,6 @@ void sendEmergencyAlert(BuildContext context) {
                 ReusableButton(
                   text: AppStrings.iAmSafe(context),
                   onTap: () {
-                    // ScaffoldMessenger.of(context).hideCurrentSnackBar();
-                    // controller.isSnackBarActive.value = false;
-                    // context.pop();
                     AppBottomSheet.showCustomBottomSheet(
                       context,
                       submitTap: () {

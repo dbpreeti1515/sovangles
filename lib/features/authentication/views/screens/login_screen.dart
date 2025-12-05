@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
@@ -27,7 +29,7 @@ class LoginScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final sizer = AppSizer(context);
     final languageController = Get.find<LanguageController>();
-    print("Language: ${languageController.appLocale.value}");
+    log("Language: ${languageController.appLocale.value}");
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: MobileStatusBar.darkBackgroundStyle,
       child: Scaffold(
