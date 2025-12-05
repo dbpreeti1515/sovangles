@@ -53,8 +53,8 @@
     "resend": "Reenviar",
     "verifyDesc1": "Enviamos tu código al ",
     "verifyDesc2": " , introdúcelo a continuación",
-    "youCanResendTheCodeIn30Seconds": "Puedes reenviar el código en 30 segundos",
-
+    "youCanResendTheCodeIn": "Puedes reenviar el código en",
+    "seconds": "segundos",
     "yourProfile": "Tu perfil",
     "trackYourContributionsAndSafetyImpact": "Sigue tus contribuciones y tu impacto en la seguridad",
     "logout": "Cerrar sesión",

@@ -117,23 +117,21 @@ class VerifyOtpScreen extends StatelessWidget {
                   ),
                 ),
 
-                origin == "SignUp"
-                    ? SizedBox.shrink()
-                    : SizedBox(height: sizer.h(30)),
+                SizedBox(height: sizer.h(30)),
 
-                origin == "SignUp"
-                    ? SizedBox.shrink()
-                    : Align(
-                        alignment: Alignment.center,
-                        child: AppText(
-                          text: AppStrings.youCanResendTheCodeIn30Seconds(
-                            context,
-                          ),
-                          fontSize: sizer.w(14),
-                          fontWeight: FontWeight.w500,
-                          color: AppColors.grey1,
-                        ),
-                      ),
+                Obx(
+                  () => Align(
+                    alignment: Alignment.center,
+                    child: AppText(
+                      text: controller.countdown.value > 0
+                          ? "${AppStrings.youCanResendTheCodeIn(context)} ${controller.countdown.value} ${AppStrings.seconds(context)}"
+                          : '',
+                      fontSize: sizer.w(14),
+                      fontWeight: FontWeight.w500,
+                      color: AppColors.grey1,
+                    ),
+                  ),
+                ),
               ],
             ),
           ),
@@ -193,6 +191,7 @@ class VerifyOtpScreen extends StatelessWidget {
                     GestureDetector(
                       onTap: () {
                         // handle resend logic
+                        // Controller will show toast if timer is still active
                         controller.resendOtp(context, phoneNumber: number);
                       },
                       child: AppText(

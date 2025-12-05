@@ -99,8 +99,9 @@ class AppStrings {
       _translate(context, 'verifyDesc1');
   static String verifyDesc2(BuildContext context) =>
       _translate(context, 'verifyDesc2');
-  static String youCanResendTheCodeIn30Seconds(BuildContext context) =>
-      _translate(context, 'youCanResendTheCodeIn30Seconds');
+  static String youCanResendTheCodeIn(BuildContext context) =>
+      _translate(context, 'youCanResendTheCodeIn');
+  static String seconds(BuildContext context) => _translate(context, 'seconds');
   static String continueText(BuildContext context) =>
       _translate(context, 'continueText');
 

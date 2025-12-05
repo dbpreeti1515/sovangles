@@ -52,7 +52,8 @@
     "resend": "Resend",
     "verifyDesc1": "We sent your code to ",
     "verifyDesc2": " go ahead and enter it below",
-    "youCanResendTheCodeIn30Seconds": "You can resend the code in 30 seconds",
+    "youCanResendTheCodeIn": "You can resend the code in",
+    "seconds": "seconds",
   
     "yourProfile": "Your Profile",
     "trackYourContributionsAndSafetyImpact": "Track your contributions and safety impact",
