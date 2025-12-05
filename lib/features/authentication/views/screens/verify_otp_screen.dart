@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:go_router/go_router.dart';
 import 'package:pinput/pinput.dart';
-import 'package:sovangels/features/authentication/controllers/auth_controller.dart';
+import 'package:sovangels/features/authentication/controllers/verify_otp_controller.dart';
 import 'package:sovangels/utils/components/appbar/simple_app_bar.dart';
 import 'package:sovangels/utils/components/buttons/app_button.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
@@ -25,7 +24,7 @@ class VerifyOtpScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final sizer = AppSizer(context);
-    final AuthController controller = Get.put(AuthController());
+    final VerifyOtpController controller = Get.put(VerifyOtpController());
     final formKey = GlobalKey<FormState>();
 
     return Form(
@@ -160,18 +159,22 @@ class VerifyOtpScreen extends StatelessWidget {
                       ? () {
                           // Sign Up Flow Navigation
                           if (formKey.currentState!.validate()) {
-                            context.push(
-                              AppConstants.verifyIdScreen,
+                            controller.verifyOtp(
+                              context,
+                              phoneNumber: number,
+                              route: AppConstants.verifyIdScreen,
                               extra: "Auth_FLow",
                             );
-                            controller.otpController.clear();
                           }
                         }
                       : () {
                           // Forgot Password Flow Navigation
                           if (formKey.currentState!.validate()) {
-                            context.push(AppConstants.createPasswordRoute);
-                            controller.otpController.clear();
+                            controller.verifyOtp(
+                              context,
+                              phoneNumber: number,
+                              route: AppConstants.createPasswordRoute,
+                            );
                           }
                         },
                   text: AppStrings.verifyOTP(context),
@@ -190,6 +193,7 @@ class VerifyOtpScreen extends StatelessWidget {
                     GestureDetector(
                       onTap: () {
                         // handle resend logic
+                        controller.resendOtp(context, phoneNumber: number);
                       },
                       child: AppText(
                         text: AppStrings.resend(context),

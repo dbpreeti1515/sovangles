@@ -1,21 +1,19 @@
 // otp_controller.dart
-import 'dart:developer';
-
-import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:phone_form_field/phone_form_field.dart';
 import 'package:sovangels/data/data%20sources/local/user_prefrence.dart';
 import 'package:sovangels/features/authentication/auth_repo/auth_repo.dart';
-import 'package:sovangels/utils/components/snackbar/app_snackbar.dart';
+import 'package:sovangels/utils/routes/app_constants.dart';
 
-class AuthController extends GetxController {
+class ForgotPasswordController extends GetxController {
   // ------------------------------- Form Keys -------------------------------
   final formKey = GlobalKey<FormState>();
 
   // ------------------------------- Text Editing Controllers -----------------
-  final TextEditingController otpController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
   final TextEditingController confirmPasswordController =
       TextEditingController();
@@ -40,16 +38,33 @@ class AuthController extends GetxController {
   final AuthRepo authRepo = AuthRepo();
   final UserPreferences prefs = UserPreferences();
 
-  Future<void> verifyOtp(BuildContext context, {required String email}) async {
-    final String token = await FirebaseMessaging.instance.getToken() ?? '';
-    log("Token: $token");
+  // ----------------------Api Call----------------------
+  Future<void> forgotPassword(BuildContext context) async {
     try {
       context.loaderOverlay.show();
-      
-    } catch (e, stackTrace) {
-      log("Error: $e");
-      log("StackTrace: $stackTrace");
-      AppSnackBar.showToast(message: "An error occurred. Please try again.");
+      final body = {
+        "phoneNo":
+            "+${phoneController.value.countryCode}${phoneController.value.nsn}",
+      };
+
+      final response = await authRepo.forgotPassword(body);
+      if (response['status'] == true) {
+        Fluttertoast.showToast(msg: response['message']);
+        context.push(
+          AppConstants.verifyOtpRoute,
+          extra: {
+            'number':
+                "+${phoneController.value.countryCode}${phoneController.value.nsn}",
+            'origin': "ForgotPassword",
+          },
+        );
+      } else {
+        Fluttertoast.showToast(msg: response['message']);
+      }
+    } catch (e) {
+      Fluttertoast.showToast(
+        msg: e.toString().replaceAll("Error during communication", ""),
+      );
     } finally {
       context.loaderOverlay.hide();
     }

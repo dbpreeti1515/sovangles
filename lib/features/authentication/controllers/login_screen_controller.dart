@@ -1,7 +1,10 @@
+// ignore_for_file: use_build_context_synchronously
+
 import 'dart:developer';
 
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:loader_overlay/loader_overlay.dart';
@@ -47,13 +50,15 @@ class LoginScreenController extends GetxController {
       };
       final response = await authRepo.login(body);
       final model = LoginModel.fromJson(response);
-
+      log("**********************${response.toString()}");
       if (model.status == true) {
-        AppSnackBar.showToast(message: model.message ?? '');
         if (model.data?.isVerified == true) {
           context.go(AppConstants.locationAccesRoute);
           prefs.setIsLoggedIn(true);
-          AppSnackBar.showToast(message: model.message ?? '');
+          AppSnackBar.showSnackbar(
+            context: context,
+            message: model.message ?? '',
+          );
         } else {
           context.push(
             AppConstants.verifyOtpRoute,
@@ -63,16 +68,15 @@ class LoginScreenController extends GetxController {
               'origin': "SignUp",
             },
           );
-          AppSnackBar.showToast(message: model.message ?? '');
+          Fluttertoast.showToast(msg: model.message ?? '');
         }
       } else {
-        AppSnackBar.showToast(message: model.message ?? '');
+        Fluttertoast.showToast(msg: model.message ?? '');
       }
     } catch (e, stackTrace) {
-      log("Error: $e");
-      log("StackTrace: $stackTrace");
-      AppSnackBar.showToast(
-        message: "An error occurred during login. Please try again.",
+      log("Error: $stackTrace");
+      Fluttertoast.showToast(
+        msg: e.toString().replaceAll("Error during communication", ""),
       );
     } finally {
       context.loaderOverlay.hide();
