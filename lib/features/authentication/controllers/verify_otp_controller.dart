@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -15,6 +16,45 @@ class VerifyOtpController extends GetxController {
   // ----------------------Repository----------------------
   final AuthRepo authRepo = AuthRepo();
   final UserPreferences prefs = UserPreferences();
+
+  // ----------------------Timer----------------------
+  Timer? _timer;
+  final RxInt countdown = 30.obs;
+  static const int _initialCountdown = 30;
+
+  // Getter to check if timer is active
+  bool get isTimerActive => countdown.value > 0;
+
+  @override
+  void onInit() {
+    super.onInit();
+    startTimer();
+  }
+
+  @override
+  void onClose() {
+    _timer?.cancel();
+    otpController.dispose();
+    super.onClose();
+  }
+
+  // Start the countdown timer
+  void startTimer() {
+    countdown.value = _initialCountdown;
+    _timer?.cancel();
+    _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (countdown.value > 0) {
+        countdown.value--;
+      } else {
+        timer.cancel();
+      }
+    });
+  }
+
+  // Stop the timer
+  void stopTimer() {
+    _timer?.cancel();
+  }
 
   // ----------------------Api Call----------------------
   Future<void> verifyOtp(
@@ -40,7 +80,7 @@ class VerifyOtpController extends GetxController {
         } else {
           context.push(route);
         }
-        
+
         otpController.clear();
       } else {
         AppSnackBar.showToast(message: model.message);
@@ -63,6 +103,12 @@ class VerifyOtpController extends GetxController {
     BuildContext context, {
     required String phoneNumber,
   }) async {
+    // Check if timer is still active
+    if (isTimerActive) {
+      AppSnackBar.showToast(message: "Please wait");
+      return;
+    }
+
     try {
       context.loaderOverlay.show();
       final body = {"phoneNo": phoneNumber};
@@ -70,6 +116,8 @@ class VerifyOtpController extends GetxController {
 
       if (response['status'] == true) {
         AppSnackBar.showToast(message: response['message'] ?? '');
+        // Restart timer after successful resend
+        startTimer();
       } else {
         AppSnackBar.showToast(message: response['message'] ?? '');
       }
