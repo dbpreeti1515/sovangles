@@ -2,13 +2,14 @@ class LoginModel {
   bool? status;
   String? message;
   LoginData? data;
-
-  LoginModel({this.status, this.message, this.data});
+  String? token;
+  LoginModel({this.status, this.message, this.data, this.token});
 
   LoginModel.fromJson(Map<String, dynamic> json) {
     status = json['status'];
     message = json['message'];
     data = json['data'] != null ? LoginData.fromJson(json['data']) : null;
+    token = json['token'];
   }
 
   Map<String, dynamic> toJson() {
@@ -18,6 +19,7 @@ class LoginModel {
     if (this.data != null) {
       data['data'] = this.data!.toJson();
     }
+    data['token'] = token;
     return data;
   }
 }
