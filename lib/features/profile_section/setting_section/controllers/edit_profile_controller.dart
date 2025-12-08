@@ -14,7 +14,9 @@ class EditProfileController extends GetxController {
 
   // ---------------------------- Text Editing Controllers ----------------------------
   final TextEditingController nameController = TextEditingController();
-  final PhoneController phoneController = PhoneController();
+  final PhoneController phoneController = PhoneController(
+    initialValue: const PhoneNumber(isoCode: IsoCode.ES, nsn: ''),
+  );
   final TextEditingController emailController = TextEditingController();
 
   // ---------------------------- Rx Variables ----------------------------

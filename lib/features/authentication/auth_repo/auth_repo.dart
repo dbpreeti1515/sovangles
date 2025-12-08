@@ -3,7 +3,7 @@ import 'package:sovangels/utils/constants/app_urls.dart';
 import 'package:sovangels/utils/constants/enums.dart';
 
 class AuthRepo {
-  final services = DioNetworkApiServices(baseUrl: AppUrls.baseUrl);
+  final services = DioNetworkApiServices();
 
   Future<MapSD> signUp(MapSD body) async {
     try {
