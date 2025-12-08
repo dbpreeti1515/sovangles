@@ -1,7 +1,5 @@
 // ignore_for_file: use_build_context_synchronously
-
 import 'dart:developer';
-
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -52,6 +50,7 @@ class SignUpController extends GetxController {
         "phoneNo":
             "+${phoneController.value.countryCode}${phoneController.value.nsn}",
         "password": passwordController.text,
+        "deviceToken": token,
       };
       final response = await authRepo.signUp(body);
       final model = SignUpModel.fromJson(response);

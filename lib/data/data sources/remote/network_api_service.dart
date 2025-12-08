@@ -8,6 +8,7 @@ import 'package:get/get.dart' hide FormData, MultipartFile, Response;
 import 'package:image_picker/image_picker.dart';
 
 import '../../../features/profile_section/setting_section/controllers/language_controller.dart';
+import '../../../utils/constants/app_urls.dart';
 import '../../../utils/constants/enums.dart';
 import '../local/user_prefrence.dart';
 import '../../exceptions/app_exception.dart';
@@ -63,10 +64,10 @@ class AuthInterceptor extends Interceptor {
 class DioNetworkApiServices {
   final Dio _dio;
 
-  DioNetworkApiServices({required String baseUrl})
+  DioNetworkApiServices({String? baseUrl})
     : _dio = Dio(
         BaseOptions(
-          baseUrl: baseUrl,
+          baseUrl: baseUrl ?? AppUrls.baseUrl,
           connectTimeout: const Duration(seconds: 30),
           receiveTimeout: const Duration(seconds: 30),
         ),

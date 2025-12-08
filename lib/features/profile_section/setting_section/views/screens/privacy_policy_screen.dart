@@ -11,7 +11,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final sizer = AppSizer(context);
-
+    // final CmsController cmsController = Get.put(CmsController()); for getting html data 
     return Scaffold(
       backgroundColor: AppColors.white1,
       appBar: SimpleAppBar(title: AppStrings.privacyPolicy(context)),

@@ -18,28 +18,6 @@ class SettingsScreen extends StatelessWidget {
     final ProfileController controller = Get.put(ProfileController());
     AppSizer sizer = AppSizer(context);
 
-    // Set up navigation callbacks
-    // controller.setNavigationCallbacks(
-    //   onLogoutCallback: () {
-    //     // Handle logout navigation here
-    //     // For now, just show a message
-    //     Get.snackbar(
-    //       'Navigation',
-    //       'Logout navigation should be handled by parent widget',
-    //       snackPosition: SnackPosition.BOTTOM,
-    //     );
-    //   },
-    //   onDeleteAccountCallback: () {
-    //     // Handle delete account navigation here
-    //     // For now, just show a message
-    //     Get.snackbar(
-    //       'Navigation',
-    //       'Delete account navigation should be handled by parent widget',
-    //       snackPosition: SnackPosition.BOTTOM,
-    //     );
-    //   },
-    // );
-
     return Scaffold(
       backgroundColor: AppColors.white1,
       body: Stack(
