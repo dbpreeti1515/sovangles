@@ -1,5 +1,6 @@
 import 'dart:developer';
 
+import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:sovangels/features/profile_section/common_model/profile_model.dart';
@@ -12,6 +13,7 @@ class ProfileController extends GetxController {
   final RxBool isLoading = false.obs;
   final RxBool isUpdating = false.obs;
   final RxInt selectedTab = 0.obs;
+  final PageController pageController = PageController();
 
   @override
   void onInit() {
@@ -19,11 +21,28 @@ class ProfileController extends GetxController {
     refreshProfile();
   }
 
+  @override
+  void onClose() {
+    pageController.dispose();
+    super.onClose();
+  }
+
   // ------------------------- Helper Functions-------------------------------
 
-  // Change tab
-  void changeTab(int index) {
+  // Change tab and animate page view unless change came from page swipe.
+  void changeTab(int index, {bool fromPage = false}) {
     selectedTab.value = index;
+    if (!fromPage) {
+      pageController.animateToPage(
+        index,
+        duration: const Duration(milliseconds: 250),
+        curve: Curves.easeInOut,
+      );
+    }
+  }
+
+  void onPageChanged(int index) {
+    changeTab(index, fromPage: true);
   }
 
   // Load profile data

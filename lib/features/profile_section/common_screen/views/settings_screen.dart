@@ -84,65 +84,78 @@ class SettingsScreen extends StatelessWidget {
                           color: AppColors.settingTabBarColor,
                           borderRadius: BorderRadius.circular(sizer.w(13)),
                         ),
-                        child: Row(
-                          spacing: sizer.w(20),
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        child: Stack(
+                          alignment: Alignment.center,
                           children: [
-                            Expanded(
-                              child: GestureDetector(
-                                onTap: () => controller.changeTab(0),
-                                child: Container(
-                                  decoration: BoxDecoration(
-                                    color: controller.selectedTab.value == 0
-                                        ? AppColors.goldenAmber
-                                        : Colors.transparent,
-                                    borderRadius: BorderRadius.circular(
-                                      sizer.h(13),
-                                    ),
-                                  ),
-                                  child: Center(
-                                    child: AppText(
-                                      text: AppStrings.overview(context),
-                                      color: controller.selectedTab.value == 0
-                                          ? AppColors.white
-                                          : AppColors.black,
-                                      fontWeight:
-                                          controller.selectedTab.value == 0
-                                          ? FontWeight.w500
-                                          : FontWeight.w400,
-                                      fontSize: sizer.w(14),
-                                    ),
+                            // Sliding highlight
+                            AnimatedAlign(
+                              duration: const Duration(milliseconds: 250),
+                              curve: Curves.easeInOut,
+                              alignment: controller.selectedTab.value == 0
+                                  ? Alignment.centerLeft
+                                  : Alignment.centerRight,
+                              child: Container(
+                                width:
+                                    (mq.width - sizer.w(42)) /
+                                    2, // matches each Expanded
+                                height: double.infinity,
+                                decoration: BoxDecoration(
+                                  color: AppColors.goldenAmber,
+                                  borderRadius: BorderRadius.circular(
+                                    sizer.h(13),
                                   ),
                                 ),
                               ),
                             ),
-                            Expanded(
-                              child: GestureDetector(
-                                onTap: () => controller.changeTab(1),
-                                child: Container(
-                                  decoration: BoxDecoration(
-                                    color: controller.selectedTab.value == 1
-                                        ? AppColors.goldenAmber
-                                        : Colors.transparent,
-                                    borderRadius: BorderRadius.circular(
-                                      sizer.h(13),
-                                    ),
-                                  ),
-                                  child: Center(
-                                    child: AppText(
-                                      text: AppStrings.settings(context),
-                                      color: controller.selectedTab.value == 1
-                                          ? AppColors.white
-                                          : AppColors.black1,
-                                      fontWeight:
-                                          controller.selectedTab.value == 1
-                                          ? FontWeight.w500
-                                          : FontWeight.w400,
-                                      fontSize: sizer.w(14),
+                            Row(
+                              spacing: sizer.w(20),
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Expanded(
+                                  child: GestureDetector(
+                                    onTap: () => controller.changeTab(0),
+                                    child: Container(
+                                      color: Colors.transparent,
+                                      child: Center(
+                                        child: AppText(
+                                          text: AppStrings.overview(context),
+                                          color:
+                                              controller.selectedTab.value == 0
+                                              ? AppColors.white
+                                              : AppColors.black,
+                                          fontWeight:
+                                              controller.selectedTab.value == 0
+                                              ? FontWeight.w500
+                                              : FontWeight.w400,
+                                          fontSize: sizer.w(14),
+                                        ),
+                                      ),
                                     ),
                                   ),
                                 ),
-                              ),
+                                Expanded(
+                                  child: GestureDetector(
+                                    onTap: () => controller.changeTab(1),
+                                    child: Container(
+                                      color: Colors.transparent,
+                                      child: Center(
+                                        child: AppText(
+                                          text: AppStrings.settings(context),
+                                          color:
+                                              controller.selectedTab.value == 1
+                                              ? AppColors.white
+                                              : AppColors.black1,
+                                          fontWeight:
+                                              controller.selectedTab.value == 1
+                                              ? FontWeight.w500
+                                              : FontWeight.w400,
+                                          fontSize: sizer.w(14),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
                             ),
                           ],
                         ),
@@ -159,14 +172,17 @@ class SettingsScreen extends StatelessWidget {
             left: 0,
             right: 0,
             bottom: 0,
-            child: Obx(
-              () => controller.selectedTab.value == 0
-                  ? OverviewTab(sizer: sizer, controller: controller)
-                  : SettingsTab(
-                      sizer: sizer,
-                      controller: controller,
-                      context: context,
-                    ),
+            child: PageView(
+              controller: controller.pageController,
+              onPageChanged: controller.onPageChanged,
+              children: [
+                OverviewTab(sizer: sizer, controller: controller),
+                SettingsTab(
+                  sizer: sizer,
+                  controller: controller,
+                  context: context,
+                ),
+              ],
             ),
           ),
         ],
