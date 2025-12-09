@@ -26,7 +26,7 @@ class LoginScreenController extends GetxController {
   final TextEditingController passwordController = TextEditingController();
 
   // ---------------------Variables---------------------
-  final RxBool obscurePassword = true.obs;
+  final RxBool obscurePassword = false.obs;
 
   // ----------------------Helper Methods----------------------
   void togglePasswordVisibility() {
