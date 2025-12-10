@@ -53,6 +53,10 @@ class UserPreferences {
     log("--> $authToken Token Saved");
   }
 
+  Future<String?> getUserName() async {
+    return _storage.readData<String>('user_name');
+  }
+
   // -- Get token (auth token)
   Future<String?> getToken() async {
     return _storage.readData<String>('x-auth-token');
@@ -75,6 +79,10 @@ class UserPreferences {
   // -- Set user-id
   Future<void> setUserId(String id) async {
     await _storage.writeData("user_id", id);
+  }
+
+  Future<void> setUserName(String name) async {
+    await _storage.writeData("user_name", name);
   }
 
   //------------------------------------ Device Token Management ------------------------------------//

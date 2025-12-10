@@ -1,16 +1,24 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:loader_overlay/loader_overlay.dart';
 import 'package:phone_form_field/phone_form_field.dart';
-import 'package:sovangels/features/profile_section/common_controller/profile_controller.dart';
+import 'package:sovangels/features/home_section/controllers/current_user_controller.dart';
+import 'package:sovangels/features/profile_section/profile_repo/profile_repo.dart';
+import 'package:sovangels/utils/components/snackbar/app_snackbar.dart';
 
 class EditProfileController extends GetxController {
   // --------------------------- Controller initialization ----------------------------
-  late final ProfileController profileController;
+  final CurrentUserController currentUserController =
+      Get.find<CurrentUserController>();
   final ImagePicker imagePicker = ImagePicker();
 
   // ---------------------------- Form Key ----------------------------
-  final formKey = GlobalKey<FormState>();
+  // final formKey = GlobalKey<FormState>();
 
   // ---------------------------- Text Editing Controllers ----------------------------
   final TextEditingController nameController = TextEditingController();
@@ -20,47 +28,115 @@ class EditProfileController extends GetxController {
   final TextEditingController emailController = TextEditingController();
 
   // ---------------------------- Rx Variables ----------------------------
-  final RxBool isSaving = false.obs;
   XFile? pickedImage;
   var profileImagePath = ''.obs;
 
   // ------------------------------Helper Function ------------------
 
-  Future<void> pickImages(ImageSource imageSource) async {
+  Future<void> pickImages(ImageSource imageSource, BuildContext context) async {
     pickedImage = await ImagePicker().pickImage(source: imageSource);
 
     if (pickedImage != null) {
       profileImagePath.value = pickedImage!.path;
+      if (context.mounted) {
+        updateProfilePicture(context);
+      }
     }
   }
+
+  // -----------------------------Repo Instance-----------------------------------
+  final ProfileRepo profileRepo = ProfileRepo();
+
+  // -----------------------------Api Calling-----------------------------------
+  Future<void> updateProfile(BuildContext context) async {
+    try {
+      context.loaderOverlay.show();
+      final body = {
+        "phoneNo":
+            "+${phoneController.value.countryCode}${phoneController.value.nsn}",
+        "fullName": nameController.text.trim(),
+        "email": emailController.text.trim(),
+      };
+      final response = await profileRepo.updateProfile(body);
+      if (response["status"] == true) {
+        currentUserController.userModel.update((user) {
+          if (user != null) {
+            user.data?.fullName = nameController.text;
+            user.data?.email = emailController.text;
+            user.data?.phoneNo =
+                "+${phoneController.value.countryCode}${phoneController.value.nsn}";
+          }
+        });
+        await currentUserController.getCurrentUser();
+
+        if (context.mounted) {
+          context.pop();
+          AppSnackBar.showSnackbar(
+            context: context,
+            message: response["message"] ?? '',
+          );
+        }
+      }
+    } catch (e) {
+      log(e.toString());
+    } finally {
+      if (context.mounted) {
+        context.loaderOverlay.hide();
+      }
+    }
+  }
+
+  // Update Profile Picture
+  Future<void> updateProfilePicture(BuildContext context) async {
+    try {
+      context.loaderOverlay.show();
+      if (pickedImage == null) {
+        Fluttertoast.showToast(msg: "Please pick an image first");
+        return;
+      }
+
+      final response = await profileRepo.updateProfilePicture(pickedImage!);
+      if (response["status"] == true) {
+        currentUserController.userModel.update((user) {
+          if (user != null) {
+            user.data?.profilePicture = response["data"]["profilePicture"];
+          }
+        });
+      }
+    } catch (e) {
+      log(e.toString());
+    } finally {
+      if (context.mounted) {
+        context.loaderOverlay.hide();
+      }
+    }
+  }
+
+  // ------------------------------ Lifecycle Methods ------------------------------
 
   @override
   void onInit() {
     super.onInit();
-    profileController = Get.find<ProfileController>();
-    nameController.text = profileController.profile.value?.name ?? '';
-    phoneController.value = PhoneNumber.parse(
-      profileController.profile.value?.phone ?? '',
-    );
-    emailController.text = profileController.profile.value?.email ?? '';
+    _loadUserData();
+    ever(currentUserController.userModel, (user) {
+      if (user != null && user.data != null) {
+        nameController.text = user.data!.fullName ?? "";
+        phoneController.value = PhoneNumber.parse(user.data!.phoneNo ?? '');
+        emailController.text = user.data!.email ?? "";
+        profileImagePath.value = user.data!.profilePicture ?? "";
+      }
+    });
   }
 
-  Future<void> save() async {
-    if (isSaving.value) return;
-    isSaving.value = true;
-    await profileController.updateProfile(
-      name: nameController.text.trim(),
-      phone: phoneController.value.nsn.trim(),
-      email: emailController.text.trim(),
-    );
-    isSaving.value = false;
-  }
-
-  @override
-  void onClose() {
-    nameController.dispose();
-    phoneController.dispose();
-    emailController.dispose();
-    super.onClose();
+  void _loadUserData() {
+    final currentUser = currentUserController.userModel.value;
+    if (currentUser != null && currentUser.data != null) {
+      nameController.text = currentUser.data!.fullName ?? "";
+      phoneController.value = PhoneNumber.parse(
+        currentUser.data!.phoneNo ?? '',
+      );
+      emailController.text = currentUser.data!.email ?? "";
+      profileImagePath.value = currentUser.data!.profilePicture ?? "";
+    }
   }
 }

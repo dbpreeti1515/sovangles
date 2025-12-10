@@ -57,6 +57,7 @@ class LoginScreenController extends GetxController {
           prefs.setIsLoggedIn(true);
           prefs.setToken(model.token ?? '');
           prefs.setUserId(model.data?.id ?? '');
+
           AppSnackBar.showSnackbar(
             context: context,
             message: model.message ?? '',

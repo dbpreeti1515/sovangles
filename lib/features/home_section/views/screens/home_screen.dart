@@ -7,6 +7,7 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:lottie/lottie.dart' hide Marker;
+import 'package:sovangels/features/home_section/controllers/current_user_controller.dart';
 import 'package:sovangels/features/home_section/widgets/alert_bottomsheet.dart';
 import 'package:sovangels/features/home_section/widgets/shimmer_card.dart';
 import 'package:sovangels/features/profile_section/setting_section/controllers/language_controller.dart';
@@ -21,7 +22,11 @@ import 'package:sovangels/utils/constants/app_svgs.dart';
 import 'package:sovangels/utils/routes/app_constants.dart';
 
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key});
+  HomeScreen({super.key});
+
+  final CurrentUserController currentUserController = Get.put(
+    CurrentUserController(),
+  );
 
   @override
   Widget build(BuildContext context) {

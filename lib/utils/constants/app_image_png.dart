@@ -2,7 +2,7 @@ class AppImagesPng {
   /// Icons used in signup screen
   static const String svgURL = 'assets/png';
   static const String logo = '$svgURL/logo.png';
-  static const String profileUser = '$svgURL/profile.png';
+  static const String profileUser = 'assets/png/profile.png';
   static const String verified = '$svgURL/notVerifiy.png';
   static const String notVerified = '$svgURL/notVerifiy.png';
   static const String nearbyAlertspng = '$svgURL/imgNearbyAlert.png';
@@ -12,7 +12,7 @@ class AppImagesPng {
   static const String messageQuestion = '$svgURL/messageQuestion.png';
   static const String notificationStatus = '$svgURL/notificationStatus.png';
   static const String privacyPolicy = '$svgURL/privacyPolicy.png';
-  static const String settingProfile = 'assets/png/settingProfile.png';
+  // static const String settingProfile = 'assets/png/settingProfile.png';
   static const String helpSupport = '$svgURL/imgHelpAndSupport.png';
   static const String emailSupport = '$svgURL/imgHelpEmail.png';
 

@@ -3,6 +3,8 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sovangels/features/home_section/controllers/current_user_controller.dart';
+import 'package:sovangels/utils/components/image/cache_image.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
 import 'package:sovangels/utils/routes/app_constants.dart';
@@ -23,8 +25,11 @@ class OverviewTab extends StatelessWidget {
   Widget build(BuildContext context) {
     log('isVerified: ${controller.profile.value?.isVerified}');
     final mq = MediaQuery.of(context).size;
+    final CurrentUserController currentUserController =
+        Get.find<CurrentUserController>();
     return Obx(() {
-      if (controller.isLoading.value) {
+      final user = currentUserController.userModel.value;
+      if (currentUserController.isLoading.value) {
         return const Center(
           child: CircularProgressIndicator(
             valueColor: AlwaysStoppedAnimation<Color>(AppColors.goldenAmber),
@@ -32,7 +37,7 @@ class OverviewTab extends StatelessWidget {
         );
       }
 
-      if (controller.profile.value == null) {
+      if (currentUserController.userModel.value == null) {
         return Center(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -54,7 +59,7 @@ class OverviewTab extends StatelessWidget {
               ),
               const SizedBox(height: 16),
               ElevatedButton(
-                onPressed: () => controller.refreshProfile(),
+                onPressed: () => currentUserController.getCurrentUser(),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppColors.goldenAmber,
                   foregroundColor: AppColors.white,
@@ -91,10 +96,25 @@ class OverviewTab extends StatelessWidget {
                       spacing: sizer.w(15),
                       mainAxisAlignment: MainAxisAlignment.start,
                       children: [
-                        Image.asset(
-                          AppImagesPng.profileUser,
-                          width: sizer.w(64),
-                          height: sizer.w(64),
+                        Container(
+                          height: sizer.h(60),
+                          width: sizer.w(60),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(sizer.w(100)),
+                          ),
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(sizer.w(25)),
+                            child: CacheImage(
+                              image: user?.data?.profilePicture ?? '',
+                              width: sizer.w(25),
+                              height: sizer.h(25),
+                              fit: BoxFit.cover,
+                              errorWidget: Image.asset(
+                                AppImagesPng.profileUser,
+                                fit: BoxFit.fill,
+                              ),
+                            ),
+                          ),
                         ),
                         Expanded(
                           child: Column(
@@ -104,11 +124,15 @@ class OverviewTab extends StatelessWidget {
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceBetween,
                                 children: [
-                                  AppText(
-                                    text: controller.profile.value?.name ?? '',
-                                    fontSize: sizer.w(18),
-                                    fontWeight: FontWeight.w500,
-                                    color: AppColors.shelterBlack,
+                                  SizedBox(
+                                    width: sizer.w(125),
+                                    child: AppText(
+                                      text: user?.data?.fullName ?? '',
+                                      fontSize: sizer.w(18),
+                                      fontWeight: FontWeight.w500,
+                                      color: AppColors.shelterBlack,
+                                      maxLines: 2,
+                                    ),
                                   ),
 
                                   Obx(
@@ -143,7 +167,7 @@ class OverviewTab extends StatelessWidget {
                                             CrossAxisAlignment.center,
                                         spacing: sizer.w(4),
                                         children: [
-                                          controller.profile.value!.isVerified
+                                          controller.profile.value?.isVerified ?? false
                                               ? Image.asset(
                                                   AppImagesPng.verified,
                                                   width: sizer.w(16),
@@ -271,7 +295,7 @@ class OverviewTab extends StatelessWidget {
 
             // Trust Score Section
             SizedBox(height: mq.height * 0.02),
-            controller.profile.value!.isVerified
+            controller.profile.value?.isVerified ?? false
                 ? SizedBox.shrink()
                 : Padding(
                     padding: EdgeInsets.symmetric(horizontal: mq.width * 0.02),
@@ -328,7 +352,7 @@ class OverviewTab extends StatelessWidget {
                     ),
                   ),
             SizedBox(height: mq.height * 0.01),
-            controller.profile.value!.isVerified
+            controller.profile.value?.isVerified ?? false
                 ? SizedBox.shrink()
                 : Padding(
                     padding: EdgeInsets.symmetric(horizontal: mq.width * 0.02),
