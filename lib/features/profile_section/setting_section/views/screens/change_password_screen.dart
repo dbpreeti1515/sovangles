@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:go_router/go_router.dart';
 import 'package:sovangels/utils/components/appbar/simple_app_bar.dart';
 import 'package:sovangels/utils/components/textfields/app_password_field.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
@@ -17,9 +16,10 @@ class ChangePasswordScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final controller = Get.put(ChangePasswordController());
     final appSizer = AppSizer(context);
+    final formKey = GlobalKey<FormState>();
 
     return Form(
-      key: controller.formKey,
+      key: formKey,
       child: Scaffold(
         backgroundColor: AppColors.white1,
         appBar: SimpleAppBar(
@@ -40,7 +40,7 @@ class ChangePasswordScreen extends StatelessWidget {
                     label: AppStrings.currentPassword(context),
                     hintText: AppStrings.enterCurrentPassword(context),
                     controller: controller.currentPasswordController,
-                    isVisible: controller.isCurrentPasswordVisible,
+                    isVisible: controller.isCurrentPasswordVisible.value,
                     onToggleVisibility:
                         controller.toggleCurrentPasswordVisibility,
                     appSizer: appSizer,
@@ -57,7 +57,7 @@ class ChangePasswordScreen extends StatelessWidget {
                     label: AppStrings.newPassword(context),
                     hintText: AppStrings.enterNewPassword(context),
                     controller: controller.newPasswordController,
-                    isVisible: controller.isNewPasswordVisible,
+                    isVisible: controller.isNewPasswordVisible.value,
                     onToggleVisibility: controller.toggleNewPasswordVisibility,
                     appSizer: appSizer,
                   );
@@ -76,7 +76,7 @@ class ChangePasswordScreen extends StatelessWidget {
                     label: AppStrings.confirmNewPassword(context),
                     hintText: AppStrings.enterConfirmNewPassword(context),
                     controller: controller.confirmPasswordController,
-                    isVisible: controller.isConfirmPasswordVisible,
+                    isVisible: controller.isConfirmPasswordVisible.value,
                     onToggleVisibility:
                         controller.toggleConfirmPasswordVisibility,
                     appSizer: appSizer,
@@ -94,26 +94,20 @@ class ChangePasswordScreen extends StatelessWidget {
               bottom: appSizer.h(22),
               top: appSizer.h(10),
             ),
-            child: Obx(
-              () => AppButton(
-                text: controller.isSubmitting
-                    ? AppStrings.submitting(context)
-                    : AppStrings.submit(context),
-                color: AppColors.goldenAmber2,
-                textColor: AppColors.white,
-                fontSize: appSizer.w(16),
-                fontWeight: FontWeight.w600,
-                borderRadius: appSizer.w(10),
-                borderColor: AppColors.goldenAmber2,
-                height: appSizer.h(44),
-                onPressed: controller.isSubmitting
-                    ? null
-                    : () {
-                        if (controller.formKey.currentState!.validate()) {
-                          context.pop();
-                        }
-                      },
-              ),
+            child: AppButton(
+              text: AppStrings.submit(context),
+              color: AppColors.goldenAmber2,
+              textColor: AppColors.white,
+              fontSize: appSizer.w(16),
+              fontWeight: FontWeight.w600,
+              borderRadius: appSizer.w(10),
+              borderColor: AppColors.goldenAmber2,
+              height: appSizer.h(44),
+              onPressed: () {
+                if (formKey.currentState!.validate()) {
+                  controller.changePassword(context);
+                }
+              },
             ),
           ),
         ),

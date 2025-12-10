@@ -1,37 +1,65 @@
+import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
+import 'package:loader_overlay/loader_overlay.dart';
+import 'package:sovangels/features/profile_section/profile_repo/profile_repo.dart';
+import 'package:sovangels/utils/components/snackbar/app_snackbar.dart';
 
 class ChangePasswordController extends GetxController {
-  final formKey = GlobalKey<FormState>();
-
+  // **************************Text Editing Controllers**************************
   final TextEditingController currentPasswordController =
       TextEditingController();
   final TextEditingController newPasswordController = TextEditingController();
   final TextEditingController confirmPasswordController =
       TextEditingController();
 
-  final RxBool _isCurrentPasswordVisible = false.obs;
-  final RxBool _isNewPasswordVisible = false.obs;
-  final RxBool _isConfirmPasswordVisible = false.obs;
-  final RxBool _isSubmitting = false.obs;
+  // **************************Rx Variables**************************
+  final RxBool isCurrentPasswordVisible = false.obs;
+  final RxBool isNewPasswordVisible = false.obs;
+  final RxBool isConfirmPasswordVisible = false.obs;
 
-  // Getters
-  bool get isCurrentPasswordVisible => _isCurrentPasswordVisible.value;
-  bool get isNewPasswordVisible => _isNewPasswordVisible.value;
-  bool get isConfirmPasswordVisible => _isConfirmPasswordVisible.value;
-  bool get isSubmitting => _isSubmitting.value;
+  // **************************Profile Repo**************************
+  final ProfileRepo profileRepo = ProfileRepo();
 
   // Toggle password visibility
   void toggleCurrentPasswordVisibility() {
-    _isCurrentPasswordVisible.value = !_isCurrentPasswordVisible.value;
+    isCurrentPasswordVisible.value = !isCurrentPasswordVisible.value;
   }
 
   void toggleNewPasswordVisibility() {
-    _isNewPasswordVisible.value = !_isNewPasswordVisible.value;
+    isNewPasswordVisible.value = !isNewPasswordVisible.value;
   }
 
   void toggleConfirmPasswordVisibility() {
-    _isConfirmPasswordVisible.value = !_isConfirmPasswordVisible.value;
+    isConfirmPasswordVisible.value = !isConfirmPasswordVisible.value;
+  }
+
+  // ---------------------- Api Calling ----------------------
+  Future<void> changePassword(BuildContext context) async {
+    try {
+      context.loaderOverlay.show();
+      final body = {
+        "currentPassword": currentPasswordController.text,
+        "newPassword": newPasswordController.text,
+      };
+      final response = await profileRepo.updatePassword(body);
+      if (response["status"] == true) {
+        if (context.mounted) {
+          context.pop();
+          AppSnackBar.showSnackbar(
+            context: context,
+            message: response["message"] ?? '',
+          );
+        }
+      }
+    } catch (e) {
+      log(e.toString());
+    } finally {
+      if (context.mounted) {
+        context.loaderOverlay.hide();
+      }
+    }
   }
 
   @override

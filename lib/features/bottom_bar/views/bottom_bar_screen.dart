@@ -24,7 +24,7 @@ class BottomBarScreen extends StatelessWidget {
 
     // Removed SosScreen from the list
     final List<Widget> screens = [
-      const HomeScreen(),
+      HomeScreen(),
       const ChatListScreen(),
       const ReportsScreen(),
       const SettingsScreen(),
