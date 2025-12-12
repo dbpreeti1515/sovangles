@@ -100,6 +100,36 @@ class VerifyOtpController extends GetxController {
     }
   }
 
+  // verify New Phone Number
+  Future<void> verifyNewNumber(
+    BuildContext context, {
+    required String phoneNumber,
+    required String otp,
+  }) async {
+    try {
+      context.loaderOverlay.show();
+      final body = {"phoneNumber": phoneNumber, "otp": otp};
+      final response = await authRepo.verifyNewNumber(body);
+      final model = VerifyOtpModel.fromJson(response);
+      if (model.status == true) {
+        AppSnackBar.showToast(message: model.message);
+        context.pop();
+      } else {
+        AppSnackBar.showToast(message: model.message);
+      }
+    } catch (e, stackTrace) {
+      log("Error: $e");
+      log("StackTrace: $stackTrace");
+      AppSnackBar.showToast(
+        message: e.toString().replaceAll("Error during communication", ""),
+      );
+    } finally {
+      if (context.mounted) {
+        context.loaderOverlay.hide();
+      }
+    }
+  }
+
   // For resend otp
   Future<void> resendOtp(
     BuildContext context, {

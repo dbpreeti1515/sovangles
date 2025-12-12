@@ -38,6 +38,7 @@ class AppSvgs {
   static const String earnIcon = '$svgURL/earn_icon.svg';
   static const String bottomImage = 'assets/svgs/bottom_image.svg';
   static const String bottomLogo = '$svgURL/bottom_logo.svg';
+  static const String appLogo = '$svgURL/app_logo.svg';
 
   static const String groupIcon = '$svgURL/group.svg';
   static const String phoneIcon = '$svgURL/alert_call.svg';

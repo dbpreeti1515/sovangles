@@ -3,21 +3,26 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
-import 'package:sovangels/features/profile_section/common_model/profile_model.dart';
+import 'package:sovangels/features/profile_section/common_model/profile_model.dart'; 
 import 'package:sovangels/features/profile_section/common_model/profile_service.dart';
+import 'package:sovangels/features/profile_section/setting_section/controllers/notification_controller.dart';
 
 class ProfileController extends GetxController {
+  final notificationController = Get.put(NotificationController());
+
   // Observable profile data
   final Rx<ProfileModel?> profile = Rx<ProfileModel?>(null);
 
   final RxBool isLoading = false.obs;
   final RxBool isUpdating = false.obs;
   final RxInt selectedTab = 0.obs;
-  final PageController pageController = PageController();
+  late final PageController pageController;
 
   @override
   void onInit() {
     super.onInit();
+    // Initialize PageController with current selectedTab value
+    pageController = PageController(initialPage: selectedTab.value);
     refreshProfile();
   }
 

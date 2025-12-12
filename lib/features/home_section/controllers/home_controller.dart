@@ -17,6 +17,25 @@ class HomeScreenController extends GetxController {
     null,
   );
 
+  final List<LatLng> listOfLatLng = [
+    LatLng(22.7005, 75.8831),
+    LatLng(22.6971, 75.8802),
+    LatLng(22.7018, 75.8799),
+    LatLng(22.6964, 75.8838),
+    LatLng(22.6992, 75.8855),
+    LatLng(22.7023, 75.8820),
+    LatLng(22.6959, 75.8796),
+    LatLng(22.7030, 75.8842),
+    LatLng(22.6998, 75.8788),
+    LatLng(22.6976, 75.8859),
+    LatLng(22.7012, 75.8871),
+    LatLng(22.6948, 75.8825),
+    LatLng(22.7035, 75.8807),
+    LatLng(22.6955, 75.8849),
+    LatLng(22.6981, 75.8878),
+    LatLng(22.7028, 75.8864),
+  ];
+
   //---------------------------- Rx Variables ----------------------------------
   final RxSet<Marker> markers = <Marker>{}.obs; // markers for the map
   final RxBool isLoading = false.obs; // for manage a loading state
@@ -119,16 +138,11 @@ class HomeScreenController extends GetxController {
 
   // ------------------- Add Heatmap Data Markers -----------------
   void addHeatmapMarkers() {
-    final List<LatLng> fixedHeatmapPoints = [
-      const LatLng(22.6987, 75.8817),
-      const LatLng(22.710403, 75.850994),
-    ];
-
     markers.removeWhere((m) => m.markerId.value.startsWith('heatmap_point'));
 
     // 2. Iterate and create a marker for each point
-    for (int i = 0; i < fixedHeatmapPoints.length; i++) {
-      final point = fixedHeatmapPoints[i];
+    for (int i = 0; i < listOfLatLng.length; i++) {
+      final point = listOfLatLng[i];
       final markerId = MarkerId('heatmap_point_$i');
       String title = 'Risk Zone ${i + 1}';
 

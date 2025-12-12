@@ -78,12 +78,14 @@ class HomeScreen extends StatelessWidget {
                 Heatmap(
                   heatmapId: const HeatmapId('heatmap'),
                   data: [
-                    WeightedLatLng(
-                      mapController.userLocation.value ?? LatLng(0, 0),
-                      weight: 1.0,
+                    if (mapController.userLocation.value != null)
+                      WeightedLatLng(
+                        mapController.userLocation.value!,
+                        weight: 1.0,
+                      ),
+                    ...mapController.listOfLatLng.map(
+                      (latLng) => WeightedLatLng(latLng, weight: 1.0),
                     ),
-                    WeightedLatLng(LatLng(22.6987, 75.8817), weight: 1.0),
-                    WeightedLatLng(LatLng(22.710403, 75.850994), weight: 1.0),
                   ],
                   radius: HeatmapRadius.fromPixels(
                     mapController.getDynamicRadius(mapController.zoom.value),

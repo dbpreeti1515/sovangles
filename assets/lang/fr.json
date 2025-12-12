@@ -43,6 +43,8 @@
     "sendOtp": "Envoyer le code",
     "forgotDesc": "Entrez votre numéro enregistré et nous vous enverrons un code pour réinitialiser votre mot de passe.",
     "forgotPassword": "Mot de passe oublié",
+    "verifyNewNumberDesc1": "Veuillez vérifier l’OTP pour mettre à jour votre ",
+    "verifyNewNumberDesc2": "numéro de téléphone. Sans vérification, le nouveau numéro ne sera pas enregistré.",
 
     "verify": "Vérifier",
     "otpVerification": "Vérification du code",
@@ -75,6 +77,9 @@
     "setting": "Paramètre",
     "accountSetting": "Paramètres du compte",
     "helpAndSupport": "Aide et commentaires",
+    "thankYouForReachingOut": "Merci pour votre message !",
+    "weHaveReceivedYourMessageAndWillGetBackToYouSoonYourFeedbackIsImportantToUs": "Nous avons reçu votre message et vous répondrons dès que possible. Votre feedback est important pour nous !",
+    "returnToHome": "Retour à l'accueil",
     "editProfile": "Modifier le profil",
     "userLevel": "Niveau d'utilisateur",
     "yourTrustScoreAffectsTheWeightOfYourReportsAndReviews": "Votre score de confiance influence le poids de vos rapports et avis",

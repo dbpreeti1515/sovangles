@@ -47,4 +47,113 @@ class ProfileRepo {
       rethrow;
     }
   }
+
+  // Verify Update Phone Number
+  Future<MapSD> verifyNewPhoneNumber(MapSD body) async {
+    try {
+      return await services.sendHttpRequest0(
+        url: AppUrls.verifyNewPhoneNumber,
+        method: DioMethod.post,
+        body: body,
+        useToken: true,
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  // for get emergency contact
+  Future<MapSD> getEmergencyContact() async {
+    try {
+      return await services.sendHttpRequest0(
+        url: AppUrls.getEmergencyContact,
+        method: DioMethod.get,
+        useToken: true,
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  // for add emergency contact
+  Future<MapSD> addEmergencyContact(MapSD body) async {
+    try {
+      return await services.sendHttpRequest0(
+        url: AppUrls.addEmergencyContact,
+        method: DioMethod.post,
+        body: body,
+        useToken: true,
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  // for edit emergency contact
+  Future<MapSD> editEmergencyContact(String id, MapSD body) async {
+    try {
+      return await services.sendHttpRequest0(
+        url: "${AppUrls.updateEmergencyContact}/$id",
+        method: DioMethod.put,
+        body: body,
+        useToken: true,
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  // for delete emergency contact
+  Future<MapSD> deleteEmergencyContact(String id) async {
+    try {
+      return await services.sendHttpRequest0(
+        url: "${AppUrls.deleteEmergencyContact}/$id",
+        method: DioMethod.delete,
+        useToken: true,
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  // for help and support
+  Future<MapSD> helpAndSupport(MapSD body) async {
+    try {
+      return await services.sendHttpRequest0(
+        url: AppUrls.helpAndSupport,
+        method: DioMethod.post,
+        body: body,
+        useToken: true,
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  // for get notification settings
+  Future<MapSD> getNotificationSettings() async {
+    try {
+      return await services.sendHttpRequest0(
+        url: AppUrls.getNotificationSettings,
+        method: DioMethod.get,
+        useToken: true,
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  // for update notification settings
+  Future<MapSD> updateNotificationSettings(MapSD body) async {
+    try {
+      return await services.sendHttpRequest0(
+        url: AppUrls.updateNotificationSettings,
+        method: DioMethod.put,
+        body: body,
+        useToken: true,
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
 }

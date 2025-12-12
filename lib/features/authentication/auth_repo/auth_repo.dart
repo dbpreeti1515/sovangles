@@ -69,4 +69,17 @@ class AuthRepo {
       rethrow;
     }
   }
+
+  Future<MapSD> verifyNewNumber(MapSD body) async {
+    try {
+      return await services.sendHttpRequest0(
+        url: AppUrls.verifyNewPhoneNumber,
+        method: DioMethod.post,
+        body: body,
+        useToken: false,
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
 }

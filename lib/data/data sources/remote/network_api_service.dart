@@ -28,7 +28,7 @@ class AuthInterceptor extends Interceptor {
       try {
         final headers = await UserPreferences().getHeader();
         options.headers.addAll(headers);
-        log("Dio Request Headers Added: ${headers.keys}");
+        log("Dio Request Headers Added: ${headers.toString()}");
       } catch (e) {
         log("Error fetching headers: $e");
       }

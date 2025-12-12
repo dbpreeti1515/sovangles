@@ -3,7 +3,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sovangels/features/profile_section/setting_section/controllers/emergancy_contact_controller.dart';
-import 'package:sovangels/features/profile_section/setting_section/models/emargency_contact_model.dart';
+import 'package:sovangels/features/profile_section/setting_section/models/get_emargency_contact_model.dart';
 import 'package:sovangels/utils/components/buttons/app_button.dart';
 import 'package:sovangels/utils/components/dropdown/app_drop_down.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
@@ -18,7 +18,7 @@ import 'package:sovangels/utils/validators/validators.dart';
 void showAddEmergencyContactDialogue(
   BuildContext context, {
   required EmerancyContactController controller,
-  EmergencyContactModel? contactToEdit,
+  GetEmergencyContactData? contactToEdit,
   int? index,
 }) {
   final sizer = AppSizer(context);
@@ -154,7 +154,13 @@ void showAddEmergencyContactDialogue(
                             : AppStrings.addContact(context),
                         onPressed: () {
                           if (controller.formKey.currentState!.validate()) {
-                            controller.saveContact();
+                            if (contactToEdit != null && index != null) {
+                              controller.editEmergencyContact(
+                                contactToEdit.sId ?? '',
+                              );
+                            } else {
+                              controller.addEmergencyContact();
+                            }
                             context.pop();
                           }
                         },

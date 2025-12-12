@@ -42,7 +42,8 @@
     "sendOtp": "Send OTP",
     "forgotDesc": "Enter your registered number and we’ll send you an OTP to reset your password.",
     "forgotPassword": "Forgot Password",
-    
+    "verifyNewNumberDesc1": "Please verify the OTP to update your ",
+    "verifyNewNumberDesc2": " phone number. Without verification, the new number won’t be saved",
     "verify": "Verify",
     "otpVerification": "OTP Verification",
     "letsVerifyPhNum": "Let’s Verify Your Phone Number",
@@ -54,7 +55,7 @@
     "verifyDesc2": " go ahead and enter it below",
     "youCanResendTheCodeIn": "You can resend the code in",
     "seconds": "seconds",
-  
+
     "yourProfile": "Your Profile",
     "trackYourContributionsAndSafetyImpact": "Track your contributions and safety impact",
     "logout": "Logout",
@@ -76,6 +77,9 @@
     "setting": "Setting",
     "accountSetting": "Account Setting",
     "helpAndSupport": "Help & Feedback",
+    "thankYouForReachingOut": "Thank You for Reaching Out!",
+    "weHaveReceivedYourMessageAndWillGetBackToYouSoonYourFeedbackIsImportantToUs": "We’ve received your message and will get back to you soon. Your feedback is important to us!",
+    "returnToHome": "Return To Home",
     "editProfile": "Edit Profile",
     "userLevel": "User Level",
     "yourTrustScoreAffectsTheWeightOfYourReportsAndReviews": "Your trust score affects the weight of your reports and reviews",

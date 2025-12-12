@@ -14,4 +14,20 @@ class AppUrls {
   static const String updateProfile = "/api/v1/user/me";
   static const String updateProfilePicture = "/api/v1/user/profile-picture";
   static const String updatePassword = "/api/v1/user/password";
+  static const String verifyNewPhoneNumber = "/api/v1/user/verify-phone-number";
+
+  //  For add emergency contact section
+  static const String addEmergencyContact = "/api/v1/user/emergency-contact";
+  static const String getEmergencyContact = "/api/v1/user/emergency-contact";
+  static const String updateEmergencyContact = "/api/v1/user/emergency-contact";
+  static const String deleteEmergencyContact = "/api/v1/user/emergency-contact";
+
+  // for help and support section
+  static const String helpAndSupport = "/api/v1/user/write-query";
+
+  // for notification section
+  static const String getNotificationSettings =
+      "/api/v1/user/notification-setting";
+  static const String updateNotificationSettings =
+      "/api/v1/user/notification-setting";
 }

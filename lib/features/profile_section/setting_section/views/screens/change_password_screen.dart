@@ -87,12 +87,22 @@ class ChangePasswordScreen extends StatelessWidget {
           ),
         ),
         bottomNavigationBar: SafeArea(
-          child: Padding(
-            padding: EdgeInsets.only(
-              left: appSizer.w(22),
-              right: appSizer.w(22),
-              bottom: appSizer.h(22),
-              top: appSizer.h(10),
+          child: Container(
+            height: appSizer.h(98),
+            width: appSizer.w(402),
+            decoration: BoxDecoration(
+              color: AppColors.white,
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withAlpha((.2 * 255).round()),
+                  blurRadius: 5,
+                  offset: const Offset(0, 1),
+                ),
+              ],
+            ),
+            padding: EdgeInsets.symmetric(
+              horizontal: appSizer.w(22),
+              vertical: appSizer.h(22),
             ),
             child: AppButton(
               text: AppStrings.submit(context),

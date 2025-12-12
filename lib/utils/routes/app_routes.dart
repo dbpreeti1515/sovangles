@@ -5,6 +5,7 @@ import 'package:sovangels/features/chatting_section/views/screens/chat_detail_sc
 import 'package:sovangels/features/home_section/views/screens/map_screen.dart';
 import 'package:sovangels/features/profile_section/setting_section/views/screens/change_language_screen.dart';
 import 'package:sovangels/features/profile_section/setting_section/views/screens/emergency_contact_screen.dart';
+import 'package:sovangels/features/profile_section/setting_section/views/screens/verify_new_number.dart';
 import 'package:sovangels/features/report_section/views/screens/select_location_screen.dart';
 import 'package:sovangels/features/splash_screen/views/splash_screen.dart';
 import 'package:sovangels/utils/routes/app_constants.dart';
@@ -221,6 +222,18 @@ class AppRoutes {
             context,
             state,
             SelectLocationScreen(metroOnly: metroOnly),
+          );
+        },
+      ),
+      GoRoute(
+        path: AppConstants.verifyNewNumberRoute,
+        pageBuilder: (context, state) {
+          final data = state.extra as Map<String, dynamic>;
+          final number = data['number'] as String? ?? 'phone number';
+          return _buildTransitionPage(
+            context,
+            state,
+            VerifyNewNumberScreen(number: number),
           );
         },
       ),
