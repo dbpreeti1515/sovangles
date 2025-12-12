@@ -100,10 +100,14 @@ class OverviewTab extends StatelessWidget {
                           height: sizer.h(60),
                           width: sizer.w(60),
                           decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(sizer.w(100)),
+                            shape: BoxShape.circle,
+                            border: Border.all(
+                              color: AppColors.primary,
+                              width: sizer.w(1),
+                            ),
                           ),
                           child: ClipRRect(
-                            borderRadius: BorderRadius.circular(sizer.w(25)),
+                            borderRadius: BorderRadius.circular(sizer.w(100)),
                             child: CacheImage(
                               image: user?.data?.profilePicture ?? '',
                               width: sizer.w(25),
@@ -167,7 +171,11 @@ class OverviewTab extends StatelessWidget {
                                             CrossAxisAlignment.center,
                                         spacing: sizer.w(4),
                                         children: [
-                                          controller.profile.value?.isVerified ?? false
+                                          controller
+                                                      .profile
+                                                      .value
+                                                      ?.isVerified ??
+                                                  false
                                               ? Image.asset(
                                                   AppImagesPng.verified,
                                                   width: sizer.w(16),

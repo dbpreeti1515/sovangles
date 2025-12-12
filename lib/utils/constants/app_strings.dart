@@ -146,6 +146,17 @@ class AppStrings {
       _translate(context, 'accountSetting');
   static String helpAndSupport(BuildContext context) =>
       _translate(context, 'helpAndSupport');
+  static String thankYouForReachingOut(BuildContext context) =>
+      _translate(context, 'thankYouForReachingOut');
+  static String returnToHome(BuildContext context) =>
+      _translate(context, 'returnToHome');
+  static String
+  weHaveReceivedYourMessageAndWillGetBackToYouSoonYourFeedbackIsImportantToUs(
+    BuildContext context,
+  ) => _translate(
+    context,
+    'weHaveReceivedYourMessageAndWillGetBackToYouSoonYourFeedbackIsImportantToUs',
+  );
   static String editProfile(BuildContext context) =>
       _translate(context, 'editProfile');
   static String userLevel(BuildContext context) =>
@@ -200,6 +211,10 @@ class AppStrings {
       _translate(context, 'changePassword');
   static String changePasswordDesc(BuildContext context) =>
       _translate(context, 'changePasswordDesc');
+  static String verifyNewNumberDesc1(BuildContext context) =>
+      _translate(context, 'verifyNewNumberDesc1');
+  static String verifyNewNumberDesc2(BuildContext context) =>
+      _translate(context, 'verifyNewNumberDesc2');
 
   // --- ID Verification Screen ---
   static String passport(BuildContext context) =>

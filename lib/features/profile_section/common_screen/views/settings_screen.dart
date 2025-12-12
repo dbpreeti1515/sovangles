@@ -18,6 +18,19 @@ class SettingsScreen extends StatelessWidget {
     final ProfileController controller = Get.put(ProfileController());
     AppSizer sizer = AppSizer(context);
 
+    // Sync PageView with selectedTab when widget is built
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      // Use a small delay to ensure PageView is fully attached
+      Future.delayed(const Duration(milliseconds: 10), () {
+        if (controller.pageController.hasClients) {
+          final currentPage = controller.pageController.page?.round() ?? 0;
+          if (currentPage != controller.selectedTab.value) {
+            controller.pageController.jumpToPage(controller.selectedTab.value);
+          }
+        }
+      });
+    });
+
     return Scaffold(
       backgroundColor: AppColors.white1,
       body: Stack(

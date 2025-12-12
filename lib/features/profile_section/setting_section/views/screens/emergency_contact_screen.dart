@@ -112,6 +112,16 @@ class EmergencyContactScreen extends StatelessWidget {
               SizedBox(height: sizer.h(20)),
               // --- Contact List/Empty State ---
               Obx(() {
+                if (controller.isLoadingContacts.value) {
+                  return Center(
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(vertical: sizer.h(40)),
+                      child: const CircularProgressIndicator(
+                        color: AppColors.primary,
+                      ),
+                    ),
+                  );
+                }
                 if (controller.contacts.isEmpty) {
                   return Column(
                     crossAxisAlignment: CrossAxisAlignment.center,
@@ -166,7 +176,9 @@ class EmergencyContactScreen extends StatelessWidget {
                           AppBottomSheet.showCustomBottomSheet(
                             context,
                             submitTap: () {
-                              controller.removeContact(index);
+                              controller.deleteEmergencyContact(
+                                contact.sId ?? '',
+                              );
                               context.pop();
                             },
                             message:
@@ -228,10 +240,22 @@ class EmergencyContactScreen extends StatelessWidget {
       ),
       // Save Changes Button
       bottomNavigationBar: SafeArea(
-        child: Padding(
+        child: Container(
+          height: sizer.h(98),
+          width: sizer.w(402),
+          decoration: BoxDecoration(
+            color: AppColors.white,
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withAlpha((.2 * 255).round()),
+                blurRadius: 5,
+                offset: const Offset(0, 1),
+              ),
+            ],
+          ),
           padding: EdgeInsets.symmetric(
-            horizontal: sizer.w(15),
-            vertical: sizer.h(20),
+            horizontal: sizer.w(22),
+            vertical: sizer.h(22),
           ),
           child: AppButton(
             text: AppStrings.saveChanges(context),

@@ -52,6 +52,7 @@ class ChangePasswordController extends GetxController {
             message: response["message"] ?? '',
           );
         }
+        clearAllControllers();
       }
     } catch (e) {
       log(e.toString());
@@ -60,6 +61,15 @@ class ChangePasswordController extends GetxController {
         context.loaderOverlay.hide();
       }
     }
+  }
+
+  void clearAllControllers() {
+    currentPasswordController.clear();
+    newPasswordController.clear();
+    confirmPasswordController.clear();
+    isCurrentPasswordVisible.value = false;
+    isNewPasswordVisible.value = false;
+    isConfirmPasswordVisible.value = false;
   }
 
   @override

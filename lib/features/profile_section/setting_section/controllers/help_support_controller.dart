@@ -1,66 +1,53 @@
+import 'dart:developer';
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
+import 'package:sovangels/features/profile_section/profile_repo/profile_repo.dart';
+import 'package:sovangels/utils/components/dialogue/app_dialogue.dart';
 
 class HelpSupportController extends GetxController {
-  final TextEditingController queryController = TextEditingController();
-  final RxBool _isSubmitting = false.obs;
+  // ------------------------------ Controllers ------------------------------
+  final TextEditingController messegeController = TextEditingController();
 
-  bool get isSubmitting => _isSubmitting.value;
+  // ------------------------------ Rx Variables ------------------------------
+  final RxBool isSubmitting = false.obs;
 
-  Future<void> submitQuery() async {
-    if (queryController.text.trim().isEmpty) {
-      Get.snackbar(
-        'Error',
-        'Please enter your query',
-        snackPosition: SnackPosition.BOTTOM,
-        backgroundColor: Colors.red,
-        colorText: Colors.white,
-      );
-      return;
-    }
+  // ------------------------------ Repositories ------------------------------
+  final ProfileRepo profileRepo = ProfileRepo();
 
-    _isSubmitting.value = true;
-
+  // ------------------------------ API Calls ------------------------------
+  Future<void> submitQuery(BuildContext context) async {
     try {
-      // Simulate API call
-      await Future.delayed(const Duration(seconds: 2));
-
-      Get.snackbar(
-        'Success',
-        'Your query has been submitted successfully!',
-        snackPosition: SnackPosition.BOTTOM,
-        backgroundColor: Colors.green,
-        colorText: Colors.white,
-      );
-
-      // Clear form
-      queryController.clear();
+      isSubmitting.value = true;
+      final body = {"message": messegeController.text};
+      final response = await profileRepo.helpAndSupport(body);
+      if (response['status'] == true) {
+        if (context.mounted) {
+          AppDialogue.helpAndSupportDialog(
+            context,
+            onTap: () {
+              context.pop();
+              context.pop();
+            },
+          );
+        }
+      } else {
+        if (context.mounted) {
+          Fluttertoast.showToast(msg: response['message']);
+        }
+      }
     } catch (e) {
-      Get.snackbar(
-        'Error',
-        'Failed to submit query. Please try again.',
-        snackPosition: SnackPosition.BOTTOM,
-        backgroundColor: Colors.red,
-        colorText: Colors.white,
-      );
+      log('Error submitting query: $e');
+      if (context.mounted) {}
     } finally {
-      _isSubmitting.value = false;
+      isSubmitting.value = false;
     }
-  }
-
-  void openEmailSupport() {
-    // In a real app, this would open the email client
-    Get.snackbar(
-      'Email Support',
-      'support@sovangel.com',
-      snackPosition: SnackPosition.BOTTOM,
-      duration: const Duration(seconds: 3),
-    );
   }
 
   @override
   void onClose() {
-    queryController.dispose();
+    messegeController.dispose();
     super.onClose();
   }
 }

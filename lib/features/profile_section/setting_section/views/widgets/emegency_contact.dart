@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:sovangels/features/profile_section/setting_section/models/emargency_contact_model.dart';
+import 'package:sovangels/features/profile_section/setting_section/models/get_emargency_contact_model.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/constants/app_svgs.dart';
 
 class ContactCard extends StatelessWidget {
-  final EmergencyContactModel contact;
+  final GetEmergencyContactData contact;
   final VoidCallback onEdit;
   final VoidCallback onDelete;
   final AppSizer sizer;
@@ -37,7 +37,7 @@ class ContactCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           AppText(
-            text: contact.name,
+            text: contact.name ?? '',
             fontSize: sizer.w(16),
             fontWeight: FontWeight.w600,
             color: AppColors.shelterBlack,
@@ -45,7 +45,7 @@ class ContactCard extends StatelessWidget {
           ),
           SizedBox(height: sizer.w(4)),
           AppText(
-            text: contact.phoneNumber,
+            text: contact.phoneNo ?? '',
             fontSize: sizer.w(14),
             fontWeight: FontWeight.w500,
             color: AppColors.greyText,
@@ -55,7 +55,7 @@ class ContactCard extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               AppText(
-                text: contact.relation,
+                text: contact.relationship ?? '',
                 fontSize: sizer.w(14),
                 fontWeight: FontWeight.w500,
                 color: AppColors.greyText,

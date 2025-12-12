@@ -12,6 +12,7 @@ class AppConstants {
   static const String bottomBarRoute = '/bottom-bar';
   static const String editProfileRoute = '/edit_profile_screen';
   static const String createPasswordRoute = '/create-password';
+  static const String verifyNewNumberRoute = '/verify-new-number';
 
   static const String notificationRoute = '/notification_screen';
   static const String helpSupportRoute = '/help_support_screen';

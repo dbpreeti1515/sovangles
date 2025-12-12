@@ -44,38 +44,36 @@ class EditProfileScreen extends StatelessWidget {
           ),
           bottomNavigationBar: SafeArea(
             child: Container(
+              height: appSizer.h(98),
+              width: appSizer.w(402),
               decoration: BoxDecoration(
                 color: AppColors.white,
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.1),
-                    blurRadius: 10,
-                    offset: const Offset(0, -2),
+                    color: Colors.black.withAlpha((.2 * 255).round()),
+                    blurRadius: 5,
+                    offset: const Offset(0, 1),
                   ),
                 ],
               ),
-              child: Padding(
-                padding: EdgeInsets.only(
-                  left: appSizer.w(22),
-                  right: appSizer.w(22),
-                  bottom: appSizer.h(22),
-                  top: appSizer.h(10),
-                ),
-                child: AppButton(
-                  text: AppStrings.saveChanges(context),
-                  color: AppColors.goldenAmber2,
-                  textColor: AppColors.white,
-                  fontSize: appSizer.w(16),
-                  fontWeight: FontWeight.w600,
-                  borderRadius: appSizer.w(10),
-                  borderColor: AppColors.goldenAmber2,
-                  height: appSizer.h(44),
-                  onPressed: () {
-                    if (formKey.currentState!.validate()) {
-                      controller.updateProfile(context);
-                    }
-                  },
-                ),
+              padding: EdgeInsets.symmetric(
+                horizontal: appSizer.w(22),
+                vertical: appSizer.h(22),
+              ),
+              child: AppButton(
+                text: AppStrings.saveChanges(context),
+                color: AppColors.goldenAmber2,
+                textColor: AppColors.white,
+                fontSize: appSizer.w(16),
+                fontWeight: FontWeight.w600,
+                borderRadius: appSizer.w(10),
+                borderColor: AppColors.goldenAmber2,
+                height: appSizer.h(44),
+                onPressed: () {
+                  if (formKey.currentState!.validate()) {
+                    controller.updateProfile(context);
+                  }
+                },
               ),
             ),
           ),
@@ -90,16 +88,21 @@ class EditProfileScreen extends StatelessWidget {
                     child: Stack(
                       alignment: Alignment.bottomRight,
                       children: [
-                        CircleAvatar(
-                          radius: appSizer.w(50),
-                          backgroundColor: Colors.grey.shade200,
+                        Container(
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            border: Border.all(
+                              color: AppColors.primary,
+                              width: appSizer.w(1),
+                            ),
+                          ),
                           child: Obx(
                             () => ClipOval(
                               child: (controller.profileImagePath.isNotEmpty)
                                   ? CacheImage(
                                       image: controller.profileImagePath.value,
-                                      width: appSizer.w(200),
-                                      height: appSizer.h(200),
+                                      width: appSizer.w(100),
+                                      height: appSizer.h(100),
                                       fit: BoxFit.cover,
                                     )
                                   : Image.asset(
