@@ -6,6 +6,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:sovangels/utils/components/appbar/simple_app_bar.dart';
 import 'package:sovangels/utils/components/bottom_sheet/app_bottom_sheet.dart';
 import 'package:sovangels/utils/components/image/cache_image.dart';
+import 'package:sovangels/utils/components/image_view/image_view.dart';
 import 'package:sovangels/utils/components/textfields/phone_field.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_image_png.dart';
@@ -97,20 +98,31 @@ class EditProfileScreen extends StatelessWidget {
                             ),
                           ),
                           child: Obx(
-                            () => ClipOval(
-                              child: (controller.profileImagePath.isNotEmpty)
-                                  ? CacheImage(
-                                      image: controller.profileImagePath.value,
-                                      width: appSizer.w(100),
-                                      height: appSizer.h(100),
-                                      fit: BoxFit.cover,
-                                    )
-                                  : Image.asset(
-                                      AppImagesPng.profileUser,
-                                      width: 90,
-                                      height: 90,
-                                      fit: BoxFit.cover,
-                                    ),
+                            () => GestureDetector(
+                              onTap: () {
+                                if (controller.profileImagePath.isEmpty) return;
+
+                                ImageView.showImageView(
+                                  context: context,
+                                  image: controller.profileImagePath.value,
+                                );
+                              },
+                              child: ClipOval(
+                                child: (controller.profileImagePath.isNotEmpty)
+                                    ? CacheImage(
+                                        image:
+                                            controller.profileImagePath.value,
+                                        width: appSizer.w(102),
+                                        height: appSizer.h(100),
+                                        fit: BoxFit.cover,
+                                      )
+                                    : Image.asset(
+                                        AppImagesPng.profileUser,
+                                        width: 90,
+                                        height: 90,
+                                        fit: BoxFit.cover,
+                                      ),
+                              ),
                             ),
                           ),
                         ),

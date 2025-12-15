@@ -8,26 +8,28 @@ class Validator {
 
   // VALIDATE EMAIL
   static String? validateEmail(String? value, BuildContext context) {
-    if (value == null || value.isEmpty) {
+    if (value == null || value.trim().isEmpty) {
       return AppStrings.pleaseEnterYourEmailAddress(context);
     }
-    final regex = RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$');
-    return !regex.hasMatch(value)
-        ? AppStrings.enterAValidEmailAddress(context)
-        : null;
+
+    final emailRegex = RegExp(
+      r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$',
+    );
+
+    return emailRegex.hasMatch(value.trim())
+        ? null
+        : AppStrings.enterAValidEmailAddress(context);
   }
 
   // VALIDATE PASSWORD
   static String? validatePassword(String? value, BuildContext context) {
     if (value == null || value.isEmpty) {
       return AppStrings.passwordIsRequired(context);
-    } else if (value.length < 8 ) {
+    } else if (value.length < 8) {
       return AppStrings.passwordMustBeAtLeast8CharactersLong(context);
-    }
-    else if (value.length > 16) {
+    } else if (value.length > 16) {
       return AppStrings.passwordMustBeLessThan16CharactersLong(context);
-    }
-     else if (!RegExp(r'(?=.*[A-Z])').hasMatch(value)) {
+    } else if (!RegExp(r'(?=.*[A-Z])').hasMatch(value)) {
       return AppStrings.passwordMustContainAtLeastOneUppercaseLetter(context);
     } else if (!RegExp(r'(?=.*[a-z])').hasMatch(value)) {
       return AppStrings.passwordMustContainAtLeastOneLowercaseLetter(context);
@@ -144,11 +146,9 @@ class Validator {
       r'^[A-Za-z,.\-]+(?: [A-Za-z,.\-]+)*$',
     ).hasMatch(value.trim())) {
       return AppStrings.pleaseEnterValidName(context);
-    } 
-    else if (value.length <= 3) {
+    } else if (value.length <= 3) {
       return AppStrings.nameMustBeAtLeast3CharactersLong(context);
-    }
-    else {
+    } else {
       return null;
     }
   }

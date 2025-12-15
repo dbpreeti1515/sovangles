@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sovangels/features/home_section/controllers/current_user_controller.dart';
 import 'package:sovangels/utils/components/image/cache_image.dart';
+import 'package:sovangels/utils/components/image_view/image_view.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
 import 'package:sovangels/utils/routes/app_constants.dart';
@@ -96,26 +97,34 @@ class OverviewTab extends StatelessWidget {
                       spacing: sizer.w(15),
                       mainAxisAlignment: MainAxisAlignment.start,
                       children: [
-                        Container(
-                          height: sizer.h(60),
-                          width: sizer.w(60),
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            border: Border.all(
-                              color: AppColors.primary,
-                              width: sizer.w(1),
-                            ),
-                          ),
-                          child: ClipRRect(
-                            borderRadius: BorderRadius.circular(sizer.w(100)),
-                            child: CacheImage(
+                        GestureDetector(
+                          onTap: () {
+                            ImageView.showImageView(
+                              context: context,
                               image: user?.data?.profilePicture ?? '',
-                              width: sizer.w(25),
-                              height: sizer.h(25),
-                              fit: BoxFit.cover,
-                              errorWidget: Image.asset(
-                                AppImagesPng.profileUser,
-                                fit: BoxFit.fill,
+                            );
+                          },
+                          child: Container(
+                            height: sizer.h(60),
+                            width: sizer.w(62),
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              border: Border.all(
+                                color: AppColors.primary,
+                                width: sizer.w(1),
+                              ),
+                            ),
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(sizer.w(100)),
+                              child: CacheImage(
+                                image: user?.data?.profilePicture ?? '',
+                                width: sizer.w(25),
+                                height: sizer.h(25),
+                                fit: BoxFit.cover,
+                                errorWidget: Image.asset(
+                                  AppImagesPng.profileUser,
+                                  fit: BoxFit.fill,
+                                ),
                               ),
                             ),
                           ),
