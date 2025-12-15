@@ -4,7 +4,6 @@ import 'storage_utility.dart';
 
 class UserPreferences {
   final AppLocalStorage _storage = AppLocalStorage.instance();
-  bool isLoggingOut = false;
 
 
   //------------------------------------ First-Time App Open ------------------------------------//

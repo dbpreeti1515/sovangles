@@ -70,7 +70,10 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
-  final LanguageController languageController = Get.put(LanguageController());
+  final LanguageController languageController = Get.put(
+    LanguageController(),
+    permanent: true,
+  );
 
   @override
   void initState() {

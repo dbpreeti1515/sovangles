@@ -209,7 +209,6 @@ class SettingsTab extends StatelessWidget {
                           UserPreferences().removeToken();
                           UserPreferences().removeUserData();
                           context.go(AppConstants.signupRoute);
-                          Get.put(LanguageController());
                         },
                       );
                     },
@@ -234,7 +233,6 @@ class SettingsTab extends StatelessWidget {
                               UserPreferences().removeToken();
                               UserPreferences().removeUserData();
                               context.go(AppConstants.signupRoute);
-                              Get.put(LanguageController());
                             },
                           );
                         },
