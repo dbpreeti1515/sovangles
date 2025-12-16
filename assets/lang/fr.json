@@ -337,7 +337,10 @@
     "selectedRouteIsNoLongerAvailable": "L'itinéraire sélectionné n'est plus disponible.",
     "locationServicesDisabled": "Les services de localisation sont désactivés. Veuillez les activer.",
     "routeUpdatedToMatchYourCurrentDirection": "Itinéraire mis à jour pour correspondre à votre direction actuelle.",   
-    "youAreGoingTheWrongWayNoRouteAvailableToYourDestination": "Vous êtes sur la mauvaise voie. Aucun itinéraire disponible pour votre destination."
+    "youAreGoingTheWrongWayNoRouteAvailableToYourDestination": "Vous êtes sur la mauvaise voie. Aucun itinéraire disponible pour votre destination.",
+    "privacyPolicyNotFound": "Politique de confidentialité non trouvée",
+    "termsAndConditionsNotFound": "Conditions générales non trouvées",
+    "retry": "Réessayer"
 
 }
 

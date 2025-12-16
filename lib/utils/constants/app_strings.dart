@@ -667,4 +667,9 @@ class AppStrings {
     context,
     'youAreGoingTheWrongWayNoRouteAvailableToYourDestination',
   );
+  static String privacyPolicyNotFound(BuildContext context) =>
+      _translate(context, 'privacyPolicyNotFound');
+  static String termsAndConditionsNotFound(BuildContext context) =>
+      _translate(context, 'termsAndConditionsNotFound');
+  static String retry(BuildContext context) => _translate(context, 'retry');
 }

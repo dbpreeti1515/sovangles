@@ -338,6 +338,8 @@
     "selectedRouteIsNoLongerAvailable": "Selected route is no longer available.",
     "locationServicesDisabled": "Location services are disabled. Please enable them.",
     "routeUpdatedToMatchYourCurrentDirection": "Route updated to match your current direction.",
-    "youAreGoingTheWrongWayNoRouteAvailableToYourDestination": "You are going the wrong way. No route available to your destination."
-
+    "youAreGoingTheWrongWayNoRouteAvailableToYourDestination": "You are going the wrong way. No route available to your destination.",
+    "privacyPolicyNotFound": "Privacy Policy Not Found",
+    "termsAndConditionsNotFound": "Terms and Conditions Not Found",
+    "retry": "Retry"
   }

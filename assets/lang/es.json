@@ -336,6 +336,9 @@
     "selectedRouteIsNoLongerAvailable": "La ruta seleccionada ya no está disponible.",
     "locationServicesDisabled": "Los servicios de ubicación están desactivados. Por favor actívalos.",
     "routeUpdatedToMatchYourCurrentDirection": "Ruta actualizada para coincidir con tu dirección actual.",
-    "youAreGoingTheWrongWayNoRouteAvailableToYourDestination": "Estás en la dirección incorrecta. No hay rutas disponibles para tu destino."
+    "youAreGoingTheWrongWayNoRouteAvailableToYourDestination": "Estás en la dirección incorrecta. No hay rutas disponibles para tu destino.",
+    "privacyPolicyNotFound": "Política de privacidad no encontrada",
+    "termsAndConditionsNotFound": "Términos y condiciones no encontrados",
+    "retry": "Reintentar"
 }
 

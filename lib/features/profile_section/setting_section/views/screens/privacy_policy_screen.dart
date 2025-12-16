@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:get/get.dart';
+import 'package:lottie/lottie.dart';
 import 'package:sovangels/features/profile_section/setting_section/controllers/cms_controller.dart';
 import 'package:sovangels/utils/components/appbar/simple_app_bar.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
+import 'package:sovangels/utils/constants/app_json_image.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
 
 class PrivacyPolicyScreen extends StatelessWidget {
@@ -29,12 +31,9 @@ class PrivacyPolicyScreen extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                // Lottie.asset(
-                //   AppSvgs.noData,
-                //   width: width * 0.8,
-                // ),
+                Lottie.asset(AppJsonImage.noData, width: width * 0.6),
                 AppText(
-                  text: "Privacy Policy Not Found",
+                  text: AppStrings.privacyPolicyNotFound(context),
                   fontSize: width * 0.04,
                   fontWeight: FontWeight.w400,
                   color: AppColors.black,
@@ -45,7 +44,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
                     controller.privacyPolicy();
                   },
                   child: AppText(
-                    text: "Retry",
+                    text: AppStrings.retry(context),
                     fontSize: width * 0.040,
                     fontWeight: FontWeight.w600,
                     color: AppColors.goldenAmber,
