@@ -7,4 +7,5 @@ class AppJsonImage {
   static const String insurance = '$jsonURL/insurance.json';
   static const String noMesseges = 'assets/json/no_messege.json';
   static const String map = 'assets/json/map.json';
+  static const String noData = '$jsonURL/no_data.json';
 }
