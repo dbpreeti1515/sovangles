@@ -156,4 +156,30 @@ class ProfileRepo {
       rethrow;
     }
   }
+
+  // for get privacy policy
+  Future<MapSD> getPrivacyPolicy() async {
+    try {
+      return await services.sendHttpRequest0(
+        url: AppUrls.getPrivacyPolicy,
+        method: DioMethod.get,
+        useToken: true,
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  // for get term and condition
+  Future<MapSD> getTermAndCondition() async {
+    try {
+      return await services.sendHttpRequest0(
+        url: AppUrls.getTermAndCondition,
+        method: DioMethod.get,
+        useToken: true,
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
 }

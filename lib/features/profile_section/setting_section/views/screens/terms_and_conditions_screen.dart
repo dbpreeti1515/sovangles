@@ -1,178 +1,65 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_html/flutter_html.dart';
+import 'package:get/get.dart';
+import 'package:sovangels/features/profile_section/setting_section/controllers/cms_controller.dart';
 import 'package:sovangels/utils/components/appbar/simple_app_bar.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
-import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
 
 class TermsAndConditionsScreen extends StatelessWidget {
-  const TermsAndConditionsScreen({super.key});
+  TermsAndConditionsScreen({super.key});
+  final CmsController controller = Get.put(CmsController());
 
   @override
   Widget build(BuildContext context) {
-    final sizer = AppSizer(context);
-    // final CmsController cmsController = Get.put(CmsController()); for getting html data
-
+    final double height = MediaQuery.of(context).size.height;
+    final double width = MediaQuery.of(context).size.width;
     return Scaffold(
-      backgroundColor: AppColors.white1,
-      appBar: SimpleAppBar(
-        title: AppStrings.termsAndConditions(context),
-        showBackButton: true,
+      appBar: PreferredSize(
+        preferredSize: Size(width, height * 0.065),
+        child: SimpleAppBar(title: AppStrings.termsAndConditionss(context)),
       ),
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: EdgeInsets.all(sizer.w(20)),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // Header
-              AppText(
-                text: AppStrings.termsAndConditions(context),
-                fontWeight: FontWeight.w700,
-                color: AppColors.black,
-                fontSize: sizer.w(24),
-              ),
-
-              SizedBox(height: sizer.h(8)),
-
-              AppText(
-                text:
-                    'Last updated: ${DateTime.now().toString().split(' ')[0]}',
-                fontWeight: FontWeight.w400,
-                color: AppColors.grey1,
-                fontSize: sizer.w(12),
-              ),
-
-              SizedBox(height: sizer.h(24)),
-
-              // Content sections
-              _buildSection(
-                title: '1. Acceptance of Terms',
-                content:
-                    'By accessing and using the Sovangels application, you accept and agree to be bound by the terms and provision of this agreement.',
-                sizer: sizer,
-              ),
-
-              _buildSection(
-                title: '2. Use License',
-                content:
-                    'Permission is granted to temporarily download one copy of the materials on Sovangels for personal, non-commercial transitory viewing only.',
-                sizer: sizer,
-              ),
-
-              _buildSection(
-                title: '3. Disclaimer',
-                content:
-                    'The materials on Sovangels are provided on an "as is" basis. Sovangels makes no warranties, expressed or implied, and hereby disclaims and negates all other warranties.',
-                sizer: sizer,
-              ),
-
-              _buildSection(
-                title: '4. Limitations',
-                content:
-                    'In no event shall Sovangels or its suppliers be liable for any damages (including, without limitation, damages for loss of data or profit, or due to business interruption) arising out of the use or inability to use the materials on Sovangels.',
-                sizer: sizer,
-              ),
-
-              _buildSection(
-                title: '5. Accuracy of Materials',
-                content:
-                    'The materials appearing on Sovangels could include technical, typographical, or photographic errors. Sovangels does not warrant that any of the materials on its website are accurate, complete, or current.',
-                sizer: sizer,
-              ),
-
-              _buildSection(
-                title: '6. Links',
-                content:
-                    'Sovangels has not reviewed all of the sites linked to its website and is not responsible for the contents of any such linked site.',
-                sizer: sizer,
-              ),
-
-              _buildSection(
-                title: '7. Modifications',
-                content:
-                    'Sovangels may revise these terms of service for its website at any time without notice. By using this website, you are agreeing to be bound by the then current version of these terms of service.',
-                sizer: sizer,
-              ),
-
-              _buildSection(
-                title: '8. Governing Law',
-                content:
-                    'These terms and conditions are governed by and construed in accordance with the laws and you irrevocably submit to the exclusive jurisdiction of the courts in that state or location.',
-                sizer: sizer,
-              ),
-
-              SizedBox(height: sizer.h(30)),
-
-              // Contact Information
-              Container(
-                padding: EdgeInsets.all(sizer.w(16)),
-                decoration: BoxDecoration(
-                  color: AppColors.white,
-                  borderRadius: BorderRadius.circular(sizer.w(8)),
-                  border: Border.all(
-                    color: AppColors.grey1.withAlpha((0.3 * 255).round()),
+      body: Obx(() {
+        if (controller.isLoading.value) {
+          return const Center(child: CircularProgressIndicator());
+        } else if (controller.cmsTermAndConditionHtmlData.value.isEmpty) {
+          return Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                // Lottie.asset(
+                //   AppSvgs.noData,
+                //   width: width * 0.8,
+                // ),
+                AppText(
+                  text: "Terms and Conditions Not Found",
+                  fontSize: width * 0.04,
+                  fontWeight: FontWeight.w400,
+                  color: AppColors.black,
+                ),
+                SizedBox(height: height * 0.01),
+                GestureDetector(
+                  onTap: () {
+                    controller.termAndCondition();
+                  },
+                  child: AppText(
+                    text: "Retry",
+                    fontSize: width * 0.040,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.goldenAmber,
                   ),
                 ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    AppText(
-                      text: 'Contact Information',
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.black,
-                      fontSize: sizer.w(16),
-                    ),
-                    SizedBox(height: sizer.h(8)),
-                    AppText(
-                      text:
-                          'If you have any questions about these Terms and Conditions, please contact us at:',
-                      fontWeight: FontWeight.w400,
-                      color: AppColors.grey1,
-                      fontSize: sizer.w(14),
-                    ),
-                    SizedBox(height: sizer.h(8)),
-                    AppText(
-                      text: 'Email: support@sovangel.com',
-                      fontWeight: FontWeight.w500,
-                      color: AppColors.primary,
-                      fontSize: sizer.w(14),
-                    ),
-                  ],
-                ),
-              ),
-
-              SizedBox(height: sizer.h(30)),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildSection({
-    required String title,
-    required String content,
-    required AppSizer sizer,
-  }) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        AppText(
-          text: title,
-          fontWeight: FontWeight.w600,
-          color: AppColors.black,
-          fontSize: sizer.w(16),
-        ),
-        SizedBox(height: sizer.h(8)),
-        AppText(
-          text: content,
-          fontWeight: FontWeight.w400,
-          color: AppColors.grey1,
-          fontSize: sizer.w(14),
-        ),
-        SizedBox(height: sizer.h(20)),
-      ],
+              ],
+            ),
+          );
+        }
+        return SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 16),
+          child: Html(data: controller.cmsTermAndConditionHtmlData.value),
+        );
+      }),
     );
   }
 }

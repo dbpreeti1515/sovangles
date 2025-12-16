@@ -30,4 +30,9 @@ class AppUrls {
       "/api/v1/user/notification-setting";
   static const String updateNotificationSettings =
       "/api/v1/user/notification-setting";
+
+  // for cms section
+  static const String getPrivacyPolicy = "/api/v1/user/cms-page/privacy-policy";
+  static const String getTermAndCondition =
+      "/api/v1/user/cms-page/term-and-condition";
 }
