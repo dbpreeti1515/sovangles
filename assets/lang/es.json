@@ -208,7 +208,8 @@
     "driversLicense": "Licencia de conducir",
     "residenceIdPermit": "Documento de residencia",
     "giveSovangelsAccessToYourPreciseLocation": "Da a Sovangels acceso a tu\nubicación precisa",
-    "sovangelsNeedsYourPreciseLocationToGiveYouTurnByTurnDirectionsAndOtherUsefulFeatures": "Sovangels necesita tu ubicación precisa para darte direcciones paso a paso y otras funciones útiles.",
+    "sovangelsNeedsYourPreciseLocationToGiveYouTurnByTurnDirectionsAndOtherUsefulFeatures":
+     "Sovangels usa tu ubicación para mostrar mapas, rutas, alertas cercanas y ayuda de emergencia. Sin acceso a la ubicación, las funciones de navegación y SOS no estarán disponibles.",
 
     "nearbyEmergencyAlert": "Alerta de emergencia cercana",
     "trustScore": "Confianza",

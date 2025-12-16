@@ -1,4 +1,6 @@
 // ignore_for_file: use_build_context_synchronously
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
@@ -7,6 +9,7 @@ import 'package:loader_overlay/loader_overlay.dart';
 import 'package:phone_form_field/phone_form_field.dart';
 import 'package:sovangels/data/data%20sources/local/user_prefrence.dart';
 import 'package:sovangels/features/authentication/auth_repo/auth_repo.dart';
+import 'package:sovangels/utils/components/snackbar/app_snackbar.dart';
 import 'package:sovangels/utils/routes/app_constants.dart';
 
 class ForgotPasswordController extends GetxController {
@@ -67,6 +70,34 @@ class ForgotPasswordController extends GetxController {
       );
     } finally {
       context.loaderOverlay.hide();
+    }
+  }
+
+  // *********************** Create Password **************************
+  Future<void> createPassword(BuildContext context) async {
+    try {
+      context.loaderOverlay.show();
+      final body = {
+        "phoneNo":
+            "+${phoneController.value.countryCode}${phoneController.value.nsn}",
+        "newPassword": passwordController.text,
+      };
+      final response = await authRepo.createPassword(body);
+      if (response['status'] == true) {
+        if (context.mounted) {
+          context.go(AppConstants.loginRoute);
+          AppSnackBar.showSnackbar(
+            context: context,
+            message: response["message"] ?? '',
+          );
+        }
+      }
+    } catch (e) {
+      log(e.toString());
+    } finally {
+      if (context.mounted) {
+        context.loaderOverlay.hide();
+      }
     }
   }
 }

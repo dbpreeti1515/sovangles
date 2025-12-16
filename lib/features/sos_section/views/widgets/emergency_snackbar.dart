@@ -22,6 +22,7 @@ void emergencySnackBar({
   final SosController controller = Get.find();
 
   final snackBar = SnackBar(
+    dismissDirection: DismissDirection.none,
     content: Center(
       child: Container(
         width: width * 0.8,

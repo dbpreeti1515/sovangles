@@ -183,11 +183,33 @@ class HomeScreenController extends GetxController {
 
   // ------------------- Animate to user location -----------------
   Future<void> animateToUserLocation() async {
-    if (userLocation.value != null && googleMapController.value != null) {
-      await googleMapController.value!.animateCamera(
-        CameraUpdate.newCameraPosition(
-          CameraPosition(target: userLocation.value!, zoom: zoom.value),
-        ),
+    PermissionStatus status = await Permission.location.status;
+
+    // If not granted, request permission
+    if (!status.isGranted) {
+      status = await Permission.location.request();
+    }
+
+    if (status.isGranted) {
+      if (userLocation.value != null && googleMapController.value != null) {
+        await googleMapController.value!.animateCamera(
+          CameraUpdate.newCameraPosition(
+            CameraPosition(target: userLocation.value!, zoom: zoom.value),
+          ),
+        );
+      }
+    }
+    // User denied permission permanently
+    else if (status.isPermanentlyDenied) {
+      Fluttertoast.showToast(
+        msg: AppStrings.locationPermissionRequired(context!),
+      );
+      await openAppSettings();
+    }
+    // Normal denial
+    else {
+      Fluttertoast.showToast(
+        msg: AppStrings.locationPermissionRequired(context!),
       );
     }
   }

@@ -215,7 +215,8 @@
     "driversLicense": "Permis de conduire",
     "residenceIdPermit": "Pièce d'identité",
     "giveSovangelsAccessToYourPreciseLocation": "Donnez à Sovangels accès à votre\nemplacement précis",
-    "sovangelsNeedsYourPreciseLocationToGiveYouTurnByTurnDirectionsAndOtherUsefulFeatures": "Sovangels a besoin de votre emplacement précis pour vous donner des directions pas à pas et d'autres fonctionnalités utiles.",
+    "sovangelsNeedsYourPreciseLocationToGiveYouTurnByTurnDirectionsAndOtherUsefulFeatures":
+     "Sovangels utilise votre emplacement pour afficher les cartes, les itinéraires, les alertes à proximité et l'aide d'urgence. Sans accès à la localisation, les fonctionnalités de navigation et SOS ne seront pas disponibles.",
     
     "nearbyEmergencyAlert": "Alerte d'urgence à proximité",
     "trustScore": "Confiance",
