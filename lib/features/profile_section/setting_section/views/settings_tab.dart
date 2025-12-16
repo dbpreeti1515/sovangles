@@ -183,17 +183,18 @@ class SettingsTab extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   _buildSettingItem(
+                    context: context,
                     imageUrl: AppSvgs.notification,
                     title: AppStrings.notification(context),
                     onTap: () {
                       context.push(AppConstants.notificationRoute);
                     },
-                    context: context,
                   ),
 
                   _buildSettingItem(
                     imageUrl: AppSvgs.logout,
                     title: AppStrings.logOut(context),
+                    context: context,
                     onTap: () {
                       CustomAlertPopup.showCustomAlertPopup(
                         context: context,
@@ -211,7 +212,6 @@ class SettingsTab extends StatelessWidget {
                         },
                       );
                     },
-                    context: context,
                   ),
 
                   Row(
@@ -226,12 +226,7 @@ class SettingsTab extends StatelessWidget {
                             description: AppStrings.deleteAccountDesc(context),
                             onTapText: AppStrings.yes(context),
                             onTap: () async {
-                              Get.deleteAll();
-                              await UserPreferences().clearAll();
-                              UserPreferences().removeIsLoggedIn();
-                              UserPreferences().removeToken();
-                              UserPreferences().removeUserData();
-                              context.go(AppConstants.signupRoute);
+                              controller.deleteAccount(context);
                             },
                           );
                         },

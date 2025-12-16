@@ -3,9 +3,14 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
-import 'package:sovangels/features/profile_section/common_model/profile_model.dart'; 
+import 'package:go_router/go_router.dart';
+import 'package:loader_overlay/loader_overlay.dart';
+import 'package:sovangels/data/data%20sources/local/user_prefrence.dart';
+import 'package:sovangels/features/profile_section/common_model/profile_model.dart';
 import 'package:sovangels/features/profile_section/common_model/profile_service.dart';
+import 'package:sovangels/features/profile_section/profile_repo/profile_repo.dart';
 import 'package:sovangels/features/profile_section/setting_section/controllers/notification_controller.dart';
+import 'package:sovangels/utils/routes/app_constants.dart';
 
 class ProfileController extends GetxController {
   final notificationController = Get.put(NotificationController());
@@ -21,20 +26,15 @@ class ProfileController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    // Initialize PageController with current selectedTab value
     pageController = PageController(initialPage: selectedTab.value);
-    refreshProfile();
   }
 
-  @override
-  void onClose() {
-    pageController.dispose();
-    super.onClose();
-  }
+  // ------------------------- Dependency Injection-------------------------------
+  final ProfileRepo profileRepo = ProfileRepo();
+  final UserPreferences prefs = UserPreferences();
 
   // ------------------------- Helper Functions-------------------------------
 
-  // Change tab and animate page view unless change came from page swipe.
   void changeTab(int index, {bool fromPage = false}) {
     selectedTab.value = index;
     if (!fromPage) {
@@ -50,68 +50,15 @@ class ProfileController extends GetxController {
     changeTab(index, fromPage: true);
   }
 
-  // Load profile data
-  Future<void> _loadProfile() async {
-    isLoading.value = true;
-
-    try {
-      final profile = await ProfileService.fetchProfile('1');
-      this.profile.value = profile;
-    } catch (e) {
-      // log error
-      log('Failed to load profile: $e');
-    } finally {
-      isLoading.value = false;
-    }
-  }
-
-  // Update profile information
-  Future<void> updateProfile({
-    String? name,
-    String? email,
-    String? phone,
-    String? bio,
-  }) async {
-    if (profile.value == null) {
-      // log error
-      log('Profile not loaded');
-      return;
-    }
-
-    isUpdating.value = true;
-
-    try {
-      final updatedProfile = profile.value!.copyWith(
-        name: name,
-        email: email,
-        phone: phone,
-        bio: bio,
-      );
-
-      await ProfileService.updateProfile(updatedProfile);
-      profile.value = updatedProfile;
-      // log success
-      log('Profile updated successfully');
-    } catch (e) {
-      // log error
-      log(e.toString());
-    } finally {
-      isUpdating.value = false;
-    }
-  }
-
-  // Verify ID
+  // ------------------------- Static Functions-------------------------------
   Future<void> verifyId() async {
     profile.value = profile.value?.copyWith(isVerified: true);
-
     if (profile.value == null) {
       // log error
       log('Profile not loaded');
       return;
     }
-
     isUpdating.value = true;
-
     try {
       final success = await ProfileService.verifyId(profile.value!.id);
 
@@ -127,8 +74,36 @@ class ProfileController extends GetxController {
     }
   }
 
-  // Refresh profile data
-  Future<void> refreshProfile() async {
-    await _loadProfile();
+  // ------------------------- API Calls-------------------------------
+  // for delete account
+  Future<void> deleteAccount(BuildContext context) async {
+    try {
+      context.loaderOverlay.show();
+      final response = await profileRepo.deleteAccount();
+      if (response["status"] == true) {
+        prefs.removeIsLoggedIn();
+        Get.deleteAll();
+        await prefs.setIsLoggedIn(false);
+        await prefs.clearAll();
+        Fluttertoast.showToast(
+          msg: response["message"] ?? 'Account deleted successfully!.',
+          toastLength: Toast.LENGTH_SHORT,
+          gravity: ToastGravity.BOTTOM,
+        );
+        if (context.mounted) {
+          context.go(AppConstants.signupRoute);
+        }
+      }
+    } catch (e) {
+      // log error
+      log(e.toString());
+      Fluttertoast.showToast(
+        msg: e.toString().replaceAll("Error During Communication", "").trim(),
+        toastLength: Toast.LENGTH_SHORT,
+        gravity: ToastGravity.BOTTOM,
+      );
+    } finally {
+      context.loaderOverlay.hide();
+    }
   }
 }

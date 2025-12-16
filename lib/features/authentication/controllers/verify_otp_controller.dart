@@ -3,6 +3,7 @@
 import 'dart:async';
 import 'dart:developer';
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:loader_overlay/loader_overlay.dart';
@@ -75,7 +76,7 @@ class VerifyOtpController extends GetxController {
         prefs.setIsLoggedIn(true);
         await prefs.setToken(model.token);
         await prefs.setUserId(model.data.id);
-        AppSnackBar.showToast(message: model.message);
+        Fluttertoast.showToast(msg: model.message);
 
         if (extra != null) {
           context.push(route, extra: extra);
