@@ -1,6 +1,8 @@
 import 'dart:developer';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sovangels/features/profile_section/profile_repo/profile_repo.dart';
+import 'package:sovangels/features/profile_section/setting_section/controllers/language_controller.dart';
 
 class CmsController extends GetxController {
   RxString cmsPrivacyHtmlData = ''.obs;
@@ -12,6 +14,25 @@ class CmsController extends GetxController {
     super.onInit();
     privacyPolicy();
     termAndCondition();
+
+    // Listen to language changes and reload content
+    _listenToLanguageChanges();
+  }
+
+  void _listenToLanguageChanges() {
+    // Check if LanguageController is registered
+    if (Get.isRegistered<LanguageController>()) {
+      final languageController = Get.find<LanguageController>();
+
+      // Listen to language changes and reload CMS content
+      ever(languageController.appLocale, (Locale locale) {
+        log(
+          "Language changed to: ${locale.languageCode}, reloading CMS content",
+        );
+        privacyPolicy();
+        termAndCondition();
+      });
+    }
   }
 
   final ProfileRepo profileRepo = ProfileRepo();
