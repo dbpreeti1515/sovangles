@@ -1,4 +1,5 @@
 import 'dart:developer';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 
@@ -10,6 +11,7 @@ class ReportsController extends GetxController {
 
   // --------------------------- Rx Variables ------------------------------
   final RxInt selectedTab = 0.obs;
+  late final PageController pageController;
   final RxSet<String> selectedIncidentTypes =
       <String>{}.obs; // Selected incident types
 
@@ -31,11 +33,36 @@ class ReportsController extends GetxController {
   final RxString selectedMetroStationImagePath = ''.obs;
   final RxString selectedCreateIncidentImagePath = ''.obs;
 
+  @override
+  void onInit() {
+    super.onInit();
+    // Initialize PageController with current selectedTab value
+    pageController = PageController(initialPage: selectedTab.value);
+  }
+
+  @override
+  void onClose() {
+    pageController.dispose();
+    super.onClose();
+  }
+
   // --------------------------- Methods ------------------------------
 
-  void changeTab(int index) {
+  // Change tab and animate page view unless change came from page swipe.
+  void changeTab(int index, {bool fromPage = false}) {
     selectedTab.value = index;
     location.value = '';
+    if (!fromPage) {
+      pageController.animateToPage(
+        index,
+        duration: const Duration(milliseconds: 250),
+        curve: Curves.easeInOut,
+      );
+    }
+  }
+
+  void onPageChanged(int index) {
+    changeTab(index, fromPage: true);
   }
 
   void toggleIncidentType(String type) {
