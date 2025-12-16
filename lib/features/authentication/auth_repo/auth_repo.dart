@@ -82,4 +82,30 @@ class AuthRepo {
       rethrow;
     }
   }
+
+  Future<MapSD> verifyForgotPasswordOtp(MapSD body) async {
+    try {
+      return await services.sendHttpRequest0(
+        url: AppUrls.verifyForgotPasswordOtp,
+        method: DioMethod.post,
+        body: body,
+        useToken: false,
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<MapSD> createPassword(MapSD body) async {
+    try {
+      return await services.sendHttpRequest0(
+        url: AppUrls.createPassword,
+        method: DioMethod.post,
+        body: body,
+        useToken: false,
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
 }

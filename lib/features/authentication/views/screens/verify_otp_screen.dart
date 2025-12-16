@@ -8,7 +8,6 @@ import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
-import 'package:sovangels/utils/routes/app_constants.dart';
 import 'package:sovangels/utils/validators/validators.dart';
 
 class VerifyOtpScreen extends StatelessWidget {
@@ -157,21 +156,15 @@ class VerifyOtpScreen extends StatelessWidget {
                       ? () {
                           // Sign Up Flow Navigation
                           if (formKey.currentState!.validate()) {
-                            controller.verifyOtp(
-                              context,
-                              phoneNumber: number,
-                              route: AppConstants.verifyIdScreen,
-                              extra: "Auth_FLow",
-                            );
+                            controller.verifyOtp(context, phoneNumber: number);
                           }
                         }
                       : () {
                           // Forgot Password Flow Navigation
                           if (formKey.currentState!.validate()) {
-                            controller.verifyOtp(
+                            controller.verifyForgotPasswordOtp(
                               context,
                               phoneNumber: number,
-                              route: AppConstants.createPasswordRoute,
                             );
                           }
                         },

@@ -50,6 +50,7 @@ class LocationAccessScreen extends StatelessWidget {
                 fontSize: appSizer.w(14),
                 fontWeight: FontWeight.w300,
                 color: AppColors.white,
+                maxLines: 5,
               ),
             ],
           ),

@@ -1,11 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:go_router/go_router.dart';
 import 'package:sovangels/features/authentication/controllers/forgot_password_controller.dart';
 import 'package:sovangels/utils/components/appbar/simple_app_bar.dart';
 import 'package:sovangels/utils/components/textfields/app_password_field.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
-import 'package:sovangels/utils/routes/app_constants.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
 import 'package:sovangels/utils/components/buttons/app_button.dart';
@@ -15,7 +13,9 @@ import 'package:sovangels/utils/validators/validators.dart';
 class CreatePasswordScreen extends StatelessWidget {
   CreatePasswordScreen({super.key});
 
-  final ForgotPasswordController authController = Get.put(ForgotPasswordController());
+  final ForgotPasswordController controller = Get.put(
+    ForgotPasswordController(),
+  );
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
   @override
   Widget build(BuildContext context) {
@@ -55,10 +55,9 @@ class CreatePasswordScreen extends StatelessWidget {
                           Validator.validatePassword(value, context),
                       label: AppStrings.newPassword(context),
                       hintText: AppStrings.createNewPassword(context),
-                      controller: authController.passwordController,
-                      isVisible: authController.obscurePassword.value,
-                      onToggleVisibility:
-                          authController.togglePasswordVisibility,
+                      controller: controller.passwordController,
+                      isVisible: controller.obscurePassword.value,
+                      onToggleVisibility: controller.togglePasswordVisibility,
                       appSizer: appSizer,
                     ),
                   ),
@@ -68,15 +67,15 @@ class CreatePasswordScreen extends StatelessWidget {
                     () => AppPasswordField(
                       validator: (value) => Validator.validateConfirmPassword(
                         value: value,
-                        valController: authController.passwordController.text,
+                        valController: controller.passwordController.text,
                         context: context,
                       ),
                       label: AppStrings.confirmPassword(context),
                       hintText: AppStrings.confirmPassword(context),
-                      controller: authController.confirmPasswordController,
-                      isVisible: authController.obscureConfirmPassword.value,
+                      controller: controller.confirmPasswordController,
+                      isVisible: controller.obscureConfirmPassword.value,
                       onToggleVisibility:
-                          authController.toggleConfirmPasswordVisibility,
+                          controller.toggleConfirmPasswordVisibility,
                       appSizer: appSizer,
                     ),
                   ),
@@ -99,7 +98,7 @@ class CreatePasswordScreen extends StatelessWidget {
               height: appSizer.h(44),
               onPressed: () {
                 if (formKey.currentState!.validate()) {
-                  context.go(AppConstants.loginRoute);
+                  controller.createPassword(context);
                 }
               },
               text: AppStrings.changePassword(context),
