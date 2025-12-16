@@ -11,7 +11,7 @@ import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:sovangels/features/bottom_bar/controllers/bottom_bar_controller.dart';
 import 'package:sovangels/features/home_section/views/screens/home_screen.dart';
 import 'package:sovangels/features/report_section/views/screens/reports_screen.dart';
-import 'package:sovangels/features/profile_section/common_screen/views/settings_screen.dart';
+import 'package:sovangels/features/profile_section/common_screen/views/profile_screen.dart';
 import 'package:sovangels/features/sos_section/views/screens/sos_screen.dart';
 import 'package:sovangels/utils/helper/mobile_status_bar.dart';
 
@@ -27,7 +27,7 @@ class BottomBarScreen extends StatelessWidget {
       HomeScreen(),
       const ChatListScreen(),
       const ReportsScreen(),
-      const SettingsScreen(),
+      const ProfileScreen(),
     ];
     AppSizer sizer = AppSizer(context);
 

@@ -182,4 +182,17 @@ class ProfileRepo {
       rethrow;
     }
   }
+
+  // for delete account
+  Future<MapSD> deleteAccount() async {
+    try {
+      return await services.sendHttpRequest0(
+        url: AppUrls.deleteAccount,
+        method: DioMethod.delete,
+        useToken: true,
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
 }

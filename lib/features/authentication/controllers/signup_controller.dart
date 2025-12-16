@@ -2,6 +2,7 @@
 import 'dart:developer';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:loader_overlay/loader_overlay.dart';
@@ -55,8 +56,8 @@ class SignUpController extends GetxController {
       final response = await authRepo.signUp(body);
       final model = SignUpModel.fromJson(response);
       log("Model: ${model.user}");
-      if (model.success == true) {
-        AppSnackBar.showToast(message: model.message ?? '');
+      if (model.status == true) {
+        Fluttertoast.showToast(msg: model.message ?? '');
         prefs.setIsLoggedIn(true);
         if (context.mounted) {
           context.push(

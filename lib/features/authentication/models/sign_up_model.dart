@@ -1,19 +1,19 @@
 class SignUpModel {
-  bool? success;
+  bool? status;
   String? message;
   SignUpData? user;
 
-  SignUpModel({this.success, this.message, this.user});
+  SignUpModel({this.status, this.message, this.user});
 
   SignUpModel.fromJson(Map<String, dynamic> json) {
-    success = json['success'];
+    status = json['status'];
     message = json['message'];
     user = json['user'] != null ? SignUpData.fromJson(json['user']) : null;
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
-    data['success'] = success;
+    data['status'] = status;
     data['message'] = message;
     if (user != null) {
       data['user'] = user!.toJson();
@@ -29,7 +29,13 @@ class SignUpData {
   String? phoneNo;
   bool? isVerified;
 
-  SignUpData({this.id, this.fullName, this.email, this.phoneNo, this.isVerified});
+  SignUpData({
+    this.id,
+    this.fullName,
+    this.email,
+    this.phoneNo,
+    this.isVerified,
+  });
 
   SignUpData.fromJson(Map<String, dynamic> json) {
     id = json['id'];
