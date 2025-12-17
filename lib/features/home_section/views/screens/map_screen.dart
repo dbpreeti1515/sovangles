@@ -89,6 +89,7 @@ class MapScreen extends StatelessWidget {
               zoomControlsEnabled: true,
               polylines: mapController.polylines.toSet(),
               markers: mapController.locationMarkers.toSet(),
+              // circles: mapController.incidentCircles.toSet(),
               // mapType: MapType.satellite,
             );
           }),
