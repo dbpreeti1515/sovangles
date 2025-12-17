@@ -33,11 +33,11 @@ class PhoneInputField extends StatelessWidget {
             PhoneValidator.compose([
               PhoneValidator.required(
                 context,
-                errorText: AppStrings.pleaseEnterValidContactNo(context),
+                errorText: AppStrings.pleaseEnterValidPhoneNumber(context),
               ),
               PhoneValidator.validMobile(
                 context,
-                errorText: AppStrings.pleaseEnterValidContactNo(context),
+                errorText: AppStrings.pleaseEnterValidPhoneNumber(context),
               ),
             ]),
         countryButtonStyle: CountryButtonStyle(

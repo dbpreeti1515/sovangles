@@ -239,9 +239,9 @@
     "passwordMustContainAtLeastOneLowercaseLetter": "La contraseña debe contener al menos una letra minúscula",
     "passwordMustContainAtLeastOneNumber": "La contraseña debe contener al menos un número",
     "passwordMustContainAtLeastOneSpecialCharacter": "La contraseña debe contener al menos un carácter especial",
-    "pleaseEnterValidContactNo": "Ingresa un número de teléfono válido",
-    "contactNumberShouldContainDigitsOnly": "El número de teléfono debe contener solo dígitos",
-    "contactNumberMustBe10DigitsLong": "El número de teléfono debe tener 10 dígitos",
+    "pleaseEnterValidPhoneNumber": "Ingresa un número de teléfono válido",
+    "phoneNumberShouldContainDigitsOnly": "El número de teléfono debe contener solo dígitos",
+    "phoneNumberMustBe10DigitsLong": "El número de teléfono debe tener 10 dígitos",
     "icNumberIsRequired": "El número de identificación es requerido",
     "icNumberMustBeExactly12Digits": "El número de identificación debe tener exactamente 12 dígitos",
     "icNumberMustContainOnlyLettersAndDigits": "El número de identificación debe contener solo letras y dígitos",
@@ -249,7 +249,7 @@
     "passportNumberMustBe6To9Characters": "El número de pasaporte debe tener entre 6 y 9 caracteres.",
     "onlyLettersAndNumbersAllowed": "Solo se permiten letras y números",
     "pleaseConfirmYourPassword": "Confirma tu contraseña",
-    "passwordsDoNotMatch": "Las contraseñas no coinciden",
+    "passwordsDoNotMatch": "La contraseña y la confirmación de la contraseña no coinciden",
     "fieldCannotBeEmpty": "El campo no puede estar vacío",
     "pleaseEnterName": "Ingresa tu nombre",
     "pleaseEnterValidName": "Ingresa un nombre válido",
@@ -340,6 +340,7 @@
     "youAreGoingTheWrongWayNoRouteAvailableToYourDestination": "Estás en la dirección incorrecta. No hay rutas disponibles para tu destino.",
     "privacyPolicyNotFound": "Política de privacidad no encontrada",
     "termsAndConditionsNotFound": "Términos y condiciones no encontrados",
-    "retry": "Reintentar"
+    "retry": "Reintentar",
+    "languageChangedSuccessfully": "Idioma cambiado correctamente"
 }
 
