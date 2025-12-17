@@ -498,12 +498,12 @@ class AppStrings {
   static String passwordMustContainAtLeastOneSpecialCharacter(
     BuildContext context,
   ) => _translate(context, 'passwordMustContainAtLeastOneSpecialCharacter');
-  static String pleaseEnterValidContactNo(BuildContext context) =>
-      _translate(context, 'pleaseEnterValidContactNo');
-  static String contactNumberShouldContainDigitsOnly(BuildContext context) =>
-      _translate(context, 'contactNumberShouldContainDigitsOnly');
-  static String contactNumberMustBe10DigitsLong(BuildContext context) =>
-      _translate(context, 'contactNumberMustBe10DigitsLong');
+  static String pleaseEnterValidPhoneNumber(BuildContext context) =>
+      _translate(context, 'pleaseEnterValidPhoneNumber');
+  static String phoneNumberShouldContainDigitsOnly(BuildContext context) =>
+      _translate(context, 'phoneNumberShouldContainDigitsOnly');
+  static String phoneNumberMustBe10DigitsLong(BuildContext context) =>
+      _translate(context, 'phoneNumberMustBe10DigitsLong');
   static String icNumberIsRequired(BuildContext context) =>
       _translate(context, 'icNumberIsRequired');
   static String icNumberMustBeExactly12Digits(BuildContext context) =>
@@ -672,4 +672,6 @@ class AppStrings {
   static String termsAndConditionsNotFound(BuildContext context) =>
       _translate(context, 'termsAndConditionsNotFound');
   static String retry(BuildContext context) => _translate(context, 'retry');
+  static String languageChangedSuccessfully(BuildContext context) =>
+      _translate(context, 'languageChangedSuccessfully');
 }

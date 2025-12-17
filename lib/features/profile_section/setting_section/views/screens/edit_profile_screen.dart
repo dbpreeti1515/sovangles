@@ -175,7 +175,7 @@ class EditProfileScreen extends StatelessWidget {
                   AppTextfield(
                     validator: (value) =>
                         Validator.validateName(value, context),
-                    hintText: 'Leslie Alexander',
+                    hintText: AppStrings.enterFullName(context),
                     prefixIcon: Padding(
                       padding: const EdgeInsets.symmetric(
                         horizontal: 12,
@@ -204,7 +204,7 @@ class EditProfileScreen extends StatelessWidget {
                   AppTextfield(
                     validator: (value) =>
                         Validator.validateEmail(value, context),
-                    hintText: 'lesliealexander@gmail.com',
+                    hintText: AppStrings.enterEmail(context),
                     keyboardType: TextInputType.emailAddress,
                     prefixIcon: Padding(
                       padding: const EdgeInsets.symmetric(

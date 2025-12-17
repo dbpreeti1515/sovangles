@@ -46,18 +46,18 @@ class Validator {
   // VALIDATE CONTACT NUMBER
   static String? validateContactNo(String? value, BuildContext context) {
     if (value == null || value.isEmpty) {
-      return AppStrings.pleaseEnterValidContactNo(context);
+      return AppStrings.pleaseEnterValidPhoneNumber(context);
     }
 
     // Check only digits 0–9
     final digitOnly = RegExp(r'^[0-9]+$');
     if (!digitOnly.hasMatch(value)) {
-      return AppStrings.contactNumberShouldContainDigitsOnly(context);
+      return AppStrings.phoneNumberShouldContainDigitsOnly(context);
     }
 
     // Must be exactly 10 digits (you can change this)
     if (value.length != 10) {
-      return AppStrings.contactNumberMustBe10DigitsLong(context);
+      return AppStrings.phoneNumberMustBe10DigitsLong(context);
     }
 
     return null;

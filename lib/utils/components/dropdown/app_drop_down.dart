@@ -55,7 +55,10 @@ class _CustomExpandedDropdownState extends State<CustomExpandedDropdown> {
             SizedBox(height: sizer.h(5)),
             Obx(
               () => InkWell(
-                onTap: widget.controller.toggleDropdown,
+                onTap: () {
+                  widget.controller.toggleDropdown();
+                  FocusScope.of(context).unfocus();
+                },
                 child: AnimatedContainer(
                   duration: const Duration(milliseconds: 250),
                   curve: Curves.easeInOut,
