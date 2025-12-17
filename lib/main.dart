@@ -21,9 +21,10 @@ import 'package:sovangels/utils/validators/validators.dart';
 import 'package:timeago/timeago.dart' as timeago;
 import 'package:sovangels/data/data%20sources/local/storage_utility.dart';
 
+final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-
   try {
     await Firebase.initializeApp(
       options: DefaultFirebaseOptions.currentPlatform,
@@ -105,6 +106,7 @@ class _MyAppState extends State<MyApp> {
           title: AppStrings.appName(context),
           debugShowCheckedModeBanner: false,
           routerConfig: AppRoutes.router,
+          key: navigatorKey,
 
           supportedLocales: const [
             Locale('en', ''),
