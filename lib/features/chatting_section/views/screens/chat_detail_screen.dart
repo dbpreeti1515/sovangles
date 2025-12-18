@@ -104,94 +104,76 @@ class ChatDetailScreen extends StatelessWidget {
         ],
       ),
       backgroundColor: AppColors.white1,
-      body: Stack(
+      body: Column(
         children: [
-          SingleChildScrollView(
-            reverse: true,
-            child: Column(
-              children: [
-                SizedBox(height: sizer.h(10)),
-                ChatBubble(
-                  message:
-                      'Hey… I really need help. Someone just stole my wallet and I can’t find anyone who can help me. 😔',
-                  isSender: true,
-                  time: DateFormat('EEEE HH:mm').format(DateTime.now()),
-                  profileImage:
-                      "https://people.com/thmb/oiFF3GVAhN_G6Jinldcn7rkTHw4=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc():focal(959x345:961x347)/chris-evans-2-2000-7973e8b1e82648aeb47203ba0fedf2d6.jpg",
-                ),
-                SizedBox(height: sizer.h(10)),
-
-                ChatBubble(
-                  message:
-                      'Okay, don’t worry. First, stay calm. I’m coming. Don’t panic. Just stay where you are, I’ll reach there soon',
-                  isSender: false,
-                  time: DateFormat('EEEE HH:mm').format(DateTime.now()),
-                  profileImage:
-                      'https://i.pinimg.com/736x/d4/a2/66/d4a2668bdcc2f9ac1e10e9d6af60a08e.jpg',
-                ),
-                SizedBox(height: sizer.h(10)),
-
-                ChatBubble(
-                  message: 'Thank you… please come fast.',
-                  isSender: true,
-                  time: DateFormat('EEEE HH:mm').format(DateTime.now()),
-                  profileImage:
-                      "https://people.com/thmb/oiFF3GVAhN_G6Jinldcn7rkTHw4=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc():focal(959x345:961x347)/chris-evans-2-2000-7973e8b1e82648aeb47203ba0fedf2d6.jpg",
-                ),
-              ],
+          // CHAT LIST
+          Expanded(
+            child: Obx(
+              () => ListView.separated(
+                separatorBuilder: (context, index) =>
+                    SizedBox(height: sizer.h(10)),
+                controller: controller.scrollController,
+                padding: EdgeInsets.only(bottom: sizer.h(20)),
+                itemCount: controller.messages.length,
+                itemBuilder: (context, index) {
+                  final msg = controller.messages[index];
+                  return ChatBubble(
+                    message: msg.text,
+                    isSender: msg.isMe,
+                    time: DateFormat('EEEE HH:mm').format(msg.time),
+                    profileImage: msg.isMe
+                        ? 'https://static.vecteezy.com/system/resources/thumbnails/057/936/076/small/confident-businessman-smiling-with-arms-crossed-conveying-professionalism-and-success-photo.jpg'
+                        : "https://img.freepik.com/premium-photo/handsome-man-suit-working-desk_274222-7320.jpg?semt=ais_hybrid&w=740&q=80",
+                  );
+                },
+              ),
             ),
           ),
-
-          Align(
-            alignment: Alignment.bottomCenter,
-            child: SafeArea(
-              child: Container(
-                decoration: BoxDecoration(
-                  color: AppColors.white,
-                  borderRadius: BorderRadius.only(
-                    topLeft: Radius.circular(sizer.w(10)),
-                    topRight: Radius.circular(sizer.w(10)),
+          // INPUT BAR
+          SafeArea(
+            child: Container(
+              decoration: BoxDecoration(
+                color: AppColors.white,
+                borderRadius: BorderRadius.only(
+                  topLeft: Radius.circular(sizer.w(10)),
+                  topRight: Radius.circular(sizer.w(10)),
+                ),
+                boxShadow: [
+                  BoxShadow(
+                    color: AppColors.black.withValues(alpha: 0.1),
+                    blurRadius: 5,
+                    offset: const Offset(0, -.5),
                   ),
-                  boxShadow: [
-                    BoxShadow(
-                      color: AppColors.black.withAlpha((0.1 * 255).round()),
-                      blurRadius: 3,
-                      offset: Offset(0, -5),
+                ],
+              ),
+              padding: EdgeInsets.symmetric(
+                horizontal: sizer.w(10),
+                vertical: sizer.h(16),
+              ),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: AppTextfield(
+                      controller: controller.messageController,
+                      fillColor: AppColors.greyBorder,
+                      hintText: 'Write your message here...',
                     ),
-                  ],
-                ),
-                padding: EdgeInsets.symmetric(
-                  horizontal: sizer.w(10),
-                  vertical: sizer.h(16),
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  children: [
-                    Expanded(
-                      child: AppTextfield(
-                        controller: controller.messageController,
-                        fillColor: AppColors.greyBorder,
-                        hintText: 'Write your message here...',
+                  ),
+                  SizedBox(width: sizer.w(18)),
+                  GestureDetector(
+                    onTap: () {
+                      controller.sendMessage(controller.messageController);
+                    },
+                    child: CircleAvatar(
+                      backgroundColor: AppColors.black,
+                      radius: sizer.w(24),
+                      child: SvgPicture.asset(
+                        AppSvgs.sendIcon,
+                        width: sizer.w(22),
                       ),
                     ),
-                    SizedBox(width: sizer.w(18)),
-                    GestureDetector(
-                      onTap: () {
-                        controller.messageController.clear();
-                      },
-                      child: CircleAvatar(
-                        backgroundColor: AppColors.black,
-                        radius: sizer.w(24),
-                        child: Center(
-                          child: SvgPicture.asset(
-                            AppSvgs.sendIcon,
-                            width: sizer.w(24),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
+                  ),
+                ],
               ),
             ),
           ),
