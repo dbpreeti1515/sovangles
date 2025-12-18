@@ -341,6 +341,7 @@
     "privacyPolicyNotFound": "Política de privacidad no encontrada",
     "termsAndConditionsNotFound": "Términos y condiciones no encontrados",
     "retry": "Reintentar",
-    "languageChangedSuccessfully": "Idioma cambiado correctamente"
+    "languageChangedSuccessfully": "Idioma cambiado correctamente",
+    "areYouSureYouWantToChangeLanguage": "¿Estás seguro de querer cambiar el idioma?"
 }
 
