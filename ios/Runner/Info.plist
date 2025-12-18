@@ -50,21 +50,21 @@
 		<string>This app requires your location to show your position on the map.</string>
 		<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
 		<string>This app requires your location to show your position on the map.</string>
+		<key>FlutterDeepLinkingEnabled</key>
+		<false/>
+		<key>CFBundleURLTypes</key>
+		<array>
+			<dict>
+				<key>CFBundleTypeRole</key>
+				<string>Editor</string>
+				<key>CFBundleURLName</key>
+				<string>com.app.sovangles</string>
+				<key>CFBundleURLSchemes</key>
+				<array>
+					<string>sovangels.com</string>
+					<string>com.googleusercontent.apps.657228419347-3e3arguvfc5gdnvnjkl0jie0ec83qhl2</string>
+				</array>
+			</dict>
+		</array>
 	</dict>
-	<key>FlutterDeepLinkingEnabled</key>
-    <false/>
-    <array>
-        <dict>
-            <key>CFBundleTypeRole</key>
-            <string>Editor</string>
-            <key>CFBundleURLName</key>
-            <string>com.app.sovangles</string>
-            <key>CFBundleURLSchemes</key>
-            <array>
-                <string>sovangels.com</string>
-                <string>com.googleusercontent.apps.657228419347-3e3arguvfc5gdnvnjkl0jie0ec83qhl2</string>
-            </array>
-        </dict>
-    </array>
-
 </plist>

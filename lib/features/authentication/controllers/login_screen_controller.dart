@@ -38,7 +38,7 @@ class LoginScreenController extends GetxController {
   final UserPreferences prefs = UserPreferences();
 
   Future<void> login(BuildContext context) async {
-    final String token = await FirebaseMessaging.instance.getToken() ?? '';
+    final String token = '1234567890';
     log("Token: $token");
 
     try {
