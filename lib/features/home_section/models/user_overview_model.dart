@@ -30,8 +30,9 @@ class UserOverviewData {
   int? totalVotes;
   int? totalScore;
   bool? identityVerified;
-  String? jointeDate;
+  String? joiningDate;
   String? profileImage;
+  Location? location;
 
   UserOverviewData({
     this.id,
@@ -41,8 +42,9 @@ class UserOverviewData {
     this.totalVotes,
     this.totalScore,
     this.identityVerified,
-    this.jointeDate,
+    this.joiningDate,
     this.profileImage,
+    this.location,
   });
 
   UserOverviewData.fromJson(Map<String, dynamic> json) {
@@ -53,8 +55,11 @@ class UserOverviewData {
     totalVotes = json['totalVotes'];
     totalScore = json['totalScore'];
     identityVerified = json['identityVerified'];
-    jointeDate = json['jointeDate'];
+    joiningDate = json['joiningDate'];
     profileImage = json['profileImage'];
+    location = json['location'] != null
+        ? Location.fromJson(json['location'])
+        : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -66,8 +71,27 @@ class UserOverviewData {
     data['totalVotes'] = totalVotes;
     data['totalScore'] = totalScore;
     data['identityVerified'] = identityVerified;
-    data['jointeDate'] = jointeDate;
+    data['joiningDate'] = joiningDate;
     data['profileImage'] = profileImage;
+    if (location != null) {
+      data['location'] = location!.toJson();
+    }
+    return data;
+  }
+}
+
+class Location {
+  String? type;
+
+  Location({this.type});
+
+  Location.fromJson(Map<String, dynamic> json) {
+    type = json['type'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['type'] = type;
     return data;
   }
 }
