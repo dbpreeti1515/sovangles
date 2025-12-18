@@ -674,4 +674,6 @@ class AppStrings {
   static String retry(BuildContext context) => _translate(context, 'retry');
   static String languageChangedSuccessfully(BuildContext context) =>
       _translate(context, 'languageChangedSuccessfully');
+  static String areYouSureYouWantToChangeLanguage(BuildContext context) =>
+      _translate(context, 'areYouSureYouWantToChangeLanguage');
 }
