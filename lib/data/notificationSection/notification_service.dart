@@ -205,4 +205,55 @@ class NotificationService {
 Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   await Firebase.initializeApp();
   log("[DEBUG] Background notification received: ${message.messageId}");
+  log("[DEBUG] Background notification data: ${message.data}");
+  
+  // For data-only messages, show notification manually
+  // If the message has a 'notification' field, it will be shown automatically by the system
+  if (message.notification == null) {
+    final dataTitle = message.data['title'];
+    final dataBody = message.data['body'];
+    
+    if (dataTitle != null && dataBody != null) {
+      // Initialize local notifications plugin
+      final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
+          FlutterLocalNotificationsPlugin();
+      
+      const AndroidInitializationSettings androidInitSettings =
+          AndroidInitializationSettings('@mipmap/ic_launcher');
+      const DarwinInitializationSettings iosInitSettings =
+          DarwinInitializationSettings();
+      const InitializationSettings initSettings = InitializationSettings(
+        android: androidInitSettings,
+        iOS: iosInitSettings,
+      );
+      
+      await flutterLocalNotificationsPlugin.initialize(initSettings);
+      
+      const AndroidNotificationDetails androidDetails =
+          AndroidNotificationDetails(
+        'default_channel',
+        'Default',
+        channelDescription: 'Default notification channel',
+        importance: Importance.max,
+        priority: Priority.high,
+        playSound: true,
+      );
+      const DarwinNotificationDetails iosDetails = DarwinNotificationDetails(
+        sound: "default",
+      );
+      const NotificationDetails notificationDetails = NotificationDetails(
+        android: androidDetails,
+        iOS: iosDetails,
+      );
+      
+      await flutterLocalNotificationsPlugin.show(
+        DateTime.now().millisecondsSinceEpoch ~/ 1000,
+        dataTitle.toString(),
+        dataBody.toString(),
+        notificationDetails,
+      );
+      
+      log("[DEBUG] Background notification displayed manually");
+    }
+  }
 }
