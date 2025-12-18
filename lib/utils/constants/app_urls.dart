@@ -41,4 +41,6 @@ class AppUrls {
   static const String getPrivacyPolicy = "/api/v1/user/cms-page/privacy-policy";
   static const String getTermAndCondition =
       "/api/v1/user/cms-page/term-and-condition";
+
+  // User Location Report section
 }

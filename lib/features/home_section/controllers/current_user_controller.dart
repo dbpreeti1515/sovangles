@@ -20,7 +20,7 @@ class CurrentUserController extends GetxController {
       if (response['data'] != null) {
         userModel.value = UserModel.fromJson(response);
         log("........... Current user: ${userModel.value?.data?.toJson()}");
-        print("........... Current user: ${userModel.value?.data?.toJson()}");
+        log("........... Current user: ${userModel.value?.data?.toJson()}");
         log("........... Current user's id: ${userModel.value?.data?.sId}");
       } else {
         throw Exception('Failed to load user data');
@@ -40,9 +40,6 @@ class CurrentUserController extends GetxController {
       if (model.status == true) {
         userOverviewModel.value = model.data;
         log("........... User overview: ${userOverviewModel.value?.toJson()}");
-        print(
-          "........... User overview: ${userOverviewModel.value?.toJson()}",
-        );
       } else {
         throw Exception('Failed to load user overview data');
       }

@@ -26,7 +26,7 @@ class ChatBubble extends StatelessWidget {
 
     if (isSender) {
       return Padding(
-        padding: EdgeInsets.only(right: sizer.h(10)),
+        padding: EdgeInsets.only(right: sizer.h(10), top: sizer.h(15)),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.end,
@@ -113,7 +113,7 @@ class ChatBubble extends StatelessWidget {
       );
     } else {
       return Padding(
-        padding: EdgeInsets.only(top: sizer.h(18), left: sizer.w(10)),
+        padding: EdgeInsets.only(top: sizer.h(15), left: sizer.w(10)),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
