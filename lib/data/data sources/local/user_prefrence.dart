@@ -5,7 +5,6 @@ import 'storage_utility.dart';
 class UserPreferences {
   final AppLocalStorage _storage = AppLocalStorage.instance();
 
-
   //------------------------------------ First-Time App Open ------------------------------------//
 
   // -- Set isFirstTime
@@ -88,29 +87,29 @@ class UserPreferences {
 
   //------------------------------------ Device Token Management ------------------------------------//
 
-  // -- set device token
-  Future<void> setDeviceToken(String deviceToken) async {
-    await _storage.writeData('device_token', deviceToken);
-    log("--> $deviceToken DeviceToken Saved");
-  }
+  // // -- set device token
+  // Future<void> setDeviceToken(String deviceToken) async {
+  //   await _storage.writeData('device_token', deviceToken);
+  //   log("--> $deviceToken DeviceToken Saved");
+  // }
 
-  // -- Get device token
-  Future<String?> getDeviceToken() async {
-    return _storage.readData<String>('device_token');
-  }
+  // // -- Get device token
+  // Future<String?> getDeviceToken() async {
+  //   return _storage.readData<String>('device_token');
+  // }
 
-  // -- Remove device token
-  Future<void> removeDeviceToken() async {
-    await _storage.removeData('device_token');
-  }
+  // // -- Remove device token
+  // Future<void> removeDeviceToken() async {
+  //   await _storage.removeData('device_token');
+  // }
 
-  // -- log device token
-  Future<void> logDeviceToken() async {
-    final deviceToken = await getDeviceToken();
-    if (deviceToken != null) {
-      log("Device Token: $deviceToken");
-    }
-  }
+  // // -- log device token
+  // Future<void> logDeviceToken() async {
+  //   final deviceToken = await getDeviceToken();
+  //   if (deviceToken != null) {
+  //     log("Device Token: $deviceToken");
+  //   }
+  // }
 
   //------------------------------------ Header Management ------------------------------------//
 

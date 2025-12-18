@@ -2,15 +2,16 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sovangels/features/home_section/controllers/current_user_controller.dart';
 import 'package:sovangels/features/home_section/controllers/incident_sheet_controller.dart';
 import 'package:sovangels/features/home_section/widgets/create_incident_report.dart';
 import 'package:sovangels/features/home_section/widgets/incident_card.dart';
-import 'package:sovangels/features/profile_section/common_controller/profile_controller.dart';
 import 'package:sovangels/utils/components/buttons/app_button.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
+import 'package:sovangels/utils/routes/app_constants.dart';
 
 class IncidentReport {
   final String userName;
@@ -37,7 +38,7 @@ class InsidentBottomSheet {
   }) {
     final sizer = AppSizer(context);
     final controller = Get.put(IncidentSheetController());
-    final profileController = Get.put(ProfileController());
+    final profileController = Get.find<CurrentUserController>();
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -208,13 +209,25 @@ class InsidentBottomSheet {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         AppButton(
-                          onPressed: () {
-                            context.pop();
-                            CreateIncidentReport.createIncidentReport(
-                              context,
-                              onReportSubmitted: onReportSubmitted,
-                            );
-                          },
+                          onPressed:
+                              profileController
+                                      .userOverviewModel
+                                      .value
+                                      ?.identityVerified ??
+                                  false
+                              ? () {
+                                  context.pop();
+                                  CreateIncidentReport.createIncidentReport(
+                                    context,
+                                    onReportSubmitted: onReportSubmitted,
+                                  );
+                                }
+                              : () {
+                                  context.go(
+                                    AppConstants.verifyIdScreen,
+                                    extra: "Profile_Flow",
+                                  );
+                                },
                           width: double.infinity,
                           height: sizer.h(48),
                           text: AppStrings.createIncidentReport(context),
@@ -226,7 +239,10 @@ class InsidentBottomSheet {
                         Obx(
                           () => AppText(
                             text:
-                                profileController.profile.value?.isVerified ??
+                                profileController
+                                        .userOverviewModel
+                                        .value
+                                        ?.identityVerified ??
                                     false
                                 ? AppStrings.idVerified(context)
                                 : AppStrings.idNotVerifiedPleaseVerifyFirst(
@@ -235,7 +251,10 @@ class InsidentBottomSheet {
                             fontSize: sizer.w(12),
                             fontWeight: FontWeight.w500,
                             color:
-                                profileController.profile.value?.isVerified ??
+                                profileController
+                                        .userOverviewModel
+                                        .value
+                                        ?.identityVerified ??
                                     true
                                 ? AppColors.green
                                 : AppColors.goldenAmber3,

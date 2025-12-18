@@ -189,7 +189,7 @@ class ProfileScreen extends StatelessWidget {
               controller: controller.pageController,
               onPageChanged: controller.onPageChanged,
               children: [
-                OverviewTab(sizer: sizer, controller: controller),
+                OverviewTab(sizer: sizer),
                 SettingsTab(
                   sizer: sizer,
                   controller: controller,

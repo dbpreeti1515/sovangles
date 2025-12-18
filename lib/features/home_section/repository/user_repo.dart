@@ -16,4 +16,16 @@ class UserRepo {
       rethrow;
     }
   }
+
+  Future<MapSD> getProfileOverview() async {
+    try {
+      return await services.sendHttpRequest0(
+        url: AppUrls.getProfileOverview,
+        method: DioMethod.get,
+        useToken: true,
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
 }
