@@ -106,7 +106,7 @@ class VerifyOtpController extends GetxController {
       context.loaderOverlay.show();
       final body = {"phoneNo": phoneNumber, "otp": otpController.text};
 
-      final response = await authRepo.verifyOtp(body);
+      final response = await authRepo.verifyForgotPasswordOtp(body);
       final model = VerifyOtpModel.fromJson(response);
       if (model.status == true) {
         Fluttertoast.showToast(msg: model.message);
