@@ -676,4 +676,10 @@ class AppStrings {
       _translate(context, 'languageChangedSuccessfully');
   static String areYouSureYouWantToChangeLanguage(BuildContext context) =>
       _translate(context, 'areYouSureYouWantToChangeLanguage');
+
+  // --- Help and Support Screen ---
+  static String pleaseDescribeYourIssueSoWeCanHelpYouBetter(BuildContext context) =>
+      _translate(context, 'pleaseDescribeYourIssueSoWeCanHelpYouBetter');
+  static String issueMustBeAtLeast10CharactersLong(BuildContext context) =>
+      _translate(context, 'issueMustBeAtLeast10CharactersLong');
 }

@@ -32,7 +32,7 @@
     "agreeWith": "Accepter ",
     "termsAndConditions": "Conditions générales",
     "createAccount": "Créer un compte",
-    "haveAnAccount": "Vous avez déjà un compte ? ",
+    "haveAnAccount": "Vous avez déjà un compte? ",
     "dontHaveAnAccount": "Vous n'avez pas de compte ?",
     "login": "Connexion",
     "signup": "Inscription",
@@ -250,7 +250,7 @@
     "passportNumberMustBe6To9Characters": "Le numéro de passeport doit contenir entre 6 et 9 caractères.",
     "onlyLettersAndNumbersAllowed": "Seules les lettres et les chiffres sont autorisées",
     "pleaseConfirmYourPassword": "Confirmez votre mot de passe",
-    "passwordsDoNotMatch": "Le mot de passe et la confirmation du mot de passe ne correspondent pas",
+    "passwordsDoNotMatch": "Le mot de passe et la confirmation du mot de passe ne correspondent pas.",
     "fieldCannotBeEmpty": "Le champ ne peut pas être vide",
     "pleaseEnterName": "Saisissez votre nom",
     "pleaseEnterValidName": "Saisissez un nom valide",
@@ -343,7 +343,8 @@
     "termsAndConditionsNotFound": "Conditions générales non trouvées",
     "retry": "Réessayer",
     "languageChangedSuccessfully": "Langue modifiée avec succès",
-    "areYouSureYouWantToChangeLanguage": "Êtes-vous sûr de vouloir changer la langue?"
-
+    "areYouSureYouWantToChangeLanguage": "Êtes-vous sûr de vouloir changer la langue?",
+    "pleaseDescribeYourIssueSoWeCanHelpYouBetter": "Veuillez décrire votre problème pour que nous puissions vous aider.",
+    "issueMustBeAtLeast10CharactersLong": "Le problème doit contenir au moins 10 caractères."
 }
 

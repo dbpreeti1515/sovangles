@@ -126,6 +126,17 @@ class Validator {
     return null;
   }
 
+  // VALIDATE QUERY
+  static String? validateQuery(String? value, BuildContext context) {
+    if (value == null || value.isEmpty) {
+      return AppStrings.pleaseDescribeYourIssueSoWeCanHelpYouBetter(context);
+    }
+    if (value.length < 10) {
+      return AppStrings.issueMustBeAtLeast10CharactersLong(context);
+    }
+    return null;
+  }
+
   // VALIDATE NAME -- No Special Characters Allowed, No Numbers Allowed, Min 2 Characters
   // static String? validateName(String? value) {
   //   if (value == null || value.isEmpty) {
