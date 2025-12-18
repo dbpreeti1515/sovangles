@@ -253,7 +253,7 @@
     "phoneNumberMustBe10DigitsLong": "Phone number must be 10 digits long",
     "onlyLettersAndNumbersAllowed": "Only letters and numbers allowed",
     "pleaseConfirmYourPassword": "Please confirm your password",
-    "passwordsDoNotMatch": "Password and Confirm Password must be the same",
+    "passwordsDoNotMatch": "Password and Confirm Password doesn't match",
     "fieldCannotBeEmpty": "Field cannot be empty",
     "pleaseEnterName": "Please enter name",
     "pleaseEnterValidName": "Please enter valid name",
@@ -344,5 +344,7 @@
     "termsAndConditionsNotFound": "Terms and Conditions Not Found",
     "retry": "Retry",
     "languageChangedSuccessfully": "Language changed successfully",
-    "areYouSureYouWantToChangeLanguage": "Are you sure you want to change language?"
+    "areYouSureYouWantToChangeLanguage": "Are you sure you want to change language?",
+    "pleaseDescribeYourIssueSoWeCanHelpYouBetter": "Please describe your issue so we can help you better.",
+    "issueMustBeAtLeast10CharactersLong": "Issue must be at least 10 characters long."
   }

@@ -28,7 +28,7 @@ class HelpSupportScreen extends StatelessWidget {
       ),
       body: Obx(
         () => controller.isSubmitting.value
-            ? Center(child: CircularProgressIndicator(color: AppColors.primary , ))
+            ? Center(child: CircularProgressIndicator(color: AppColors.primary))
             : SafeArea(
                 child: SingleChildScrollView(
                   child: Padding(
@@ -102,7 +102,7 @@ class HelpSupportScreen extends StatelessWidget {
                             maxLines: 3,
                             height: sizer.h(120),
                             validator: (value) =>
-                                Validator.nullValidator(value, context),
+                                Validator.validateQuery(value, context),
                           ),
                         ),
 
@@ -132,7 +132,7 @@ class HelpSupportScreen extends StatelessWidget {
             vertical: sizer.h(22),
           ),
           child: AppButton(
-            text: AppStrings.saveChanges(context),
+            text: AppStrings.submit(context),
             color: AppColors.goldenAmber2,
             textColor: AppColors.white,
             fontSize: sizer.w(16),
