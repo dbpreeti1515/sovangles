@@ -43,8 +43,8 @@ class HomeScreenController extends GetxController {
   final Rx<LatLng?> userLocation = Rx<LatLng?>(null); // user location
   final RxBool isSearchLocation = false.obs; // is search location
   final Rx<LatLng> initialPosition = LatLng(
-    51.5074,
-    -0.1278,
+    22.7196,
+    75.8577,
   ).obs; // initial position
   final RxDouble zoom = 14.0.obs; // zoom
 
