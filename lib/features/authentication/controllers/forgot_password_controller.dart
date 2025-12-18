@@ -92,8 +92,9 @@ class ForgotPasswordController extends GetxController {
           );
         }
       }
-    } catch (e) {
+    } catch (e, st) {
       log(e.toString());
+      log(st.toString());
     } finally {
       if (context.mounted) {
         context.loaderOverlay.hide();

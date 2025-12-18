@@ -36,6 +36,8 @@ class VerifyOtpData {
   final String email;
   final String phoneNo;
   final bool isVerified;
+  List<String>? deviceToken;
+  bool? identityVerified;
 
   VerifyOtpData({
     required this.id,
@@ -43,6 +45,8 @@ class VerifyOtpData {
     required this.email,
     required this.phoneNo,
     required this.isVerified,
+    this.deviceToken,
+    this.identityVerified,
   });
 
   factory VerifyOtpData.fromJson(Map<String, dynamic> json) {
@@ -52,6 +56,10 @@ class VerifyOtpData {
       email: json['email'] ?? '',
       phoneNo: json['phoneNo'] ?? '',
       isVerified: json['isVerified'] ?? false,
+      deviceToken: json['deviceToken'] != null
+          ? List<String>.from(json['deviceToken'])
+          : null,
+      identityVerified: json['identityVerified'] ?? false,
     );
   }
 
@@ -62,6 +70,8 @@ class VerifyOtpData {
       'email': email,
       'phoneNo': phoneNo,
       'isVerified': isVerified,
+      'deviceToken': deviceToken,
+      'identityVerified': identityVerified,
     };
   }
 }
