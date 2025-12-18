@@ -1,5 +1,6 @@
 import 'dart:developer';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
@@ -20,6 +21,7 @@ import 'package:sovangels/utils/constants/app_strings.dart';
 import 'package:sovangels/utils/validators/validators.dart';
 import 'package:timeago/timeago.dart' as timeago;
 import 'package:sovangels/data/data%20sources/local/storage_utility.dart';
+import 'package:sovangels/data/notificationSection/notification_service.dart';
 
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
@@ -29,6 +31,9 @@ Future<void> main() async {
     await Firebase.initializeApp(
       options: DefaultFirebaseOptions.currentPlatform,
     );
+    // Register background message handler BEFORE initializing NotificationService
+    FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
+    log('✅ Firebase initialized successfully');
   } catch (e) {
     log('🔥 Firebase init error: $e');
   }
@@ -36,6 +41,17 @@ Future<void> main() async {
   await dotenv.load();
   await GetStorage.init();
   await AppLocalStorage.init('app_storage');
+
+  // Initialize Notification Service
+  try {
+    final notificationService = NotificationService();
+    await notificationService.initialize();
+    await notificationService.requestPermission();
+    notificationService.getToken();
+    log('✅ Notification service initialized successfully');
+  } catch (e) {
+    log('🔥 Notification service init error: $e');
+  }
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
       statusBarColor: Colors.transparent,

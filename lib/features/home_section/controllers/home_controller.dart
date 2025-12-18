@@ -58,6 +58,8 @@ class HomeScreenController extends GetxController {
   void onInit() {
     super.onInit();
     Future.microtask(() async {
+      // Notification service is already initialized in main.dart
+      // Just request permission if not already granted
       await notificationService.requestPermission();
       await _requestLocationPermission();
     });
