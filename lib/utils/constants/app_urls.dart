@@ -13,10 +13,10 @@ class AppUrls {
       "/api/v1/auth/forgot-password/verify-otp";
   static const String createPassword = "/api/v1/auth/forgot-password/reset";
   static const String logout = "/api/v1/user/logout";
-  static const String profileOverview = "/api/v1/user/profile-overview";
 
   // for Profile Screen
   static const String getUserProfile = "/api/v1/user/me";
+  static const String getProfileOverview = "/api/v1/user/profile-overview";
   static const String updateProfile = "/api/v1/user/me";
   static const String updateProfilePicture = "/api/v1/user/profile-picture";
   static const String updatePassword = "/api/v1/user/password";

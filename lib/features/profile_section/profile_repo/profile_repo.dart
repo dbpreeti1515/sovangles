@@ -198,13 +198,13 @@ class ProfileRepo {
   }
 
   // for logout
-  Future<MapSD> logout() async {
+  Future<MapSD> logout(MapSD body) async {
     try {
       return await services.sendHttpRequest0(
         url: AppUrls.logout,
         method: DioMethod.post,
         useToken: true,
-        body: {"deviceToken": prefs.getDeviceToken()},
+        body: body,
       );
     } catch (e) {
       rethrow;

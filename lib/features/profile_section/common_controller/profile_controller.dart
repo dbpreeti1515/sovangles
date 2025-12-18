@@ -6,8 +6,7 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:sovangels/data/data%20sources/local/user_prefrence.dart';
-import 'package:sovangels/features/profile_section/common_model/profile_model.dart';
-import 'package:sovangels/features/profile_section/common_model/profile_service.dart';
+
 import 'package:sovangels/features/profile_section/profile_repo/profile_repo.dart';
 import 'package:sovangels/features/profile_section/setting_section/controllers/notification_controller.dart';
 import 'package:sovangels/utils/routes/app_constants.dart';
@@ -15,20 +14,16 @@ import 'package:sovangels/utils/routes/app_constants.dart';
 class ProfileController extends GetxController {
   final notificationController = Get.put(NotificationController());
 
-  // Observable profile data
-  final Rx<ProfileModel?> profile = Rx<ProfileModel?>(null);
-
   final RxBool isLoading = false.obs;
   final RxBool isUpdating = false.obs;
   final RxInt selectedTab = 0.obs;
   late final PageController pageController;
+  final RxBool isVerified = false.obs;
 
   @override
   void onInit() {
     super.onInit();
-    // Initialize PageController with current selectedTab value
     pageController = PageController(initialPage: selectedTab.value);
-    refreshProfile();
   }
 
   @override
@@ -59,111 +54,20 @@ class ProfileController extends GetxController {
     changeTab(index, fromPage: true);
   }
 
-  // Load profile data
-  Future<void> _loadProfile() async {
-    isLoading.value = true;
-
-    try {
-      final profile = await ProfileService.fetchProfile('1');
-      this.profile.value = profile;
-    } catch (e) {
-      // log error
-      log('Failed to load profile: $e');
-    } finally {
-      isLoading.value = false;
-    }
-  }
-
-  // Update profile information
-  Future<void> updateProfile({
-    String? name,
-    String? email,
-    String? phone,
-    String? bio,
-  }) async {
-    if (profile.value == null) {
-      // log error
-      log('Profile not loaded');
-      return;
-    }
-
-    isUpdating.value = true;
-
-    try {
-      final updatedProfile = profile.value!.copyWith(
-        name: name,
-        email: email,
-        phone: phone,
-        bio: bio,
-      );
-
-      await ProfileService.updateProfile(updatedProfile);
-      profile.value = updatedProfile;
-      // log success
-      log('Profile updated successfully');
-    } catch (e) {
-      // log error
-      log(e.toString());
-    } finally {
-      isUpdating.value = false;
-    }
-  }
-
-  // Verify ID
+  // verrif verification logic
   Future<void> verifyId() async {
-    profile.value = profile.value?.copyWith(isVerified: true);
-
-    if (profile.value == null) {
-      // log error
-      log('Profile not loaded');
-      return;
-    }
-
-    isUpdating.value = true;
-
-    try {
-      final success = await ProfileService.verifyId(profile.value!.id);
-
-      if (success) {
-        profile.value = profile.value!.copyWith(isVerified: true);
-        Fluttertoast.showToast(msg: 'ID verification completed!');
-      }
-    } catch (e) {
-      // log error
-      log(e.toString());
-    } finally {
-      isUpdating.value = false;
-    }
-  }
-
-  // Refresh profile data
-  Future<void> refreshProfile() async {
-    await _loadProfile();
+    isVerified.value = true;
   }
 
   // Logout
   Future<void> logout(BuildContext context) async {
-    // try {
-    //   final response = await profileRepo.logout();
-    //   if (response["status"] == true) {
-    //     Get.deleteAll();
-    //     await UserPreferences().clearAll();
-    //     UserPreferences().removeIsLoggedIn();
-    //     UserPreferences().removeToken();
-    //     UserPreferences().removeUserData();
-    //     Fluttertoast.showToast(
-    //       msg: response["message"] ?? 'Logout successfully!',
-    //     );
-    //     context.go(AppConstants.signupRoute);
-    //   }
-    // } catch (e) {
-    //   // log error
-    //   log(e.toString());
-    // }
-     context.loaderOverlay.show();
+    context.loaderOverlay.show();
     bool logoutSuccessToastShown = false;
+    String deviceToken = await prefs.getToken() ?? '';
     try {
-      final response = await profileRepo.logout();
+      final body = {"deviceToken": deviceToken};
+
+      final response = await profileRepo.logout(body);
       if (response['status'] == true) {
         Fluttertoast.showToast(
           msg: response['message'] ?? 'Logout successfully!',

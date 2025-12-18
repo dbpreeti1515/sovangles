@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
@@ -8,28 +6,28 @@ import 'package:sovangels/utils/components/image/cache_image.dart';
 import 'package:sovangels/utils/components/image_view/image_view.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
+import 'package:sovangels/utils/helper/date_formater.dart';
 import 'package:sovangels/utils/routes/app_constants.dart';
 import 'package:sovangels/utils/constants/app_image_png.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
-import 'package:sovangels/features/profile_section/common_controller/profile_controller.dart';
 import 'package:sovangels/utils/components/dashed_border/dashed_border.dart';
 import 'package:sovangels/features/profile_section/overview_section/views/widgets/reports_container.dart';
 
 class OverviewTab extends StatelessWidget {
   final AppSizer sizer;
-  final ProfileController controller;
+  // final ProfileController controller;
 
-  const OverviewTab({super.key, required this.sizer, required this.controller});
+  const OverviewTab({super.key, required this.sizer});
 
   @override
   Widget build(BuildContext context) {
-    log('isVerified: ${controller.profile.value?.isVerified}');
     final mq = MediaQuery.of(context).size;
     final CurrentUserController currentUserController =
         Get.find<CurrentUserController>();
     return Obx(() {
       final user = currentUserController.userModel.value;
+      final userOverview = currentUserController.userOverviewModel.value;
       if (currentUserController.isLoading.value) {
         return const Center(
           child: CircularProgressIndicator(
@@ -147,83 +145,64 @@ class OverviewTab extends StatelessWidget {
                                       maxLines: 2,
                                     ),
                                   ),
-
-                                  Obx(
-                                    () => Container(
-                                      alignment: Alignment.center,
-                                      height: sizer.h(21),
-                                      padding: EdgeInsets.symmetric(
-                                        horizontal: sizer.w(8),
-                                        vertical: sizer.h(4),
+                                  Container(
+                                    alignment: Alignment.center,
+                                    height: sizer.h(21),
+                                    padding: EdgeInsets.symmetric(
+                                      horizontal: sizer.w(8),
+                                      vertical: sizer.h(4),
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color:
+                                          userOverview?.identityVerified ??
+                                              false
+                                          ? AppColors.green.withAlpha(
+                                              (.1 * 255).round(),
+                                            )
+                                          : AppColors.goldenAmber2.withAlpha(
+                                              (.1 * 255).round(),
+                                            ),
+                                      borderRadius: BorderRadius.circular(
+                                        sizer.w(15),
                                       ),
-                                      decoration: BoxDecoration(
-                                        color:
-                                            controller
-                                                    .profile
-                                                    .value
-                                                    ?.isVerified ??
-                                                false
-                                            ? AppColors.green.withAlpha(
-                                                (.1 * 255).round(),
+                                    ),
+                                    child: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.center,
+                                      spacing: sizer.w(4),
+                                      children: [
+                                        userOverview?.identityVerified ?? false
+                                            ? Image.asset(
+                                                AppImagesPng.verified,
+                                                width: sizer.w(16),
+                                                height: sizer.h(16),
+                                                color: AppColors.green,
+                                                fit: BoxFit.contain,
                                               )
-                                            : AppColors.goldenAmber2.withAlpha(
-                                                (.1 * 255).round(),
+                                            : Image.asset(
+                                                AppImagesPng.notVerified,
+                                                width: sizer.w(16),
+                                                height: sizer.h(16),
+                                                fit: BoxFit.contain,
+                                                colorBlendMode: BlendMode.srcIn,
                                               ),
-                                        borderRadius: BorderRadius.circular(
-                                          sizer.w(15),
-                                        ),
-                                      ),
-                                      child: Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.center,
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.center,
-                                        spacing: sizer.w(4),
-                                        children: [
-                                          controller
-                                                      .profile
-                                                      .value
-                                                      ?.isVerified ??
+                                        AppText(
+                                          text:
+                                              userOverview?.identityVerified ??
                                                   false
-                                              ? Image.asset(
-                                                  AppImagesPng.verified,
-                                                  width: sizer.w(16),
-                                                  height: sizer.h(16),
-                                                  color: AppColors.green,
-                                                  fit: BoxFit.contain,
-                                                )
-                                              : Image.asset(
-                                                  AppImagesPng.notVerified,
-                                                  width: sizer.w(16),
-                                                  height: sizer.h(16),
-                                                  fit: BoxFit.contain,
-                                                  colorBlendMode:
-                                                      BlendMode.srcIn,
-                                                ),
-                                          AppText(
-                                            text:
-                                                controller
-                                                        .profile
-                                                        .value
-                                                        ?.isVerified ??
-                                                    false
-                                                ? AppStrings.verified(context)
-                                                : AppStrings.notVerified(
-                                                    context,
-                                                  ),
-                                            fontSize: sizer.w(12),
-                                            fontWeight: FontWeight.w400,
-                                            color:
-                                                controller
-                                                        .profile
-                                                        .value
-                                                        ?.isVerified ??
-                                                    false
-                                                ? AppColors.green
-                                                : AppColors.goldenAmber2,
-                                          ),
-                                        ],
-                                      ),
+                                              ? AppStrings.verified(context)
+                                              : AppStrings.notVerified(context),
+                                          fontSize: sizer.w(12),
+                                          fontWeight: FontWeight.w400,
+                                          color:
+                                              userOverview?.identityVerified ??
+                                                  false
+                                              ? AppColors.green
+                                              : AppColors.goldenAmber2,
+                                        ),
+                                      ],
                                     ),
                                   ),
                                 ],
@@ -231,7 +210,7 @@ class OverviewTab extends StatelessWidget {
                               SizedBox(height: sizer.h(5)),
                               AppText(
                                 text:
-                                    'Member since ${controller.profile.value?.memberSinceFormatted ?? ''}',
+                                    'Member since ${DateFormater.formatMemberSince(userOverview?.jointeDate ?? '')}',
                                 fontSize: sizer.w(14),
                                 fontWeight: FontWeight.w400,
                                 color: AppColors.grey1,
@@ -252,7 +231,7 @@ class OverviewTab extends StatelessWidget {
                         ),
                         Spacer(),
                         AppText(
-                          text: '${controller.profile.value?.trustScore}/100',
+                          text: '${userOverview?.totalScore}/100',
                           fontSize: mq.width * 0.032,
                           fontWeight: FontWeight.w400,
                           color: AppColors.green,
@@ -260,8 +239,10 @@ class OverviewTab extends StatelessWidget {
                         SizedBox(width: mq.width * 0.03),
                         Container(
                           alignment: Alignment.center,
-                          height: mq.width * 0.07,
-                          width: mq.width * 0.21,
+                          padding: EdgeInsets.symmetric(
+                            horizontal: mq.width * 0.02,
+                            vertical: mq.height * 0.005,
+                          ),
                           decoration: BoxDecoration(
                             color: AppColors.green.withAlpha(
                               (.1 * 255).round(),
@@ -275,7 +256,8 @@ class OverviewTab extends StatelessWidget {
                             ),
                           ),
                           child: AppText(
-                            text: 'Low Trust',
+                            text:
+                                "${userOverview?.trust?.capitalizeFirst ?? ''} Trust",
                             fontSize: mq.width * 0.032,
                             fontWeight: FontWeight.w400,
                             color: AppColors.green,
@@ -287,8 +269,9 @@ class OverviewTab extends StatelessWidget {
                     SizedBox(height: mq.height * 0.02),
                     LinearProgressIndicator(
                       minHeight: mq.width * .02,
-                      value:
-                          controller.profile.value?.trustScorePercentage ?? 0.0,
+                      value: double.parse(
+                        userOverview?.totalScore.toString() ?? '0.0',
+                      ),
                       backgroundColor: AppColors.white2,
                       valueColor: const AlwaysStoppedAnimation<Color>(
                         AppColors.black,
@@ -312,7 +295,7 @@ class OverviewTab extends StatelessWidget {
 
             // Trust Score Section
             SizedBox(height: mq.height * 0.02),
-            controller.profile.value?.isVerified ?? false
+            userOverview?.identityVerified ?? false
                 ? SizedBox.shrink()
                 : Padding(
                     padding: EdgeInsets.symmetric(horizontal: mq.width * 0.02),
@@ -369,7 +352,7 @@ class OverviewTab extends StatelessWidget {
                     ),
                   ),
             SizedBox(height: mq.height * 0.01),
-            controller.profile.value?.isVerified ?? false
+            userOverview?.identityVerified ?? false
                 ? SizedBox.shrink()
                 : Padding(
                     padding: EdgeInsets.symmetric(horizontal: mq.width * 0.02),
@@ -393,44 +376,21 @@ class OverviewTab extends StatelessWidget {
                   icon: Icons.thumb_up_alt_outlined,
                   iconColor: Colors.green,
                   title: AppStrings.helpfulVotes(context),
-                  value: '${controller.profile.value?.helpfulVotes ?? 0}',
+                  value: '${userOverview?.totalVotes ?? 0}',
                   description: AppStrings.fromCommunity(context),
                 ),
                 ReportsContainer(
                   icon: Icons.warning_amber_sharp,
                   iconColor: Colors.orange,
                   title: AppStrings.reports(context),
-                  value: '${controller.profile.value?.reportsCount ?? 0}',
+                  value: '${userOverview?.totalReports ?? 0}',
                   description:
-                      '${controller.profile.value?.verifiedReportsCount ?? 0} ${AppStrings.verified(context)}',
+                      '${userOverview?.totalReports ?? 0} ${AppStrings.verified(context)}',
                 ),
               ],
             ),
             SizedBox(height: mq.height * 0.02),
-            // AchievementCard(
-            //   title: AppStrings.achievement(context),
-            //   achievements: [
-            //     AchievementItem(
-            //       title: 'First Report',
-            //       subtitle: 'Submitted your first safety report',
-            //       isEarned: true,
-            //       imageUrl: AppSvgs.earnIcon,
-            //     ),
-            //     AchievementItem(
-            //       title: 'First Report',
-            //       subtitle: 'Submitted your first safety report',
-            //       imageUrl: AppSvgs.earnIcon,
-            //     ),
-            //     AchievementItem(
-            //       title: 'Super Verifier',
-            //       subtitle: 'Verified 50 Reports',
-            //       imageUrl: AppSvgs.earnIcon,
-            //     ),
-            //   ],
-            // ),
 
-            // SizedBox(height: mq.height * 0.02),
-            // // App Branding
             Align(
               alignment: Alignment.bottomCenter,
               child: Image.asset(

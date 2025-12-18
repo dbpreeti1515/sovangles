@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:sovangels/data/data%20sources/local/user_prefrence.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:sovangels/features/profile_section/common_controller/profile_controller.dart';
 import 'package:sovangels/features/profile_section/setting_section/views/widgets/custom_alert_popup.dart';
@@ -203,7 +201,7 @@ class SettingsTab extends StatelessWidget {
                         description: AppStrings.logoutDesc(context),
                         onTapText: AppStrings.yes(context),
                         onTap: () async {
-                         controller.logout(context);
+                          controller.logout(context);
                         },
                       );
                     },
