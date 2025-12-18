@@ -6,6 +6,7 @@ import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:flutter/widgets.dart';
+import 'package:sovangels/data/notificationSection/notification_service.dart';
 import 'package:sovangels/utils/constants/app_image_png.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
 
@@ -16,6 +17,7 @@ class HomeScreenController extends GetxController {
   final Rx<GoogleMapController?> googleMapController = Rx<GoogleMapController?>(
     null,
   );
+  final NotificationService notificationService = NotificationService();
 
   final List<LatLng> listOfLatLng = [
     LatLng(22.7005, 75.8831),
@@ -55,8 +57,13 @@ class HomeScreenController extends GetxController {
   @override
   void onInit() {
     super.onInit();
+    Future.microtask(() async {
+      // Notification service is already initialized in main.dart
+      // Just request permission if not already granted
+      await notificationService.requestPermission();
+      await _requestLocationPermission();
+    });
     loadCustomMarkerIcon();
-    _requestLocationPermission();
   }
 
   // ------------------- Load Custom Marker Icon -----------------

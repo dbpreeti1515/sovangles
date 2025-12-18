@@ -1,192 +1,259 @@
-// import 'dart:io';
-// import 'package:firebase_core/firebase_core.dart';
-// import 'package:firebase_messaging/firebase_messaging.dart';
-// import 'package:flutter/services.dart';
-// import 'package:flutter/material.dart';
-// import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-// import 'package:shelter/utils/routes/app_routes.dart';
-// import 'package:shelter/utils/routes/route_constant.dart';
-// import 'package:shelter/utils/routes/route_import.dart';
+import 'dart:developer';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/material.dart';
+import '../../../main.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
-// class NotificationService {
-//   final FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
-//   final FlutterLocalNotificationsPlugin _flutterLocalNotificationsPlugin =
-//       FlutterLocalNotificationsPlugin();
-//   static const platform = MethodChannel('com.example.app/notification');
+class NotificationService {
+  final FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
+  final FlutterLocalNotificationsPlugin _flutterLocalNotificationsPlugin =
+      FlutterLocalNotificationsPlugin();
 
-//   Future<void> initialize() async {
-//     await Firebase.initializeApp();
-//     await _requestPermission();
-//     await _initializeLocalNotifications();
-//     setupForegroundNotificationHandler();
-//     _setupBackgroundNotificationHandler();
-//     _setupTokenRefreshHandler();
+  // Flag to prevent duplicate notifications
+  bool isNotificationAlreadyShown = false;
+  Future<void> initialize() async {
+    log("[DEBUG] Initializing local notifications...");
+    await _initializeLocalNotifications();
+    log("[DEBUG] Setting up foreground notification handler...");
+    setupForegroundNotificationHandler();
+    log("[DEBUG] Setting up token refresh handler...");
+    _setupTokenRefreshHandler();
+    log("[DEBUG] Handling notifications in terminated state...");
+    _handleTerminatedNotification();
+    log("[DEBUG] Notification service initialization complete.");
+  }
 
-//     // Handle notification when the app is terminated
-//     _handleTerminatedNotification();
+  Future<void> requestPermission() async {
+    NotificationSettings settings = await _firebaseMessaging.requestPermission(
+      alert: true,
+      badge: true,
+      sound: true,
+    );
+    log(
+      "[DEBUG] Notification permission status: ${settings.authorizationStatus}",
+    );
+    if (settings.authorizationStatus != AuthorizationStatus.authorized) {
+      log("[DEBUG] User declined or has not accepted permissions.");
+    }
+  }
 
-//     platform.setMethodCallHandler(_handleNotificationMethodCall);
-//   }
+  Future<void> _initializeLocalNotifications() async {
+    const AndroidInitializationSettings androidInitializationSettings =
+        AndroidInitializationSettings('@mipmap/ic_launcher');
+    // Create the notification channel before showing any notifications (Android 8+)
+    await _createNotificationChannel();
+    const DarwinInitializationSettings iosInitializationSettings =
+        DarwinInitializationSettings(
+          requestAlertPermission: true,
+          requestBadgePermission: true,
+          requestSoundPermission: true,
+          defaultPresentAlert: true,
+          defaultPresentBadge: true,
+          defaultPresentSound: true,
+        );
+    const InitializationSettings initializationSettings =
+        InitializationSettings(
+          android: androidInitializationSettings,
+          iOS: iosInitializationSettings,
+        );
+    log("[DEBUG] Initializing FlutterLocalNotificationsPlugin...");
+    await _flutterLocalNotificationsPlugin.initialize(
+      initializationSettings,
+      onDidReceiveNotificationResponse: (NotificationResponse response) async {
+        log("[DEBUG] Notification tapped: ${response.payload}");
+        _handleNotificationTap(response);
+      },
+    );
+  }
 
-//   Future<void> _handleNotificationMethodCall(MethodCall call) async {
-//     BuildContext context = AppRouter.navigatorKey.currentContext!;
-//     context.push(RouteConstants.bottomNavigation);
-//     // if (call.method == 'navigateToNotificationScreen') {
-//     //   String? notificationBody = call.arguments;
-//     //   print("Navigating to notification screen: $notificationBody");
-//     //
-//     //   // Perform navigation
-//     //   navigatorKey.currentState?.pushNamed('/notificationScreen');
-//     // }
-//   }
+  Future<void> _createNotificationChannel() async {
+    final androidImplementation = _flutterLocalNotificationsPlugin
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >();
 
-//   Future<void> _requestPermission() async {
-//     NotificationSettings settings = await _firebaseMessaging.requestPermission(
-//       alert: true,
-//       badge: true,
-//       sound: true,
-//     );
+    if (androidImplementation == null) {
+      log("[DEBUG] Android notification implementation not available.");
+      return;
+    }
 
-//     print("🔔 Permission status: ${settings.authorizationStatus}");
+    const AndroidNotificationChannel channel = AndroidNotificationChannel(
+      'default_channel',
+      'Default',
+      description: 'Default notification channel',
+      importance: Importance.max,
+    );
 
-//     if (settings.authorizationStatus == AuthorizationStatus.authorized) {
-//       print("✅ User granted permission");
-//     } else if (settings.authorizationStatus == AuthorizationStatus.denied) {
-//       print("❌ User denied permission");
-//     } else if (settings.authorizationStatus ==
-//         AuthorizationStatus.notDetermined) {
-//       print("❓ Permission not asked yet");
-//     }
-//   }
+    log("[DEBUG] Creating Android notification channel...");
+    await androidImplementation.createNotificationChannel(channel);
+  }
 
-//   // Future<void> _requestPermission() async {
-//   //   NotificationSettings settings = await _firebaseMessaging.requestPermission(
-//   //     alert: true,
-//   //     badge: true,
-//   //     sound: true,
-//   //   );
+  void setupForegroundNotificationHandler() {
+    FirebaseMessaging.onMessage.listen((RemoteMessage message) {
+      log("[DEBUG] Foreground notification received: ${message.data}");
+      RemoteNotification? notification = message.notification;
+      AndroidNotification? android = message.notification?.android;
 
-//   //   if (settings.authorizationStatus == AuthorizationStatus.authorized) {
-//   //   } else {
-//   //     print('User declined or has not accepted permission');
-//   //   }
-//   // }
+      // Prefer the notification payload; fallback to data payload if provided.
+      final dataTitle = message.data['title'];
+      final dataBody = message.data['body'];
 
-//   Future<void> _initializeLocalNotifications() async {
-//     const AndroidInitializationSettings androidInitializationSettings =
-//         AndroidInitializationSettings('@mipmap/ic_launcher');
+      if (notification != null &&
+          android != null &&
+          (notification.title?.isNotEmpty ?? false) &&
+          (notification.body?.isNotEmpty ?? false)) {
+        showNotification({
+          "title": notification.title!,
+          "body": notification.body!,
+        });
+      } else if ((dataTitle is String && dataTitle.isNotEmpty) ||
+          (dataBody is String && dataBody.isNotEmpty)) {
+        showNotification({"title": dataTitle ?? '', "body": dataBody ?? ''});
+      } else {
+        log("[DEBUG] Notification missing title or body, skipping display.");
+      }
+    });
+  }
 
-//     const DarwinInitializationSettings iosInitializationSettings =
-//         DarwinInitializationSettings(
-//       requestAlertPermission: true,
-//       requestBadgePermission: true,
-//       requestSoundPermission: true,
-//       defaultPresentAlert: true,
-//       defaultPresentBadge: true,
-//       defaultPresentSound: true,
-//     );
+  Future<void> showNotification(Map<String, dynamic> message) async {
+    log("[DEBUG] New Notification Received: $message");
+    // Retrieve user session from local storage
 
-//     const InitializationSettings initializationSettings =
-//         InitializationSettings(
-//       android: androidInitializationSettings,
-//       iOS: iosInitializationSettings,
-//     );
+    // Skip notification if title or body is missing or empty
+    final String? messageTitle = message['title'];
+    final String? messageContent = message['body'];
 
-//     await _flutterLocalNotificationsPlugin.initialize(
-//       initializationSettings,
-//       onDidReceiveNotificationResponse: (NotificationResponse response) async {
-//         print("User tappedffdffff on notification: ${response.payload}");
-//         print("#########################################");
-//         _handleNotificationTap(response);
-//       },
-//     );
-//   }
+    if (messageTitle == null ||
+        messageTitle.isEmpty ||
+        messageContent == null ||
+        messageContent.isEmpty) {
+      log(
+        "[DEBUG] Notification title or body empty, not showing notification.",
+      );
+      return;
+    }
 
-//   void setupForegroundNotificationHandler() {
-//     FirebaseMessaging.onMessage.listen((RemoteMessage message) {
-//       print("📩 Foreground Notification Payload: ${message.data}");
-//       _showNotification(message);
-//     });
-//   }
+    const AndroidNotificationDetails androidDetails =
+        AndroidNotificationDetails(
+          'default_channel',
+          'Default',
+          channelDescription: 'Default notification channel',
+          importance: Importance.max,
+          priority: Priority.high,
+          playSound: true,
+        );
+    const DarwinNotificationDetails iosDetails = DarwinNotificationDetails(
+      sound: "default",
+    );
+    const NotificationDetails notificationDetails = NotificationDetails(
+      android: androidDetails,
+      iOS: iosDetails,
+    );
+    await _flutterLocalNotificationsPlugin.show(
+      DateTime.now().millisecondsSinceEpoch ~/ 1000,
+      messageTitle,
+      messageContent,
+      notificationDetails,
+    );
+  }
 
-//   void _setupBackgroundNotificationHandler() {
-//     FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
-//   }
+  void _handleNotificationTap(NotificationResponse response) {
+    log("[DEBUG] Handling notification tap...");
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _navigateToNotificationScreen();
+    });
+  }
 
-//   static Future<void> _firebaseMessagingBackgroundHandler(
-//       RemoteMessage message) async {
-//     await Firebase.initializeApp();
-//     print("📩 Handling a background message: ${message.messageId}");
-//     print("Handling a background message: ${message.messageId}");
-//   }
+  void _navigateToNotificationScreen() {
+    final context = navigatorKey.currentContext;
+    if (context != null) {
+      log("[DEBUG] Navigating to the notification screen.");
+      // Get.to(NotificationDetails());
+    } else {
+      log("[DEBUG] Navigator context is null, cannot navigate.");
+    }
+  }
 
-//   Future<void> _showNotification(RemoteMessage message) async {
-//     print("R###########################");
-//     print("Foreground Notification Payload: ${message.data}");
-//     const AndroidNotificationDetails androidDetails =
-//         AndroidNotificationDetails(
-//       'default_channel',
-//       'Default',
-//       importance: Importance.max,
-//       priority: Priority.high,
-//     );
+  Future<String> getToken() async {
+    String token = await _firebaseMessaging.getToken() ?? '';
+    log("[DEBUG] FCM Token retrieved: $token");
+    return token;
+  }
 
-//     const DarwinNotificationDetails iosDetails = DarwinNotificationDetails(
-//       sound: "default", // Explicitly set sound
-//     );
+  void _setupTokenRefreshHandler() {
+    _firebaseMessaging.onTokenRefresh.listen((newToken) {
+      log("[DEBUG] Token refreshed: $newToken");
+    });
+  }
 
-//     const NotificationDetails details = NotificationDetails(
-//       android: androidDetails,
-//       iOS: iosDetails,
-//     );
+  void _handleTerminatedNotification() {
+    FirebaseMessaging.instance.getInitialMessage().then((
+      RemoteMessage? message,
+    ) {
+      if (message != null) {
+        log(
+          "[DEBUG] Notification opened from terminated state: ${message.data}",
+        );
+        _navigateToNotificationScreen();
+      }
+    });
+  }
+}
 
-//     await _flutterLocalNotificationsPlugin.show(
-//       message.hashCode,
-//       message.notification?.title ?? 'Notification',
-//       message.notification?.body ?? '',
-//       details,
-//     );
-//   }
-
-//   void _handleNotificationTap(NotificationResponse response) {
-//     // Delay navigation until context is ready
-
-//     WidgetsBinding.instance.addPostFrameCallback((_) {
-//       _navigateToNotificationScreen();
-//     });
-//   }
-
-//   void _navigateToNotificationScreen() {
-//     final context = AppRouter.navigatorKey.currentContext; // Access the context
-//     if (context != null) {
-//       print("Navigating to the notification screen");
-//       context.pushNamed(RouteConstants.notificationScreen);
-//     } else {
-//       print("Navigator context is null, can't navigate");
-//     }
-//   }
-
-//   Future<String?> getToken() async {
-//     String? token = await _firebaseMessaging.getToken();
-//     print("FCM Token: $token");
-//     return token;
-//   }
-
-//   void _setupTokenRefreshHandler() {
-//     _firebaseMessaging.onTokenRefresh.listen((newToken) {
-//       print("Refreshed FCM Token: $newToken");
-//     });
-//   }
-
-//   void _handleTerminatedNotification() {
-//     FirebaseMessaging.instance
-//         .getInitialMessage()
-//         .then((RemoteMessage? message) {
-//       if (message != null) {
-//         print(
-//             "App launched from terminated state by notification: ${message.data}");
-//         _navigateToNotificationScreen(); // Modify based on your app's requirements
-//       }
-//     });
-//   }
-// }
+@pragma('vm:entry-point')
+Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
+  await Firebase.initializeApp();
+  log("[DEBUG] Background notification received: ${message.messageId}");
+  log("[DEBUG] Background notification data: ${message.data}");
+  
+  // For data-only messages, show notification manually
+  // If the message has a 'notification' field, it will be shown automatically by the system
+  if (message.notification == null) {
+    final dataTitle = message.data['title'];
+    final dataBody = message.data['body'];
+    
+    if (dataTitle != null && dataBody != null) {
+      // Initialize local notifications plugin
+      final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
+          FlutterLocalNotificationsPlugin();
+      
+      const AndroidInitializationSettings androidInitSettings =
+          AndroidInitializationSettings('@mipmap/ic_launcher');
+      const DarwinInitializationSettings iosInitSettings =
+          DarwinInitializationSettings();
+      const InitializationSettings initSettings = InitializationSettings(
+        android: androidInitSettings,
+        iOS: iosInitSettings,
+      );
+      
+      await flutterLocalNotificationsPlugin.initialize(initSettings);
+      
+      const AndroidNotificationDetails androidDetails =
+          AndroidNotificationDetails(
+        'default_channel',
+        'Default',
+        channelDescription: 'Default notification channel',
+        importance: Importance.max,
+        priority: Priority.high,
+        playSound: true,
+      );
+      const DarwinNotificationDetails iosDetails = DarwinNotificationDetails(
+        sound: "default",
+      );
+      const NotificationDetails notificationDetails = NotificationDetails(
+        android: androidDetails,
+        iOS: iosDetails,
+      );
+      
+      await flutterLocalNotificationsPlugin.show(
+        DateTime.now().millisecondsSinceEpoch ~/ 1000,
+        dataTitle.toString(),
+        dataBody.toString(),
+        notificationDetails,
+      );
+      
+      log("[DEBUG] Background notification displayed manually");
+    }
+  }
+}

@@ -55,7 +55,10 @@ class _CustomExpandedDropdownState extends State<CustomExpandedDropdown> {
             SizedBox(height: sizer.h(5)),
             Obx(
               () => InkWell(
-                onTap: widget.controller.toggleDropdown,
+                onTap: () {
+                  widget.controller.toggleDropdown();
+                  FocusScope.of(context).unfocus();
+                },
                 child: AnimatedContainer(
                   duration: const Duration(milliseconds: 250),
                   curve: Curves.easeInOut,
@@ -84,14 +87,14 @@ class _CustomExpandedDropdownState extends State<CustomExpandedDropdown> {
                                   : widget.controller.valueSelected.value,
                               fontWeight: FontWeight.w500,
                               fontSize: sizer.w(14),
-                              color: AppColors.shelterGrey,
+                              color: AppColors.shelterBlack,
                             ),
 
                             Icon(
                               widget.controller.isOpen.value
                                   ? Icons.keyboard_arrow_up_rounded
                                   : Icons.keyboard_arrow_down_rounded,
-                              color: AppColors.greyText3,
+                              color: AppColors.shelterBlack,
                               size: sizer.w(30),
                             ),
                           ],
@@ -127,7 +130,7 @@ class _CustomExpandedDropdownState extends State<CustomExpandedDropdown> {
                                   ),
                                   child: AppText(
                                     text: option,
-                                    color: AppColors.greyText3,
+                                    color: AppColors.shelterBlack,
                                     fontSize: sizer.w(14),
                                     fontWeight: FontWeight.w400,
                                   ),

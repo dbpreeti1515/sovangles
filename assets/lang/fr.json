@@ -22,7 +22,7 @@
     "createYourAccount": "Créez votre compte",
     "signupDesc": "Commencez votre voyage vers des trajets plus sûrs et des alertes instantanées.",
     "fullName": "Nom complet",
-    "enterFullName": "Saisissez le nom complet de l'utilisateur",
+    "enterFullName": "Saisissez le nom complet",
     "phoneNum": "Numéro de téléphone",
     "enterPhoneNum": "Saisissez le numéro de téléphone",
     "email": "Adresse e-mail",
@@ -240,9 +240,9 @@
     "passwordMustContainAtLeastOneLowercaseLetter": "Le mot de passe doit contenir au moins une lettre minuscule",
     "passwordMustContainAtLeastOneNumber": "Le mot de passe doit contenir au moins un chiffre",
     "passwordMustContainAtLeastOneSpecialCharacter": "Le mot de passe doit contenir au moins un caractère spécial",
-    "pleaseEnterValidContactNo": "Saisissez un numéro de téléphone valide",
-    "contactNumberShouldContainDigitsOnly": "Le numéro de téléphone doit contenir uniquement des chiffres",
-    "contactNumberMustBe10DigitsLong": "Le numéro de téléphone doit contenir 10 chiffres",
+    "pleaseEnterValidPhoneNumber": "Saisissez un numéro de téléphone valide",
+    "phoneNumberShouldContainDigitsOnly": "Le numéro de téléphone doit contenir uniquement des chiffres",
+    "phoneNumberMustBe10DigitsLong": "Le numéro de téléphone doit contenir 10 chiffres",
     "icNumberIsRequired": "Le numéro d'identité est requis",
     "icNumberMustBeExactly12Digits": "Le numéro d'identité doit contenir exactement 12 chiffres",
     "icNumberMustContainOnlyLettersAndDigits": "Le numéro d'identité doit contenir uniquement des lettres et des chiffres",
@@ -250,7 +250,7 @@
     "passportNumberMustBe6To9Characters": "Le numéro de passeport doit contenir entre 6 et 9 caractères.",
     "onlyLettersAndNumbersAllowed": "Seules les lettres et les chiffres sont autorisées",
     "pleaseConfirmYourPassword": "Confirmez votre mot de passe",
-    "passwordsDoNotMatch": "Les mots de passe ne correspondent pas",
+    "passwordsDoNotMatch": "Le mot de passe et la confirmation du mot de passe ne correspondent pas",
     "fieldCannotBeEmpty": "Le champ ne peut pas être vide",
     "pleaseEnterName": "Saisissez votre nom",
     "pleaseEnterValidName": "Saisissez un nom valide",
@@ -291,7 +291,7 @@
     "writeUs": "Écrivez-nous :",
     "yes": "Oui",
     "alertSent": "Alerte envoyée",
-    "secondsAgo": "secondes atrás",
+    "secondsAgo": "secondes après",
     "chatWithTheUserWhomYouTrust": "Chat avec l'utilisateur auquel vous faites confiance",
     "requestChat": "Demander un chat",
     "acceptedChat": "Chat accepté",
@@ -341,7 +341,9 @@
     "youAreGoingTheWrongWayNoRouteAvailableToYourDestination": "Vous êtes sur la mauvaise voie. Aucun itinéraire disponible pour votre destination.",
     "privacyPolicyNotFound": "Politique de confidentialité non trouvée",
     "termsAndConditionsNotFound": "Conditions générales non trouvées",
-    "retry": "Réessayer"
+    "retry": "Réessayer",
+    "languageChangedSuccessfully": "Langue modifiée avec succès",
+    "areYouSureYouWantToChangeLanguage": "Êtes-vous sûr de vouloir changer la langue?"
 
 }
 

@@ -53,7 +53,6 @@ class LoginScreenController extends GetxController {
       log("**********************${response.toString()}");
       if (model.status == true) {
         if (model.data?.isVerified == true) {
-          context.go(AppConstants.locationAccesRoute);
           prefs.setIsLoggedIn(true);
           prefs.setToken(model.token ?? '');
           prefs.setUserId(model.data?.id ?? '');
@@ -62,6 +61,11 @@ class LoginScreenController extends GetxController {
             context: context,
             message: model.message ?? '',
           );
+          if (model.data?.identityVerified == true) {
+            context.go(AppConstants.locationAccesRoute);
+          } else {
+            context.go(AppConstants.verifyIdScreen, extra: "Auth_FLow");
+          }
         } else {
           context.push(
             AppConstants.verifyOtpRoute,

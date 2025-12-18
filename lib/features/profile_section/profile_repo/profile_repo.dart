@@ -1,11 +1,12 @@
 import 'package:image_picker/image_picker.dart';
+import 'package:sovangels/data/data%20sources/local/user_prefrence.dart';
 import 'package:sovangels/data/data%20sources/remote/network_api_service.dart';
 import 'package:sovangels/utils/constants/app_urls.dart';
 import 'package:sovangels/utils/constants/enums.dart';
 
 class ProfileRepo {
   final DioNetworkApiServices services = DioNetworkApiServices();
-
+  final UserPreferences prefs = UserPreferences();
   // Update Profile details
   Future<MapSD> updateProfile(MapSD body) async {
     try {
@@ -190,6 +191,20 @@ class ProfileRepo {
         url: AppUrls.deleteAccount,
         method: DioMethod.delete,
         useToken: true,
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  // for logout
+  Future<MapSD> logout() async {
+    try {
+      return await services.sendHttpRequest0(
+        url: AppUrls.logout,
+        method: DioMethod.post,
+        useToken: true,
+        body: {"deviceToken": prefs.getDeviceToken()},
       );
     } catch (e) {
       rethrow;

@@ -75,7 +75,11 @@ class VerifyOtpController extends GetxController {
         await prefs.setToken(model.token);
         await prefs.setUserId(model.data.id);
         Fluttertoast.showToast(msg: model.message);
-        context.push(AppConstants.verifyIdScreen, extra: "Auth_FLow");
+        if (model.data.identityVerified == true) {
+          context.go(AppConstants.locationAccesRoute);
+        } else {
+          context.push(AppConstants.verifyIdScreen, extra: "Auth_FLow");
+        }
         otpController.clear();
       } else {
         AppSnackBar.showToast(message: model.message);
@@ -102,7 +106,7 @@ class VerifyOtpController extends GetxController {
       context.loaderOverlay.show();
       final body = {"phoneNo": phoneNumber, "otp": otpController.text};
 
-      final response = await authRepo.verifyOtp(body);
+      final response = await authRepo.verifyForgotPasswordOtp(body);
       final model = VerifyOtpModel.fromJson(response);
       if (model.status == true) {
         Fluttertoast.showToast(msg: model.message);
