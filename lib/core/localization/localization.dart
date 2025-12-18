@@ -28,6 +28,17 @@ class AppLocalizations {
 
   //----------------- Static method to fetch an instance of the localization class----------
   static AppLocalizations? of(BuildContext context) {
-    return Localizations.of<AppLocalizations>(context, AppLocalizations);
+    // Check if the context is still valid before looking up ancestors
+    if (context is Element && !context.mounted) {
+      return null;
+    }
+
+    try {
+      return Localizations.of<AppLocalizations>(context, AppLocalizations);
+    } catch (e) {
+      // If the context is deactivated or invalid, return null instead of throwing
+      // This can happen when the widget is disposed or the context is no longer valid
+      return null;
+    }
   }
 }
