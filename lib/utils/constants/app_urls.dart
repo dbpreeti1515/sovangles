@@ -12,6 +12,8 @@ class AppUrls {
   static const String verifyForgotPasswordOtp =
       "/api/v1/auth/forgot-password/verify-otp";
   static const String createPassword = "/api/v1/auth/forgot-password/reset";
+  static const String logout = "/api/v1/user/logout";
+  static const String profileOverview = "/api/v1/user/profile-overview";
 
   // for Profile Screen
   static const String getUserProfile = "/api/v1/user/me";

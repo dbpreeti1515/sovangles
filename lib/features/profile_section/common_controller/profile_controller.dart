@@ -141,6 +141,63 @@ class ProfileController extends GetxController {
     await _loadProfile();
   }
 
+  // Logout
+  Future<void> logout(BuildContext context) async {
+    // try {
+    //   final response = await profileRepo.logout();
+    //   if (response["status"] == true) {
+    //     Get.deleteAll();
+    //     await UserPreferences().clearAll();
+    //     UserPreferences().removeIsLoggedIn();
+    //     UserPreferences().removeToken();
+    //     UserPreferences().removeUserData();
+    //     Fluttertoast.showToast(
+    //       msg: response["message"] ?? 'Logout successfully!',
+    //     );
+    //     context.go(AppConstants.signupRoute);
+    //   }
+    // } catch (e) {
+    //   // log error
+    //   log(e.toString());
+    // }
+     context.loaderOverlay.show();
+    bool logoutSuccessToastShown = false;
+    try {
+      final response = await profileRepo.logout();
+      if (response['status'] == true) {
+        Fluttertoast.showToast(
+          msg: response['message'] ?? 'Logout successfully!',
+          toastLength: Toast.LENGTH_SHORT,
+          gravity: ToastGravity.BOTTOM,
+        );
+        logoutSuccessToastShown = true;
+      }
+    } catch (e) {
+      Fluttertoast.showToast(
+        msg: "Session expired. Logging out...",
+        toastLength: Toast.LENGTH_SHORT,
+        gravity: ToastGravity.BOTTOM,
+      );
+      logoutSuccessToastShown = true;
+    }
+    if (!logoutSuccessToastShown) {
+      Fluttertoast.showToast(
+        msg: "Logout successfully!",
+        toastLength: Toast.LENGTH_SHORT,
+        gravity: ToastGravity.BOTTOM,
+      );
+    }
+    await prefs.clearAll();
+    prefs.removeIsLoggedIn();
+    prefs.removeToken();
+    prefs.removeUserData();
+    await prefs.setIsFirstTime(true);
+    Get.deleteAll();
+    context.go(AppConstants.signupRoute);
+    context.loaderOverlay.hide();
+  }
+
+  // Delete account
   Future<void> deleteAccount(BuildContext context) async {
     try {
       context.loaderOverlay.show();

@@ -195,4 +195,17 @@ class ProfileRepo {
       rethrow;
     }
   }
+
+  // for logout
+  Future<MapSD> logout() async {
+    try {
+      return await services.sendHttpRequest0(
+        url: AppUrls.logout,
+        method: DioMethod.post,
+        useToken: true,
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
 }

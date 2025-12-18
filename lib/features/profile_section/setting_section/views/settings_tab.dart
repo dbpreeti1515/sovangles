@@ -203,12 +203,7 @@ class SettingsTab extends StatelessWidget {
                         description: AppStrings.logoutDesc(context),
                         onTapText: AppStrings.yes(context),
                         onTap: () async {
-                          Get.deleteAll();
-                          await UserPreferences().clearAll();
-                          UserPreferences().removeIsLoggedIn();
-                          UserPreferences().removeToken();
-                          UserPreferences().removeUserData();
-                          context.go(AppConstants.signupRoute);
+                         controller.logout(context);
                         },
                       );
                     },
