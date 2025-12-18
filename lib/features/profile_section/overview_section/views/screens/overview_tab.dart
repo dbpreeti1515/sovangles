@@ -16,8 +16,6 @@ import 'package:sovangels/features/profile_section/overview_section/views/widget
 
 class OverviewTab extends StatelessWidget {
   final AppSizer sizer;
-  // final ProfileController controller;
-
   const OverviewTab({super.key, required this.sizer});
 
   @override
@@ -210,7 +208,7 @@ class OverviewTab extends StatelessWidget {
                               SizedBox(height: sizer.h(5)),
                               AppText(
                                 text:
-                                    'Member since ${DateFormater.formatMemberSince(userOverview?.jointeDate ?? '')}',
+                                    'Member since ${DateFormater.formatMemberSince(userOverview?.joiningDate ?? '')}',
                                 fontSize: sizer.w(14),
                                 fontWeight: FontWeight.w400,
                                 color: AppColors.grey1,
@@ -269,9 +267,11 @@ class OverviewTab extends StatelessWidget {
                     SizedBox(height: mq.height * 0.02),
                     LinearProgressIndicator(
                       minHeight: mq.width * .02,
-                      value: double.parse(
-                        userOverview?.totalScore.toString() ?? '0.0',
-                      ),
+                      value:
+                          (double.parse(
+                            userOverview?.totalScore.toString() ?? '0.0',
+                          ) /
+                          100.0),
                       backgroundColor: AppColors.white2,
                       valueColor: const AlwaysStoppedAnimation<Color>(
                         AppColors.black,
