@@ -43,4 +43,7 @@ class AppUrls {
       "/api/v1/user/cms-page/term-and-condition";
 
   // User Location Report section
+
+  // User current location
+  static const String updateUserCurrentLocation = "/api/v1/user/location";
 }
