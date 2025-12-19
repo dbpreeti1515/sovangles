@@ -43,14 +43,12 @@ class HomeScreenController extends GetxController {
   //---------------------------- Rx Variables ----------------------------------
   final RxSet<Marker> markers = <Marker>{}.obs; // markers for the map
   final RxBool isLoading = false.obs; // for manage a loading state
-  final RxString currentLocation = ''.obs; // store current location
-  final Rx<LatLng?> userLocation = Rx<LatLng?>(null); // user location
+  final Rx<LatLng?> userLocation = Rx<LatLng?>(null); // user location (also used for initial map position)
   final RxBool isSearchLocation = false.obs; // is search location
-  final Rx<LatLng> initialPosition = LatLng(
-    22.7196,
-    75.8577,
-  ).obs; // initial position
   final RxDouble zoom = 14.0.obs; // zoom
+  
+  // Default fallback location (used when user location is not available)
+  static const LatLng defaultLocation = LatLng( 51.5074,-0.1278,);
 
   // Rx variable to hold the custom icon
   Rx<BitmapDescriptor?> customIcon = Rx<BitmapDescriptor?>(null); // custom icon
@@ -112,14 +110,11 @@ class HomeScreenController extends GetxController {
       );
       final latLng = LatLng(position.latitude, position.longitude);
       userLocation.value = latLng;
-      initialPosition.value = latLng;
-      currentLocation.value =
-          'Lat: ${latLng.latitude.toStringAsFixed(4)}, Lng: ${latLng.longitude.toStringAsFixed(4)}';
 
       addUserLocationMarker();
       addHeatmapMarkers();
 
-      await animateToUserLocation();
+      // await animateToUserLocation();
       
       // Update user location on server after successfully getting location
       await updateUserCurrentLocation();
