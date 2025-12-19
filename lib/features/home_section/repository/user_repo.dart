@@ -28,4 +28,18 @@ class UserRepo {
       rethrow;
     }
   }
+
+Future<MapSD> updateUserCurrentLocation(MapSD body) async {
+  try {
+    return await services.sendHttpRequest0(
+      url: AppUrls.updateUserCurrentLocation,
+      method: DioMethod.patch,
+      body: body,
+      useToken: true,
+    );
+  } catch (e) {
+    rethrow;
+  }
+}
+
 }

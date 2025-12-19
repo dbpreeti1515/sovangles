@@ -7,6 +7,7 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:flutter/widgets.dart';
 import 'package:sovangels/data/notificationSection/notification_service.dart';
+import 'package:sovangels/features/home_section/repository/user_repo.dart';
 import 'package:sovangels/utils/constants/app_image_png.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
 
@@ -18,6 +19,7 @@ class HomeScreenController extends GetxController {
     null,
   );
   final NotificationService notificationService = NotificationService();
+  final UserRepo userRepo = UserRepo();
 
   final List<LatLng> listOfLatLng = [
     LatLng(22.7005, 75.8831),
@@ -118,11 +120,37 @@ class HomeScreenController extends GetxController {
       addHeatmapMarkers();
 
       await animateToUserLocation();
+      
+      // Update user location on server after successfully getting location
+      await updateUserCurrentLocation();
     } catch (e, stackTrace) {
       log("Error: $e");
       log("StackTrace: $stackTrace");
     } finally {
       isLoading.value = false;
+    }
+  }
+
+  // ------------------- Update user location on server -----------------
+  Future<void> updateUserCurrentLocation() async {
+    try {
+      if (userLocation.value == null) {
+        log("User location is null, skipping server update");
+        return;
+      }
+      
+      final body = {
+        "latitude": userLocation.value!.latitude,
+        "longitude": userLocation.value!.longitude,
+      };
+      final response = await userRepo.updateUserCurrentLocation(body);
+      if (response['status'] == true) {
+        log("........... User current location updated: ${response['data']}");
+      } else {
+        throw Exception('Failed to update user current location');
+      }
+    } catch (e) {
+      log('Error updating user current location: $e');
     }
   }
 
@@ -242,5 +270,6 @@ class HomeScreenController extends GetxController {
   // ------------------- Refresh location -----------------
   Future<void> refreshLocation() async {
     await _getCurrentLocation();
+    // updateUserCurrentLocation is already called in _getCurrentLocation
   }
 }
