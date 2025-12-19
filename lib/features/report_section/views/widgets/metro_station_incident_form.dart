@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
-import 'package:sovangels/features/bottom_bar/controllers/bottom_bar_controller.dart';
-import 'package:sovangels/utils/components/bottom_sheet/app_bottom_sheet.dart';
+import 'package:sovangels/utils/components/textfields/app_textfield.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
@@ -11,9 +11,7 @@ import 'package:sovangels/features/report_section/controller/reports_controller.
 import 'package:sovangels/features/report_section/views/widgets/incident_type_chip.dart';
 import 'package:sovangels/features/report_section/views/widgets/location_selector.dart';
 import 'package:sovangels/features/report_section/views/widgets/metro_location_chip.dart';
-import 'package:sovangels/features/report_section/views/widgets/description_field.dart';
 import 'package:sovangels/features/report_section/views/widgets/photo_evidence_picker.dart';
-import 'package:sovangels/utils/constants/app_svgs.dart';
 
 class MetroStationIncidentForm extends StatelessWidget {
   final ReportsController controller;
@@ -90,93 +88,65 @@ class MetroStationIncidentForm extends StatelessWidget {
             fontWeight: FontWeight.w500,
           ),
           SizedBox(height: sizer.h(4)),
-          Wrap(
-            spacing: sizer.w(4),
-            runSpacing: sizer.w(4),
-            children: [
-              IncidentTypeChip(
-                label: AppStrings.harassment(context),
-                iconText: '😣',
-                controller: controller,
-                sizer: sizer,
-              ),
-              IncidentTypeChip(
-                label: AppStrings.theftRobbery(context),
-                iconText: '💰',
-                controller: controller,
-                sizer: sizer,
-              ),
-              IncidentTypeChip(
-                label: AppStrings.suspicious(context),
-                iconText: '🕵️‍♂️',
-                controller: controller,
-                sizer: sizer,
-              ),
-              IncidentTypeChip(
-                label: AppStrings.verbalAbuse(context),
-                iconText: '🗣️',
-                controller: controller,
-                sizer: sizer,
-              ),
-              IncidentTypeChip(
-                label: AppStrings.intimidation(context),
-                iconText: '😓',
-                controller: controller,
-                sizer: sizer,
-              ),
-              IncidentTypeChip(
-                label: AppStrings.physicalAssault(context),
-                iconText: '👊',
-                controller: controller,
-                sizer: sizer,
-              ),
-              IncidentTypeChip(
-                label: AppStrings.poorLightingDarkArea(context),
-                iconText: '🔦',
-                controller: controller,
-                sizer: sizer,
-              ),
-              IncidentTypeChip(
-                label: AppStrings.stalkingFollowing(context),
-                iconText: '👀',
-                controller: controller,
-                sizer: sizer,
-              ),
-              IncidentTypeChip(
-                label: AppStrings.other(context),
-                iconText: '❓',
-                controller: controller,
-                sizer: sizer,
-              ),
-            ],
-          ),
+          Obx(() {
+            final incidentTypeController = controller.incidentTypeController;
+            if (incidentTypeController.isLoading.value) {
+              return const Center(child: CircularProgressIndicator());
+            }
+            if (incidentTypeController.incidentTypes.isEmpty) {
+              return AppText(
+                text: 'No incident types available',
+                fontSize: sizer.w(12),
+                color: AppColors.greyText,
+              );
+            }
+            return Wrap(
+              spacing: sizer.w(4),
+              runSpacing: sizer.w(4),
+              children: incidentTypeController.incidentTypes
+                  .map(
+                    (incidentType) => IncidentTypeChip.fromData(
+                      data: incidentType,
+                      controller: controller,
+                      sizer: sizer,
+                    ),
+                  )
+                  .toList(),
+            );
+          }),
           SizedBox(height: sizer.h(20)),
-          DescriptionField(controller: controller, sizer: sizer),
+          AppText(
+            text: AppStrings.description(context),
+            fontSize: sizer.w(14),
+            fontWeight: FontWeight.w500,
+            color: AppColors.shelterBlack,
+          ),
+          SizedBox(height: sizer.w(4)),
+          AppTextfield(
+            controller: controller.descriptionController,
+            maxLines: 3,
+            hintText: AppStrings.provideDetailsAboutWhatHappened(context),
+            hintFontSize: sizer.w(12),
+          ),
           SizedBox(height: sizer.h(13)),
           PhotoEvidencePicker(
             sizer: sizer,
             controller: controller,
-            selectedImages: controller.selectedMetroStationImages,
-            category: ReportCategory.metro,
+            selectedImages: controller.selectedAreaImages,
+            // category: ReportCategory.metro,
           ),
           SizedBox(height: sizer.w(16)),
           AppButton(
             text: AppStrings.post(context),
             onPressed: () {
-              final controller = Get.find<BottomBarController>();
-              AppBottomSheet.showCustomBottomSheet(
-                context,
-                imageUrl: AppSvgs.tickIcon,
-                title: AppStrings.thankYouForReporting(context),
-                message: AppStrings.yourInputMakesSovangelsStrongerStaySafe(
-                  context,
-                ),
-                isButtons: false,
-              );
+              // print("${controller.selectedMetroLocations.value}");
+              final error = controller.validateMetroIncidentForm(context);
 
-              Future.delayed(const Duration(seconds: 1), () {
-                controller.changeTab(0);
-              });
+              if (error != null) {
+                Fluttertoast.showToast(msg: error);
+                return;
+              }
+              controller.createMetroIncidentReport(context: context);
             },
             color: AppColors.goldenAmber,
             textColor: AppColors.white,

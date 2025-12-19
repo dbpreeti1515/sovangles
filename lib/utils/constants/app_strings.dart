@@ -678,8 +678,23 @@ class AppStrings {
       _translate(context, 'areYouSureYouWantToChangeLanguage');
 
   // --- Help and Support Screen ---
-  static String pleaseDescribeYourIssueSoWeCanHelpYouBetter(BuildContext context) =>
-      _translate(context, 'pleaseDescribeYourIssueSoWeCanHelpYouBetter');
+  static String pleaseDescribeYourIssueSoWeCanHelpYouBetter(
+    BuildContext context,
+  ) => _translate(context, 'pleaseDescribeYourIssueSoWeCanHelpYouBetter');
   static String issueMustBeAtLeast10CharactersLong(BuildContext context) =>
       _translate(context, 'issueMustBeAtLeast10CharactersLong');
+
+  // --- Report Incident Screen ---
+  static String pleaseSelectLocation(BuildContext context) =>
+      _translate(context, 'pleaseSelectLocation');
+  static String pleaseSelectIncidentArea(BuildContext context) =>
+      _translate(context, 'pleaseSelectIncidentArea');
+  static String pleaseSelectIncidentType(BuildContext context) =>
+      _translate(context, 'pleaseSelectIncidentType');
+  static String pleaseSelectPhotoEvidence(BuildContext context) =>
+      _translate(context, 'pleaseSelectPhotoEvidence');
+  static String pleaseEnterDescription(BuildContext context) =>
+      _translate(context, 'pleaseEnterDescription');
+  static String descriptionTooShort(BuildContext context) =>
+      _translate(context, 'descriptionTooShort');
 }

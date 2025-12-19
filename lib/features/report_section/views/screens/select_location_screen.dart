@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:google_places_flutter/model/prediction.dart';
 import 'package:sovangels/features/report_section/controller/select_location_controller.dart';
+import 'package:sovangels/features/report_section/models/location_data.dart';
 import 'package:sovangels/utils/components/loader/loading_text.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
@@ -95,7 +96,7 @@ class SelectLocationScreen extends StatelessWidget {
                   onTap: () async {
                     final selected = await controller
                         .requestLocationPermission();
-                    if (selected != null && selected.isNotEmpty) {
+                    if (selected != null) {
                       if (context.canPop()) context.pop(selected);
                     }
                   },
@@ -149,10 +150,35 @@ class SelectLocationScreen extends StatelessWidget {
                     final Prediction p = list[index];
 
                     return InkWell(
-                      onTap: () {
+                      onTap: () async {
                         FocusScope.of(context).unfocus();
                         controller.searchController.text = p.description ?? "";
-                        if (context.canPop()) context.pop(p.description);
+                        
+                        // Fetch place details to get lat/lng
+                        if (p.placeId != null && p.placeId!.isNotEmpty) {
+                          final placeDetails = await controller.getPlaceDetails(p.placeId!);
+                          if (placeDetails != null) {
+                            if (context.canPop()) context.pop(placeDetails);
+                          } else {
+                            // Fallback: return location name only if place details fail
+                            if (context.canPop()) {
+                              context.pop(LocationData(
+                                name: p.description ?? "",
+                                latitude: 0.0,
+                                longitude: 0.0,
+                              ));
+                            }
+                          }
+                        } else {
+                          // No place_id available, return with name only
+                          if (context.canPop()) {
+                            context.pop(LocationData(
+                              name: p.description ?? "",
+                              latitude: 0.0,
+                              longitude: 0.0,
+                            ));
+                          }
+                        }
                         // DON'T delete controller here
                       },
                       child: Padding(

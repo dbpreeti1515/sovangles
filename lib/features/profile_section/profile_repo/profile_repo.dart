@@ -27,7 +27,9 @@ class ProfileRepo {
       return await services.sendHttpRequest(
         url: AppUrls.updateProfilePicture,
         method: DioMethod.put,
-        files: {'profilePicture': profilePicture},
+        files: {
+          'profilePicture': [profilePicture],
+        },
         includeHeaders: true,
       );
     } catch (e) {

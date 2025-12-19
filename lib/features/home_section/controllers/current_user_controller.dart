@@ -1,11 +1,16 @@
 import 'dart:developer';
 
 import 'package:get/get.dart';
+import 'package:sovangels/features/common/controllers/incident_type_controller.dart';
 import 'package:sovangels/features/home_section/models/user_model.dart';
 import 'package:sovangels/features/home_section/models/user_overview_model.dart';
 import 'package:sovangels/features/home_section/repository/user_repo.dart';
 
 class CurrentUserController extends GetxController {
+  // ******************* Dependency Injection *******************
+  final IncidentTypeController incidentTypeController = Get.put(
+    IncidentTypeController(),
+  );
   // ------------------- Repository -------------------
   final UserRepo userRepo = UserRepo();
   var userModel = Rxn<UserModel>();

@@ -346,5 +346,12 @@
     "languageChangedSuccessfully": "Language changed successfully",
     "areYouSureYouWantToChangeLanguage": "Are you sure you want to change language?",
     "pleaseDescribeYourIssueSoWeCanHelpYouBetter": "Please describe your issue so we can help you better.",
-    "issueMustBeAtLeast10CharactersLong": "Issue must be at least 10 characters long."
+    "issueMustBeAtLeast10CharactersLong": "Issue must be at least 10 characters long.",
+
+    "pleaseSelectLocation": "Please select location",
+    "pleaseSelectIncidentArea": "Please select incident area",
+    "pleaseSelectIncidentType": "Please select incident type",
+    "pleaseSelectPhotoEvidence": "Please select photo evidence",
+    "pleaseEnterDescription": "Please enter description",
+    "descriptionTooShort": "Description must be at least 10 characters long."
   }
