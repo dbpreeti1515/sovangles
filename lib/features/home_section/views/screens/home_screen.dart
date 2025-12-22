@@ -64,7 +64,9 @@ class HomeScreen extends StatelessWidget {
               },
 
               initialCameraPosition: CameraPosition(
-                target: mapController.userLocation.value ?? HomeScreenController.defaultLocation,
+                target:
+                    mapController.userLocation.value ??
+                    HomeScreenController.defaultLocation,
                 zoom: mapController.zoom.value,
               ),
               webCameraControlPosition: WebCameraControlPosition.bottomLeft,
@@ -73,31 +75,8 @@ class HomeScreen extends StatelessWidget {
               compassEnabled: false,
               zoomControlsEnabled: true,
               onCameraMove: mapController.onCameraMove,
-              markers: mapController.markers,
-              heatmaps: {
-                Heatmap(
-                  heatmapId: const HeatmapId('heatmap'),
-                  data: [
-                    if (mapController.userLocation.value != null)
-                      WeightedLatLng(
-                        mapController.userLocation.value!,
-                        weight: 1.0,
-                      ),
-                    ...mapController.listOfLatLng.map(
-                      (latLng) => WeightedLatLng(latLng, weight: 1.0),
-                    ),
-                  ],
-                  radius: HeatmapRadius.fromPixels(
-                    mapController.getDynamicRadius(mapController.zoom.value),
-                  ),
-                  gradient: HeatmapGradient([
-                    HeatmapGradientColor(
-                      AppColors.heatmapRed.withAlpha((.5 * 255).round()),
-                      0.05,
-                    ),
-                  ], colorMapSize: 256),
-                ),
-              },
+              markers: mapController.markers.toSet(),
+              heatmaps: _buildHeatmaps(mapController),
             );
           }),
           _buildFloatingControls(sizer, mapController, context, sosController),
@@ -327,5 +306,71 @@ class HomeScreen extends StatelessWidget {
         child: Icon(icon, color: AppColors.primary, size: sizer.w(20)),
       ),
     );
+  }
+
+  // ------------------- Build Heatmaps with null safety -----------------
+  Set<Heatmap> _buildHeatmaps(HomeScreenController mapController) {
+    try {
+      // Collect all valid heatmap data points
+      final List<WeightedLatLng> heatmapData = [];
+
+      // Add user location if available
+      if (mapController.userLocation.value != null) {
+        final location = mapController.userLocation.value!;
+        // Validate coordinates
+        if (location.latitude >= -90 && 
+            location.latitude <= 90 &&
+            location.longitude >= -180 && 
+            location.longitude <= 180) {
+          heatmapData.add(
+            WeightedLatLng(location, weight: 1.0),
+          );
+        }
+      }
+
+      // Add nearby report locations
+      if (mapController.listOfLatLng.isNotEmpty) {
+        for (final latLng in mapController.listOfLatLng) {
+          // Validate coordinates
+          if (latLng.latitude >= -90 && 
+              latLng.latitude <= 90 &&
+              latLng.longitude >= -180 && 
+              latLng.longitude <= 180) {
+            heatmapData.add(WeightedLatLng(latLng, weight: 1.0));
+          }
+        }
+      }
+
+      // Only create heatmap if we have data
+      if (heatmapData.isEmpty) {
+        return {};
+      }
+
+      final heatmap = Heatmap(
+        heatmapId: const HeatmapId('heatmap'),
+        data: heatmapData,
+        radius: HeatmapRadius.fromPixels(
+          mapController.getDynamicRadius(mapController.zoom.value),
+        ),
+        gradient: HeatmapGradient(
+          [
+            HeatmapGradientColor(
+              AppColors.heatmapRed.withAlpha(128), // 0.5 * 255 = 128
+              0.0,
+            ),
+            HeatmapGradientColor(
+              AppColors.heatmapRed.withAlpha(255),
+              1.0,
+            ),
+          ],
+          colorMapSize: 256,
+        ),
+      );
+
+      return {heatmap};
+    } catch (e) {
+      log("Error building heatmaps: $e");
+      return {};
+    }
   }
 }
