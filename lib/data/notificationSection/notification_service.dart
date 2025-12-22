@@ -1,4 +1,5 @@
 import 'dart:developer';
+import 'dart:io';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
@@ -176,9 +177,54 @@ class NotificationService {
   }
 
   Future<String> getToken() async {
-    String token = await _firebaseMessaging.getToken() ?? '';
-    log("[DEBUG] FCM Token retrieved: $token");
-    return token;
+    try {
+      // On iOS, wait for APNS token to be available before getting FCM token
+      if (Platform.isIOS) {
+        // Request APNS token first
+        String? apnsToken = await _firebaseMessaging.getAPNSToken();
+
+        // If APNS token is not available, wait and retry
+        if (apnsToken == null) {
+          log("[DEBUG] APNS token not available yet, waiting...");
+          // Wait a bit and retry up to 5 times
+          for (int i = 0; i < 5; i++) {
+            await Future.delayed(const Duration(seconds: 1));
+            apnsToken = await _firebaseMessaging.getAPNSToken();
+            if (apnsToken != null) {
+              log("[DEBUG] APNS token received after ${i + 1} attempt(s)");
+              break;
+            }
+          }
+
+          if (apnsToken == null) {
+            log("[DEBUG] APNS token still not available after retries");
+            // Continue anyway - FCM token might still be retrievable
+          }
+        } else {
+          log("[DEBUG] APNS Token retrieved: $apnsToken");
+        }
+      }
+
+      // Get FCM token
+      String? token = await _firebaseMessaging.getToken();
+      if (token == null) {
+        log("[DEBUG] FCM Token is null");
+        return '';
+      }
+      log("[DEBUG] FCM Token retrieved: $token");
+      return token;
+    } on FirebaseException catch (e) {
+      if (e.code == 'apns-token-not-set') {
+        log("[DEBUG] APNS token not set yet: ${e.message}");
+        // Return empty string or handle gracefully
+        return '';
+      }
+      log("[DEBUG] Error getting token: ${e.code} - ${e.message}");
+      rethrow;
+    } catch (e) {
+      log("[DEBUG] Unexpected error getting token: $e");
+      return '';
+    }
   }
 
   void _setupTokenRefreshHandler() {
@@ -206,18 +252,18 @@ Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   await Firebase.initializeApp();
   log("[DEBUG] Background notification received: ${message.messageId}");
   log("[DEBUG] Background notification data: ${message.data}");
-  
+
   // For data-only messages, show notification manually
   // If the message has a 'notification' field, it will be shown automatically by the system
   if (message.notification == null) {
     final dataTitle = message.data['title'];
     final dataBody = message.data['body'];
-    
+
     if (dataTitle != null && dataBody != null) {
       // Initialize local notifications plugin
       final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
           FlutterLocalNotificationsPlugin();
-      
+
       const AndroidInitializationSettings androidInitSettings =
           AndroidInitializationSettings('@mipmap/ic_launcher');
       const DarwinInitializationSettings iosInitSettings =
@@ -226,18 +272,18 @@ Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
         android: androidInitSettings,
         iOS: iosInitSettings,
       );
-      
+
       await flutterLocalNotificationsPlugin.initialize(initSettings);
-      
+
       const AndroidNotificationDetails androidDetails =
           AndroidNotificationDetails(
-        'default_channel',
-        'Default',
-        channelDescription: 'Default notification channel',
-        importance: Importance.max,
-        priority: Priority.high,
-        playSound: true,
-      );
+            'default_channel',
+            'Default',
+            channelDescription: 'Default notification channel',
+            importance: Importance.max,
+            priority: Priority.high,
+            playSound: true,
+          );
       const DarwinNotificationDetails iosDetails = DarwinNotificationDetails(
         sound: "default",
       );
@@ -245,14 +291,14 @@ Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
         android: androidDetails,
         iOS: iosDetails,
       );
-      
+
       await flutterLocalNotificationsPlugin.show(
         DateTime.now().millisecondsSinceEpoch ~/ 1000,
         dataTitle.toString(),
         dataBody.toString(),
         notificationDetails,
       );
-      
+
       log("[DEBUG] Background notification displayed manually");
     }
   }

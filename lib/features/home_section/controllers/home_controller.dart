@@ -7,7 +7,8 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:flutter/widgets.dart';
 import 'package:sovangels/data/notificationSection/notification_service.dart';
-import 'package:sovangels/features/home_section/repository/user_repo.dart';
+import 'package:sovangels/features/home_section/repository/home_repo.dart';
+import 'package:sovangels/features/home_section/models/report_nearby_model.dart';
 import 'package:sovangels/utils/constants/app_image_png.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
 
@@ -19,36 +20,21 @@ class HomeScreenController extends GetxController {
     null,
   );
   final NotificationService notificationService = NotificationService();
-  final UserRepo userRepo = UserRepo();
+  final HomeRepo userRepo = HomeRepo();
 
-  final List<LatLng> listOfLatLng = [
-    LatLng(22.7005, 75.8831),
-    LatLng(22.6971, 75.8802),
-    LatLng(22.7018, 75.8799),
-    LatLng(22.6964, 75.8838),
-    LatLng(22.6992, 75.8855),
-    LatLng(22.7023, 75.8820),
-    LatLng(22.6959, 75.8796),
-    LatLng(22.7030, 75.8842),
-    LatLng(22.6998, 75.8788),
-    LatLng(22.6976, 75.8859),
-    LatLng(22.7012, 75.8871),
-    LatLng(22.6948, 75.8825),
-    LatLng(22.7035, 75.8807),
-    LatLng(22.6955, 75.8849),
-    LatLng(22.6981, 75.8878),
-    LatLng(22.7028, 75.8864),
-  ];
+  final RxList<LatLng> listOfLatLng = <LatLng>[].obs;
 
   //---------------------------- Rx Variables ----------------------------------
   final RxSet<Marker> markers = <Marker>{}.obs; // markers for the map
   final RxBool isLoading = false.obs; // for manage a loading state
-  final Rx<LatLng?> userLocation = Rx<LatLng?>(null); // user location (also used for initial map position)
+  final Rx<LatLng?> userLocation = Rx<LatLng?>(
+    null,
+  ); // user location (also used for initial map position)
   final RxBool isSearchLocation = false.obs; // is search location
   final RxDouble zoom = 14.0.obs; // zoom
-  
+
   // Default fallback location (used when user location is not available)
-  static const LatLng defaultLocation = LatLng( 51.5074,-0.1278,);
+  static const LatLng defaultLocation = LatLng(51.5074, -0.1278);
 
   // Rx variable to hold the custom icon
   Rx<BitmapDescriptor?> customIcon = Rx<BitmapDescriptor?>(null); // custom icon
@@ -115,9 +101,12 @@ class HomeScreenController extends GetxController {
       addHeatmapMarkers();
 
       // await animateToUserLocation();
-      
+
       // Update user location on server after successfully getting location
       await updateUserCurrentLocation();
+
+      // Fetch nearby reports
+      await getReportNearby();
     } catch (e, stackTrace) {
       log("Error: $e");
       log("StackTrace: $stackTrace");
@@ -133,7 +122,7 @@ class HomeScreenController extends GetxController {
         log("User location is null, skipping server update");
         return;
       }
-      
+
       final body = {
         "latitude": userLocation.value!.latitude,
         "longitude": userLocation.value!.longitude,
@@ -266,5 +255,41 @@ class HomeScreenController extends GetxController {
   Future<void> refreshLocation() async {
     await _getCurrentLocation();
     // updateUserCurrentLocation is already called in _getCurrentLocation
+  }
+
+  // ------------------- Get report nearby -----------------
+  Future<void> getReportNearby() async {
+    try {
+      final response = await userRepo.getReportNearby();
+      if (response['success'] == true && response['data'] != null) {
+        final reportNearbyModel = ReportNearbyModel.fromJson(response);
+
+        // Clear existing list and populate with new data
+        listOfLatLng.clear();
+
+        if (reportNearbyModel.data != null) {
+          for (var reportData in reportNearbyModel.data!) {
+            if (reportData.lat != null && reportData.lng != null) {
+              listOfLatLng.add(LatLng(reportData.lat!, reportData.lng!));
+            }
+          }
+        }
+
+        log(
+          "........... Report nearby fetched: ${listOfLatLng.length} locations",
+        );
+
+        // Refresh heatmap markers with new data
+        if (userLocation.value != null) {
+          addHeatmapMarkers();
+        }
+      } else {
+        log(
+          "........... Failed to fetch report nearby: ${response['message']}",
+        );
+      }
+    } catch (e) {
+      log('Error fetching report nearby: $e');
+    }
   }
 }

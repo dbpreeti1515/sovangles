@@ -47,7 +47,17 @@ Future<void> main() async {
     final notificationService = NotificationService();
     await notificationService.initialize();
     await notificationService.requestPermission();
-    notificationService.getToken();
+    // Get token asynchronously - don't await to avoid blocking app startup
+    // Token will be retrieved when needed (e.g., during signup/login)
+    notificationService.getToken().then((token) {
+      if (token.isNotEmpty) {
+        log('✅ FCM Token retrieved: $token');
+      } else {
+        log('⚠️ FCM Token not available yet (will retry when needed)');
+      }
+    }).catchError((e) {
+      log('⚠️ Token retrieval error (non-critical): $e');
+    });
     log('✅ Notification service initialized successfully');
   } catch (e) {
     log('🔥 Notification service init error: $e');
