@@ -52,6 +52,22 @@ class CurrentUserController extends GetxController {
       log('Error fetching user overview data: $e');
     }
   }
+  // Future<void> updateUserCurrentLocation() async {
+  //   try {
+  //     final body = {
+  //       "latitude": latitude.value,
+  //       "longitude": longitude.value,
+  //     };
+  //       final response = await userRepo.updateUserCurrentLocation(latitude, longitude);
+  //       if (response['status'] == true) {
+  //         log("........... User current location: ${response['data']}");
+  //       } else {
+  //         throw Exception('Failed to load user current location data');
+  //       }
+  //   } catch (e) {
+  //     log('Error fetching user current location: $e');
+  //   }
+  // }
 
   // ------------------- Initialize -------------------
   @override

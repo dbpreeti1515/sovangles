@@ -45,4 +45,7 @@ class AppUrls {
   // User Location Report section
   static const String getIncidentTypes = "/api/v1/report/incident";
   static const String addIncidentReport = "/api/v1/report";
+
+  // User current location
+  static const String updateUserCurrentLocation = "/api/v1/user/location";
 }

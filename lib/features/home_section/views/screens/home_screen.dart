@@ -64,7 +64,7 @@ class HomeScreen extends StatelessWidget {
               },
 
               initialCameraPosition: CameraPosition(
-                target: mapController.initialPosition.value,
+                target: mapController.userLocation.value ?? HomeScreenController.defaultLocation,
                 zoom: mapController.zoom.value,
               ),
               webCameraControlPosition: WebCameraControlPosition.bottomLeft,

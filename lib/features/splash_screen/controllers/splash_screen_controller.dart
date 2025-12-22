@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:sovangels/data/data%20sources/local/user_prefrence.dart';
 import 'package:sovangels/utils/constants/app_image_png.dart';
 import 'package:sovangels/utils/routes/app_constants.dart';
@@ -17,11 +18,42 @@ class SplashScreenController extends GetxController {
         final prefs = UserPreferences();
         final isLoggedIn = await prefs.getIsLoggedIn();
         if (isLoggedIn) {
-          context.go(AppConstants.bottomBarRoute);
+          // Check location permission
+          final hasLocationPermission = await _checkLocationPermission();
+          if (hasLocationPermission) {
+            context.go(AppConstants.bottomBarRoute);
+          } else {
+            context.go(AppConstants.locationAccesRoute);
+          }
         } else {
           context.go(AppConstants.signupRoute, extra: {'fromSplash': true});
         }
       }
     });
+  }
+
+  Future<bool> _checkLocationPermission() async {
+    try {
+      // Check if location services are enabled
+      final serviceEnabled = await Geolocator.isLocationServiceEnabled();
+      if (!serviceEnabled) {
+        return false;
+      }
+
+      // Check current permission status
+      var permission = await Geolocator.checkPermission();
+      
+      // If permission is granted or whileInUse, return true
+      if (permission == LocationPermission.whileInUse || 
+          permission == LocationPermission.always) {
+        return true;
+      }
+
+      // If permission is denied or deniedForever, return false
+      return false;
+    } catch (e) {
+      debugPrint('Error checking location permission: $e');
+      return false;
+    }
   }
 }
