@@ -183,41 +183,83 @@ class HomeScreenController extends GetxController {
 
   // ------------------- Add user location marker -----------------
   void addUserLocationMarker() {
-    if (userLocation.value == null) return;
+    try {
+      if (userLocation.value == null) return;
 
-    markers.removeWhere((m) => m.markerId.value == 'user_location');
+      final location = userLocation.value!;
 
-    final marker = Marker(
-      markerId: const MarkerId('user_location'),
-      position: userLocation.value!,
-      icon:
-          customIcon.value ??
-          BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueAzure),
-      infoWindow: InfoWindow(title: AppStrings.myCurrentLocation(context!)),
-    );
-    markers.add(marker);
+      // Validate coordinates
+      if (location.latitude.isNaN ||
+          location.longitude.isNaN ||
+          location.latitude < -90 ||
+          location.latitude > 90 ||
+          location.longitude < -180 ||
+          location.longitude > 180) {
+        log(
+          "Invalid user location coordinates: ${location.latitude}, ${location.longitude}",
+        );
+        return;
+      }
+
+      markers.removeWhere((m) => m.markerId.value == 'user_location');
+
+      final marker = Marker(
+        markerId: const MarkerId('user_location'),
+        position: location,
+        icon:
+            customIcon.value ??
+            BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueAzure),
+        infoWindow: InfoWindow(title: AppStrings.myCurrentLocation(context!)),
+      );
+      markers.add(marker);
+    } catch (e) {
+      log("Error adding user location marker: $e");
+    }
   }
 
   // ------------------- Add Heatmap Data Markers -----------------
   void addHeatmapMarkers() {
-    markers.removeWhere((m) => m.markerId.value.startsWith('heatmap_point'));
+    try {
+      markers.removeWhere((m) => m.markerId.value.startsWith('heatmap_point'));
 
-    // 2. Iterate and create a marker for each point
-    for (int i = 0; i < listOfLatLng.length; i++) {
-      final point = listOfLatLng[i];
-      final markerId = MarkerId('heatmap_point_$i');
-      String title = 'Risk Zone ${i + 1}';
+      // Only add markers if we have valid data
+      if (listOfLatLng.isEmpty) {
+        return;
+      }
 
-      final marker = Marker(
-        markerId: markerId,
-        position: point,
-        // Use the custom icon for these points too
-        icon:
-            customIcon.value ??
-            BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueRed),
-        infoWindow: InfoWindow(title: title),
-      );
-      markers.add(marker);
+      // Iterate and create a marker for each point
+      for (int i = 0; i < listOfLatLng.length; i++) {
+        final point = listOfLatLng[i];
+
+        // Validate the point coordinates
+        if (point.latitude.isNaN ||
+            point.longitude.isNaN ||
+            point.latitude < -90 ||
+            point.latitude > 90 ||
+            point.longitude < -180 ||
+            point.longitude > 180) {
+          log(
+            "Invalid coordinates at index $i: ${point.latitude}, ${point.longitude}",
+          );
+          continue;
+        }
+
+        final markerId = MarkerId('heatmap_point_$i');
+        String title = 'Risk Zone ${i + 1}';
+
+        final marker = Marker(
+          markerId: markerId,
+          position: point,
+          // Use the custom icon for these points too
+          icon:
+              customIcon.value ??
+              BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueRed),
+          infoWindow: InfoWindow(title: title),
+        );
+        markers.add(marker);
+      }
+    } catch (e) {
+      log("Error adding heatmap markers: $e");
     }
   }
 

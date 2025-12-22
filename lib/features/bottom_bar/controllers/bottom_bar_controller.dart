@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'package:get/get.dart';
 import 'package:sovangels/features/report_section/controller/reports_controller.dart';
 
@@ -11,7 +12,7 @@ class BottomBarController extends GetxController {
 
     // 🔥 If user is leaving Reports tab (actual index = 3)
     if (_currentIndex.value == 3 && index != 3) {
-      print('clearing reports controller');
+      log('clearing reports controller');
       if (Get.isRegistered<ReportsController>()) {
         Get.find<ReportsController>().clearControllers();
       }
