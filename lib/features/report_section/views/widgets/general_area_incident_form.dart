@@ -106,10 +106,10 @@ class GeneralAreaIncidentForm extends StatelessWidget {
             AppButton(
               text: AppStrings.post(context),
               onPressed: () {
-                // if (formKey.currentState!.validate()) {
-                //   return;
-                // }
-                controller.createGeneralIncidentReport(context: context);
+                // controller.createGeneralIncidentReport(context: context);
+                if (formKey.currentState!.validate()) {
+                  controller.createGeneralIncidentReport(context: context);
+                }
               },
               color: AppColors.goldenAmber,
               textColor: AppColors.white,

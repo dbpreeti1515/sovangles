@@ -12,6 +12,7 @@ import 'package:sovangels/utils/components/textfields/app_textfield.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
+import 'package:sovangels/utils/validators/validators.dart';
 
 class CreateIncidentReport {
   static void createIncidentReport(
@@ -37,194 +38,203 @@ class CreateIncidentReport {
                   topRight: Radius.circular(sizer.w(20)),
                 ),
               ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Padding(
-                    padding: EdgeInsets.all(sizer.w(16)),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            AppText(
-                              text: AppStrings.createReport(context),
-                              fontSize: sizer.w(13),
-                              fontWeight: FontWeight.w500,
-                              color: AppColors.grey1,
-                            ),
-                            GestureDetector(
-                              onTap: () {
-                                context.pop();
-                              },
-                              child: Icon(
-                                CupertinoIcons.xmark_circle,
-                                size: sizer.w(24),
+              child: Form(
+                key: controller.formKey,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Padding(
+                      padding: EdgeInsets.all(sizer.w(16)),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            children: [
+                              AppText(
+                                text: AppStrings.createReport(context),
+                                fontSize: sizer.w(13),
+                                fontWeight: FontWeight.w500,
                                 color: AppColors.grey1,
                               ),
+                              GestureDetector(
+                                onTap: () {
+                                  context.pop();
+                                },
+                                child: Icon(
+                                  CupertinoIcons.xmark_circle,
+                                  size: sizer.w(24),
+                                  color: AppColors.grey1,
+                                ),
+                              ),
+                            ],
+                          ),
+                          // Location title
+                          Obx(
+                            () => AppText(
+                              text: controller.locationName.value,
+                              fontSize: sizer.w(22),
+                              fontWeight: FontWeight.w700,
+                              color: AppColors.black,
                             ),
-                          ],
-                        ),
-                        // Location title
-                        Obx(
-                          () => AppText(
-                            text: controller.locationName.value,
-                            fontSize: sizer.w(22),
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.black,
                           ),
-                        ),
-                        SizedBox(height: sizer.h(4)),
-                        // Location address
-                        Obx(
-                          () => AppText(
-                            text: controller.locationAddress.value,
-                            fontSize: sizer.w(13),
-                            fontWeight: FontWeight.w400,
-                            color: AppColors.greyText3,
+                          SizedBox(height: sizer.h(4)),
+                          // Location address
+                          Obx(
+                            () => AppText(
+                              text: controller.locationAddress.value,
+                              fontSize: sizer.w(13),
+                              fontWeight: FontWeight.w400,
+                              color: AppColors.greyText3,
+                            ),
                           ),
-                        ),
-                        SizedBox(height: sizer.h(12)),
-                        AppText(
-                          text: AppStrings.description(context),
-                          fontSize: sizer.w(14),
-                          fontWeight: FontWeight.w500,
-                          color: AppColors.shelterBlack,
-                        ),
-                        SizedBox(height: sizer.w(4)),
-                        AppTextfield(
-                          controller: reportsController.descriptionController,
-                          maxLines: 3,
-                          hintText: AppStrings.provideDetailsAboutWhatHappened(
-                            context,
+                          SizedBox(height: sizer.h(12)),
+                          AppText(
+                            text: AppStrings.description(context),
+                            fontSize: sizer.w(14),
+                            fontWeight: FontWeight.w500,
+                            color: AppColors.shelterBlack,
                           ),
-                          hintFontSize: sizer.w(12),
-                        ),
-                        SizedBox(height: sizer.h(12)),
-                        PhotoEvidencePicker(
-                          sizer: sizer,
-                          controller: reportsController,
-                          selectedImages: reportsController.selectedAreaImages,
-                          // category: ReportCategory.createIncident,
-                        ),
-                        SizedBox(height: sizer.h(12)),
-                        AppText(
-                          text: AppStrings.incidentType(context),
-                          fontSize: sizer.w(14),
-                          fontWeight: FontWeight.w500,
-                        ),
-                        SizedBox(height: sizer.h(4)),
-                        Obx(() {
-                          final incidentTypeController =
-                              reportsController.incidentTypeController;
-                          if (incidentTypeController.isLoading.value) {
-                            return const Center(
-                              child: CircularProgressIndicator(),
+                          SizedBox(height: sizer.w(4)),
+                          AppTextfield(
+                            validator: (value) =>
+                                Validator.nullValidator(value, context),
+                            controller: reportsController.descriptionController,
+                            maxLines: 3,
+                            hintText: AppStrings.provideDetailsAboutWhatHappened(
+                              context,
+                            ),
+                            hintFontSize: sizer.w(12),
+                          ),
+                          SizedBox(height: sizer.h(12)),
+                          PhotoEvidencePicker(
+                            sizer: sizer,
+                            controller: reportsController,
+                            selectedImages: reportsController.selectedAreaImages,
+                            // category: ReportCategory.createIncident,
+                          ),
+                          SizedBox(height: sizer.h(12)),
+                          AppText(
+                            text: AppStrings.incidentType(context),
+                            fontSize: sizer.w(14),
+                            fontWeight: FontWeight.w500,
+                          ),
+                          SizedBox(height: sizer.h(4)),
+                          Obx(() {
+                            final incidentTypeController =
+                                reportsController.incidentTypeController;
+                            if (incidentTypeController.isLoading.value) {
+                              return const Center(
+                                child: CircularProgressIndicator(),
+                              );
+                            }
+                            if (incidentTypeController.incidentTypes.isEmpty) {
+                              return AppText(
+                                text: 'No incident types available',
+                                fontSize: sizer.w(12),
+                                color: AppColors.greyText,
+                              );
+                            }
+                            return Wrap(
+                              spacing: sizer.w(4),
+                              runSpacing: sizer.w(4),
+                              children: incidentTypeController.incidentTypes
+                                  .map(
+                                    (incidentType) => IncidentTypeChip.fromData(
+                                      data: incidentType,
+                                      controller: reportsController,
+                                      sizer: sizer,
+                                    ),
+                                  )
+                                  .toList(),
                             );
-                          }
-                          if (incidentTypeController.incidentTypes.isEmpty) {
-                            return AppText(
-                              text: 'No incident types available',
-                              fontSize: sizer.w(12),
-                              color: AppColors.greyText,
-                            );
-                          }
-                          return Wrap(
-                            spacing: sizer.w(4),
-                            runSpacing: sizer.w(4),
-                            children: incidentTypeController.incidentTypes
-                                .map(
-                                  (incidentType) => IncidentTypeChip.fromData(
-                                    data: incidentType,
-                                    controller: reportsController,
-                                    sizer: sizer,
-                                  ),
-                                )
-                                .toList(),
-                          );
-                        }),
-
-                        // Wrap(
-                        //   spacing: sizer.w(4),
-                        //   runSpacing: sizer.w(4),
-                        //   children: [
-                        //     IncidentTypeChip(
-                        //       label: AppStrings.harassment(context),
-                        //       iconText: '😣',
-                        //       controller: reportsController,
-                        //       sizer: sizer,
-                        //     ),
-                        //     IncidentTypeChip(
-                        //       label: AppStrings.theftRobbery(context),
-                        //       iconText: '💰',
-                        //       controller: reportsController,
-                        //       sizer: sizer,
-                        //     ),
-                        //     IncidentTypeChip(
-                        //       label: AppStrings.suspicious(context),
-                        //       iconText: '🕵️‍♂️',
-                        //       controller: reportsController,
-                        //       sizer: sizer,
-                        //     ),
-                        //     IncidentTypeChip(
-                        //       label: AppStrings.verbalAbuse(context),
-                        //       iconText: '🗣️',
-                        //       controller: reportsController,
-                        //       sizer: sizer,
-                        //     ),
-                        //     IncidentTypeChip(
-                        //       label: AppStrings.intimidation(context),
-                        //       iconText: '😓',
-                        //       controller: reportsController,
-                        //       sizer: sizer,
-                        //     ),
-                        //     IncidentTypeChip(
-                        //       label: AppStrings.physicalAssault(context),
-                        //       iconText: '👊',
-                        //       controller: reportsController,
-                        //       sizer: sizer,
-                        //     ),
-                        //     IncidentTypeChip(
-                        //       label: AppStrings.poorLightingDarkArea(context),
-                        //       iconText: '🔦',
-                        //       controller: reportsController,
-                        //       sizer: sizer,
-                        //     ),
-                        //     IncidentTypeChip(
-                        //       label: AppStrings.stalkingFollowing(context),
-                        //       iconText: '👀',
-                        //       controller: reportsController,
-                        //       sizer: sizer,
-                        //     ),
-                        //     IncidentTypeChip(
-                        //       label: AppStrings.other(context),
-                        //       iconText: '❓',
-                        //       controller: reportsController,
-                        //       sizer: sizer,
-                        //     ),
-                        //   ],
-                        // ),
-                        SizedBox(height: sizer.h(10)),
-                      ],
+                          }),
+                
+                          // Wrap(
+                          //   spacing: sizer.w(4),
+                          //   runSpacing: sizer.w(4),
+                          //   children: [
+                          //     IncidentTypeChip(
+                          //       label: AppStrings.harassment(context),
+                          //       iconText: '😣',
+                          //       controller: reportsController,
+                          //       sizer: sizer,
+                          //     ),
+                          //     IncidentTypeChip(
+                          //       label: AppStrings.theftRobbery(context),
+                          //       iconText: '💰',
+                          //       controller: reportsController,
+                          //       sizer: sizer,
+                          //     ),
+                          //     IncidentTypeChip(
+                          //       label: AppStrings.suspicious(context),
+                          //       iconText: '🕵️‍♂️',
+                          //       controller: reportsController,
+                          //       sizer: sizer,
+                          //     ),
+                          //     IncidentTypeChip(
+                          //       label: AppStrings.verbalAbuse(context),
+                          //       iconText: '🗣️',
+                          //       controller: reportsController,
+                          //       sizer: sizer,
+                          //     ),
+                          //     IncidentTypeChip(
+                          //       label: AppStrings.intimidation(context),
+                          //       iconText: '😓',
+                          //       controller: reportsController,
+                          //       sizer: sizer,
+                          //     ),
+                          //     IncidentTypeChip(
+                          //       label: AppStrings.physicalAssault(context),
+                          //       iconText: '👊',
+                          //       controller: reportsController,
+                          //       sizer: sizer,
+                          //     ),
+                          //     IncidentTypeChip(
+                          //       label: AppStrings.poorLightingDarkArea(context),
+                          //       iconText: '🔦',
+                          //       controller: reportsController,
+                          //       sizer: sizer,
+                          //     ),
+                          //     IncidentTypeChip(
+                          //       label: AppStrings.stalkingFollowing(context),
+                          //       iconText: '👀',
+                          //       controller: reportsController,
+                          //       sizer: sizer,
+                          //     ),
+                          //     IncidentTypeChip(
+                          //       label: AppStrings.other(context),
+                          //       iconText: '❓',
+                          //       controller: reportsController,
+                          //       sizer: sizer,
+                          //     ),
+                          //   ],
+                          // ),
+                          SizedBox(height: sizer.h(10)),
+                        ],
+                      ),
                     ),
-                  ),
-                  SizedBox(height: sizer.h(8)),
-                  // button
-                  Align(
-                    alignment: Alignment.center,
-                    child: AppButton(
-                      text: AppStrings.post(context),
-                      onPressed: onReportSubmitted,
-                      color: AppColors.goldenAmber,
-                      textColor: AppColors.white,
-                      fontSize: sizer.w(16),
-                      fontWeight: FontWeight.w600,
-                      borderRadius: sizer.w(12),
+                    SizedBox(height: sizer.h(8)),
+                    // button
+                    Align(
+                      alignment: Alignment.center,
+                      child: AppButton(
+                        text: AppStrings.post(context),
+                        onPressed: () {
+                          if (controller.formKey.currentState!.validate()) {
+                            onReportSubmitted?.call();
+                          }
+                        },
+                        color: AppColors.goldenAmber,
+                        textColor: AppColors.white,
+                        fontSize: sizer.w(16),
+                        fontWeight: FontWeight.w600,
+                        borderRadius: sizer.w(12),
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
