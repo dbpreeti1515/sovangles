@@ -3,18 +3,15 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sovangels/features/home_section/controllers/incident_sheet_controller.dart';
-import 'package:sovangels/features/home_section/controllers/home_controller.dart';
 import 'package:sovangels/features/report_section/controller/reports_controller.dart';
 import 'package:sovangels/features/report_section/views/widgets/incident_type_chip.dart';
 import 'package:sovangels/features/report_section/views/widgets/photo_evidence_picker.dart';
-import 'package:sovangels/utils/components/bottom_sheet/app_bottom_sheet.dart';
 import 'package:sovangels/utils/components/buttons/app_button.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:sovangels/utils/components/textfields/app_textfield.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
-import 'package:sovangels/utils/constants/app_svgs.dart';
 
 class CreateIncidentReport {
   static void createIncidentReport(
@@ -23,7 +20,6 @@ class CreateIncidentReport {
   }) {
     final sizer = AppSizer(context);
     final ReportsController reportsController = Get.put(ReportsController());
-    final HomeScreenController mapController = Get.find<HomeScreenController>();
     final controller = Get.put(IncidentSheetController());
 
     showModalBottomSheet(
@@ -220,25 +216,7 @@ class CreateIncidentReport {
                     alignment: Alignment.center,
                     child: AppButton(
                       text: AppStrings.post(context),
-                      onPressed: () {
-                        context.pop();
-                        reportsController.createGeneralIncidentReport(
-                          context: context,
-                        );
-                        mapController.isSearchLocation.value = false;
-                        onReportSubmitted?.call();
-                        AppBottomSheet.showCustomBottomSheet(
-                          context,
-                          imageUrl: AppSvgs.tickIcon,
-                          title: AppStrings.thankYouForReporting(context),
-                          message:
-                              AppStrings.yourInputMakesSovangelsStrongerStaySafe(
-                                context,
-                              ),
-                          isButtons: false,
-                        );
-                        // showReportSubmittedBottomSheet(context, sizer);
-                      },
+                      onPressed: onReportSubmitted,
                       color: AppColors.goldenAmber,
                       textColor: AppColors.white,
                       fontSize: sizer.w(16),
