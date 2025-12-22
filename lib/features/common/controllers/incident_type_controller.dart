@@ -18,7 +18,7 @@ class IncidentTypeController extends GetxController {
       isLoading.value = true;
       final response = await commonRepo.getIncidentTypes();
       final model = IncidentTypeModel.fromJson(response);
-      if (model.success == true) {
+      if (model.status == true) {
         incidentTypes.value = model.data ?? [];
       }
     } catch (e) {
