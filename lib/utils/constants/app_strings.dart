@@ -475,8 +475,7 @@ class AppStrings {
 
   // --- Alert Status ---
   static String active(BuildContext context) => _translate(context, 'active');
-  static String resolved(BuildContext context) =>
-      _translate(context, 'resolved');
+
 
   // --- Validators ---
   static String pleaseEnterYourEmailAddress(BuildContext context) =>

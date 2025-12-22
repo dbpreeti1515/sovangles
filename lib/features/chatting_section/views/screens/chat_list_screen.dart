@@ -34,155 +34,144 @@ class ChatListScreen extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: AppColors.white1,
-      body: Stack(
+      body: Column(
         children: [
-          Positioned(
-            top: sizer.h(0),
-            left: 0,
-            right: 0,
-            child: Container(
-              decoration: BoxDecoration(
-                color: AppColors.white,
-                borderRadius: BorderRadius.only(
-                  bottomLeft: Radius.circular(sizer.w(20)),
-                  bottomRight: Radius.circular(sizer.w(20)),
-                ),
-                border: Border(
-                  bottom: BorderSide(
-                    width: 1,
-                    color: AppColors.grey1.withAlpha((0.3 * 255).round()),
-                  ),
-                ),
-                boxShadow: [
-                  BoxShadow(
-                    color: AppColors.black.withAlpha((0.1 * 255).round()),
-                    blurRadius: 10,
-                    offset: const Offset(0, 2),
-                  ),
-                ],
+          Container(
+            padding: EdgeInsets.fromLTRB(
+              sizer.w(21),
+              sizer.h(12),
+              sizer.w(21),
+              sizer.h(12),
+            ),
+            decoration: BoxDecoration(
+              color: AppColors.white,
+              borderRadius: BorderRadius.only(
+                bottomLeft: Radius.circular(sizer.w(20)),
+                bottomRight: Radius.circular(sizer.w(20)),
               ),
-              padding: EdgeInsets.fromLTRB(
-                sizer.w(21),
-                sizer.h(12),
-                sizer.w(21),
-                sizer.h(12),
+              border: Border(
+                bottom: BorderSide(
+                  width: 1,
+                  color: AppColors.grey1.withAlpha((0.3 * 255).round()),
+                ),
               ),
-              child: Padding(
-                padding: EdgeInsets.only(top: sizer.h(55), bottom: sizer.h(12)),
-                child: Column(
-                  children: [
-                    // Title
-                    AppText(
-                      text: AppStrings.chat(context),
-                      color: AppColors.black1,
-                      fontSize: sizer.w(20),
-                      fontWeight: FontWeight.w500,
-                    ),
-                    SizedBox(height: sizer.h(5)),
-                    // Subtitle
-                    AppText(
-                      text: AppStrings.chatWithTheUserWhomYouTrust(context),
-                      color: AppColors.grey1,
-                      fontSize: sizer.w(14),
-                      fontWeight: FontWeight.w400,
-                    ),
-                    SizedBox(height: sizer.h(20)),
-
-                    Obx(() {
-                      final mq = MediaQuery.of(context).size;
-                      return Container(
-                        height: sizer.h(38),
-                        padding: EdgeInsets.all(sizer.w(3)),
-                        decoration: BoxDecoration(
-                          color: AppColors.settingTabBarColor,
-                          borderRadius: BorderRadius.circular(sizer.w(13)),
-                        ),
-                        child: Stack(
-                          alignment: Alignment.center,
-                          children: [
-                            // Sliding highlight
-                            AnimatedAlign(
-                              duration: const Duration(milliseconds: 250),
-                              curve: Curves.easeInOut,
-                              alignment: controller.selectedTab == 0
-                                  ? Alignment.centerLeft
-                                  : Alignment.centerRight,
-                              child: Container(
-                                width:
-                                    (mq.width - sizer.w(42)) /
-                                    2, // matches each Expanded
-                                height: double.infinity,
-                                decoration: BoxDecoration(
-                                  color: AppColors.goldenAmber,
-                                  borderRadius: BorderRadius.circular(
-                                    sizer.h(13),
-                                  ),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withAlpha((0.1 * 255).round()),
+                  blurRadius: 10,
+                  offset: const Offset(0, 2),
+                ),
+              ],
+            ),
+            child: Padding(
+              padding: EdgeInsets.only(top: sizer.h(55), bottom: sizer.h(12)),
+              child: Column(
+                children: [
+                  // Title
+                  AppText(
+                    text: AppStrings.chat(context),
+                    color: AppColors.black1,
+                    fontSize: sizer.w(20),
+                    fontWeight: FontWeight.w500,
+                  ),
+                  SizedBox(height: sizer.h(5)),
+                  // Subtitle
+                  AppText(
+                    text: AppStrings.chatWithTheUserWhomYouTrust(context),
+                    color: AppColors.grey1,
+                    fontSize: sizer.w(14),
+                    fontWeight: FontWeight.w400,
+                  ),
+                  SizedBox(height: sizer.h(20)),
+                  // Tab buttons
+                  Obx(() {
+                    final mq = MediaQuery.of(context).size;
+                    return Container(
+                      height: sizer.h(38),
+                      padding: EdgeInsets.all(sizer.w(3)),
+                      decoration: BoxDecoration(
+                        color: AppColors.settingTabBarColor,
+                        borderRadius: BorderRadius.circular(sizer.w(13)),
+                      ),
+                      child: Stack(
+                        alignment: Alignment.center,
+                        children: [
+                          // Sliding highlight
+                          AnimatedAlign(
+                            duration: const Duration(milliseconds: 250),
+                            curve: Curves.easeInOut,
+                            alignment: controller.selectedTab == 0
+                                ? Alignment.centerLeft
+                                : Alignment.centerRight,
+                            child: Container(
+                              width:
+                                  (mq.width - sizer.w(42)) /
+                                  2, // matches each Expanded
+                              height: double.infinity,
+                              decoration: BoxDecoration(
+                                color: AppColors.goldenAmber,
+                                borderRadius: BorderRadius.circular(
+                                  sizer.h(13),
                                 ),
                               ),
                             ),
-                            Row(
-                              spacing: sizer.w(20),
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Expanded(
-                                  child: GestureDetector(
-                                    onTap: () => controller.changeTab(0),
-                                    child: Container(
-                                      color: Colors.transparent,
-                                      child: Center(
-                                        child: AppText(
-                                          text: AppStrings.requestChat(context),
-                                          color: controller.selectedTab == 0
-                                              ? AppColors.white
-                                              : AppColors.black,
-                                          fontWeight:
-                                              controller.selectedTab == 0
-                                              ? FontWeight.w500
-                                              : FontWeight.w400,
-                                          fontSize: sizer.w(14),
-                                        ),
+                          ),
+                          Row(
+                            spacing: sizer.w(20),
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Expanded(
+                                child: GestureDetector(
+                                  onTap: () => controller.changeTab(0),
+                                  child: Container(
+                                    color: Colors.transparent,
+                                    child: Center(
+                                      child: AppText(
+                                        text: AppStrings.requestChat(context),
+                                        color: controller.selectedTab == 0
+                                            ? AppColors.white
+                                            : AppColors.black,
+                                        fontWeight: controller.selectedTab == 0
+                                            ? FontWeight.w500
+                                            : FontWeight.w400,
+                                        fontSize: sizer.w(14),
                                       ),
                                     ),
                                   ),
                                 ),
-                                Expanded(
-                                  child: GestureDetector(
-                                    onTap: () => controller.changeTab(1),
-                                    child: Container(
-                                      color: Colors.transparent,
-                                      child: Center(
-                                        child: AppText(
-                                          text: AppStrings.acceptdChat(context),
-                                          color: controller.selectedTab == 1
-                                              ? AppColors.white
-                                              : AppColors.black1,
-                                          fontWeight:
-                                              controller.selectedTab == 1
-                                              ? FontWeight.w500
-                                              : FontWeight.w400,
-                                          fontSize: sizer.w(14),
-                                        ),
+                              ),
+                              Expanded(
+                                child: GestureDetector(
+                                  onTap: () => controller.changeTab(1),
+                                  child: Container(
+                                    color: Colors.transparent,
+                                    child: Center(
+                                      child: AppText(
+                                        text: AppStrings.acceptdChat(context),
+                                        color: controller.selectedTab == 1
+                                            ? AppColors.white
+                                            : AppColors.black1,
+                                        fontWeight: controller.selectedTab == 1
+                                            ? FontWeight.w500
+                                            : FontWeight.w400,
+                                        fontSize: sizer.w(14),
                                       ),
                                     ),
                                   ),
                                 ),
-                              ],
-                            ),
-                          ],
-                        ),
-                      );
-                    }),
-                  ],
-                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    );
+                  }),
+                ],
               ),
             ),
           ),
-
-          Positioned(
-            top: sizer.h(180),
-            left: 0,
-            right: 0,
-            bottom: 0,
+          // PageView for swipeable tabs
+          Expanded(
             child: PageView(
               controller: controller.pageController,
               onPageChanged: controller.onPageChanged,
@@ -192,12 +181,11 @@ class ChatListScreen extends StatelessWidget {
                   return controller.alertController.isButtonTapped(0)
                       ? ListView.separated(
                           padding: EdgeInsets.symmetric(
-                            horizontal: sizer.w(21),
-                            vertical: sizer.h(20),
+                            horizontal: sizer.w(10),
                           ),
                           separatorBuilder: (context, index) =>
-                              SizedBox(height: sizer.h(15)),
-                          itemCount: 3,
+                              SizedBox(height: sizer.h(5)),
+                          itemCount: 20,
                           itemBuilder: (context, index) => ChatTile(
                             imageUrl:
                                 "https://people.com/thmb/oiFF3GVAhN_G6Jinldcn7rkTHw4=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc():focal(959x345:961x347)/chris-evans-2-2000-7973e8b1e82648aeb47203ba0fedf2d6.jpg",
@@ -233,11 +221,11 @@ class ChatListScreen extends StatelessWidget {
                   return controller.alertController.isButtonTapped(0)
                       ? ListView.separated(
                           padding: EdgeInsets.symmetric(
-                            horizontal: sizer.w(21),
-                            vertical: sizer.h(20),
+                            horizontal: sizer.w(10),
+                            vertical: sizer.h(8),
                           ),
                           separatorBuilder: (context, index) =>
-                              SizedBox(height: sizer.h(15)),
+                              SizedBox(height: sizer.h(5)),
                           itemCount: 1,
                           itemBuilder: (context, index) => ChatTile(
                             imageUrl:

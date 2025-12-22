@@ -130,7 +130,7 @@ class HomeScreenController extends GetxController {
   }
 
   // ------------------- Get address from coordinates -----------------
-  Future<String> _getAddressFromCoordinates(LatLng position) async {
+  Future<String> getAddressFromCoordinates(LatLng position) async {
     try {
       final placemarks = await placemarkFromCoordinates(
         position.latitude,
@@ -178,7 +178,7 @@ class HomeScreenController extends GetxController {
       }
 
       // Get full address from coordinates
-      final fullAddress = await _getAddressFromCoordinates(userLocation.value!);
+      final fullAddress = await getAddressFromCoordinates(userLocation.value!);
 
       final body = {
         "fullAddress": fullAddress,
