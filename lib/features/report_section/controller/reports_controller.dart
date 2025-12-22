@@ -8,6 +8,7 @@ import 'package:loader_overlay/loader_overlay.dart';
 import 'package:sovangels/features/bottom_bar/controllers/bottom_bar_controller.dart';
 import 'package:sovangels/features/common/controllers/incident_type_controller.dart';
 import 'package:sovangels/features/home_section/controllers/map_controller.dart';
+import 'package:sovangels/features/report_section/models/create_report_model.dart';
 import 'package:sovangels/features/report_section/repository/report_repo.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
 
@@ -179,12 +180,15 @@ class ReportsController extends GetxController {
 
       final response = await reportRepo.addReport(body, files);
 
-      if (response['status'] == true) {
-        Fluttertoast.showToast(msg: response['message']);
+      final model = CreateReportModel.fromJson(response);
+      if (model.status == true) {
+        Fluttertoast.showToast(msg: model.message ?? '');
         Future.delayed(const Duration(seconds: 1), () {
           bottomBarController.changeTab(0);
           clearControllers();
         });
+      } else {
+        Fluttertoast.showToast(msg: model.message ?? '');
       }
     } catch (e, st) {
       log("❌ Error creating incident report: $e");
@@ -226,13 +230,15 @@ class ReportsController extends GetxController {
       log('FILES => ${selectedAreaImages.map((e) => e.path).toList()}');
 
       final response = await reportRepo.addReport(body, files);
-
-      if (response['status'] == true) {
-        Fluttertoast.showToast(msg: response['message']);
+      final model = CreateReportModel.fromJson(response);
+      if (model.status == true) {
+        Fluttertoast.showToast(msg: model.message ?? '');
         Future.delayed(const Duration(seconds: 1), () {
           bottomBarController.changeTab(0);
           clearControllers();
         });
+      } else {
+        Fluttertoast.showToast(msg: model.message ?? '');
       }
     } catch (e, st) {
       log("❌ Error creating incident report: $e");
@@ -270,14 +276,14 @@ class ReportsController extends GetxController {
       };
 
       final response = await reportRepo.addReport(body, files);
-
-      if (response['status'] == true) {
+      final model = CreateReportModel.fromJson(response);
+      if (model.status == true) {
         mapController.markRouteIncident(selectedHit);
         mapController.addMarker(selectedHit.point);
         context.pop();
         clearControllers();
       } else {
-        Fluttertoast.showToast(msg: response['message']);
+        Fluttertoast.showToast(msg: model.message ?? '');
       }
     } catch (e, st) {
       log("❌ Error creating incident report: $e");
