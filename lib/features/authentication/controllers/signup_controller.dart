@@ -1,5 +1,7 @@
 // ignore_for_file: use_build_context_synchronously
 import 'dart:developer';
+import 'dart:io';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -40,8 +42,45 @@ class SignUpController extends GetxController {
   final UserPreferences prefs = UserPreferences();
 
   Future<void> signUp(BuildContext context) async {
-    final String token = await FirebaseMessaging.instance.getToken() ?? '';
-    log("Token: $token");
+    String token = '';
+    try {
+      // On iOS, wait for APNS token to be available before getting FCM token
+      if (Platform.isIOS) {
+        String? apnsToken = await FirebaseMessaging.instance.getAPNSToken();
+
+        // If APNS token is not available, wait and retry
+        if (apnsToken == null) {
+          log("[DEBUG] APNS token not available yet, waiting...");
+          // Wait a bit and retry up to 5 times
+          for (int i = 0; i < 5; i++) {
+            await Future.delayed(const Duration(seconds: 1));
+            apnsToken = await FirebaseMessaging.instance.getAPNSToken();
+            if (apnsToken != null) {
+              log("[DEBUG] APNS token received after ${i + 1} attempt(s)");
+              break;
+            }
+          }
+        } else {
+          log("[DEBUG] APNS Token retrieved: $apnsToken");
+        }
+      }
+
+      // Get FCM token
+      token = await FirebaseMessaging.instance.getToken() ?? '';
+      log("Token: $token");
+    } on FirebaseException catch (e) {
+      if (e.code == 'apns-token-not-set') {
+        log("[DEBUG] APNS token not set yet: ${e.message}");
+        // Continue with empty token - backend should handle this gracefully
+        token = '';
+      } else {
+        log("[DEBUG] Error getting token: ${e.code} - ${e.message}");
+        token = '';
+      }
+    } catch (e) {
+      log("[DEBUG] Unexpected error getting token: $e");
+      token = '';
+    }
 
     try {
       context.loaderOverlay.show();

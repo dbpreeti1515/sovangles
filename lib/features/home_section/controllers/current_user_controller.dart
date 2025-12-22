@@ -4,7 +4,7 @@ import 'package:get/get.dart';
 import 'package:sovangels/features/common/controllers/incident_type_controller.dart';
 import 'package:sovangels/features/home_section/models/user_model.dart';
 import 'package:sovangels/features/home_section/models/user_overview_model.dart';
-import 'package:sovangels/features/home_section/repository/user_repo.dart';
+import 'package:sovangels/features/home_section/repository/home_repo.dart';
 
 class CurrentUserController extends GetxController {
   // ******************* Dependency Injection *******************
@@ -12,7 +12,7 @@ class CurrentUserController extends GetxController {
     IncidentTypeController(),
   );
   // ------------------- Repository -------------------
-  final UserRepo userRepo = UserRepo();
+  final HomeRepo userRepo = HomeRepo();
   var userModel = Rxn<UserModel>();
   var userOverviewModel = Rxn<UserOverviewData>();
   final RxBool isLoading = false.obs;

@@ -11,6 +11,7 @@ import 'package:permission_handler/permission_handler.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_image_png.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
+import 'package:sovangels/features/home_section/repository/home_repo.dart';
 
 class MapController extends GetxController {
   // -------------------------Context------------------------------
@@ -19,6 +20,7 @@ class MapController extends GetxController {
 
   // --------------Instance Variables --------------
   final Dio dio = Dio();
+  final HomeRepo userRepo = HomeRepo();
 
   // --------------------------Controllers --------------------------
 
@@ -58,6 +60,8 @@ class MapController extends GetxController {
       {}; // Map of route IDs to their decoded coordinate points
   final Map<String, Polyline> basePolylines =
       {}; // Map of route IDs to their base polyline objects
+  final Map<String, String> routeEncodedPolylines =
+      {}; // Map of route IDs to their encoded polyline strings
 
   // Getter to check if routes are available
   bool get hasRoutes => basePolylines.isNotEmpty;
@@ -280,6 +284,7 @@ class MapController extends GetxController {
     selectedRouteId.value = '';
     routePoints.clear();
     basePolylines.clear();
+    routeEncodedPolylines.clear();
     incidentPolylines
       ..clear()
       ..refresh();
@@ -349,6 +354,7 @@ class MapController extends GetxController {
       // Process routes
       final Map<String, List<LatLng>> newRoutePoints = {};
       final Map<String, Polyline> newBasePolylines = {};
+      final Map<String, String> newRouteEncodedPolylines = {};
 
       int colorIndex = 0;
 
@@ -361,6 +367,7 @@ class MapController extends GetxController {
 
         final id = 'route_$colorIndex';
         newRoutePoints[id] = decodedPoints;
+        newRouteEncodedPolylines[id] = polylinePoints;
 
         newBasePolylines[id] = Polyline(
           polylineId: PolylineId(id),
@@ -394,11 +401,23 @@ class MapController extends GetxController {
       basePolylines
         ..clear()
         ..addAll(newBasePolylines);
+      routeEncodedPolylines
+        ..clear()
+        ..addAll(newRouteEncodedPolylines);
       incidentPolylines.clear();
       incidentCircles.clear();
 
       _rebuildPolylineSet();
       _fitBoundsToRoutes(basePolylines.values.toSet());
+
+      // Fetch report routes for the selected route
+      if (selectedRouteId.value.isNotEmpty &&
+          newRouteEncodedPolylines.containsKey(selectedRouteId.value)) {
+        final encodedPolyline = newRouteEncodedPolylines[selectedRouteId.value];
+        if (encodedPolyline != null) {
+          _fetchReportRoutes(encodedPolyline);
+        }
+      }
 
       // Auto-start tracking if routes are available and user location is set
       if (selectedRouteId.value.isNotEmpty &&
@@ -412,8 +431,7 @@ class MapController extends GetxController {
     } catch (e) {
       debugPrint('Error fetching routes: $e');
       Fluttertoast.showToast(
-        msg:
-            AppStrings.failedToFetchRoutes(context!),
+        msg: AppStrings.failedToFetchRoutes(context!),
         toastLength: Toast.LENGTH_SHORT,
         gravity: ToastGravity.BOTTOM,
       );
@@ -435,8 +453,7 @@ class MapController extends GetxController {
           _showNoRoutesDialog(context);
         } else {
           Fluttertoast.showToast(
-            msg:
-                AppStrings.noRoutesAvailable(context!),
+            msg: AppStrings.noRoutesAvailable(context!),
             toastLength: Toast.LENGTH_SHORT,
             gravity: ToastGravity.BOTTOM,
           );
@@ -462,6 +479,14 @@ class MapController extends GetxController {
 
     final previousRouteId = selectedRouteId.value;
     selectedRouteId.value = routeId;
+
+    // Fetch report routes for the newly selected route
+    if (routeEncodedPolylines.containsKey(routeId)) {
+      final encodedPolyline = routeEncodedPolylines[routeId];
+      if (encodedPolyline != null) {
+        _fetchReportRoutes(encodedPolyline);
+      }
+    }
 
     // If currently navigating and route changed, reset progress
     if (isNavigating.value &&
@@ -616,6 +641,51 @@ class MapController extends GetxController {
       return;
     }
     getAllRoutes();
+  }
+
+  // ******************************** Report Routes API ********************************
+  /// Fetches report routes from the API using encoded polyline
+  Future<void> _fetchReportRoutes(String encodedPolyline) async {
+    try {
+      final response = await userRepo.getEncodedPolyline(encodedPolyline);
+
+      if (response['success'] == true && response['data'] != null) {
+        final List<dynamic> reportRoutes = response['data'];
+
+        // Process each report route and add markers
+        for (var reportRoute in reportRoutes) {
+          final String? routeId = reportRoute['_id'];
+          final dynamic latValue = reportRoute['lat'];
+          final dynamic lngValue = reportRoute['lng'];
+
+          double? lat;
+          double? lng;
+
+          if (latValue != null) {
+            lat = latValue is double ? latValue : (latValue as num).toDouble();
+          }
+          if (lngValue != null) {
+            lng = lngValue is double ? lngValue : (lngValue as num).toDouble();
+          }
+
+          if (routeId != null && lat != null && lng != null) {
+            final position = LatLng(lat, lng);
+
+            // Add marker for the incident
+            addMarker(position);
+
+            // Try to find the nearest route point and mark it as an incident
+            final hit = findNearestRoutePoint(position, thresholdInMeters: 200);
+            if (hit != null) {
+              markRouteIncident(hit);
+            }
+          }
+        }
+      }
+    } catch (e) {
+      debugPrint('Error fetching report routes: $e');
+      // Silently fail - don't show toast as this is a background operation
+    }
   }
 
   // ******************************** Incident Management ********************************
@@ -916,8 +986,9 @@ class MapController extends GetxController {
             _wrongRouteToastCooldown) {
       _lastWrongRouteNotification = now;
       Fluttertoast.showToast(
-        msg:
-            AppStrings.youAreGoingTheWrongWayNoRouteAvailableToYourDestination(context!),
+        msg: AppStrings.youAreGoingTheWrongWayNoRouteAvailableToYourDestination(
+          context!,
+        ),
         toastLength: Toast.LENGTH_SHORT,
         gravity: ToastGravity.BOTTOM,
       );
@@ -1091,7 +1162,7 @@ class MapController extends GetxController {
   // ******************************** Polyline Decoding ********************************
 
   // decode a Google Maps encoded polyline string into a list of LatLng coordinates
-  
+
   List<LatLng> _decodePolyline(String encoded) {
     List<LatLng> poly = [];
     int index = 0, len = encoded.length;
