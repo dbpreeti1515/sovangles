@@ -649,7 +649,7 @@ class MapController extends GetxController {
     try {
       final response = await userRepo.getEncodedPolyline(encodedPolyline);
 
-      if (response['success'] == true && response['data'] != null) {
+      if (response['status'] == true && response['data'] != null) {
         final List<dynamic> reportRoutes = response['data'];
 
         // Process each report route and add markers

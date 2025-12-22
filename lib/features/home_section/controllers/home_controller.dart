@@ -346,7 +346,7 @@ class HomeScreenController extends GetxController {
   Future<void> getReportNearby() async {
     try {
       final response = await userRepo.getReportNearby();
-      if (response['success'] == true && response['data'] != null) {
+      if (response['status'] == true && response['data'] != null) {
         final reportNearbyModel = ReportNearbyModel.fromJson(response);
 
         // Clear existing list and populate with new data
