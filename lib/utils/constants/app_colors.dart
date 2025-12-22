@@ -67,4 +67,7 @@ class AppColors {
   // -------------------------------Map Colors--------------------------------
   static const Color mapPurpleAlert = Color(0XFF9747FF);
   static const Color heatmapRed = Color(0XFFFF0000);
+
+  static const Color verifYellow = Color(0XFFFBFFA9);
+  
 }
