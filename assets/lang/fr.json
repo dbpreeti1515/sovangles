@@ -345,6 +345,13 @@
     "languageChangedSuccessfully": "Langue modifiée avec succès",
     "areYouSureYouWantToChangeLanguage": "Êtes-vous sûr de vouloir changer la langue?",
     "pleaseDescribeYourIssueSoWeCanHelpYouBetter": "Veuillez décrire votre problème pour que nous puissions vous aider.",
-    "issueMustBeAtLeast10CharactersLong": "Le problème doit contenir au moins 10 caractères."
+    "issueMustBeAtLeast10CharactersLong": "Le problème doit contenir au moins 10 caractères.",
+
+    "pleaseSelectLocation": "Veuillez sélectionner la localisation",
+    "pleaseSelectIncidentArea": "Veuillez sélectionner la zone d'incident",
+    "pleaseSelectIncidentType": "Veuillez sélectionner le type d'incident",
+    "pleaseSelectPhotoEvidence": "Veuillez sélectionner la preuve photographique",
+    "pleaseEnterDescription": "Veuillez entrer la description",
+    "descriptionTooShort": "La description doit contenir au moins 10 caractères."
 }
 

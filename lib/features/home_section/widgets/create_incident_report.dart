@@ -5,12 +5,12 @@ import 'package:go_router/go_router.dart';
 import 'package:sovangels/features/home_section/controllers/incident_sheet_controller.dart';
 import 'package:sovangels/features/home_section/controllers/home_controller.dart';
 import 'package:sovangels/features/report_section/controller/reports_controller.dart';
-import 'package:sovangels/features/report_section/views/widgets/description_field.dart';
 import 'package:sovangels/features/report_section/views/widgets/incident_type_chip.dart';
 import 'package:sovangels/features/report_section/views/widgets/photo_evidence_picker.dart';
 import 'package:sovangels/utils/components/bottom_sheet/app_bottom_sheet.dart';
 import 'package:sovangels/utils/components/buttons/app_button.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
+import 'package:sovangels/utils/components/textfields/app_textfield.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
@@ -91,17 +91,27 @@ class CreateIncidentReport {
                           ),
                         ),
                         SizedBox(height: sizer.h(12)),
-                        DescriptionField(
-                          controller: reportsController,
-                          sizer: sizer,
+                        AppText(
+                          text: AppStrings.description(context),
+                          fontSize: sizer.w(14),
+                          fontWeight: FontWeight.w500,
+                          color: AppColors.shelterBlack,
+                        ),
+                        SizedBox(height: sizer.w(4)),
+                        AppTextfield(
+                          controller: reportsController.descriptionController,
+                          maxLines: 3,
+                          hintText: AppStrings.provideDetailsAboutWhatHappened(
+                            context,
+                          ),
+                          hintFontSize: sizer.w(12),
                         ),
                         SizedBox(height: sizer.h(12)),
                         PhotoEvidencePicker(
                           sizer: sizer,
                           controller: reportsController,
-                          selectedImages:
-                              reportsController.selectedCreateIncidentImages,
-                          category: ReportCategory.createIncident,
+                          selectedImages: reportsController.selectedAreaImages,
+                          // category: ReportCategory.createIncident,
                         ),
                         SizedBox(height: sizer.h(12)),
                         AppText(
@@ -110,66 +120,96 @@ class CreateIncidentReport {
                           fontWeight: FontWeight.w500,
                         ),
                         SizedBox(height: sizer.h(4)),
-                        Wrap(
-                          spacing: sizer.w(4),
-                          runSpacing: sizer.w(4),
-                          children: [
-                            IncidentTypeChip(
-                              label: AppStrings.harassment(context),
-                              iconText: '😣',
-                              controller: reportsController,
-                              sizer: sizer,
-                            ),
-                            IncidentTypeChip(
-                              label: AppStrings.theftRobbery(context),
-                              iconText: '💰',
-                              controller: reportsController,
-                              sizer: sizer,
-                            ),
-                            IncidentTypeChip(
-                              label: AppStrings.suspicious(context),
-                              iconText: '🕵️‍♂️',
-                              controller: reportsController,
-                              sizer: sizer,
-                            ),
-                            IncidentTypeChip(
-                              label: AppStrings.verbalAbuse(context),
-                              iconText: '🗣️',
-                              controller: reportsController,
-                              sizer: sizer,
-                            ),
-                            IncidentTypeChip(
-                              label: AppStrings.intimidation(context),
-                              iconText: '😓',
-                              controller: reportsController,
-                              sizer: sizer,
-                            ),
-                            IncidentTypeChip(
-                              label: AppStrings.physicalAssault(context),
-                              iconText: '👊',
-                              controller: reportsController,
-                              sizer: sizer,
-                            ),
-                            IncidentTypeChip(
-                              label: AppStrings.poorLightingDarkArea(context),
-                              iconText: '🔦',
-                              controller: reportsController,
-                              sizer: sizer,
-                            ),
-                            IncidentTypeChip(
-                              label: AppStrings.stalkingFollowing(context),
-                              iconText: '👀',
-                              controller: reportsController,
-                              sizer: sizer,
-                            ),
-                            IncidentTypeChip(
-                              label: AppStrings.other(context),
-                              iconText: '❓',
-                              controller: reportsController,
-                              sizer: sizer,
-                            ),
-                          ],
-                        ),
+                        Obx(() {
+                          final incidentTypeController =
+                              reportsController.incidentTypeController;
+                          if (incidentTypeController.isLoading.value) {
+                            return const Center(
+                              child: CircularProgressIndicator(),
+                            );
+                          }
+                          if (incidentTypeController.incidentTypes.isEmpty) {
+                            return AppText(
+                              text: 'No incident types available',
+                              fontSize: sizer.w(12),
+                              color: AppColors.greyText,
+                            );
+                          }
+                          return Wrap(
+                            spacing: sizer.w(4),
+                            runSpacing: sizer.w(4),
+                            children: incidentTypeController.incidentTypes
+                                .map(
+                                  (incidentType) => IncidentTypeChip.fromData(
+                                    data: incidentType,
+                                    controller: reportsController,
+                                    sizer: sizer,
+                                  ),
+                                )
+                                .toList(),
+                          );
+                        }),
+
+                        // Wrap(
+                        //   spacing: sizer.w(4),
+                        //   runSpacing: sizer.w(4),
+                        //   children: [
+                        //     IncidentTypeChip(
+                        //       label: AppStrings.harassment(context),
+                        //       iconText: '😣',
+                        //       controller: reportsController,
+                        //       sizer: sizer,
+                        //     ),
+                        //     IncidentTypeChip(
+                        //       label: AppStrings.theftRobbery(context),
+                        //       iconText: '💰',
+                        //       controller: reportsController,
+                        //       sizer: sizer,
+                        //     ),
+                        //     IncidentTypeChip(
+                        //       label: AppStrings.suspicious(context),
+                        //       iconText: '🕵️‍♂️',
+                        //       controller: reportsController,
+                        //       sizer: sizer,
+                        //     ),
+                        //     IncidentTypeChip(
+                        //       label: AppStrings.verbalAbuse(context),
+                        //       iconText: '🗣️',
+                        //       controller: reportsController,
+                        //       sizer: sizer,
+                        //     ),
+                        //     IncidentTypeChip(
+                        //       label: AppStrings.intimidation(context),
+                        //       iconText: '😓',
+                        //       controller: reportsController,
+                        //       sizer: sizer,
+                        //     ),
+                        //     IncidentTypeChip(
+                        //       label: AppStrings.physicalAssault(context),
+                        //       iconText: '👊',
+                        //       controller: reportsController,
+                        //       sizer: sizer,
+                        //     ),
+                        //     IncidentTypeChip(
+                        //       label: AppStrings.poorLightingDarkArea(context),
+                        //       iconText: '🔦',
+                        //       controller: reportsController,
+                        //       sizer: sizer,
+                        //     ),
+                        //     IncidentTypeChip(
+                        //       label: AppStrings.stalkingFollowing(context),
+                        //       iconText: '👀',
+                        //       controller: reportsController,
+                        //       sizer: sizer,
+                        //     ),
+                        //     IncidentTypeChip(
+                        //       label: AppStrings.other(context),
+                        //       iconText: '❓',
+                        //       controller: reportsController,
+                        //       sizer: sizer,
+                        //     ),
+                        //   ],
+                        // ),
                         SizedBox(height: sizer.h(10)),
                       ],
                     ),
@@ -182,7 +222,9 @@ class CreateIncidentReport {
                       text: AppStrings.post(context),
                       onPressed: () {
                         context.pop();
-                        reportsController.submitReport();
+                        reportsController.createGeneralIncidentReport(
+                          context: context,
+                        );
                         mapController.isSearchLocation.value = false;
                         onReportSubmitted?.call();
                         AppBottomSheet.showCustomBottomSheet(

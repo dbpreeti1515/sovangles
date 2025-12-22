@@ -10,6 +10,7 @@ import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
 import 'package:sovangels/utils/constants/app_svgs.dart';
 import 'package:sovangels/utils/routes/app_constants.dart';
+import 'package:sovangels/features/report_section/models/location_data.dart';
 
 class LocationSelector extends StatelessWidget {
   final ReportsController controller;
@@ -89,22 +90,32 @@ class LocationSelector extends StatelessWidget {
                 GestureDetector(
                   onTap: () async {
                     final previousLocation = controller.location.value;
+                    final previousLat = controller.locationLat.value;
+                    final previousLng = controller.locationLng.value;
                     controller.setLocation('');
 
                     if (Get.isRegistered<SelectLocationController>()) {
                       Get.delete<SelectLocationController>();
                     }
 
-                    final selectedLocation = await context.push<String?>(
+                    final selectedLocation = await context.push<LocationData?>(
                       AppConstants.selectLocationRoute,
                       extra: isMetroMode,
                     );
 
                     if (selectedLocation != null &&
-                        selectedLocation.trim().isNotEmpty) {
-                      controller.setLocation(selectedLocation.trim());
+                        selectedLocation.name.trim().isNotEmpty) {
+                      controller.setLocation(
+                        selectedLocation.name.trim(),
+                        lat: selectedLocation.latitude,
+                        lng: selectedLocation.longitude,
+                      );
                     } else {
-                      controller.setLocation(previousLocation);
+                      controller.setLocation(
+                        previousLocation,
+                        lat: previousLat != 0.0 ? previousLat : null,
+                        lng: previousLng != 0.0 ? previousLng : null,
+                      );
                     }
                   },
                   child: Container(

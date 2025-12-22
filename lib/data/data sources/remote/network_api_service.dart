@@ -82,7 +82,7 @@ class DioNetworkApiServices {
     required DioMethod method,
     Map<String, dynamic>? body,
     Map<String, dynamic>? queryParams,
-    Map<String, XFile>? files,
+    Map<String, List<XFile>>? files,
     bool includeHeaders = true,
     required bool showToastOnError,
   }) async {
@@ -129,30 +129,29 @@ class DioNetworkApiServices {
   // --- Helper for Dio Multipart/File Upload ---
   Future<FormData> _createFormData(
     Map<String, dynamic>? body,
-    Map<String, XFile> files,
+    Map<String, List<XFile>> files,
   ) async {
-    final formData = FormData.fromMap({});
+    final formData = FormData();
 
-    // Add fields
+    // Add normal fields
     if (body != null) {
-      formData.fields.addAll(
-        body.entries.map((e) => MapEntry(e.key, e.value.toString())),
-      );
+      body.forEach((key, value) {
+        formData.fields.add(MapEntry(key, value.toString()));
+      });
     }
 
-    // Add files
-    for (var entry in files.entries) {
-      final file = entry.value;
-      formData.files.add(
-        MapEntry(
-          entry.key,
-          await MultipartFile.fromFile(
-            file.path,
-            filename: file.path.split('/').last,
+    // Add multiple files
+    for (final entry in files.entries) {
+      for (final file in entry.value) {
+        formData.files.add(
+          MapEntry(
+            entry.key, // backend key: images[] or images
+            await MultipartFile.fromFile(file.path, filename: file.name),
           ),
-        ),
-      );
+        );
+      }
     }
+
     return formData;
   }
 
@@ -226,7 +225,7 @@ class DioNetworkApiServices {
     required DioMethod method,
     MapSS? body,
     MapSS? queryParams,
-    Map<String, XFile>? files,
+    Map<String, List<XFile>>? files,
     String? id,
     bool includeHeaders = true,
     bool showToastOnError = true,

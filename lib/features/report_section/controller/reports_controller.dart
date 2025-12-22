@@ -1,58 +1,64 @@
 import 'dart:developer';
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:loader_overlay/loader_overlay.dart';
+import 'package:sovangels/features/bottom_bar/controllers/bottom_bar_controller.dart';
+import 'package:sovangels/features/common/controllers/incident_type_controller.dart';
+import 'package:sovangels/features/report_section/repository/report_repo.dart';
+import 'package:sovangels/utils/constants/app_strings.dart';
 
-enum ReportCategory { general, metro, createIncident }
+// enum ReportCategory { general, metro, createIncident }
 
 class ReportsController extends GetxController {
+  // ******************* Dependency Injection *******************
+  final IncidentTypeController incidentTypeController = Get.put(
+    IncidentTypeController(),
+  );
   // ---------------------------- Dependency Injection ------------------------------
   final ImagePicker imagePicker = ImagePicker();
+
+  // *************************** Text Editing Controllers ***************************
+  final TextEditingController descriptionController = TextEditingController();
 
   // --------------------------- Rx Variables ------------------------------
   final RxInt selectedTab = 0.obs;
   late final PageController pageController;
-  final RxSet<String> selectedIncidentTypes =
-      <String>{}.obs; // Selected incident types
+  final RxList<String> selectedIncidentTypes =
+      <String>[].obs; // Selected incident types (multiple selections allowed)
 
   final RxSet<String> selectedMetroLocations =
       <String>{}.obs; // Metro station specific fields
-  final RxDouble severityLevel = 0.0.obs;
 
   final RxString location = ''.obs;
-  final RxString description = ''.obs;
+  final RxDouble locationLat = 0.0.obs;
+  final RxDouble locationLng = 0.0.obs;
 
-  final RxList<XFile> selectedGeneralAreaImages =
+  final RxList<XFile> selectedAreaImages =
       <XFile>[].obs; // Image list for General Area Incident
-  final RxList<XFile> selectedMetroStationImages =
-      <XFile>[].obs; // Image List for Metro Station
-  final RxList<XFile> selectedCreateIncidentImages =
-      <XFile>[].obs; // Image List for Create Incident Report
 
-  final RxString selectedGeneralAreaImagePath = ''.obs;
-  final RxString selectedMetroStationImagePath = ''.obs;
-  final RxString selectedCreateIncidentImagePath = ''.obs;
+  final RxString selectedAreaImagePath = ''.obs;
 
   @override
   void onInit() {
     super.onInit();
-    // Initialize PageController with current selectedTab value
     pageController = PageController(initialPage: selectedTab.value);
   }
 
   @override
   void onClose() {
     pageController.dispose();
+    log('pageController disposed');
     super.onClose();
   }
-
-  // --------------------------- Methods ------------------------------
 
   // Change tab and animate page view unless change came from page swipe.
   void changeTab(int index, {bool fromPage = false}) {
     selectedTab.value = index;
-    location.value = '';
     if (!fromPage) {
+      clearControllers();
+      location.value = '';
       pageController.animateToPage(
         index,
         duration: const Duration(milliseconds: 250),
@@ -62,6 +68,7 @@ class ReportsController extends GetxController {
   }
 
   void onPageChanged(int index) {
+    clearControllers();
     changeTab(index, fromPage: true);
   }
 
@@ -69,7 +76,6 @@ class ReportsController extends GetxController {
     if (selectedIncidentTypes.contains(type)) {
       selectedIncidentTypes.remove(type);
     } else {
-      selectedIncidentTypes.clear();
       selectedIncidentTypes.add(type);
     }
   }
@@ -91,33 +97,21 @@ class ReportsController extends GetxController {
     return selectedMetroLocations.contains(location);
   }
 
-  void setLocation(String loc) {
+  void setLocation(String loc, {double? lat, double? lng}) {
     location.value = loc;
+    if (lat != null) locationLat.value = lat;
+    if (lng != null) locationLng.value = lng;
+    log('location*********************************: $loc');
+    log('lat: ${locationLat.value}, lng: ${locationLng.value}');
   }
 
   // ---------------------------- Image Picker ------------------------------
-  Future<void> pickImages(
-    ImageSource source, {
-    required ReportCategory category,
-  }) async {
+  Future<void> pickImages(ImageSource source) async {
     try {
       RxList<XFile> targetList;
       RxString targetPath;
-
-      switch (category) {
-        case ReportCategory.metro:
-          targetList = selectedMetroStationImages;
-          targetPath = selectedMetroStationImagePath;
-          break;
-        case ReportCategory.createIncident:
-          targetList = selectedCreateIncidentImages;
-          targetPath = selectedCreateIncidentImagePath;
-          break;
-        case ReportCategory.general:
-          targetList = selectedGeneralAreaImages;
-          targetPath = selectedGeneralAreaImagePath;
-          break;
-      }
+      targetList = selectedAreaImages;
+      targetPath = selectedAreaImagePath;
 
       if (source == ImageSource.camera) {
         final XFile? image = await imagePicker.pickImage(
@@ -140,19 +134,140 @@ class ReportsController extends GetxController {
   }
 
   // Remove specific image
-  void removeImage(int index, {required ReportCategory category}) {
-    switch (category) {
-      case ReportCategory.metro:
-        selectedMetroStationImages.removeAt(index);
-        break;
-      case ReportCategory.createIncident:
-        selectedCreateIncidentImages.removeAt(index);
-        break;
-      case ReportCategory.general:
-        selectedGeneralAreaImages.removeAt(index);
-        break;
+  void removeImage(int index) {
+    selectedAreaImages.removeAt(index);
+  }
+
+  // ***************************** Dependency Injection *****************************
+  final ReportRepo reportRepo = ReportRepo();
+
+  // ---------------------------- Api Calls ------------------------------
+
+  Future<void> createGeneralIncidentReport({
+    required BuildContext context,
+  }) async {
+    try {
+      context.loaderOverlay.show();
+
+      /// ✅ BODY (MATCH BACKEND EXACTLY)
+      final Map<String, String> body = {
+        'category': 'general',
+        'location[coordinates][0]': locationLng.value.toString(),
+        'location[coordinates][1]': locationLat.value.toString(),
+        'description': descriptionController.text,
+      };
+
+      /// ✅ incidentType ARRAY
+      for (int i = 0; i < selectedIncidentTypes.length; i++) {
+        body['incidentType[$i]'] = selectedIncidentTypes[i];
+      }
+
+      /// ✅ FILES (MULTIPLE FILES UNDER ONE KEY)
+      final Map<String, List<XFile>> files = {
+        'photoEvidence': selectedAreaImages,
+      };
+
+      log('BODY => $body');
+      log('FILES => ${selectedAreaImages.map((e) => e.path).toList()}');
+
+      final response = await reportRepo.addReport(body, files);
+
+      if (response['status'] == true) {
+        final bottomBarController = Get.find<BottomBarController>();
+        Fluttertoast.showToast(msg: response['message']);
+        Future.delayed(const Duration(seconds: 1), () {
+          bottomBarController.changeTab(0);
+        });
+      }
+    } catch (e, st) {
+      log("❌ Error creating incident report: $e");
+      log("❌ Stack trace: $st");
+    } finally {
+      if (context.mounted) {
+        context.loaderOverlay.hide();
+      }
     }
   }
 
-  void submitReport() {}
+  Future<void> createMetroIncidentReport({
+    required BuildContext context,
+  }) async {
+    try {
+      context.loaderOverlay.show();
+      final String incidentArea = selectedMetroLocations.join(
+        ', ',
+      ); // "Platform" or "Platform, Gate 2"
+      final Map<String, String> body = {
+        'category': 'metro',
+        'incidentArea': incidentArea,
+        'location[coordinates][0]': locationLng.value.toString(),
+        'location[coordinates][1]': locationLat.value.toString(),
+        'description': descriptionController.text,
+      };
+
+      /// ✅ incidentType ARRAY
+      for (int i = 0; i < selectedIncidentTypes.length; i++) {
+        body['incidentType[$i]'] = selectedIncidentTypes[i];
+      }
+
+      /// ✅ FILES (MULTIPLE FILES UNDER ONE KEY)
+      final Map<String, List<XFile>> files = {
+        'photoEvidence': selectedAreaImages,
+      };
+
+      log('BODY => $body');
+      log('FILES => ${selectedAreaImages.map((e) => e.path).toList()}');
+
+      final response = await reportRepo.addReport(body, files);
+
+      if (response['status'] == true) {
+        final bottomBarController = Get.find<BottomBarController>();
+        Fluttertoast.showToast(msg: response['message']);
+        Future.delayed(const Duration(seconds: 1), () {
+          bottomBarController.changeTab(0);
+        });
+      }
+    } catch (e, st) {
+      log("❌ Error creating incident report: $e");
+      log("❌ Stack trace: $st");
+    } finally {
+      if (context.mounted) {
+        context.loaderOverlay.hide();
+      }
+    }
+  }
+
+  // ************************************ Clear Controllers ************************************
+  void clearControllers() {
+    selectedIncidentTypes.clear();
+    selectedMetroLocations.clear();
+    location.value = '';
+    locationLat.value = 0.0;
+    locationLng.value = 0.0;
+    descriptionController.clear();
+    selectedAreaImages.clear();
+  }
+
+  // ---------------------------- Validate Metro Incident Form ------------------------------
+  String? validateMetroIncidentForm(BuildContext context) {
+    if (locationLat.value == 0 || locationLng.value == 0) {
+      return AppStrings.pleaseSelectLocation(context);
+    }
+
+    if (selectedMetroLocations.isEmpty) {
+      return AppStrings.pleaseSelectIncidentArea(context);
+    }
+
+    if (selectedIncidentTypes.isEmpty) {
+      return AppStrings.pleaseSelectIncidentType(context);
+    }
+    if (descriptionController.text.trim().isEmpty) {
+      return AppStrings.pleaseEnterDescription(context);
+    }
+    if (selectedAreaImages.isEmpty) {
+      return AppStrings.pleaseSelectPhotoEvidence(context);
+    }
+
+    return null; // ✅ VALID
+  }
 }

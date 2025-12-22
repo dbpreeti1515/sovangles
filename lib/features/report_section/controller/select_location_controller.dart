@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
@@ -8,6 +9,7 @@ import 'package:get/get.dart';
 import 'package:google_places_flutter/model/prediction.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:sovangels/features/report_section/models/location_data.dart';
 
 class SelectLocationController extends GetxController {
   final Dio dio = Dio();
@@ -96,7 +98,7 @@ class SelectLocationController extends GetxController {
   }
 
   // ------------------- Request location permission -----------------
-  Future<String?> requestLocationPermission() async {
+  Future<LocationData?> requestLocationPermission() async {
     final serviceEnabled = await Geolocator.isLocationServiceEnabled();
     if (!serviceEnabled) {
       Fluttertoast.showToast(
@@ -129,7 +131,7 @@ class SelectLocationController extends GetxController {
   }
 
   // ------------------- Get Current Location -----------------
-  Future<String?> _getCurrentLocation() async {
+  Future<LocationData?> _getCurrentLocation() async {
     try {
       isLoading.value = true;
 
@@ -141,7 +143,14 @@ class SelectLocationController extends GetxController {
       _userLocation.value = latLng;
       _initialPosition.value = latLng;
 
-      return await _setCurrentAddress(latLng);
+      final address = await _setCurrentAddress(latLng);
+      if (address != null) {
+        return LocationData(
+          name: address,
+          latitude: position.latitude,
+          longitude: position.longitude,
+        );
+      }
     } catch (e) {
       Fluttertoast.showToast(
         msg: 'Unable to fetch location. Please try again.',
@@ -177,5 +186,38 @@ class SelectLocationController extends GetxController {
 
     searchController.text = address;
     return address;
+  }
+
+  // ------------------- Get Place Details (Lat/Lng from place_id) -----------------
+  Future<LocationData?> getPlaceDetails(String placeId) async {
+    try {
+      final apiKey = dotenv.env['GOOGLE_MAPS_API_KEY'];
+      final url =
+          "https://maps.googleapis.com/maps/api/place/details/json"
+          "?place_id=$placeId"
+          "&key=$apiKey"
+          "&fields=geometry,name,formatted_address";
+
+      final response = await dio.get(url);
+
+      if (response.statusCode == 200) {
+        final result = response.data['result'];
+        if (result != null) {
+          final geometry = result['geometry'];
+          final location = geometry?['location'];
+          
+          if (location != null) {
+            return LocationData(
+              name: result['name'] ?? result['formatted_address'] ?? '',
+              latitude: location['lat']?.toDouble() ?? 0.0,
+              longitude: location['lng']?.toDouble() ?? 0.0,
+            );
+          }
+        }
+      }
+    } catch (e) {
+      log("Error fetching place details: $e");
+    }
+    return null;
   }
 }
