@@ -2,10 +2,12 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:sovangels/features/bottom_bar/controllers/bottom_bar_controller.dart';
 import 'package:sovangels/features/common/controllers/incident_type_controller.dart';
+import 'package:sovangels/features/home_section/controllers/map_controller.dart';
 import 'package:sovangels/features/report_section/repository/report_repo.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
 
@@ -13,6 +15,10 @@ import 'package:sovangels/utils/constants/app_strings.dart';
 
 class ReportsController extends GetxController {
   // ******************* Dependency Injection *******************
+  final BottomBarController bottomBarController =
+      Get.find<BottomBarController>();
+
+  final MapController mapController = Get.put(MapController());
   final IncidentTypeController incidentTypeController = Get.put(
     IncidentTypeController(),
   );
@@ -174,10 +180,10 @@ class ReportsController extends GetxController {
       final response = await reportRepo.addReport(body, files);
 
       if (response['status'] == true) {
-        final bottomBarController = Get.find<BottomBarController>();
         Fluttertoast.showToast(msg: response['message']);
         Future.delayed(const Duration(seconds: 1), () {
           bottomBarController.changeTab(0);
+          clearControllers();
         });
       }
     } catch (e, st) {
@@ -222,10 +228,10 @@ class ReportsController extends GetxController {
       final response = await reportRepo.addReport(body, files);
 
       if (response['status'] == true) {
-        final bottomBarController = Get.find<BottomBarController>();
         Fluttertoast.showToast(msg: response['message']);
         Future.delayed(const Duration(seconds: 1), () {
           bottomBarController.changeTab(0);
+          clearControllers();
         });
       }
     } catch (e, st) {
@@ -239,10 +245,11 @@ class ReportsController extends GetxController {
   }
 
   // create incident report for map screen
-  Future<bool> createMapIncidentReport({
+  Future<void> createMapIncidentReport({
     required BuildContext context,
     String? lat,
     String? lng,
+    required RoutePointHit selectedHit,
   }) async {
     try {
       context.loaderOverlay.show();
@@ -264,24 +271,17 @@ class ReportsController extends GetxController {
 
       final response = await reportRepo.addReport(body, files);
 
-      /// ✅ SHOW BACKEND MESSAGE (SUCCESS OR FAILURE)
-      final String message =
-          response['message']?.toString() ?? "Something went wrong";
-
-      Fluttertoast.showToast(msg: message);
-
       if (response['status'] == true) {
-        return true;
+        mapController.markRouteIncident(selectedHit);
+        mapController.addMarker(selectedHit.point);
+        context.pop();
+        clearControllers();
+      } else {
+        Fluttertoast.showToast(msg: response['message']);
       }
-
-      return false;
     } catch (e, st) {
       log("❌ Error creating incident report: $e");
       log("❌ Stack trace: $st");
-
-      Fluttertoast.showToast(msg: "Unable to submit report. Please try again.");
-
-      return false;
     } finally {
       if (context.mounted) {
         context.loaderOverlay.hide();
@@ -316,9 +316,6 @@ class ReportsController extends GetxController {
     if (descriptionController.text.trim().isEmpty) {
       return AppStrings.pleaseEnterDescription(context);
     }
-    if (selectedAreaImages.isEmpty) {
-      return AppStrings.pleaseSelectPhotoEvidence(context);
-    }
 
     return null; // ✅ VALID
   }
@@ -338,9 +335,6 @@ class ReportsController extends GetxController {
     }
     if (descriptionController.text.trim().isEmpty) {
       return AppStrings.pleaseEnterDescription(context);
-    }
-    if (selectedAreaImages.isEmpty) {
-      return AppStrings.pleaseSelectPhotoEvidence(context);
     }
 
     return null;
