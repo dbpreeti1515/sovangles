@@ -7,6 +7,7 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lottie/lottie.dart';
+import 'package:sovangels/features/home_section/controllers/home_controller.dart';
 import 'package:sovangels/features/sos_section/views/widgets/emergency_snackbar.dart';
 import 'package:sovangels/utils/components/bottom_sheet/app_bottom_sheet.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
@@ -19,7 +20,13 @@ import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:sovangels/features/sos_section/controllers/sos_controller.dart';
 import 'package:sovangels/features/sos_section/views/widgets/custom_containers.dart';
 
-void showEmergencyAlertDialog(BuildContext context) {
+Future<void> showEmergencyAlertDialog(BuildContext context) async {
+  final HomeScreenController controller = Get.put(
+    HomeScreenController(context: context),
+  );
+  final String fullAddress = await controller.getAddressFromCoordinates(
+    controller.userLocation.value!,
+  );
   int countdown = 10;
   late Timer timer;
 
@@ -228,7 +235,7 @@ void showEmergencyAlertDialog(BuildContext context) {
                         ),
                         SizedBox(height: as.h(6)),
                         AppText(
-                          text: "3517 W. Gray St. Utica, Pennsylvania 57867",
+                          text: fullAddress,
                           color: AppColors.shelterGrey,
                           fontSize: as.w(12),
                           fontWeight: FontWeight.w400,

@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:geocoding/geocoding.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:flutter/widgets.dart';
@@ -115,6 +116,46 @@ class HomeScreenController extends GetxController {
     }
   }
 
+  // ------------------- Get address from coordinates -----------------
+  Future<String> getAddressFromCoordinates(LatLng position) async {
+    try {
+      final placemarks = await placemarkFromCoordinates(
+        position.latitude,
+        position.longitude,
+      );
+
+      if (placemarks.isEmpty) {
+        // Fallback to lat/lng string if geocoding fails
+        return "${position.latitude}, ${position.longitude}";
+      }
+
+      final place = placemarks.first;
+
+      final addressParts = [
+        if (place.street != null && place.street!.isNotEmpty) place.street!,
+        if (place.subLocality != null && place.subLocality!.isNotEmpty)
+          place.subLocality!,
+        if (place.locality != null && place.locality!.isNotEmpty)
+          place.locality!,
+        if (place.administrativeArea != null &&
+            place.administrativeArea!.isNotEmpty)
+          place.administrativeArea!,
+        if (place.country != null && place.country!.isNotEmpty) place.country!,
+      ];
+
+      if (addressParts.isEmpty) {
+        // Fallback to lat/lng string if no address parts found
+        return "${position.latitude}, ${position.longitude}";
+      }
+
+      return addressParts.join(', ');
+    } catch (e) {
+      log('Error getting address from coordinates: $e');
+      // Fallback to lat/lng string on error
+      return "${position.latitude}, ${position.longitude}";
+    }
+  }
+
   // ------------------- Update user location on server -----------------
   Future<void> updateUserCurrentLocation() async {
     try {
@@ -122,8 +163,10 @@ class HomeScreenController extends GetxController {
         log("User location is null, skipping server update");
         return;
       }
-
+      // Get full address from coordinates
+      final fullAddress = await getAddressFromCoordinates(userLocation.value!);
       final body = {
+        "fullAddress": fullAddress,
         "latitude": userLocation.value!.latitude,
         "longitude": userLocation.value!.longitude,
       };

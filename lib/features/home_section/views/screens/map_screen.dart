@@ -13,6 +13,7 @@ import 'package:sovangels/features/home_section/controllers/map_controller.dart'
 import 'package:sovangels/features/home_section/widgets/incident_sheet.dart';
 import 'package:sovangels/features/home_section/widgets/shimmer_card.dart';
 import 'package:sovangels/features/profile_section/setting_section/controllers/language_controller.dart';
+import 'package:sovangels/features/report_section/controller/reports_controller.dart';
 import 'package:sovangels/utils/components/dashed_border/dashed_border.dart';
 import 'package:sovangels/utils/components/snackbar/app_snackbar.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
@@ -22,15 +23,15 @@ import 'package:sovangels/utils/constants/app_strings.dart';
 import 'package:sovangels/utils/constants/app_svgs.dart';
 
 class MapScreen extends StatelessWidget {
-  const MapScreen({super.key});
+  MapScreen({super.key});
+
+  final ReportsController reportsController = Get.put(ReportsController());
 
   @override
   Widget build(BuildContext context) {
     final MapController mapController = Get.put(
       MapController(context: context),
     );
-    final LanguageController languageController =
-        Get.find<LanguageController>();
 
     final AppSizer sizer = AppSizer(context);
 
@@ -67,13 +68,9 @@ class MapScreen extends StatelessWidget {
               );
             }
 
-            final currentLocale =
-                languageController.appLocale.value.languageCode;
-
             return GoogleMap(
               onMapCreated: (controller) {
                 mapController.setMapController(controller);
-                log("Google Map reloaded with locale: $currentLocale");
               },
 
               onCameraMove: mapController.onCameraMove,
@@ -506,34 +503,33 @@ class MapScreen extends StatelessWidget {
       AppSnackBar.showSnackbar(
         context: context,
         message: AppStrings.tapCloserToRouteToReportIncident(context),
-        // message: "Tap closer to the route to report an incident.",
       );
       return;
     }
 
     final alreadySelected = controller.isRouteSelected(selectedHit.polylineId);
 
-    // If changing route during navigation, update it
     if (!alreadySelected) {
       controller.selectRoute(selectedHit.polylineId, context: context);
-      if (controller.isNavigating.value) {
-        AppSnackBar.showSnackbar(
-          context: context,
-          message: AppStrings.routeChangedNavigationUpdated(context),
-        );
-      } else {
-        AppSnackBar.showSnackbar(
-          context: context,
-          message: AppStrings.routeSelectedTapAgainToReportIncident(context),
-        );
-      }
+
+      AppSnackBar.showSnackbar(
+        context: context,
+        message: controller.isNavigating.value
+            ? AppStrings.routeChangedNavigationUpdated(context)
+            : AppStrings.routeSelectedTapAgainToReportIncident(context),
+      );
       return;
     }
+
     InsidentBottomSheet.incidentSheet(
       context,
       onReportSubmitted: () {
-        controller.markRouteIncident(selectedHit);
-        controller.addMarker(selectedHit.point);
+        reportsController.createMapIncidentReport(
+          context: context,
+          lat: selectedHit.point.latitude.toString(),
+          lng: selectedHit.point.longitude.toString(),
+          selectedHit: selectedHit,
+        );
       },
     );
   }

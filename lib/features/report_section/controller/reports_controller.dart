@@ -2,10 +2,13 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:sovangels/features/bottom_bar/controllers/bottom_bar_controller.dart';
 import 'package:sovangels/features/common/controllers/incident_type_controller.dart';
+import 'package:sovangels/features/home_section/controllers/map_controller.dart';
+import 'package:sovangels/features/report_section/models/create_report_model.dart';
 import 'package:sovangels/features/report_section/repository/report_repo.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
 
@@ -13,6 +16,10 @@ import 'package:sovangels/utils/constants/app_strings.dart';
 
 class ReportsController extends GetxController {
   // ******************* Dependency Injection *******************
+  final BottomBarController bottomBarController =
+      Get.find<BottomBarController>();
+
+  final MapController mapController = Get.put(MapController());
   final IncidentTypeController incidentTypeController = Get.put(
     IncidentTypeController(),
   );
@@ -160,6 +167,7 @@ class ReportsController extends GetxController {
       /// ✅ incidentType ARRAY
       for (int i = 0; i < selectedIncidentTypes.length; i++) {
         body['incidentType[$i]'] = selectedIncidentTypes[i];
+        log('incidentType[$i] => ${selectedIncidentTypes[i]}');
       }
 
       /// ✅ FILES (MULTIPLE FILES UNDER ONE KEY)
@@ -172,12 +180,15 @@ class ReportsController extends GetxController {
 
       final response = await reportRepo.addReport(body, files);
 
-      if (response['status'] == true) {
-        final bottomBarController = Get.find<BottomBarController>();
-        Fluttertoast.showToast(msg: response['message']);
+      final model = CreateReportModel.fromJson(response);
+      if (model.status == true) {
+        Fluttertoast.showToast(msg: model.message ?? '');
         Future.delayed(const Duration(seconds: 1), () {
           bottomBarController.changeTab(0);
+          clearControllers();
         });
+      } else {
+        Fluttertoast.showToast(msg: model.message ?? '');
       }
     } catch (e, st) {
       log("❌ Error creating incident report: $e");
@@ -219,13 +230,60 @@ class ReportsController extends GetxController {
       log('FILES => ${selectedAreaImages.map((e) => e.path).toList()}');
 
       final response = await reportRepo.addReport(body, files);
-
-      if (response['status'] == true) {
-        final bottomBarController = Get.find<BottomBarController>();
-        Fluttertoast.showToast(msg: response['message']);
+      final model = CreateReportModel.fromJson(response);
+      if (model.status == true) {
+        Fluttertoast.showToast(msg: model.message ?? '');
         Future.delayed(const Duration(seconds: 1), () {
           bottomBarController.changeTab(0);
+          clearControllers();
         });
+      } else {
+        Fluttertoast.showToast(msg: model.message ?? '');
+      }
+    } catch (e, st) {
+      log("❌ Error creating incident report: $e");
+      log("❌ Stack trace: $st");
+    } finally {
+      if (context.mounted) {
+        context.loaderOverlay.hide();
+      }
+    }
+  }
+
+  // create incident report for map screen
+  Future<void> createMapIncidentReport({
+    required BuildContext context,
+    String? lat,
+    String? lng,
+    required RoutePointHit selectedHit,
+  }) async {
+    try {
+      context.loaderOverlay.show();
+
+      final Map<String, String> body = {
+        'category': 'general',
+        'location[coordinates][0]': lat ?? locationLng.value.toString(),
+        'location[coordinates][1]': lng ?? locationLat.value.toString(),
+        'description': descriptionController.text,
+      };
+
+      for (int i = 0; i < selectedIncidentTypes.length; i++) {
+        body['incidentType[$i]'] = selectedIncidentTypes[i];
+      }
+
+      final Map<String, List<XFile>> files = {
+        'photoEvidence': selectedAreaImages,
+      };
+
+      final response = await reportRepo.addReport(body, files);
+      final model = CreateReportModel.fromJson(response);
+      if (model.status == true) {
+        mapController.markRouteIncident(selectedHit);
+        mapController.addMarker(selectedHit.point);
+        context.pop();
+        clearControllers();
+      } else {
+        Fluttertoast.showToast(msg: model.message ?? '');
       }
     } catch (e, st) {
       log("❌ Error creating incident report: $e");
@@ -264,10 +322,27 @@ class ReportsController extends GetxController {
     if (descriptionController.text.trim().isEmpty) {
       return AppStrings.pleaseEnterDescription(context);
     }
-    if (selectedAreaImages.isEmpty) {
-      return AppStrings.pleaseSelectPhotoEvidence(context);
-    }
 
     return null; // ✅ VALID
+  }
+
+  String? validateGeneralIncidentForm(
+    BuildContext context, {
+    bool isMap = false,
+  }) {
+    if (locationLat.value == 0 || locationLng.value == 0) {
+      return isMap ? AppStrings.pleaseSelectLocation(context) : null;
+    }
+    if (descriptionController.text.trim().isEmpty) {
+      return AppStrings.pleaseEnterDescription(context);
+    }
+    if (selectedIncidentTypes.isEmpty) {
+      return AppStrings.pleaseSelectIncidentType(context);
+    }
+    if (descriptionController.text.trim().isEmpty) {
+      return AppStrings.pleaseEnterDescription(context);
+    }
+
+    return null;
   }
 }

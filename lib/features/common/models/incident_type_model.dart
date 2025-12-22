@@ -1,12 +1,12 @@
 class IncidentTypeModel {
-  bool? success;
+  bool? status;
   String? message;
   List<IncidentTypesData>? data;
 
-  IncidentTypeModel({this.success, this.message, this.data});
+  IncidentTypeModel({this.status, this.message, this.data});
 
   IncidentTypeModel.fromJson(Map<String, dynamic> json) {
-    success = json['success'];
+    status = json['status'];
     message = json['message'];
     if (json['data'] != null) {
       data = <IncidentTypesData>[];
@@ -18,7 +18,7 @@ class IncidentTypeModel {
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
-    data['success'] = success;
+    data['status'] = status;
     data['message'] = message;
     if (this.data != null) {
       data['data'] = this.data!.map((v) => v.toJson()).toList();

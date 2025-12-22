@@ -144,11 +144,9 @@ class OverviewTab extends StatelessWidget {
                                     ),
                                   ),
                                   Container(
-                                    alignment: Alignment.center,
                                     height: sizer.h(21),
                                     padding: EdgeInsets.symmetric(
                                       horizontal: sizer.w(8),
-                                      vertical: sizer.h(4),
                                     ),
                                     decoration: BoxDecoration(
                                       color:
@@ -157,11 +155,21 @@ class OverviewTab extends StatelessWidget {
                                           ? AppColors.green.withAlpha(
                                               (.1 * 255).round(),
                                             )
-                                          : AppColors.goldenAmber2.withAlpha(
-                                              (.1 * 255).round(),
+                                          : AppColors.verifYellow.withAlpha(
+                                              150,
                                             ),
                                       borderRadius: BorderRadius.circular(
                                         sizer.w(15),
+                                      ),
+                                      border: Border.all(
+                                        color:
+                                            userOverview?.identityVerified ??
+                                                false
+                                            ? AppColors.green
+                                            : AppColors.goldenAmber.withAlpha(
+                                                50,
+                                              ),
+                                        width: 1,
                                       ),
                                     ),
                                     child: Row(
@@ -174,15 +182,15 @@ class OverviewTab extends StatelessWidget {
                                         userOverview?.identityVerified ?? false
                                             ? Image.asset(
                                                 AppImagesPng.verified,
-                                                width: sizer.w(16),
-                                                height: sizer.h(16),
+                                                width: sizer.w(14),
+                                                height: sizer.h(14),
                                                 color: AppColors.green,
                                                 fit: BoxFit.contain,
                                               )
                                             : Image.asset(
                                                 AppImagesPng.notVerified,
-                                                width: sizer.w(16),
-                                                height: sizer.h(16),
+                                                width: sizer.w(14),
+                                                height: sizer.h(14),
                                                 fit: BoxFit.contain,
                                                 colorBlendMode: BlendMode.srcIn,
                                               ),
