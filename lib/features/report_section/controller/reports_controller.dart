@@ -160,6 +160,7 @@ class ReportsController extends GetxController {
       /// ✅ incidentType ARRAY
       for (int i = 0; i < selectedIncidentTypes.length; i++) {
         body['incidentType[$i]'] = selectedIncidentTypes[i];
+        log('incidentType[$i] => ${selectedIncidentTypes[i]}');
       }
 
       /// ✅ FILES (MULTIPLE FILES UNDER ONE KEY)
@@ -237,6 +238,57 @@ class ReportsController extends GetxController {
     }
   }
 
+  // create incident report for map screen
+  Future<bool> createMapIncidentReport({
+    required BuildContext context,
+    String? lat,
+    String? lng,
+  }) async {
+    try {
+      context.loaderOverlay.show();
+
+      final Map<String, String> body = {
+        'category': 'general',
+        'location[coordinates][0]': lat ?? locationLng.value.toString(),
+        'location[coordinates][1]': lng ?? locationLat.value.toString(),
+        'description': descriptionController.text,
+      };
+
+      for (int i = 0; i < selectedIncidentTypes.length; i++) {
+        body['incidentType[$i]'] = selectedIncidentTypes[i];
+      }
+
+      final Map<String, List<XFile>> files = {
+        'photoEvidence': selectedAreaImages,
+      };
+
+      final response = await reportRepo.addReport(body, files);
+
+      /// ✅ SHOW BACKEND MESSAGE (SUCCESS OR FAILURE)
+      final String message =
+          response['message']?.toString() ?? "Something went wrong";
+
+      Fluttertoast.showToast(msg: message);
+
+      if (response['status'] == true) {
+        return true;
+      }
+
+      return false;
+    } catch (e, st) {
+      log("❌ Error creating incident report: $e");
+      log("❌ Stack trace: $st");
+
+      Fluttertoast.showToast(msg: "Unable to submit report. Please try again.");
+
+      return false;
+    } finally {
+      if (context.mounted) {
+        context.loaderOverlay.hide();
+      }
+    }
+  }
+
   // ************************************ Clear Controllers ************************************
   void clearControllers() {
     selectedIncidentTypes.clear();
@@ -269,5 +321,28 @@ class ReportsController extends GetxController {
     }
 
     return null; // ✅ VALID
+  }
+
+  String? validateGeneralIncidentForm(
+    BuildContext context, {
+    bool isMap = false,
+  }) {
+    if (locationLat.value == 0 || locationLng.value == 0) {
+      return isMap ? AppStrings.pleaseSelectLocation(context) : null;
+    }
+    if (descriptionController.text.trim().isEmpty) {
+      return AppStrings.pleaseEnterDescription(context);
+    }
+    if (selectedIncidentTypes.isEmpty) {
+      return AppStrings.pleaseSelectIncidentType(context);
+    }
+    if (descriptionController.text.trim().isEmpty) {
+      return AppStrings.pleaseEnterDescription(context);
+    }
+    if (selectedAreaImages.isEmpty) {
+      return AppStrings.pleaseSelectPhotoEvidence(context);
+    }
+
+    return null;
   }
 }

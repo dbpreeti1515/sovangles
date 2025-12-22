@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:sovangels/utils/components/textfields/app_textfield.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
@@ -10,6 +11,7 @@ import 'package:sovangels/features/report_section/controller/reports_controller.
 import 'package:sovangels/features/report_section/views/widgets/location_selector.dart';
 import 'package:sovangels/features/report_section/views/widgets/photo_evidence_picker.dart';
 import 'package:sovangels/features/report_section/views/widgets/incident_type_chip.dart';
+import 'package:sovangels/utils/validators/validators.dart';
 
 class GeneralAreaIncidentForm extends StatelessWidget {
   final ReportsController controller;
@@ -23,94 +25,107 @@ class GeneralAreaIncidentForm extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final formKey = GlobalKey<FormState>();
     return Padding(
       padding: EdgeInsets.all(sizer.w(8)),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Icon(Icons.warning_amber_rounded, size: sizer.w(20)),
-              SizedBox(width: sizer.w(8)),
-              AppText(
-                text: AppStrings.generalIncidentReport(context),
-                fontSize: sizer.w(14),
-                fontWeight: FontWeight.w500,
-                color: AppColors.shelterBlack,
-              ),
-            ],
-          ),
-          SizedBox(height: sizer.w(13)),
-          LocationSelector(controller: controller, sizer: sizer),
-          SizedBox(height: sizer.h(20)),
-          AppText(
-            text: AppStrings.description(context),
-            fontSize: sizer.w(14),
-            fontWeight: FontWeight.w500,
-            color: AppColors.shelterBlack,
-          ),
-          SizedBox(height: sizer.w(4)),
-          AppTextfield(
-            controller: controller.descriptionController,
-            maxLines: 3,
-            hintText: AppStrings.provideDetailsAboutWhatHappened(context),
-            hintFontSize: sizer.w(12),
-          ),
-          SizedBox(height: sizer.h(13)),
+      child: Form(
+        key: formKey,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(Icons.warning_amber_rounded, size: sizer.w(20)),
+                SizedBox(width: sizer.w(8)),
+                AppText(
+                  text: AppStrings.generalIncidentReport(context),
+                  fontSize: sizer.w(14),
+                  fontWeight: FontWeight.w500,
+                  color: AppColors.shelterBlack,
+                ),
+              ],
+            ),
+            SizedBox(height: sizer.w(13)),
+            LocationSelector(controller: controller, sizer: sizer),
+            SizedBox(height: sizer.h(20)),
+            AppText(
+              text: AppStrings.description(context),
+              fontSize: sizer.w(14),
+              fontWeight: FontWeight.w500,
+              color: AppColors.shelterBlack,
+            ),
+            SizedBox(height: sizer.w(4)),
+            AppTextfield(
+              controller: controller.descriptionController,
+              maxLines: 3,
+              hintText: AppStrings.provideDetailsAboutWhatHappened(context),
+              hintFontSize: sizer.w(12),
+              validator: (value) => Validator.nullValidator(value, context),
+            ),
+            SizedBox(height: sizer.h(13)),
 
-          PhotoEvidencePicker(
-            sizer: sizer,
-            controller: controller,
-            selectedImages: controller.selectedAreaImages,
-            // category: ReportCategory.general,
-          ),
-          SizedBox(height: sizer.w(13)),
-          AppText(
-            text: AppStrings.incidentType(context),
-            fontSize: sizer.w(14),
-            fontWeight: FontWeight.w500,
-          ),
-          SizedBox(height: sizer.h(12)),
-          Obx(() {
-            final incidentTypeController = controller.incidentTypeController;
-            if (incidentTypeController.isLoading.value) {
-              return const Center(child: CircularProgressIndicator());
-            }
-            if (incidentTypeController.incidentTypes.isEmpty) {
-              return AppText(
-                text: 'No incident types available',
-                fontSize: sizer.w(12),
-                color: AppColors.greyText,
+            PhotoEvidencePicker(
+              sizer: sizer,
+              controller: controller,
+              selectedImages: controller.selectedAreaImages,
+              // category: ReportCategory.general,
+            ),
+            SizedBox(height: sizer.w(13)),
+            AppText(
+              text: AppStrings.incidentType(context),
+              fontSize: sizer.w(14),
+              fontWeight: FontWeight.w500,
+            ),
+            SizedBox(height: sizer.h(12)),
+            Obx(() {
+              final incidentTypeController = controller.incidentTypeController;
+              if (incidentTypeController.isLoading.value) {
+                return const Center(child: CircularProgressIndicator());
+              }
+              if (incidentTypeController.incidentTypes.isEmpty) {
+                return AppText(
+                  text: 'No incident types available',
+                  fontSize: sizer.w(12),
+                  color: AppColors.greyText,
+                );
+              }
+              return Wrap(
+                spacing: sizer.w(4),
+                runSpacing: sizer.w(4),
+                children: incidentTypeController.incidentTypes
+                    .map(
+                      (incidentType) => IncidentTypeChip.fromData(
+                        data: incidentType,
+                        controller: controller,
+                        sizer: sizer,
+                      ),
+                    )
+                    .toList(),
               );
-            }
-            return Wrap(
-              spacing: sizer.w(4),
-              runSpacing: sizer.w(4),
-              children: incidentTypeController.incidentTypes
-                  .map(
-                    (incidentType) => IncidentTypeChip.fromData(
-                      data: incidentType,
-                      controller: controller,
-                      sizer: sizer,
-                    ),
-                  )
-                  .toList(),
-            );
-          }),
-          SizedBox(height: sizer.w(16)),
-          AppButton(
-            text: AppStrings.post(context),
-            onPressed: () {
-              controller.createGeneralIncidentReport(context: context);
-            },
-            color: AppColors.goldenAmber,
-            textColor: AppColors.white,
-            fontSize: sizer.w(16),
-            fontWeight: FontWeight.w600,
-            height: sizer.h(42),
-            borderRadius: sizer.w(12),
-          ),
-        ],
+            }),
+            SizedBox(height: sizer.w(16)),
+            AppButton(
+              text: AppStrings.post(context),
+              onPressed: () {
+                final error = controller.validateGeneralIncidentForm(context);
+                if (formKey.currentState!.validate()) {
+                  return;
+                }
+                if (error != null) {
+                  Fluttertoast.showToast(msg: error);
+                  return;
+                }
+                controller.createGeneralIncidentReport(context: context);
+              },
+              color: AppColors.goldenAmber,
+              textColor: AppColors.white,
+              fontSize: sizer.w(16),
+              fontWeight: FontWeight.w600,
+              height: sizer.h(42),
+              borderRadius: sizer.w(12),
+            ),
+          ],
+        ),
       ),
     );
   }

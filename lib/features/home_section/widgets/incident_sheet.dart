@@ -11,7 +11,6 @@ import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
-import 'package:sovangels/utils/routes/app_constants.dart';
 
 class IncidentReport {
   final String userName;
@@ -210,24 +209,26 @@ class InsidentBottomSheet {
                       children: [
                         AppButton(
                           onPressed:
-                              profileController
-                                      .userOverviewModel
-                                      .value
-                                      ?.identityVerified ??
-                                  false
-                              ? () {
-                                  context.pop();
-                                  CreateIncidentReport.createIncidentReport(
-                                    context,
-                                    onReportSubmitted: onReportSubmitted,
-                                  );
-                                }
-                              : () {
-                                  context.go(
-                                    AppConstants.verifyIdScreen,
-                                    extra: "Profile_Flow",
-                                  );
-                                },
+                              // profileController
+                              //         .userOverviewModel
+                              //         .value
+                              //         ?.identityVerified ??
+                              //     false
+                              // ?
+                              () {
+                                context.pop();
+                                CreateIncidentReport.createIncidentReport(
+                                  context,
+                                  onReportSubmitted: onReportSubmitted,
+                                );
+                              },
+                          // :
+                          // () {
+                          //     context.push(
+                          //       AppConstants.verifyIdScreen,
+                          //       extra: "Profile_Flow",
+                          //     );
+                          //   },
                           width: double.infinity,
                           height: sizer.h(48),
                           text: AppStrings.createIncidentReport(context),
