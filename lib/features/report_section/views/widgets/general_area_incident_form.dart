@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:sovangels/utils/components/textfields/app_textfield.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
@@ -107,14 +106,9 @@ class GeneralAreaIncidentForm extends StatelessWidget {
             AppButton(
               text: AppStrings.post(context),
               onPressed: () {
-                final error = controller.validateGeneralIncidentForm(context);
-                if (formKey.currentState!.validate()) {
-                  return;
-                }
-                if (error != null) {
-                  Fluttertoast.showToast(msg: error);
-                  return;
-                }
+                // if (formKey.currentState!.validate()) {
+                //   return;
+                // }
                 controller.createGeneralIncidentReport(context: context);
               },
               color: AppColors.goldenAmber,

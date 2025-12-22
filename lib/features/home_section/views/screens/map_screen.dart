@@ -503,45 +503,33 @@ class MapScreen extends StatelessWidget {
       AppSnackBar.showSnackbar(
         context: context,
         message: AppStrings.tapCloserToRouteToReportIncident(context),
-        // message: "Tap closer to the route to report an incident.",
       );
       return;
     }
 
     final alreadySelected = controller.isRouteSelected(selectedHit.polylineId);
-    // If changing route during navigation, update it
+
     if (!alreadySelected) {
       controller.selectRoute(selectedHit.polylineId, context: context);
-      if (controller.isNavigating.value) {
-        AppSnackBar.showSnackbar(
-          context: context,
-          message: AppStrings.routeChangedNavigationUpdated(context),
-        );
-      } else {
-        AppSnackBar.showSnackbar(
-          context: context,
-          message: AppStrings.routeSelectedTapAgainToReportIncident(context),
-        );
-      }
+
+      AppSnackBar.showSnackbar(
+        context: context,
+        message: controller.isNavigating.value
+            ? AppStrings.routeChangedNavigationUpdated(context)
+            : AppStrings.routeSelectedTapAgainToReportIncident(context),
+      );
       return;
     }
+
     InsidentBottomSheet.incidentSheet(
       context,
-      onReportSubmitted: () async {
-        final success = await reportsController.createMapIncidentReport(
+      onReportSubmitted: () {
+        reportsController.createMapIncidentReport(
           context: context,
           lat: selectedHit.point.latitude.toString(),
           lng: selectedHit.point.longitude.toString(),
+          selectedHit: selectedHit,
         );
-
-        if (!success) return;
-
-        controller.markRouteIncident(selectedHit);
-        controller.addMarker(selectedHit.point);
-        reportsController.clearControllers();
-        if (context.mounted) {
-          context.pop();
-        }
       },
     );
   }
