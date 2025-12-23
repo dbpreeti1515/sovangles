@@ -36,7 +36,10 @@ class HomeScreenController extends GetxController {
   final RxDouble zoom = 14.0.obs; // zoom
 
   // Default fallback location (used when user location is not available)
-  static const LatLng defaultLocation = LatLng(51.5074, -0.1278);
+  static const LatLng defaultLocation = LatLng(
+    22.7196,
+    75.8577,
+  ); // Indore, India
 
   // Rx variable to hold the custom icon
   Rx<BitmapDescriptor?> customIcon = Rx<BitmapDescriptor?>(null); // custom icon
