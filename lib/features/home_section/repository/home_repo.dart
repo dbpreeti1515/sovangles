@@ -67,4 +67,17 @@ class HomeRepo {
       rethrow;
     }
   }
+
+  Future<MapSD> getReportDetails(String id) async {
+    try {
+      return await services.sendHttpRequest(
+        url: AppUrls.getReportNearby,
+        id: id,
+        method: DioMethod.get,
+        includeHeaders: true,
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
 }

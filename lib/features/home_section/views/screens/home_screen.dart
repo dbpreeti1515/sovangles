@@ -318,23 +318,24 @@ class HomeScreen extends StatelessWidget {
       if (mapController.userLocation.value != null) {
         final location = mapController.userLocation.value!;
         // Validate coordinates
-        if (location.latitude >= -90 && 
+        if (location.latitude >= -90 &&
             location.latitude <= 90 &&
-            location.longitude >= -180 && 
+            location.longitude >= -180 &&
             location.longitude <= 180) {
-          heatmapData.add(
-            WeightedLatLng(location, weight: 1.0),
-          );
+          heatmapData.add(WeightedLatLng(location, weight: 1.0));
         }
       }
 
       // Add nearby report locations
       if (mapController.listOfLatLng.isNotEmpty) {
+        log(
+          "Adding ${mapController.listOfLatLng.length} nearby report locations",
+        );
         for (final latLng in mapController.listOfLatLng) {
           // Validate coordinates
-          if (latLng.latitude >= -90 && 
+          if (latLng.latitude >= -90 &&
               latLng.latitude <= 90 &&
-              latLng.longitude >= -180 && 
+              latLng.longitude >= -180 &&
               latLng.longitude <= 180) {
             heatmapData.add(WeightedLatLng(latLng, weight: 1.0));
           }
@@ -352,19 +353,9 @@ class HomeScreen extends StatelessWidget {
         radius: HeatmapRadius.fromPixels(
           mapController.getDynamicRadius(mapController.zoom.value),
         ),
-        gradient: HeatmapGradient(
-          [
-            HeatmapGradientColor(
-              AppColors.heatmapRed.withAlpha(128), // 0.5 * 255 = 128
-              0.0,
-            ),
-            HeatmapGradientColor(
-              AppColors.heatmapRed.withAlpha(255),
-              1.0,
-            ),
-          ],
-          colorMapSize: 256,
-        ),
+        gradient: HeatmapGradient([
+          HeatmapGradientColor(AppColors.heatmapRed, 0.05),
+        ], colorMapSize: 256),
       );
 
       return {heatmap};
