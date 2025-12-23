@@ -193,4 +193,5 @@ Widget buildIncidentCard(
       ],
     ),
   );
+
 }

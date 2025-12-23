@@ -38,7 +38,7 @@ class ReportNearbyData {
     sId = json['_id'];
     final dynamic lngValue = json['lng'];
     final dynamic latValue = json['lat'];
-    
+
     if (lngValue != null) {
       lng = lngValue is double ? lngValue : (lngValue as num).toDouble();
     }
@@ -55,4 +55,3 @@ class ReportNearbyData {
     return data;
   }
 }
-
