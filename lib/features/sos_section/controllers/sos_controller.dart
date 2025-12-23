@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -107,20 +109,38 @@ class SosController extends GetxController {
       isLoading.value = false;
     }
   }
+
   // ------------------- Send Emergency Alert -----------------
   Future<void> sendEmergencyAlert() async {
     try {
       isLoading.value = true;
       final response = await HomeRepo().sendEmergencyAlert();
       if (response['status'] == true) {
+        log('response: ${response['message']}');
         Fluttertoast.showToast(msg: response['message'] ?? '');
       } else {
         throw Exception(response['message'] ?? '');
       }
     } catch (e) {
-      Fluttertoast.showToast(
-        msg: AppStrings.somethingWentWrong(context!),
-      );
+      Fluttertoast.showToast(msg: AppStrings.somethingWentWrong(context!));
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
+  // ------------------- Cancel Emergency Alert -----------------
+  Future<void> cancelEmergencyAlert(BuildContext context) async {
+    try {
+      isLoading.value = true;
+      final response = await HomeRepo().cancelEmergencyAlert();
+      if (response['status'] == true) {
+        log('response: ${response['message']}');
+        Fluttertoast.showToast(msg: response['message'] ?? '');
+      } else {
+        throw Exception(response['message'] ?? '');
+      }
+    } catch (e) {
+      Fluttertoast.showToast(msg: AppStrings.somethingWentWrong(context!));
     } finally {
       isLoading.value = false;
     }

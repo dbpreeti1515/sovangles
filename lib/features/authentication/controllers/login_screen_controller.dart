@@ -26,6 +26,11 @@ class LoginScreenController extends GetxController {
   // ---------------------Variables---------------------
   final RxBool obscurePassword = false.obs;
 
+  void clearControllers() {
+    phoneController.value = const PhoneNumber(isoCode: IsoCode.ES, nsn: '');
+    passwordController.clear();
+  }
+
   // ----------------------Helper Methods----------------------
   void togglePasswordVisibility() {
     obscurePassword.value = !obscurePassword.value;
@@ -74,17 +79,21 @@ class LoginScreenController extends GetxController {
             },
           );
           Fluttertoast.showToast(msg: model.message ?? '');
+          clearControllers();
         }
       } else {
         Fluttertoast.showToast(msg: model.message ?? '');
+        clearControllers();
       }
     } catch (e, stackTrace) {
       log("Error: $stackTrace");
       Fluttertoast.showToast(
         msg: e.toString().replaceAll("Error during communication", ""),
       );
+      clearControllers();
     } finally {
       context.loaderOverlay.hide();
+      clearControllers();
     }
   }
 }
