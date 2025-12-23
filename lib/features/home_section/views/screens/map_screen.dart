@@ -126,12 +126,8 @@ class MapScreen extends StatelessWidget {
   ) {
     final LanguageController languageController =
         Get.find<LanguageController>();
-    log(
-      "----------------------------------------------------------${dotenv.env['GOOGLE_MAPS_API_KEY']}",
-    );
-    log(
-      "------------------------------------------------------${languageController.appLocale.value.languageCode}",
-    );
+
+    log("--------------${languageController.appLocale.value.languageCode}");
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: sizer.w(18)),
       child: Container(
@@ -524,6 +520,7 @@ class MapScreen extends StatelessWidget {
     InsidentBottomSheet.incidentSheet(
       context,
       onReportSubmitted: () {
+        log("----------${controller.incidentPolylines.length}");
         reportsController.createMapIncidentReport(
           context: context,
           lat: selectedHit.point.latitude.toString(),
