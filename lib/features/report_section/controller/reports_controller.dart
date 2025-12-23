@@ -10,7 +10,9 @@ import 'package:sovangels/features/common/controllers/incident_type_controller.d
 import 'package:sovangels/features/home_section/controllers/map_controller.dart';
 import 'package:sovangels/features/report_section/models/create_report_model.dart';
 import 'package:sovangels/features/report_section/repository/report_repo.dart';
+import 'package:sovangels/utils/components/bottom_sheet/app_bottom_sheet.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
+import 'package:sovangels/utils/constants/app_svgs.dart';
 
 // enum ReportCategory { general, metro, createIncident }
 
@@ -196,6 +198,13 @@ class ReportsController extends GetxController {
     } finally {
       if (context.mounted) {
         context.loaderOverlay.hide();
+        AppBottomSheet.showCustomBottomSheet(
+          context,
+          imageUrl: AppSvgs.tickIcon,
+          title: AppStrings.thankYouForReporting(context),
+          message: AppStrings.yourInputMakesSovangelsStrongerStaySafe(context),
+          isButtons: false,
+        );
       }
     }
   }
@@ -291,6 +300,13 @@ class ReportsController extends GetxController {
     } finally {
       if (context.mounted) {
         context.loaderOverlay.hide();
+        AppBottomSheet.showCustomBottomSheet(
+          context,
+          imageUrl: AppSvgs.tickIcon,
+          title: AppStrings.thankYouForReporting(context),
+          message: AppStrings.yourInputMakesSovangelsStrongerStaySafe(context),
+          isButtons: false,
+        );
       }
     }
   }
