@@ -476,7 +476,6 @@ class AppStrings {
   // --- Alert Status ---
   static String active(BuildContext context) => _translate(context, 'active');
 
-
   // --- Validators ---
   static String pleaseEnterYourEmailAddress(BuildContext context) =>
       _translate(context, 'pleaseEnterYourEmailAddress');
@@ -696,4 +695,8 @@ class AppStrings {
       _translate(context, 'pleaseEnterDescription');
   static String descriptionTooShort(BuildContext context) =>
       _translate(context, 'descriptionTooShort');
+
+  // --- Choose Location Map Screen ---
+  static String confirmLocation(BuildContext context) =>
+      _translate(context, 'confirmLocation');
 }

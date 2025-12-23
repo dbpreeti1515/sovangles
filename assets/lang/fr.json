@@ -351,6 +351,8 @@
     "pleaseSelectIncidentType": "Veuillez sélectionner le type d'incident",
     "pleaseSelectPhotoEvidence": "Veuillez sélectionner la preuve photographique",
     "pleaseEnterDescription": "Veuillez entrer la description",
-    "descriptionTooShort": "La description doit contenir au moins 10 caractères."
+    "descriptionTooShort": "La description doit contenir au moins 10 caractères.",
+
+    "confirmLocation": "Confirmer la localisation"
 }
 

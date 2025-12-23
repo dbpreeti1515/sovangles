@@ -60,7 +60,7 @@ class AppButton extends StatelessWidget {
 
 class ReusableButton extends StatelessWidget {
   final Function()? onTap;
-  final double height;
+  final double? height;
   final double? width;
   final String text;
   final Color textColor;
@@ -75,7 +75,7 @@ class ReusableButton extends StatelessWidget {
   const ReusableButton({
     super.key,
     required this.onTap,
-    required this.height,
+    this.height,
     this.width,
     required this.text,
     required this.textColor,
@@ -96,7 +96,7 @@ class ReusableButton extends StatelessWidget {
       onTap: isEnable ? onTap : null,
       child: Container(
         alignment: Alignment.center,
-        height: height,
+        height: height ?? sizer.h(44),
         width: width ?? sizer.w(362),
         decoration: BoxDecoration(
           color: isEnable ? buttonColor : AppColors.grey2,

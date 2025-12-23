@@ -15,6 +15,7 @@ import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
 import 'package:sovangels/utils/constants/app_svgs.dart';
+import 'package:sovangels/utils/routes/app_constants.dart';
 
 class SelectLocationScreen extends StatelessWidget {
   final bool metroOnly;
@@ -115,7 +116,21 @@ class SelectLocationScreen extends StatelessWidget {
               metroOnly
                   ? SizedBox.shrink()
                   : ListTile(
-                      onTap: () {},
+                      onTap: () async {
+                        final selectedLocation = await context
+                            .push<LocationData?>(AppConstants.chooseOnMapRoute);
+
+                        if (selectedLocation != null &&
+                            selectedLocation.name.trim().isNotEmpty) {
+                          controller.searchController.text = selectedLocation
+                              .name
+                              .trim();
+
+                          if (context.canPop()) {
+                            context.pop(selectedLocation);
+                          }
+                        }
+                      },
                       leading: SvgPicture.asset(AppSvgs.chooseOnMapIcon),
                       title: AppText(
                         text: AppStrings.chooseOnMap(context),
@@ -153,30 +168,36 @@ class SelectLocationScreen extends StatelessWidget {
                       onTap: () async {
                         FocusScope.of(context).unfocus();
                         controller.searchController.text = p.description ?? "";
-                        
+
                         // Fetch place details to get lat/lng
                         if (p.placeId != null && p.placeId!.isNotEmpty) {
-                          final placeDetails = await controller.getPlaceDetails(p.placeId!);
+                          final placeDetails = await controller.getPlaceDetails(
+                            p.placeId!,
+                          );
                           if (placeDetails != null) {
                             if (context.canPop()) context.pop(placeDetails);
                           } else {
                             // Fallback: return location name only if place details fail
                             if (context.canPop()) {
-                              context.pop(LocationData(
-                                name: p.description ?? "",
-                                latitude: 0.0,
-                                longitude: 0.0,
-                              ));
+                              context.pop(
+                                LocationData(
+                                  name: p.description ?? "",
+                                  latitude: 0.0,
+                                  longitude: 0.0,
+                                ),
+                              );
                             }
                           }
                         } else {
                           // No place_id available, return with name only
                           if (context.canPop()) {
-                            context.pop(LocationData(
-                              name: p.description ?? "",
-                              latitude: 0.0,
-                              longitude: 0.0,
-                            ));
+                            context.pop(
+                              LocationData(
+                                name: p.description ?? "",
+                                latitude: 0.0,
+                                longitude: 0.0,
+                              ),
+                            );
                           }
                         }
                         // DON'T delete controller here
