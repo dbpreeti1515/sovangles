@@ -7,6 +7,7 @@ import 'package:sovangels/features/profile_section/setting_section/views/screens
 import 'package:sovangels/features/profile_section/setting_section/views/screens/emergency_contact_screen.dart';
 import 'package:sovangels/features/profile_section/setting_section/views/screens/verify_new_number.dart';
 import 'package:sovangels/features/report_section/views/screens/select_location_screen.dart';
+import 'package:sovangels/features/report_section/views/screens/choose_location_map_screen.dart';
 import 'package:sovangels/features/splash_screen/views/splash_screen.dart';
 import 'package:sovangels/utils/routes/app_constants.dart';
 import 'package:sovangels/features/authentication/views/screens/create_password_screen.dart';
@@ -222,6 +223,16 @@ class AppRoutes {
             context,
             state,
             SelectLocationScreen(metroOnly: metroOnly),
+          );
+        },
+      ),
+      GoRoute(
+        path: AppConstants.chooseOnMapRoute,
+        pageBuilder: (context, state) {
+          return _buildTransitionPage(
+            context,
+            state,
+            const ChooseLocationMapScreen(),
           );
         },
       ),

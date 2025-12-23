@@ -31,6 +31,7 @@ class AppSvgs {
   static const String activeRoutesIcon = 'assets/svgs/active_routes.svg';
   static const String selectReportIcon = 'assets/svgs/active_report.svg';
   static const String selectProfileIcon = 'assets/svgs/active_profile.svg';
+  static const String redZone = 'assets/svgs/red_zone.svg';
 
   // ¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬ Prashant Dev¬¬¬¬¬¬¬¬¬¬¬¬¬¬¬
   static const String verifyId = '$svgURL/verify_id.svg';
