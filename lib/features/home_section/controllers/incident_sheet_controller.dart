@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:sovangels/features/home_section/widgets/incident_sheet.dart';
 
 class IncidentSheetController extends GetxController {
+  final formKey = GlobalKey<FormState>();
   // Location data
   final RxString locationName = "Westheimer Rd.".obs;
   final RxString locationAddress = "Santa Ana, Illinois 85486".obs;
