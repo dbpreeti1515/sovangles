@@ -1,5 +1,6 @@
 import 'dart:developer';
 
+import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:geolocator/geolocator.dart';
@@ -99,15 +100,18 @@ class HomeScreenController extends GetxController {
       userLocation.value = latLng;
 
       addUserLocationMarker();
-      addHeatmapMarkers();
+      await getReportNearby();
 
+      addHeatmapMarkers();
+      print(
+        "*************************listOfLatLng: ${listOfLatLng.length} ${listOfLatLng.toString()}",
+      );
       // await animateToUserLocation();
 
       // Update user location on server after successfully getting location
       await updateUserCurrentLocation();
 
       // Fetch nearby reports
-      await getReportNearby();
     } catch (e, stackTrace) {
       log("Error: $e");
       log("StackTrace: $stackTrace");
@@ -210,6 +214,9 @@ class HomeScreenController extends GetxController {
             customIcon.value ??
             BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueAzure),
         infoWindow: InfoWindow(title: AppStrings.myCurrentLocation(context!)),
+        onTap: () {
+          print("User location marker tapped");
+        },
       );
       markers.add(marker);
     } catch (e) {
@@ -255,6 +262,16 @@ class HomeScreenController extends GetxController {
               customIcon.value ??
               BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueRed),
           infoWindow: InfoWindow(title: title),
+          onTap: () {
+            showDialog(
+              context: context!,
+              builder: (context) => AlertDialog(
+                title: Text('Risk Zone ${i + 1}'),
+                content: Text('Risk Zone ${i + 1}'),
+                actions: [TextButton(onPressed: () {}, child: Text('Close'))],
+              ),
+            );
+          },
         );
         markers.add(marker);
       }
@@ -346,10 +363,10 @@ class HomeScreenController extends GetxController {
   Future<void> getReportNearby() async {
     try {
       final response = await userRepo.getReportNearby();
-      if (response['success'] == true && response['data'] != null) {
+
+      if (response['status'] == true && response['data'] != null) {
         final reportNearbyModel = ReportNearbyModel.fromJson(response);
 
-        // Clear existing list and populate with new data
         listOfLatLng.clear();
 
         if (reportNearbyModel.data != null) {
@@ -360,21 +377,12 @@ class HomeScreenController extends GetxController {
           }
         }
 
-        log(
-          "........... Report nearby fetched: ${listOfLatLng.length} locations",
-        );
-
-        // Refresh heatmap markers with new data
-        if (userLocation.value != null) {
-          addHeatmapMarkers();
-        }
+        log("✅ Report nearby fetched: ${listOfLatLng.length} locations");
       } else {
-        log(
-          "........... Failed to fetch report nearby: ${response['message']}",
-        );
+        log("❌ Failed to fetch report nearby: ${response['message']}");
       }
     } catch (e) {
-      log('Error fetching report nearby: $e');
+      log('❌ Error fetching report nearby: $e');
     }
   }
 }

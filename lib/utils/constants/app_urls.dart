@@ -58,4 +58,5 @@ class AppUrls {
   static const String updateUserCurrentLocation = "$apiVersion/user/location";
   static const String getReportRoutes = "$apiVersion/report/routes";
   static const String getReportNearby = "$apiVersion/report/near-by";
+  static const String getReportDetails = "$apiVersion/report/report-near-by";
 }

@@ -159,8 +159,8 @@ class ReportsController extends GetxController {
       /// ✅ BODY (MATCH BACKEND EXACTLY)
       final Map<String, String> body = {
         'category': 'general',
-        'location[coordinates][0]': locationLng.value.toString(),
-        'location[coordinates][1]': locationLat.value.toString(),
+        'lng': locationLng.value.toString(),
+        'lat': locationLat.value.toString(),
         'description': descriptionController.text,
       };
 
@@ -211,8 +211,8 @@ class ReportsController extends GetxController {
       final Map<String, String> body = {
         'category': 'metro',
         'incidentArea': incidentArea,
-        'location[coordinates][0]': locationLng.value.toString(),
-        'location[coordinates][1]': locationLat.value.toString(),
+        'lng': locationLng.value.toString(),
+        'lat': locationLat.value.toString(),
         'description': descriptionController.text,
       };
 
@@ -262,8 +262,8 @@ class ReportsController extends GetxController {
 
       final Map<String, String> body = {
         'category': 'general',
-        'location[coordinates][0]': lat ?? locationLng.value.toString(),
-        'location[coordinates][1]': lng ?? locationLat.value.toString(),
+        'lng': lat ?? locationLng.value.toString(),
+        'lat': lng ?? locationLat.value.toString(),
         'description': descriptionController.text,
       };
 
