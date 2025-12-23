@@ -6,6 +6,7 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
 import 'package:go_router/go_router.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:phone_form_field/phone_form_field.dart';
@@ -30,6 +31,14 @@ class SignUpController extends GetxController {
   // ---------------------Variables---------------------
   final RxBool obscurePassword = false.obs;
   final RxBool checkBox = false.obs;
+
+  void clearControllers() {
+    nameController.clear();
+    emailController.clear();
+    passwordController.clear();
+    phoneController.value = const PhoneNumber(isoCode: IsoCode.ES, nsn: '');
+    checkBox.value = false;
+  }
 
   // ----------------------Helper Methods----------------------
 
@@ -107,15 +116,18 @@ class SignUpController extends GetxController {
               'origin': "SignUp",
             },
           );
+          clearControllers();
         }
       } else {
         AppSnackBar.showToast(message: model.message ?? '');
+        clearControllers();
       }
     } catch (e, stackTrace) {
       log("Error: $e");
       log("StackTrace: $stackTrace");
     } finally {
       context.loaderOverlay.hide();
+      clearControllers();
     }
   }
 }

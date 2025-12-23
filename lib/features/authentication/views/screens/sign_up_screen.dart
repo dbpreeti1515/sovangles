@@ -221,6 +221,7 @@ class SignUpScreen extends StatelessWidget {
                                       context.push(
                                         AppConstants.termsAndConditionsRoute,
                                       );
+                                      signUpController.clearControllers();
                                     },
                                     child: AppText(
                                       text: AppStrings.termsAndConditions(
@@ -256,7 +257,6 @@ class SignUpScreen extends StatelessWidget {
                                       );
                                     }
                                   }
-
                                   // context.push(
                                   //   AppConstants.verifyOtpRoute,
                                   //   extra: {
@@ -280,6 +280,7 @@ class SignUpScreen extends StatelessWidget {
                                   GestureDetector(
                                     onTap: () {
                                       context.go(AppConstants.loginRoute);
+                                      signUpController.clearControllers();
                                     },
                                     child: AppText(
                                       text: AppStrings.login(context),

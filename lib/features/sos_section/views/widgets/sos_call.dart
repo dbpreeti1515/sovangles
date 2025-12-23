@@ -7,6 +7,7 @@ import 'package:sovangels/utils/constants/app_strings.dart';
 
 Future<void> sosCall(BuildContext context) async {
   final controller = Get.find<SosController>();
+  await controller.sendEmergencyAlert();
   final snackbarContext = GoRouter.of(
     context,
   ).routerDelegate.navigatorKey.currentContext;
