@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sovangels/features/home_section/controllers/incident_sheet_controller.dart';
@@ -102,16 +103,18 @@ class CreateIncidentReport {
                                 Validator.nullValidator(value, context),
                             controller: reportsController.descriptionController,
                             maxLines: 3,
-                            hintText: AppStrings.provideDetailsAboutWhatHappened(
-                              context,
-                            ),
+                            hintText:
+                                AppStrings.provideDetailsAboutWhatHappened(
+                                  context,
+                                ),
                             hintFontSize: sizer.w(12),
                           ),
                           SizedBox(height: sizer.h(12)),
                           PhotoEvidencePicker(
                             sizer: sizer,
                             controller: reportsController,
-                            selectedImages: reportsController.selectedAreaImages,
+                            selectedImages:
+                                reportsController.selectedAreaImages,
                             // category: ReportCategory.createIncident,
                           ),
                           SizedBox(height: sizer.h(12)),
@@ -150,7 +153,7 @@ class CreateIncidentReport {
                                   .toList(),
                             );
                           }),
-                
+
                           // Wrap(
                           //   spacing: sizer.w(4),
                           //   runSpacing: sizer.w(4),
@@ -222,8 +225,19 @@ class CreateIncidentReport {
                       child: AppButton(
                         text: AppStrings.post(context),
                         onPressed: () {
+                          // Validate non-form fields first
+                          if (reportsController.selectedIncidentTypes.isEmpty) {
+                            Fluttertoast.showToast(
+                              msg: AppStrings.pleaseSelectIncidentType(context),
+                              toastLength: Toast.LENGTH_SHORT,
+                              gravity: ToastGravity.BOTTOM,
+                            );
+                            return;
+                          }
+                          // Validate form fields (description has validator attached)
                           if (controller.formKey.currentState!.validate()) {
-                            onReportSubmitted?.call();
+                            context.pop(); // Close the modal first`
+                            onReportSubmitted?.call(); // Call the callback
                           }
                         },
                         color: AppColors.goldenAmber,

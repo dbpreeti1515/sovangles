@@ -144,14 +144,33 @@ class MetroStationIncidentForm extends StatelessWidget {
             AppButton(
               text: AppStrings.post(context),
               onPressed: () {
+                // Validate non-form fields first
+                if (controller.location.value.isEmpty) {
+                  Fluttertoast.showToast(
+                    msg: AppStrings.pleaseSelectLocation(context),
+                    toastLength: Toast.LENGTH_SHORT,
+                    gravity: ToastGravity.BOTTOM,
+                  );
+                  return;
+                }
+                if (controller.selectedMetroLocations.isEmpty) {
+                  Fluttertoast.showToast(
+                    msg: AppStrings.pleaseSelectIncidentArea(context),
+                    toastLength: Toast.LENGTH_SHORT,
+                    gravity: ToastGravity.BOTTOM,
+                  );
+                  return;
+                }
+                if (controller.selectedIncidentTypes.isEmpty) {
+                  Fluttertoast.showToast(
+                    msg: AppStrings.pleaseSelectIncidentType(context),
+                    toastLength: Toast.LENGTH_SHORT,
+                    gravity: ToastGravity.BOTTOM,
+                  );
+                  return;
+                }
+                // Validate form fields (description has validator attached)
                 if (formKey.currentState!.validate()) {
-                  // print("${controller.selectedMetroLocations.value}");
-                  final error = controller.validateMetroIncidentForm(context);
-
-                  if (error != null) {
-                    Fluttertoast.showToast(msg: error);
-                    return;
-                  }
                   controller.createMetroIncidentReport(context: context);
                 }
               },
