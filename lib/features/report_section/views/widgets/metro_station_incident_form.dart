@@ -151,6 +151,7 @@ class MetroStationIncidentForm extends StatelessWidget {
                     toastLength: Toast.LENGTH_SHORT,
                     gravity: ToastGravity.BOTTOM,
                   );
+                  formKey.currentState!.validate();
                   return;
                 }
                 if (controller.selectedMetroLocations.isEmpty) {
@@ -159,6 +160,7 @@ class MetroStationIncidentForm extends StatelessWidget {
                     toastLength: Toast.LENGTH_SHORT,
                     gravity: ToastGravity.BOTTOM,
                   );
+                  formKey.currentState!.validate();
                   return;
                 }
                 if (controller.selectedIncidentTypes.isEmpty) {
@@ -167,6 +169,7 @@ class MetroStationIncidentForm extends StatelessWidget {
                     toastLength: Toast.LENGTH_SHORT,
                     gravity: ToastGravity.BOTTOM,
                   );
+                  formKey.currentState!.validate();
                   return;
                 }
                 // Validate form fields (description has validator attached)

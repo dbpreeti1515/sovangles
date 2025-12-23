@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:sovangels/features/home_section/repository/home_repo.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
 
 class SosController extends GetxController {
@@ -101,6 +102,24 @@ class SosController extends GetxController {
         msg: AppStrings.somethingWentWrong(context!),
         toastLength: Toast.LENGTH_SHORT,
         gravity: ToastGravity.BOTTOM,
+      );
+    } finally {
+      isLoading.value = false;
+    }
+  }
+  // ------------------- Send Emergency Alert -----------------
+  Future<void> sendEmergencyAlert() async {
+    try {
+      isLoading.value = true;
+      final response = await HomeRepo().sendEmergencyAlert();
+      if (response['status'] == true) {
+        Fluttertoast.showToast(msg: response['message'] ?? '');
+      } else {
+        throw Exception(response['message'] ?? '');
+      }
+    } catch (e) {
+      Fluttertoast.showToast(
+        msg: AppStrings.somethingWentWrong(context!),
       );
     } finally {
       isLoading.value = false;

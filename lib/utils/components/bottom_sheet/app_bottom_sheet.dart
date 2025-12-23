@@ -34,7 +34,7 @@ class AppBottomSheet {
 
       builder: (BuildContext sheetContext) {
         if (!isButtons) {
-          Future.delayed(const Duration(seconds: 1), () {
+          Future.delayed(const Duration(seconds: 2), () {
             if (sheetContext.mounted) {
               if (navigateTo != null) {
                 context.go(navigateTo);

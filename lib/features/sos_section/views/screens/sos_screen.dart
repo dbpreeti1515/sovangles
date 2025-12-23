@@ -9,6 +9,7 @@ import 'package:go_router/go_router.dart';
 import 'package:lottie/lottie.dart';
 import 'package:sovangels/features/home_section/controllers/home_controller.dart';
 import 'package:sovangels/features/sos_section/views/widgets/emergency_snackbar.dart';
+import 'package:sovangels/features/sos_section/views/widgets/sos_call.dart';
 import 'package:sovangels/utils/components/bottom_sheet/app_bottom_sheet.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_json_image.dart';
@@ -43,9 +44,11 @@ Future<void> showEmergencyAlertDialog(BuildContext context) async {
           secondsLeft.value--;
         } else {
           t.cancel();
-          context.pop();
+          // context.pop();
 
-          sendEmergencyAlert(context);
+          // sendEmergencyAlert(context);
+
+          sosCall(context);
         }
       });
 
@@ -177,9 +180,11 @@ Future<void> showEmergencyAlertDialog(BuildContext context) async {
                   ReusableButton(
                     text: AppStrings.sendAlertNow(context),
                     onTap: () {
-                      timer.cancel();
-                      context.pop();
-                      sendEmergencyAlert(context);
+                      // timer.cancel();
+                      // context.pop();
+                      // sendEmergencyAlert(context);
+
+                      sosCall(context);
                     },
                     buttonColor: AppColors.red,
                     textColor: AppColors.white,
