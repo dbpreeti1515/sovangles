@@ -104,4 +104,17 @@ class HomeRepo {
       rethrow;
     }
   }
+
+  /// Fetch nearby SOS alerts for the current user (requires auth token).
+  Future<MapSD> nearbyAlerts() async {
+    try {
+      return await services.sendHttpRequest0(
+        url: AppUrls.nearbyAlerts,
+        method: DioMethod.get,
+        useToken: true,
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
 }

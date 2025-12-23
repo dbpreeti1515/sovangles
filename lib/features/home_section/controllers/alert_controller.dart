@@ -1,109 +1,71 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sovangels/features/home_section/models/nearby_alerts_model.dart';
+import 'package:sovangels/features/home_section/repository/home_repo.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
 
 class AlertController extends GetxController {
-  // Track which alert buttons have been tapped by alert index
-  final RxMap<int, bool> buttonTappedStates = <int, bool>{}.obs;
+  // Repository for network calls
+  final HomeRepo _homeRepo = HomeRepo();
+
+  /// Tracks toggled help buttons keyed by alert id
+  final RxMap<String, bool> buttonTappedStates = <String, bool>{}.obs;
+
+  /// Nearby alerts from API
+  final RxList<NearbyAlertItem> nearbyAlerts = <NearbyAlertItem>[].obs;
+
+  /// Loading state while fetching alerts
+  final RxBool isLoading = false.obs;
+
+  @override
+  void onInit() {
+    super.onInit();
+    fetchNearbyAlerts();
+  }
+
+  /// Pull nearby alerts from the server and populate the observable list.
+  Future<void> fetchNearbyAlerts() async {
+    if (isLoading.value) return;
+    try {
+      isLoading.value = true;
+      final response = await _homeRepo.nearbyAlerts();
+      if (response['status'] == true && response['data'] is List) {
+        final model = NearbyAlertsModel.fromJson(response);
+        nearbyAlerts.assignAll(model.data);
+      } else {
+        nearbyAlerts.clear();
+        log("Failed to fetch nearby alerts: ${response['message']}");
+      }
+    } catch (e) {
+      nearbyAlerts.clear();
+      log("Error fetching nearby alerts: $e");
+    } finally {
+      isLoading.value = false;
+    }
+  }
 
   // Get button state for a specific alert
-  bool isButtonTapped(int alertIndex) {
-    return buttonTappedStates[alertIndex] ?? false;
+  bool isButtonTapped(String alertId) {
+    return buttonTappedStates[alertId] ?? false;
   }
 
   // Toggle button state for a specific alert
-  void toggleButtonState(int alertIndex) {
-    buttonTappedStates[alertIndex] = !(buttonTappedStates[alertIndex] ?? false);
+  void toggleButtonState(String alertId) {
+    buttonTappedStates[alertId] = !(buttonTappedStates[alertId] ?? false);
   }
 
   // Get button text for a specific alert
-  String getButtonText(int alertIndex, BuildContext context) {
-    return isButtonTapped(alertIndex)
+  String getButtonText(String alertId, BuildContext context) {
+    return isButtonTapped(alertId)
         ? AppStrings.navigate(context)
         : AppStrings.iCanHelp(context);
   }
 
   // Get button color for a specific alert
-  Color getButtonColor(int alertIndex) {
-    return isButtonTapped(alertIndex) ? Colors.white : AppColors.red;
+  Color getButtonColor(String alertId) {
+    return isButtonTapped(alertId) ? Colors.white : AppColors.red;
   }
-
-  List<EmergencyAlert> alerts(BuildContext context) => [
-    EmergencyAlert(
-      name: 'Brooklyn Simmons',
-      profileImageUrl: '', // Add your image asset path here
-      trustPercentage: 87.0,
-      status: AppStrings.active(context),
-      location: '8502 Preston Rd. Inglewood, Maine 98380',
-      distance: '0.3 km away',
-      respondingCount: 3,
-    ),
-    EmergencyAlert(
-      name: 'Savannah Nguyen',
-      profileImageUrl: '', // Add your image asset path here
-      trustPercentage: 17.0,
-      status: AppStrings.active(context),
-      location: '1901 Thornridge Cir. Shiloh, Hawaii 81063',
-      distance: '1 km away',
-      respondingCount: 0,
-    ),
-    EmergencyAlert(
-      name: 'Savannah Nguyen',
-      profileImageUrl: '', // Add your image asset path here
-      trustPercentage: 17.0,
-      status: AppStrings.active(context),
-      location: '1901 Thornridge Cir. Shiloh, Hawaii 81063',
-      distance: '0.3 km away',
-      respondingCount: 10,
-    ),
-    EmergencyAlert(
-      name: 'Savannah Nguyen',
-      profileImageUrl: '', // Add your image asset path here
-      trustPercentage: 17.0,
-      status: AppStrings.active(context),
-      location: '1901 Thornridge Cir. Shiloh, Hawaii 81063',
-      distance: '0.3 km away',
-      respondingCount: 10,
-    ),
-    EmergencyAlert(
-      name: 'Savannah Nguyen',
-      profileImageUrl: '', // Add your image asset path here
-      trustPercentage: 17.0,
-      status: AppStrings.active(context),
-      location: '1901 Thornridge Cir. Shiloh, Hawaii 81063',
-      distance: '0.3 km away',
-      respondingCount: 10,
-    ),
-     EmergencyAlert(
-      name: 'Savannah Nguyen',
-      profileImageUrl: '', // Add your image asset path here
-      trustPercentage: 17.0,
-      status: AppStrings.active(context),
-      location: '1901 Thornridge Cir. Shiloh, Hawaii 81063',
-      distance: '0.3 km away',
-      respondingCount: 10,
-    ),
-  ];
-}
-
-// Alert data model
-class EmergencyAlert {
-  final String name;
-  final String profileImageUrl;
-  final double trustPercentage;
-  final String status;
-  final String location;
-  final String distance;
-  final int respondingCount;
-
-  EmergencyAlert({
-    required this.name,
-    required this.profileImageUrl,
-    required this.trustPercentage,
-    required this.status,
-    required this.location,
-    required this.distance,
-    required this.respondingCount,
-  });
 }
