@@ -113,6 +113,7 @@ class GeneralAreaIncidentForm extends StatelessWidget {
                     toastLength: Toast.LENGTH_SHORT,
                     gravity: ToastGravity.BOTTOM,
                   );
+                  formKey.currentState!.validate();
                   return;
                 }
                 if (controller.descriptionController.text.isEmpty) {
@@ -130,6 +131,7 @@ class GeneralAreaIncidentForm extends StatelessWidget {
                     toastLength: Toast.LENGTH_SHORT,
                     gravity: ToastGravity.BOTTOM,
                   );
+                  formKey.currentState!.validate();
                   return;
                 }
                 if (formKey.currentState!.validate()) {

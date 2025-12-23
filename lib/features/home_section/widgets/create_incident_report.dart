@@ -232,6 +232,7 @@ class CreateIncidentReport {
                               toastLength: Toast.LENGTH_SHORT,
                               gravity: ToastGravity.BOTTOM,
                             );
+                            controller.formKey.currentState!.validate();
                             return;
                           }
                           // Validate form fields (description has validator attached)

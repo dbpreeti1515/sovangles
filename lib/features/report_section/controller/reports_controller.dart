@@ -184,7 +184,14 @@ class ReportsController extends GetxController {
 
       final model = CreateReportModel.fromJson(response);
       if (model.status == true) {
-        Fluttertoast.showToast(msg: model.message ?? '');
+        // Fluttertoast.showToast(msg: model.message ?? '');
+        AppBottomSheet.showCustomBottomSheet(
+          context,
+          imageUrl: AppSvgs.tickIcon,
+          title: AppStrings.thankYouForReporting(context),
+          message: AppStrings.yourInputMakesSovangelsStrongerStaySafe(context),
+          isButtons: false,
+        );
         Future.delayed(const Duration(seconds: 1), () {
           bottomBarController.changeTab(0);
           clearControllers();
@@ -198,13 +205,6 @@ class ReportsController extends GetxController {
     } finally {
       if (context.mounted) {
         context.loaderOverlay.hide();
-        AppBottomSheet.showCustomBottomSheet(
-          context,
-          imageUrl: AppSvgs.tickIcon,
-          title: AppStrings.thankYouForReporting(context),
-          message: AppStrings.yourInputMakesSovangelsStrongerStaySafe(context),
-          isButtons: false,
-        );
       }
     }
   }
@@ -241,9 +241,18 @@ class ReportsController extends GetxController {
       final response = await reportRepo.addReport(body, files);
       final model = CreateReportModel.fromJson(response);
       if (model.status == true) {
-        Fluttertoast.showToast(msg: model.message ?? '');
+        // Fluttertoast.showToast(msg: model.message ?? '');
         Future.delayed(const Duration(seconds: 1), () {
           bottomBarController.changeTab(0);
+          AppBottomSheet.showCustomBottomSheet(
+            context,
+            imageUrl: AppSvgs.tickIcon,
+            title: AppStrings.thankYouForReporting(context),
+            message: AppStrings.yourInputMakesSovangelsStrongerStaySafe(
+              context,
+            ),
+            isButtons: false,
+          );
           clearControllers();
         });
       } else {
@@ -289,7 +298,13 @@ class ReportsController extends GetxController {
       if (model.status == true) {
         mapController.markRouteIncident(selectedHit);
         mapController.addMarker(selectedHit.point);
-        context.pop();
+        AppBottomSheet.showCustomBottomSheet(
+          context,
+          imageUrl: AppSvgs.tickIcon,
+          title: AppStrings.thankYouForReporting(context),
+          message: AppStrings.yourInputMakesSovangelsStrongerStaySafe(context),
+          isButtons: false,
+        );
         clearControllers();
       } else {
         Fluttertoast.showToast(msg: model.message ?? '');
@@ -300,13 +315,6 @@ class ReportsController extends GetxController {
     } finally {
       if (context.mounted) {
         context.loaderOverlay.hide();
-        AppBottomSheet.showCustomBottomSheet(
-          context,
-          imageUrl: AppSvgs.tickIcon,
-          title: AppStrings.thankYouForReporting(context),
-          message: AppStrings.yourInputMakesSovangelsStrongerStaySafe(context),
-          isButtons: false,
-        );
       }
     }
   }

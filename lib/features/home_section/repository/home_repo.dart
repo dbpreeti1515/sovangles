@@ -80,4 +80,28 @@ class HomeRepo {
       rethrow;
     }
   }
+
+  Future<MapSD> sendEmergencyAlert() async {
+    try {
+      return await services.sendHttpRequest0(
+        url: AppUrls.sendEmergencyAlert,
+        method: DioMethod.post,
+        useToken: true,
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<MapSD> cancelEmergencyAlert() async {
+    try {
+      return await services.sendHttpRequest0(
+        url: AppUrls.cancelEmergencyAlert,
+        method: DioMethod.post,
+        useToken: true,
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
 }
