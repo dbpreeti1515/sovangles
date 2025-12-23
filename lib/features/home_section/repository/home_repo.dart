@@ -44,12 +44,13 @@ class HomeRepo {
 
   Future<MapSD> getEncodedPolyline(String encodedPolyline) async {
     try {
-      return await services.sendHttpRequest0(
+      final response = await services.sendHttpRequest0(
         url: AppUrls.getReportRoutes,
         method: DioMethod.get,
         queryParams: {'encodedPolyline': encodedPolyline},
         useToken: true,
       );
+      return response;
     } catch (e) {
       rethrow;
     }
