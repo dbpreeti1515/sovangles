@@ -6,11 +6,14 @@ import 'package:get/get.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:loader_overlay/loader_overlay.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:flutter/widgets.dart';
 import 'package:sovangels/data/notificationSection/notification_service.dart';
+import 'package:sovangels/features/home_section/models/get_report_detail_model.dart';
 import 'package:sovangels/features/home_section/repository/home_repo.dart';
 import 'package:sovangels/features/home_section/models/report_nearby_model.dart';
+import 'package:sovangels/features/home_section/widgets/show_report_detail.dart';
 import 'package:sovangels/utils/constants/app_image_png.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
 
@@ -24,7 +27,8 @@ class HomeScreenController extends GetxController {
   final NotificationService notificationService = NotificationService();
   final HomeRepo userRepo = HomeRepo();
 
-  final RxList<LatLng> listOfLatLng = <LatLng>[].obs;
+  // final RxList<LatLng> listOfLatLng = <LatLng>[].obs;
+  final RxList<HeatmapPoint> heatmapPoints = <HeatmapPoint>[].obs;
 
   //---------------------------- Rx Variables ----------------------------------
   final RxSet<Marker> markers = <Marker>{}.obs; // markers for the map
@@ -66,7 +70,7 @@ class HomeScreenController extends GetxController {
       log("Custom marker icon loaded successfully.");
       // If markers are added before this, we need to refresh them
       if (userLocation.value != null) {
-        addUserLocationMarker();
+        // addUserLocationMarker();
         addHeatmapMarkers();
       }
     } catch (e) {
@@ -99,12 +103,12 @@ class HomeScreenController extends GetxController {
       final latLng = LatLng(position.latitude, position.longitude);
       userLocation.value = latLng;
 
-      addUserLocationMarker();
+      // addUserLocationMarker();
       await getReportNearby();
 
       addHeatmapMarkers();
       print(
-        "*************************listOfLatLng: ${listOfLatLng.length} ${listOfLatLng.toString()}",
+        "*************************heatmapPoints: ${heatmapPoints.length} ${heatmapPoints.toString()}",
       );
       // await animateToUserLocation();
 
@@ -160,123 +164,87 @@ class HomeScreenController extends GetxController {
     }
   }
 
-  // ------------------- Update user location on server -----------------
-  Future<void> updateUserCurrentLocation() async {
-    try {
-      if (userLocation.value == null) {
-        log("User location is null, skipping server update");
-        return;
-      }
-      // Get full address from coordinates
-      final fullAddress = await getAddressFromCoordinates(userLocation.value!);
-      final body = {
-        "fullAddress": fullAddress,
-        "latitude": userLocation.value!.latitude,
-        "longitude": userLocation.value!.longitude,
-      };
-      final response = await userRepo.updateUserCurrentLocation(body);
-      if (response['status'] == true) {
-        log("........... User current location updated: ${response['data']}");
-      } else {
-        throw Exception('Failed to update user current location');
-      }
-    } catch (e) {
-      log('Error updating user current location: $e');
-    }
-  }
-
   // ------------------- Add user location marker -----------------
-  void addUserLocationMarker() {
-    try {
-      if (userLocation.value == null) return;
+  // void addUserLocationMarker() {
+  //   try {
+  //     if (userLocation.value == null) return;
 
-      final location = userLocation.value!;
+  //     final location = userLocation.value!;
 
-      // Validate coordinates
-      if (location.latitude.isNaN ||
-          location.longitude.isNaN ||
-          location.latitude < -90 ||
-          location.latitude > 90 ||
-          location.longitude < -180 ||
-          location.longitude > 180) {
-        log(
-          "Invalid user location coordinates: ${location.latitude}, ${location.longitude}",
-        );
-        return;
-      }
+  //     // Validate coordinates
+  //     if (location.latitude.isNaN ||
+  //         location.longitude.isNaN ||
+  //         location.latitude < -90 ||
+  //         location.latitude > 90 ||
+  //         location.longitude < -180 ||
+  //         location.longitude > 180) {
+  //       log(
+  //         "Invalid user location coordinates: ${location.latitude}, ${location.longitude}",
+  //       );
+  //       return;
+  //     }
 
-      markers.removeWhere((m) => m.markerId.value == 'user_location');
+  //     markers.removeWhere((m) => m.markerId.value == 'user_location');
 
-      final marker = Marker(
-        markerId: const MarkerId('user_location'),
-        position: location,
-        icon:
-            customIcon.value ??
-            BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueAzure),
-        infoWindow: InfoWindow(title: AppStrings.myCurrentLocation(context!)),
-        onTap: () {
-          print("User location marker tapped");
-        },
-      );
-      markers.add(marker);
-    } catch (e) {
-      log("Error adding user location marker: $e");
-    }
-  }
+  //     final marker = Marker(
+  //       markerId: const MarkerId('user_location'),
+  //       position: location,
+  //       icon:
+  //           customIcon.value ??
+  //           BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueAzure),
+  //       infoWindow: InfoWindow(title: AppStrings.myCurrentLocation(context!)),
+  //       onTap: () {
+  //         print("User location marker tapped");
+  //       },
+  //     );
+  //     markers.add(marker);
+  //   } catch (e) {
+  //     log("Error adding user location marker: $e");
+  //   }
+  // }
 
   // ------------------- Add Heatmap Data Markers -----------------
   void addHeatmapMarkers() {
     try {
-      markers.removeWhere((m) => m.markerId.value.startsWith('heatmap_point'));
+      // Remove old heatmap markers
+      markers.removeWhere((m) => m.markerId.value.startsWith('heatmap_'));
 
-      // Only add markers if we have valid data
-      if (listOfLatLng.isEmpty) {
-        return;
-      }
+      if (heatmapPoints.isEmpty) return;
 
-      // Iterate and create a marker for each point
-      for (int i = 0; i < listOfLatLng.length; i++) {
-        final point = listOfLatLng[i];
+      for (final point in heatmapPoints) {
+        final latLng = point.position;
 
-        // Validate the point coordinates
-        if (point.latitude.isNaN ||
-            point.longitude.isNaN ||
-            point.latitude < -90 ||
-            point.latitude > 90 ||
-            point.longitude < -180 ||
-            point.longitude > 180) {
-          log(
-            "Invalid coordinates at index $i: ${point.latitude}, ${point.longitude}",
-          );
+        // Validate coordinates
+        if (latLng.latitude.isNaN ||
+            latLng.longitude.isNaN ||
+            latLng.latitude < -90 ||
+            latLng.latitude > 90 ||
+            latLng.longitude < -180 ||
+            latLng.longitude > 180) {
+          log("❌ Invalid coords for id ${point.id}");
           continue;
         }
 
-        final markerId = MarkerId('heatmap_point_$i');
-        String title = 'Risk Zone ${i + 1}';
-
         final marker = Marker(
-          markerId: markerId,
-          position: point,
-          // Use the custom icon for these points too
+          markerId: MarkerId(point.id), // ✅ STABLE ID
+          position: LatLng(point.position.latitude, point.position.longitude),
           icon:
               customIcon.value ??
               BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueRed),
-          infoWindow: InfoWindow(title: title),
           onTap: () {
-            showDialog(
-              context: context!,
-              builder: (context) => AlertDialog(
-                title: Text('Risk Zone ${i + 1}'),
-                content: Text('Risk Zone ${i + 1}'),
-                actions: [TextButton(onPressed: () {}, child: Text('Close'))],
-              ),
+            log(
+              "🟢 Marker tapped → reportId=${point.id} "
+              "(${latLng.latitude}, ${latLng.longitude})",
             );
+
+            getReportDetails(point.id, context!);
           },
         );
+
         markers.add(marker);
       }
     } catch (e) {
-      log("Error adding heatmap markers: $e");
+      log("❌ Error adding heatmap markers: $e");
     }
   }
 
@@ -359,6 +327,7 @@ class HomeScreenController extends GetxController {
     // updateUserCurrentLocation is already called in _getCurrentLocation
   }
 
+  // ************************* Api Calls *************************
   // ------------------- Get report nearby -----------------
   Future<void> getReportNearby() async {
     try {
@@ -366,17 +335,29 @@ class HomeScreenController extends GetxController {
       if (response['status'] == true && response['data'] != null) {
         final reportNearbyModel = ReportNearbyModel.fromJson(response);
 
-        listOfLatLng.clear();
-
+        heatmapPoints.clear();
         if (reportNearbyModel.data != null) {
-          for (var reportData in reportNearbyModel.data!) {
-            if (reportData.lat != null && reportData.lng != null) {
-              listOfLatLng.add(LatLng(reportData.lat!, reportData.lng!));
+          for (var report in reportNearbyModel.data!) {
+            if (report.lat != null && report.lng != null) {
+              heatmapPoints.add(
+                HeatmapPoint(
+                  id: report.sId!, // ✅ API ID
+                  position: LatLng(report.lat!, report.lng!),
+                ),
+              );
             }
           }
         }
 
-        log("✅ Report nearby fetched: ${listOfLatLng.length} locations");
+        // if (reportNearbyModel.data != null) {
+        //   for (var reportData in reportNearbyModel.data!) {
+        //     if (reportData.lat != null && reportData.lng != null) {
+        //       listOfLatLng.add(LatLng(reportData.lat!, reportData.lng!));
+        //     }
+        //   }
+        // }
+
+        log("✅ Report nearby fetched: ${heatmapPoints.length} locations");
       } else {
         log("❌ Failed to fetch report nearby: ${response['message']}");
       }
@@ -384,4 +365,55 @@ class HomeScreenController extends GetxController {
       log('❌ Error fetching report nearby: $e');
     }
   }
+
+  // ------------------- Update user location on server -----------------
+  Future<void> updateUserCurrentLocation() async {
+    try {
+      if (userLocation.value == null) {
+        log("User location is null, skipping server update");
+        return;
+      }
+      // Get full address from coordinates
+      final fullAddress = await getAddressFromCoordinates(userLocation.value!);
+      final body = {
+        "fullAddress": fullAddress,
+        "latitude": userLocation.value!.latitude,
+        "longitude": userLocation.value!.longitude,
+      };
+      final response = await userRepo.updateUserCurrentLocation(body);
+      if (response['status'] == true) {
+        log("........... User current location updated: ${response['data']}");
+      } else {
+        throw Exception('Failed to update user current location');
+      }
+    } catch (e) {
+      log('Error updating user current location: $e');
+    }
+  }
+
+  // ------------------- Get report details -----------------
+  Future<void> getReportDetails(String id, BuildContext context) async {
+    try {
+      context.loaderOverlay.show();
+      final response = await userRepo.getReportDetails(id);
+      final model = GetReportDetailModel.fromJson(response);
+      if (model.status == true && model.data != null) {
+        final report = model.data!.first;
+        if (context.mounted) {
+          showReportDetailsBottomSheet(context, report);
+        }
+      }
+    } catch (e) {
+      log('Error getting report details: $e');
+    } finally {
+      context.loaderOverlay.hide();
+    }
+  }
+}
+
+class HeatmapPoint {
+  final String id;
+  final LatLng position;
+
+  HeatmapPoint({required this.id, required this.position});
 }
