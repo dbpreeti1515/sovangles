@@ -1,6 +1,7 @@
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:sovangels/features/home_section/models/nearby_alerts_model.dart';
 import 'package:sovangels/features/home_section/repository/home_repo.dart';
@@ -8,17 +9,19 @@ import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
 
 class AlertController extends GetxController {
-  // Repository for network calls
-  final HomeRepo _homeRepo = HomeRepo();
+  // ------------------- Repository -------------------
+  final HomeRepo homeRepo = HomeRepo();
 
-  /// Tracks toggled help buttons keyed by alert id
-  final RxMap<String, bool> buttonTappedStates = <String, bool>{}.obs;
-
-  /// Nearby alerts from API
-  final RxList<NearbyAlertItem> nearbyAlerts = <NearbyAlertItem>[].obs;
-
-  /// Loading state while fetching alerts
+  // ------------------- Observable States -------------------
+  final RxList<NearbyAlertUser> nearbyAlerts = <NearbyAlertUser>[].obs;
   final RxBool isLoading = false.obs;
+  final RxString errorMessage = ''.obs;
+
+  // Track which alert buttons have been tapped by alert index
+  final RxMap<int, bool> buttonTappedStates = <int, bool>{}.obs;
+
+  // User's current location for distance calculation
+  Position? currentUserPosition;
 
   @override
   void onInit() {
@@ -26,46 +29,95 @@ class AlertController extends GetxController {
     fetchNearbyAlerts();
   }
 
-  /// Pull nearby alerts from the server and populate the observable list.
+  // ------------------- API Call -------------------
   Future<void> fetchNearbyAlerts() async {
-    if (isLoading.value) return;
     try {
       isLoading.value = true;
-      final response = await _homeRepo.nearbyAlerts();
-      if (response['status'] == true && response['data'] is List) {
-        final model = NearbyAlertsModel.fromJson(response);
-        nearbyAlerts.assignAll(model.data);
+      errorMessage.value = '';
+
+      final response = await homeRepo.nearbyAlerts();
+      final model = NearbyAlertsModel.fromJson(response);
+
+      if (model.status && model.data.isNotEmpty) {
+        nearbyAlerts.value = model.data;
+        log("Nearby alerts fetched: ${nearbyAlerts.length}");
       } else {
         nearbyAlerts.clear();
-        log("Failed to fetch nearby alerts: ${response['message']}");
+        log("No nearby alerts found");
       }
     } catch (e) {
+      log('Error fetching nearby alerts: $e');
+      errorMessage.value = e.toString();
       nearbyAlerts.clear();
-      log("Error fetching nearby alerts: $e");
     } finally {
       isLoading.value = false;
     }
   }
 
+  // Get current user location for distance calculation
+  Future<void> getCurrentUserLocation() async {
+    try {
+      currentUserPosition = await Geolocator.getCurrentPosition(
+        desiredAccuracy: LocationAccuracy.high,
+      );
+    } catch (e) {
+      log('Error getting current location: $e');
+    }
+  }
+
+  // Calculate distance between user and alert location
+  String calculateDistance(NearbyAlertUser alert) {
+    if (currentUserPosition == null || alert.location.coordinates.length < 2) {
+      return '';
+    }
+
+    try {
+      final alertLat = alert.location.coordinates[1];
+      final alertLng = alert.location.coordinates[0];
+
+      final distanceInMeters = Geolocator.distanceBetween(
+        currentUserPosition!.latitude,
+        currentUserPosition!.longitude,
+        alertLat,
+        alertLng,
+      );
+
+      if (distanceInMeters < 1000) {
+        return '${distanceInMeters.toStringAsFixed(0)} m away';
+      } else {
+        final distanceInKm = distanceInMeters / 1000;
+        return '${distanceInKm.toStringAsFixed(1)} km away';
+      }
+    } catch (e) {
+      log('Error calculating distance: $e');
+      return '';
+    }
+  }
+
   // Get button state for a specific alert
-  bool isButtonTapped(String alertId) {
-    return buttonTappedStates[alertId] ?? false;
+  bool isButtonTapped(int alertIndex) {
+    return buttonTappedStates[alertIndex] ?? false;
   }
 
   // Toggle button state for a specific alert
-  void toggleButtonState(String alertId) {
-    buttonTappedStates[alertId] = !(buttonTappedStates[alertId] ?? false);
+  void toggleButtonState(int alertIndex) {
+    buttonTappedStates[alertIndex] = !(buttonTappedStates[alertIndex] ?? false);
   }
 
   // Get button text for a specific alert
-  String getButtonText(String alertId, BuildContext context) {
-    return isButtonTapped(alertId)
+  String getButtonText(int alertIndex, BuildContext context) {
+    return isButtonTapped(alertIndex)
         ? AppStrings.navigate(context)
         : AppStrings.iCanHelp(context);
   }
 
   // Get button color for a specific alert
-  Color getButtonColor(String alertId) {
-    return isButtonTapped(alertId) ? Colors.white : AppColors.red;
+  Color getButtonColor(int alertIndex) {
+    return isButtonTapped(alertIndex) ? Colors.white : AppColors.red;
+  }
+
+  // Get list of nearby alerts
+  List<NearbyAlertUser> alerts(BuildContext context) {
+    return nearbyAlerts;
   }
 }

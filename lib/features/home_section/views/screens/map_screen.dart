@@ -76,7 +76,7 @@ class MapScreen extends StatelessWidget {
               },
 
               onCameraMove: mapController.onCameraMove,
-              onTap: (position ) =>
+              onTap: (position) =>
                   _handleMapTap(context, mapController, position),
               initialCameraPosition: CameraPosition(
                 target: mapController.userLocation.value ?? LatLng(0, 0),
@@ -537,10 +537,10 @@ class MapScreen extends StatelessWidget {
       },
     );
   }
+
   // Reverse geocode to get address from coordinates
   Future<String> getAddressFromLatLng(LatLng location) async {
     try {
-     
       final placemarks = await placemarkFromCoordinates(
         location.latitude,
         location.longitude,
@@ -567,7 +567,7 @@ class MapScreen extends StatelessWidget {
           addressParts.add(place.country!);
         }
 
-         return addressParts.isNotEmpty
+        return addressParts.isNotEmpty
             ? addressParts.join(', ')
             : 'Unknown Location';
       } else {
@@ -580,10 +580,8 @@ class MapScreen extends StatelessWidget {
         toastLength: Toast.LENGTH_SHORT,
         gravity: ToastGravity.BOTTOM,
       );
-    } finally  {
+    } finally {
       return 'Unknown Location';
     }
   }
-
-  
 }

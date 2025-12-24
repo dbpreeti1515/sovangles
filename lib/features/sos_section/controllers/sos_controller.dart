@@ -4,8 +4,10 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:go_router/go_router.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:sovangels/features/home_section/repository/home_repo.dart';
+import 'package:sovangels/features/sos_section/views/widgets/emergency_snackbar.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
 
 class SosController extends GetxController {
@@ -117,9 +119,20 @@ class SosController extends GetxController {
       final response = await HomeRepo().sendEmergencyAlert();
       if (response['status'] == true) {
         log('response: ${response['message']}');
-        Fluttertoast.showToast(msg: response['message'] ?? '');
-      } else {
-        throw Exception(response['message'] ?? '');
+        final snackbarContext = GoRouter.of(
+          context!,
+        ).routerDelegate.navigatorKey.currentContext;
+        final alertTitle = AppStrings.alertSentSuccessfully(context!);
+
+        context?.pop();
+
+        if (snackbarContext != null) {
+          Future.delayed(const Duration(milliseconds: 200), () {
+            emergencySnackBar(context: snackbarContext, title: alertTitle);
+          });
+        }
+        await shareCurrentLocationToWhatsApp();
+        // Fluttertoast.showToast(msg: response['message'] ?? '');
       }
     } catch (e) {
       Fluttertoast.showToast(msg: AppStrings.somethingWentWrong(context!));
@@ -129,15 +142,13 @@ class SosController extends GetxController {
   }
 
   // ------------------- Cancel Emergency Alert -----------------
-  Future<void> cancelEmergencyAlert(BuildContext context) async {
+  Future<void> cancelEmergencyAlert() async {
     try {
       isLoading.value = true;
       final response = await HomeRepo().cancelEmergencyAlert();
       if (response['status'] == true) {
         log('response: ${response['message']}');
         Fluttertoast.showToast(msg: response['message'] ?? '');
-      } else {
-        throw Exception(response['message'] ?? '');
       }
     } catch (e) {
       Fluttertoast.showToast(msg: AppStrings.somethingWentWrong(context!));
