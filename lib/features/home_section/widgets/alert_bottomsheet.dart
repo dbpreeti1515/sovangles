@@ -292,10 +292,7 @@ class AlertBottomSheet {
                               MapController(),
                             ).destinationController.text = alert
                                 .location
-                                .coordinates
-                                .toString()
-                                .replaceAll('[', '')
-                                .replaceAll(']', '');
+                                .fullAddress;
                             Get.put(MapController()).setDestinationLocation(
                               LatLng(
                                 alert.location.coordinates[1],
