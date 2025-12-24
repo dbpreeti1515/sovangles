@@ -50,7 +50,7 @@ class InsidentBottomSheet {
         borderRadius: BorderRadius.vertical(top: Radius.circular(sizer.w(20))),
       ),
       builder: (context) {
-        return Container(
+        return SafeArea(
           child: ConstrainedBox(
             constraints: BoxConstraints(maxHeight: sizer.h(700)),
             child: Container(
@@ -68,211 +68,207 @@ class InsidentBottomSheet {
                   ),
                 ],
               ),
-              child: SafeArea(
-                child: Column(
-                  children: [
-                    Padding(
-                      padding: EdgeInsets.all(sizer.w(16)),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            children: [
-                              Obx(
-                                () => Container(
-                                  height: sizer.h(28),
-                                  padding: EdgeInsets.symmetric(
-                                    horizontal: sizer.w(12),
+              child: Column(
+                children: [
+                  Padding(
+                    padding: EdgeInsets.all(sizer.w(16)),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            Obx(
+                              () => Container(
+                                height: sizer.h(28),
+                                padding: EdgeInsets.symmetric(
+                                  horizontal: sizer.w(12),
+                                ),
+                                decoration: BoxDecoration(
+                                  color: AppColors.lightWhite,
+                                  borderRadius: BorderRadius.circular(
+                                    sizer.w(14),
                                   ),
-                                  decoration: BoxDecoration(
-                                    color: AppColors.lightWhite,
-                                    borderRadius: BorderRadius.circular(
-                                      sizer.w(14),
-                                    ),
-                                  ),
-                                  child: Center(
-                                    child: AppText(
-                                      text: controller.timeAgo.value,
-                                      fontSize: sizer.w(12),
-                                      fontWeight: FontWeight.w500,
-                                      color: AppColors.greyText4,
-                                    ),
+                                ),
+                                child: Center(
+                                  child: AppText(
+                                    text: controller.timeAgo.value,
+                                    fontSize: sizer.w(12),
+                                    fontWeight: FontWeight.w500,
+                                    color: AppColors.greyText4,
                                   ),
                                 ),
                               ),
-                              GestureDetector(
-                                onTap: () {
-                                  Get.delete<IncidentSheetController>();
-                                  context.pop();
-                                },
-                                child: Icon(
-                                  CupertinoIcons.xmark_circle,
-                                  size: sizer.w(24),
-                                  color: AppColors.grey1,
-                                ),
-                              ),
-                            ],
-                          ),
-                          SizedBox(height: sizer.h(15)),
-                          Obx(
-                            () => SizedBox(
-                              height: sizer.h(30),
-                              child: ListView(
-                                scrollDirection: Axis.horizontal,
-                                children: controller.incidentTags
-                                    .asMap()
-                                    .entries
-                                    .map((entry) {
-                                      final tag = entry.value;
-                                      return Container(
-                                        margin: EdgeInsets.only(
-                                          right: sizer.w(8),
-                                        ),
-                                        padding: EdgeInsets.symmetric(
-                                          horizontal: sizer.w(12),
-                                          vertical: sizer.h(6),
-                                        ),
-                                        decoration: BoxDecoration(
-                                          color: AppColors.lightRed,
-                                          borderRadius: BorderRadius.circular(
-                                            sizer.w(14),
-                                          ),
-                                        ),
-                                        child: Center(
-                                          child: AppText(
-                                            text: tag,
-                                            fontSize: sizer.w(12),
-                                            fontWeight: FontWeight.w600,
-                                            color: AppColors.red,
-                                          ),
-                                        ),
-                                      );
-                                    })
-                                    .toList(),
+                            ),
+                            GestureDetector(
+                              onTap: () {
+                                Get.delete<IncidentSheetController>();
+                                context.pop();
+                              },
+                              child: Icon(
+                                CupertinoIcons.xmark_circle,
+                                size: sizer.w(24),
+                                color: AppColors.grey1,
                               ),
                             ),
-                          ),
-                          SizedBox(height: sizer.h(20)),
-                          // Location title
-                          Obx(
-                            () => AppText(
-                              text: controller.locationName.value,
-                              fontSize: sizer.w(22),
-                              fontWeight: FontWeight.w700,
-                              color: AppColors.black,
-                            ),
-                          ),
-                          SizedBox(height: sizer.h(4)),
-                          // Location address
-                          Obx(
-                            () => AppText(
-                              text: controller.locationAddress.value,
-                              fontSize: sizer.w(13),
-                              fontWeight: FontWeight.w400,
-                              color: AppColors.greyText3,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-
-                    // Incident reports list
-                    Expanded(
-                      child: Obx(
-                        () => ListView.builder(
-                          shrinkWrap: true,
-                          padding: EdgeInsets.symmetric(
-                            horizontal: sizer.w(16),
-                          ),
-                          itemCount: controller.incidents.length,
-                          itemBuilder: (context, index) {
-                            final incident = controller.incidents[index];
-                            return buildIncidentCard(
-                              context,
-                              sizer: sizer,
-                              controller: controller,
-                              incident: incident,
-                              index: index,
-                            );
-                          },
+                          ],
                         ),
-                      ),
-                    ),
-
-                    // Bottom section with button and warning
-                    Padding(
-                      padding: EdgeInsets.fromLTRB(
-                        sizer.w(16),
-                        sizer.h(16),
-                        sizer.w(16),
-                        sizer.h(23),
-                      ),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          AppButton(
-                            onPressed:
-                                // profileController
-                                //         .userOverviewModel
-                                //         .value
-                                //         ?.identityVerified ??
-                                //     false
-                                // ?
-                                () {
-                                  context.pop();
-                                  CreateIncidentReport.createIncidentReport(
-                                    context,
-                                    onReportSubmitted: onReportSubmitted,
-                                  );
-                                },
-                            // :
-                            // () {
-                            //     context.push(
-                            //       AppConstants.verifyIdScreen,
-                            //       extra: "Profile_Flow",
-                            //     );
-                            //   },
-                            width: double.infinity,
-                            height: sizer.h(48),
-                            text: AppStrings.createIncidentReport(context),
-                            textColor: AppColors.white,
-                            color: AppColors.goldenAmber,
-                            borderRadius: sizer.w(12),
-                          ),
-                          SizedBox(height: sizer.h(9)),
-                          Obx(
-                            () => AppText(
-                              text:
-                                  profileController
-                                          .userOverviewModel
-                                          .value
-                                          ?.identityVerified ??
-                                      false
-                                  ? AppStrings.idVerified(context)
-                                  : AppStrings.idNotVerifiedPleaseVerifyFirst(
-                                      context,
-                                    ),
-                              fontSize: sizer.w(12),
-                              fontWeight: FontWeight.w500,
-                              color:
-                                  profileController
-                                          .userOverviewModel
-                                          .value
-                                          ?.identityVerified ??
-                                      true
-                                  ? AppColors.green
-                                  : AppColors.goldenAmber3,
+                        SizedBox(height: sizer.h(15)),
+                        Obx(
+                          () => SizedBox(
+                            height: sizer.h(30),
+                            child: ListView(
+                              scrollDirection: Axis.horizontal,
+                              children: controller.incidentTags
+                                  .asMap()
+                                  .entries
+                                  .map((entry) {
+                                    final tag = entry.value;
+                                    return Container(
+                                      margin: EdgeInsets.only(
+                                        right: sizer.w(8),
+                                      ),
+                                      padding: EdgeInsets.symmetric(
+                                        horizontal: sizer.w(12),
+                                        vertical: sizer.h(6),
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: AppColors.lightRed,
+                                        borderRadius: BorderRadius.circular(
+                                          sizer.w(14),
+                                        ),
+                                      ),
+                                      child: Center(
+                                        child: AppText(
+                                          text: tag,
+                                          fontSize: sizer.w(12),
+                                          fontWeight: FontWeight.w600,
+                                          color: AppColors.red,
+                                        ),
+                                      ),
+                                    );
+                                  })
+                                  .toList(),
                             ),
                           ),
-                        ],
+                        ),
+                        SizedBox(height: sizer.h(20)),
+                        // Location title
+                        Obx(
+                          () => AppText(
+                            text: controller.locationName.value,
+                            fontSize: sizer.w(22),
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.black,
+                          ),
+                        ),
+                        SizedBox(height: sizer.h(4)),
+                        // Location address
+                        Obx(
+                          () => AppText(
+                            text: controller.locationAddress.value,
+                            fontSize: sizer.w(13),
+                            fontWeight: FontWeight.w400,
+                            color: AppColors.greyText3,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+
+                  // Incident reports list
+                  Expanded(
+                    child: Obx(
+                      () => ListView.builder(
+                        shrinkWrap: true,
+                        padding: EdgeInsets.symmetric(horizontal: sizer.w(16)),
+                        itemCount: controller.incidents.length,
+                        itemBuilder: (context, index) {
+                          final incident = controller.incidents[index];
+                          return buildIncidentCard(
+                            context,
+                            sizer: sizer,
+                            controller: controller,
+                            incident: incident,
+                            index: index,
+                          );
+                        },
                       ),
                     ),
-                  ],
-                ),
+                  ),
+
+                  // Bottom section with button and warning
+                  Padding(
+                    padding: EdgeInsets.fromLTRB(
+                      sizer.w(16),
+                      sizer.h(16),
+                      sizer.w(16),
+                      sizer.h(23),
+                    ),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        AppButton(
+                          onPressed:
+                              // profileController
+                              //         .userOverviewModel
+                              //         .value
+                              //         ?.identityVerified ??
+                              //     false
+                              // ?
+                              () {
+                                context.pop();
+                                CreateIncidentReport.createIncidentReport(
+                                  context,
+                                  onReportSubmitted: onReportSubmitted,
+                                );
+                              },
+                          // :
+                          // () {
+                          //     context.push(
+                          //       AppConstants.verifyIdScreen,
+                          //       extra: "Profile_Flow",
+                          //     );
+                          //   },
+                          width: double.infinity,
+                          height: sizer.h(48),
+                          text: AppStrings.createIncidentReport(context),
+                          textColor: AppColors.white,
+                          color: AppColors.goldenAmber,
+                          borderRadius: sizer.w(12),
+                        ),
+                        SizedBox(height: sizer.h(9)),
+                        Obx(
+                          () => AppText(
+                            text:
+                                profileController
+                                        .userOverviewModel
+                                        .value
+                                        ?.identityVerified ??
+                                    false
+                                ? AppStrings.idVerified(context)
+                                : AppStrings.idNotVerifiedPleaseVerifyFirst(
+                                    context,
+                                  ),
+                            fontSize: sizer.w(12),
+                            fontWeight: FontWeight.w500,
+                            color:
+                                profileController
+                                        .userOverviewModel
+                                        .value
+                                        ?.identityVerified ??
+                                    true
+                                ? AppColors.green
+                                : AppColors.goldenAmber3,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
               ),
             ),
           ),
