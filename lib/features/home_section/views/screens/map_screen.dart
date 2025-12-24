@@ -20,7 +20,7 @@ import 'package:sovangels/utils/components/dashed_border/dashed_border.dart';
 import 'package:sovangels/utils/components/snackbar/app_snackbar.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
-import 'package:sovangels/utils/constants/app_sizer.dart';
+import 'package:sovangels/utils/constants/app_sizer.dart'; 
 import 'package:sovangels/utils/constants/app_strings.dart';
 import 'package:sovangels/utils/constants/app_svgs.dart';
 
