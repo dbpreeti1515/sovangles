@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:sovangels/data/data%20sources/local/user_prefrence.dart';
+import 'package:sovangels/features/authentication/models/start_verrif_session.dart';
 
 import 'package:sovangels/features/profile_section/profile_repo/profile_repo.dart';
 import 'package:sovangels/features/profile_section/setting_section/controllers/notification_controller.dart';
@@ -17,8 +18,9 @@ class ProfileController extends GetxController {
   final RxBool isLoading = false.obs;
   final RxBool isUpdating = false.obs;
   final RxInt selectedTab = 0.obs;
+  RxBool isUserVerified = false.obs;
+
   late final PageController pageController;
-  final RxBool isVerified = false.obs;
 
   @override
   void onInit() {
@@ -55,8 +57,52 @@ class ProfileController extends GetxController {
   }
 
   // verrif verification logic
-  Future<void> verifyId() async {
-    isVerified.value = true;
+  Future<void> startVerificationFlow(BuildContext context) async {
+    try {
+      context.loaderOverlay.show();
+
+      final response = await profileRepo.startVeriffSession();
+      final value = CreateSessionModel.fromJson(response);
+
+      if (value.success == true && value.verificationUrl != null) {
+        final sessionUrl = value.verificationUrl!;
+        log('************************** $sessionUrl');
+        log('************************** $response');
+
+        context.loaderOverlay.hide();
+
+        // Open WebView
+        final result = await context.push(
+          AppConstants.veriffWebViewRoute,
+          extra: {"sessionUrl": sessionUrl},
+        );
+
+        if (result == true) {
+          log("✅ WebView closed, start polling...");
+          if (isUserVerified.value == true) {
+            if (context.mounted) {
+              Fluttertoast.showToast(
+                msg: "Verification completed successfully",
+              );
+              Future.delayed(const Duration(seconds: 2), () {
+                context.pop();
+              });
+            }
+          } else {
+            Fluttertoast.showToast(
+              msg: "Verification Failed/Rejected , Please try again",
+            );
+          }
+        } else {
+          log("❌ Verification WebView cancelled or failed");
+        }
+      } else {
+        context.loaderOverlay.hide();
+      }
+    } catch (e, s) {
+      context.loaderOverlay.hide();
+      log("❌ Error: $e $s");
+    }
   }
 
   // Logout

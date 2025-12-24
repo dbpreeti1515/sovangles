@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:sovangels/features/chatting_section/views/screens/chat_list_screen.dart';
 import 'package:sovangels/features/chatting_section/views/screens/chat_detail_screen.dart';
 import 'package:sovangels/features/home_section/views/screens/map_screen.dart';
+import 'package:sovangels/features/authentication/views/screens/verrif_web_view.dart';
 import 'package:sovangels/features/profile_section/setting_section/views/screens/change_language_screen.dart';
 import 'package:sovangels/features/profile_section/setting_section/views/screens/emergency_contact_screen.dart';
 import 'package:sovangels/features/profile_section/setting_section/views/screens/verify_new_number.dart';
@@ -246,6 +247,15 @@ class AppRoutes {
             state,
             VerifyNewNumberScreen(number: number),
           );
+        },
+      ),
+
+      GoRoute(
+        path: AppConstants.veriffWebViewRoute,
+        builder: (context, state) {
+          final data = state.extra as Map<String, dynamic>?;
+          final sessionUrl = data?["sessionUrl"] ?? "";
+          return VeriffWebViewScreen(sessionUrl: sessionUrl);
         },
       ),
     ],

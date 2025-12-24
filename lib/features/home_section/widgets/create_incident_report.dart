@@ -153,67 +153,6 @@ class CreateIncidentReport {
                                   .toList(),
                             );
                           }),
-
-                          // Wrap(
-                          //   spacing: sizer.w(4),
-                          //   runSpacing: sizer.w(4),
-                          //   children: [
-                          //     IncidentTypeChip(
-                          //       label: AppStrings.harassment(context),
-                          //       iconText: '😣',
-                          //       controller: reportsController,
-                          //       sizer: sizer,
-                          //     ),
-                          //     IncidentTypeChip(
-                          //       label: AppStrings.theftRobbery(context),
-                          //       iconText: '💰',
-                          //       controller: reportsController,
-                          //       sizer: sizer,
-                          //     ),
-                          //     IncidentTypeChip(
-                          //       label: AppStrings.suspicious(context),
-                          //       iconText: '🕵️‍♂️',
-                          //       controller: reportsController,
-                          //       sizer: sizer,
-                          //     ),
-                          //     IncidentTypeChip(
-                          //       label: AppStrings.verbalAbuse(context),
-                          //       iconText: '🗣️',
-                          //       controller: reportsController,
-                          //       sizer: sizer,
-                          //     ),
-                          //     IncidentTypeChip(
-                          //       label: AppStrings.intimidation(context),
-                          //       iconText: '😓',
-                          //       controller: reportsController,
-                          //       sizer: sizer,
-                          //     ),
-                          //     IncidentTypeChip(
-                          //       label: AppStrings.physicalAssault(context),
-                          //       iconText: '👊',
-                          //       controller: reportsController,
-                          //       sizer: sizer,
-                          //     ),
-                          //     IncidentTypeChip(
-                          //       label: AppStrings.poorLightingDarkArea(context),
-                          //       iconText: '🔦',
-                          //       controller: reportsController,
-                          //       sizer: sizer,
-                          //     ),
-                          //     IncidentTypeChip(
-                          //       label: AppStrings.stalkingFollowing(context),
-                          //       iconText: '👀',
-                          //       controller: reportsController,
-                          //       sizer: sizer,
-                          //     ),
-                          //     IncidentTypeChip(
-                          //       label: AppStrings.other(context),
-                          //       iconText: '❓',
-                          //       controller: reportsController,
-                          //       sizer: sizer,
-                          //     ),
-                          //   ],
-                          // ),
                           SizedBox(height: sizer.h(10)),
                         ],
                       ),
