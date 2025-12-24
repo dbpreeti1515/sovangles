@@ -178,7 +178,7 @@ class ChatListScreen extends StatelessWidget {
               children: [
                 // Request Chat Tab (Page 0)
                 Obx(() {
-                  return controller.alertController.isButtonTapped(0)
+                  return controller.alertController.isButtonTapped('')
                       ? ListView.separated(
                           padding: EdgeInsets.symmetric(
                             horizontal: sizer.w(10),
@@ -218,7 +218,7 @@ class ChatListScreen extends StatelessWidget {
                 }),
                 // Accepted Chat Tab (Page 1)
                 Obx(() {
-                  return controller.alertController.isButtonTapped(0)
+                  return controller.alertController.isButtonTapped('')
                       ? ListView.separated(
                           padding: EdgeInsets.symmetric(
                             horizontal: sizer.w(10),

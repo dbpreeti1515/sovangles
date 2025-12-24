@@ -7,6 +7,7 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sovangels/features/bottom_bar/controllers/bottom_bar_controller.dart';
 import 'package:sovangels/features/home_section/controllers/alert_controller.dart';
+import 'package:sovangels/features/home_section/models/nearby_alerts_model.dart';
 import 'package:sovangels/utils/components/buttons/app_button.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
@@ -18,6 +19,8 @@ class AlertBottomSheet {
   static void showAlertBottomSheet(BuildContext context) {
     final sizer = AppSizer(context);
     final AlertController alertController = Get.put(AlertController());
+    // Refresh alerts each time the sheet opens to avoid stale data
+    alertController.fetchNearbyAlerts();
 
     showModalBottomSheet(
       context: context,
@@ -77,20 +80,38 @@ class AlertBottomSheet {
 
                   // alerts area
                   Flexible(
-                    child: ListView.builder(
-                      shrinkWrap: true,
-                      padding: EdgeInsets.symmetric(horizontal: sizer.w(20)),
-                      itemCount: alertController.alerts(context).length,
-                      itemBuilder: (context, index) {
-                        return _buildAlertCard(
-                          context,
-                          sizer,
-                          alertController.alerts(context)[index],
-                          index,
-                          alertController,
+                    // Reactively render API data or loader/empty states
+                    child: Obx(() {
+                      if (alertController.isLoading.value) {
+                        return const Center(child: CircularProgressIndicator());
+                      }
+
+                      final alerts = alertController.nearbyAlerts;
+                      if (alerts.isEmpty) {
+                        return Center(
+                          child: AppText(
+                            text: 'No nearby alerts found',
+                            fontSize: sizer.w(14),
+                            fontWeight: FontWeight.w500,
+                          ),
                         );
-                      },
-                    ),
+                      }
+
+                      return ListView.builder(
+                        shrinkWrap: true,
+                        padding: EdgeInsets.symmetric(horizontal: sizer.w(20)),
+                        itemCount: alerts.length,
+                        itemBuilder: (context, index) {
+                          final alert = alerts[index];
+                          return _buildAlertCard(
+                            context,
+                            sizer,
+                            alert,
+                            alertController,
+                          );
+                        },
+                      );
+                    }),
                   ),
                 ],
               ),
@@ -104,10 +125,17 @@ class AlertBottomSheet {
   static Widget _buildAlertCard(
     BuildContext context,
     AppSizer sizer,
-    EmergencyAlert alert,
-    int alertIndex,
+    NearbyAlertItem alert,
     AlertController controller,
   ) {
+    // Backend currently omits avatar/trust/distance; use fallbacks
+    final profileImageUrl = '';
+    final trustPercentage = alert.nearbyUsersCount.toDouble();
+    final statusText = alert.status;
+    final locationText = alert.user.location.fullAddress;
+    final distanceText = _formatDistance(alert);
+    // API does not currently provide trust score/distance; use available fields.
+
     // final bool isActive = alert.status == AppStrings.active(context);
     final Color borderColor =
         AppColors.red; // {isActive ? AppColors.red : AppColors.lightGreen;}
@@ -137,14 +165,14 @@ class AlertBottomSheet {
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   color: AppColors.grey2,
-                  image: alert.profileImageUrl.isNotEmpty
+                  image: profileImageUrl.isNotEmpty
                       ? DecorationImage(
-                          image: NetworkImage(alert.profileImageUrl),
+                          image: NetworkImage(profileImageUrl),
                           fit: BoxFit.cover,
                         )
                       : null,
                 ),
-                child: alert.profileImageUrl.isEmpty
+                child: profileImageUrl.isEmpty
                     ? Icon(
                         Icons.person,
                         size: sizer.w(28),
@@ -160,7 +188,7 @@ class AlertBottomSheet {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     AppText(
-                      text: alert.name,
+                      text: alert.user.fullName,
                       fontSize: sizer.w(14),
                       fontWeight: FontWeight.w500,
                       color: AppColors.black,
@@ -168,7 +196,7 @@ class AlertBottomSheet {
                     SizedBox(height: sizer.h(3)),
                     AppText(
                       text:
-                          '${AppStrings.trustScore(context)}: ${alert.trustPercentage.toStringAsFixed(0)}%',
+                          '${AppStrings.trustScore(context)}: ${trustPercentage.toStringAsFixed(0)}%',
                       fontSize: sizer.w(12),
                       fontWeight: FontWeight.w500,
                       color: AppColors.greenText,
@@ -188,7 +216,7 @@ class AlertBottomSheet {
                   borderRadius: BorderRadius.circular(sizer.w(6)),
                 ),
                 child: AppText(
-                  text: alert.status,
+                  text: statusText,
                   fontSize: sizer.w(12),
                   fontWeight: FontWeight.w500,
                   color: AppColors.white,
@@ -215,7 +243,7 @@ class AlertBottomSheet {
               SizedBox(
                 width: sizer.w(200),
                 child: AppText(
-                  text: alert.location,
+                  text: locationText,
                   fontSize: sizer.w(12),
                   fontWeight: FontWeight.w400,
                   color: AppColors.black1,
@@ -224,7 +252,7 @@ class AlertBottomSheet {
               ),
               Spacer(),
               AppText(
-                text: alert.distance,
+                text: distanceText,
                 fontSize: sizer.w(12),
                 fontWeight: FontWeight.w500,
                 color: distanceColor,
@@ -234,14 +262,14 @@ class AlertBottomSheet {
           SizedBox(height: sizer.h(12)),
 
           Obx(() {
-            log("********************${controller.isButtonTapped(alertIndex)}");
-            return controller.isButtonTapped(alertIndex)
+            log("********************${controller.isButtonTapped(alert.id)}");
+            return controller.isButtonTapped(alert.id)
                 ? Row(
                     children: [
                       Expanded(
                         child: ReusableButton(
                           onTap: () {
-                            controller.toggleButtonState(alertIndex);
+                            controller.toggleButtonState(alert.id);
                           },
                           text: AppStrings.navigate(context),
                           height: sizer.h(30),
@@ -288,14 +316,14 @@ class AlertBottomSheet {
                   )
                 : ReusableButton(
                     onTap: () {
-                      controller.toggleButtonState(alertIndex);
+                      controller.toggleButtonState(alert.id);
                     },
-                    text: controller.getButtonText(alertIndex, context),
+                    text: controller.getButtonText(alert.id, context),
                     height: sizer.h(30),
                     fontSize: sizer.w(12),
                     fontWeight: FontWeight.w500,
                     textColor: AppColors.white,
-                    buttonColor: controller.getButtonColor(alertIndex),
+                    buttonColor: controller.getButtonColor(alert.id),
                     borderRadius: sizer.w(5),
                     borderColor: AppColors.red,
                     width: double.infinity,
@@ -309,5 +337,15 @@ class AlertBottomSheet {
         ],
       ),
     );
+  }
+
+  static String _formatDistance(NearbyAlertItem alert) {
+    final coords = alert.user.location.coordinates;
+    if (coords.length >= 2) {
+      final lat = coords[1];
+      final lng = coords[0];
+      return "${lat.toStringAsFixed(2)}, ${lng.toStringAsFixed(2)}";
+    }
+    return '--';
   }
 }
