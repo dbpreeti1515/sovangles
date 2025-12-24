@@ -52,7 +52,6 @@ class SignUpController extends GetxController {
   Future<void> signUp(BuildContext context) async {
     String token = '';
     try {
-      // On iOS, wait for APNS token to be available before getting FCM token
       if (Platform.isIOS) {
         String? apnsToken = await FirebaseMessaging.instance.getAPNSToken();
 
@@ -79,7 +78,6 @@ class SignUpController extends GetxController {
     } on FirebaseException catch (e) {
       if (e.code == 'apns-token-not-set') {
         log("[DEBUG] APNS token not set yet: ${e.message}");
-        // Continue with empty token - backend should handle this gracefully
         token = '';
       } else {
         log("[DEBUG] Error getting token: ${e.code} - ${e.message}");
@@ -105,7 +103,6 @@ class SignUpController extends GetxController {
       log("Model: ${model.user}");
       if (model.status == true) {
         Fluttertoast.showToast(msg: model.message ?? '');
-        prefs.setIsLoggedIn(true);
         if (context.mounted) {
           context.push(
             AppConstants.verifyOtpRoute,
@@ -119,14 +116,12 @@ class SignUpController extends GetxController {
         }
       } else {
         AppSnackBar.showToast(message: model.message ?? '');
-        clearControllers();
       }
     } catch (e, stackTrace) {
       log("Error: $e");
       log("StackTrace: $stackTrace");
     } finally {
       context.loaderOverlay.hide();
-      clearControllers();
     }
   }
 }

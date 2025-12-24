@@ -9,7 +9,6 @@ import 'package:go_router/go_router.dart';
 import 'package:lottie/lottie.dart';
 import 'package:sovangels/features/home_section/controllers/home_controller.dart';
 import 'package:sovangels/features/sos_section/views/widgets/emergency_snackbar.dart';
-import 'package:sovangels/features/sos_section/views/widgets/sos_call.dart';
 import 'package:sovangels/utils/components/bottom_sheet/app_bottom_sheet.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_json_image.dart';
@@ -23,6 +22,7 @@ import 'package:sovangels/features/sos_section/views/widgets/custom_containers.d
 
 Future<void> showEmergencyAlertDialog(BuildContext context) async {
   final HomeScreenController controller = Get.put(HomeScreenController());
+  final SosController sosController = Get.put(SosController(context: context));
   final String fullAddress = await controller.getAddressFromCoordinates(
     controller.userLocation.value!,
   );
@@ -43,10 +43,7 @@ Future<void> showEmergencyAlertDialog(BuildContext context) async {
         } else {
           t.cancel();
           // context.pop();
-
-          // sendEmergencyAlert(context);
-
-          sosCall(context);
+          sosController.sendEmergencyAlert();
         }
       });
 
@@ -181,8 +178,8 @@ Future<void> showEmergencyAlertDialog(BuildContext context) async {
                       // timer.cancel();
                       // context.pop();
                       // sendEmergencyAlert(context);
-
-                      sosCall(context);
+                      timer.cancel();
+                      sosController.sendEmergencyAlert();
                     },
                     buttonColor: AppColors.red,
                     textColor: AppColors.white,
@@ -461,7 +458,7 @@ void sendEmergencyAlert(BuildContext context) {
                     AppBottomSheet.showCustomBottomSheet(
                       context,
                       submitTap: () {
-                        controller.cancelEmergencyAlert(context);
+                        controller.cancelEmergencyAlert();
                         ScaffoldMessenger.of(context).hideCurrentSnackBar();
                         controller.isSnackBarActive.value = false;
                         context.pop();

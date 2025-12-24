@@ -27,4 +27,6 @@ class AppConstants {
   static const String chatListRoute = '/chat_list_screen';
   static const String chatScreenRoute = '/chat_screen';
   static const String selectLocationRoute = '/select_location_screen';
+
+  static const String veriffWebViewRoute = '/veriff_web_view_screen';
 }

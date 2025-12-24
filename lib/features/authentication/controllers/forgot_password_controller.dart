@@ -90,6 +90,7 @@ class ForgotPasswordController extends GetxController {
             context: context,
             message: response["message"] ?? '',
           );
+          clearControllers();
         }
       }
     } catch (e, st) {
@@ -100,5 +101,11 @@ class ForgotPasswordController extends GetxController {
         context.loaderOverlay.hide();
       }
     }
+  }
+
+  void clearControllers() {
+    passwordController.clear();
+    confirmPasswordController.clear();
+    phoneController.value = const PhoneNumber(isoCode: IsoCode.ES, nsn: '');
   }
 }

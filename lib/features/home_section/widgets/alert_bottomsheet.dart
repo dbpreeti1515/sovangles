@@ -5,8 +5,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:sovangels/features/bottom_bar/controllers/bottom_bar_controller.dart';
 import 'package:sovangels/features/home_section/controllers/alert_controller.dart';
+import 'package:sovangels/features/home_section/controllers/map_controller.dart';
 import 'package:sovangels/features/home_section/models/nearby_alerts_model.dart';
 import 'package:sovangels/utils/components/buttons/app_button.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
@@ -14,18 +16,19 @@ import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
 import 'package:sovangels/utils/constants/app_svgs.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
+import 'package:sovangels/utils/routes/app_constants.dart';
 
 class AlertBottomSheet {
   static void showAlertBottomSheet(BuildContext context) {
     final sizer = AppSizer(context);
     final AlertController alertController = Get.put(AlertController());
-    // Refresh alerts each time the sheet opens to avoid stale data
-    alertController.fetchNearbyAlerts();
+
+    // Get user location for distance calculation
+    alertController.getCurrentUserLocation();
 
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      backgroundColor: Colors.transparent,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(sizer.w(20))),
       ),
@@ -38,7 +41,7 @@ class AlertBottomSheet {
                 bottom: MediaQuery.of(context).viewInsets.bottom,
               ),
               decoration: BoxDecoration(
-                color: AppColors.white1,
+                color: AppColors.white,
                 borderRadius: BorderRadius.only(
                   topLeft: Radius.circular(sizer.w(20)),
                   topRight: Radius.circular(sizer.w(20)),
@@ -80,19 +83,38 @@ class AlertBottomSheet {
 
                   // alerts area
                   Flexible(
-                    // Reactively render API data or loader/empty states
                     child: Obx(() {
                       if (alertController.isLoading.value) {
-                        return const Center(child: CircularProgressIndicator());
+                        return Center(
+                          child: CircularProgressIndicator(
+                            color: AppColors.primary,
+                          ),
+                        );
                       }
 
-                      final alerts = alertController.nearbyAlerts;
-                      if (alerts.isEmpty) {
+                      if (alertController.errorMessage.value.isNotEmpty) {
                         return Center(
-                          child: AppText(
-                            text: 'No nearby alerts found',
-                            fontSize: sizer.w(14),
-                            fontWeight: FontWeight.w500,
+                          child: Padding(
+                            padding: EdgeInsets.all(sizer.w(20)),
+                            child: AppText(
+                              text:
+                                  'Error: ${alertController.errorMessage.value}',
+                              fontSize: sizer.w(14),
+                              color: AppColors.red,
+                            ),
+                          ),
+                        );
+                      }
+
+                      if (alertController.alerts(context).isEmpty) {
+                        return Center(
+                          child: Padding(
+                            padding: EdgeInsets.all(sizer.w(20)),
+                            child: AppText(
+                              text: 'No nearby alerts found',
+                              fontSize: sizer.w(14),
+                              color: AppColors.black1,
+                            ),
                           ),
                         );
                       }
@@ -100,13 +122,13 @@ class AlertBottomSheet {
                       return ListView.builder(
                         shrinkWrap: true,
                         padding: EdgeInsets.symmetric(horizontal: sizer.w(20)),
-                        itemCount: alerts.length,
+                        itemCount: alertController.alerts(context).length,
                         itemBuilder: (context, index) {
-                          final alert = alerts[index];
                           return _buildAlertCard(
                             context,
                             sizer,
-                            alert,
+                            alertController.alerts(context)[index],
+                            index,
                             alertController,
                           );
                         },
@@ -125,17 +147,10 @@ class AlertBottomSheet {
   static Widget _buildAlertCard(
     BuildContext context,
     AppSizer sizer,
-    NearbyAlertItem alert,
+    NearbyAlertUser alert,
+    int alertIndex,
     AlertController controller,
   ) {
-    // Backend currently omits avatar/trust/distance; use fallbacks
-    final profileImageUrl = '';
-    final trustPercentage = alert.nearbyUsersCount.toDouble();
-    final statusText = alert.status;
-    final locationText = alert.user.location.fullAddress;
-    final distanceText = _formatDistance(alert);
-    // API does not currently provide trust score/distance; use available fields.
-
     // final bool isActive = alert.status == AppStrings.active(context);
     final Color borderColor =
         AppColors.red; // {isActive ? AppColors.red : AppColors.lightGreen;}
@@ -144,6 +159,7 @@ class AlertBottomSheet {
     final Color distanceColor =
         AppColors.red; // {isActive ? AppColors.red : AppColors.lightGreen;}
     final bottomBarController = Get.put(BottomBarController());
+    final distance = controller.calculateDistance(alert);
 
     return Container(
       margin: EdgeInsets.only(bottom: sizer.h(16)),
@@ -165,14 +181,14 @@ class AlertBottomSheet {
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   color: AppColors.grey2,
-                  image: profileImageUrl.isNotEmpty
+                  image: alert.profileImage.isNotEmpty
                       ? DecorationImage(
-                          image: NetworkImage(profileImageUrl),
+                          image: NetworkImage(alert.profileImage),
                           fit: BoxFit.cover,
                         )
                       : null,
                 ),
-                child: profileImageUrl.isEmpty
+                child: alert.profileImage.isEmpty
                     ? Icon(
                         Icons.person,
                         size: sizer.w(28),
@@ -188,7 +204,7 @@ class AlertBottomSheet {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     AppText(
-                      text: alert.user.fullName,
+                      text: alert.fullName,
                       fontSize: sizer.w(14),
                       fontWeight: FontWeight.w500,
                       color: AppColors.black,
@@ -196,7 +212,7 @@ class AlertBottomSheet {
                     SizedBox(height: sizer.h(3)),
                     AppText(
                       text:
-                          '${AppStrings.trustScore(context)}: ${trustPercentage.toStringAsFixed(0)}%',
+                          '${AppStrings.trustScore(context)}: ${alert.trustScorePercent}',
                       fontSize: sizer.w(12),
                       fontWeight: FontWeight.w500,
                       color: AppColors.greenText,
@@ -216,7 +232,7 @@ class AlertBottomSheet {
                   borderRadius: BorderRadius.circular(sizer.w(6)),
                 ),
                 child: AppText(
-                  text: statusText,
+                  text: alert.status,
                   fontSize: sizer.w(12),
                   fontWeight: FontWeight.w500,
                   color: AppColors.white,
@@ -243,7 +259,7 @@ class AlertBottomSheet {
               SizedBox(
                 width: sizer.w(200),
                 child: AppText(
-                  text: locationText,
+                  text: alert.location.fullAddress,
                   fontSize: sizer.w(12),
                   fontWeight: FontWeight.w400,
                   color: AppColors.black1,
@@ -251,25 +267,41 @@ class AlertBottomSheet {
                 ),
               ),
               Spacer(),
-              AppText(
-                text: distanceText,
-                fontSize: sizer.w(12),
-                fontWeight: FontWeight.w500,
-                color: distanceColor,
-              ),
+              if (distance.isNotEmpty)
+                AppText(
+                  text: distance,
+                  fontSize: sizer.w(12),
+                  fontWeight: FontWeight.w500,
+                  color: distanceColor,
+                ),
             ],
           ),
           SizedBox(height: sizer.h(12)),
 
           Obx(() {
-            log("********************${controller.isButtonTapped(alert.id)}");
-            return controller.isButtonTapped(alert.id)
+            log("********************${controller.isButtonTapped(alertIndex)}");
+            return controller.isButtonTapped(alertIndex)
                 ? Row(
                     children: [
                       Expanded(
                         child: ReusableButton(
                           onTap: () {
-                            controller.toggleButtonState(alert.id);
+                            // controller.toggleButtonState(alertIndex);
+                            context.push(AppConstants.mapRoute);
+                            Get.put(
+                              MapController(),
+                            ).destinationController.text = alert
+                                .location
+                                .coordinates
+                                .toString()
+                                .replaceAll('[', '')
+                                .replaceAll(']', '');
+                            Get.put(MapController()).setDestinationLocation(
+                              LatLng(
+                                alert.location.coordinates[1],
+                                alert.location.coordinates[0],
+                              ),
+                            );
                           },
                           text: AppStrings.navigate(context),
                           height: sizer.h(30),
@@ -284,7 +316,7 @@ class AlertBottomSheet {
                             child: Icon(
                               CupertinoIcons.location,
                               size: sizer.w(16),
-                              color: Colors.black,
+                              color: AppColors.black,
                               fontWeight: FontWeight.w600,
                             ),
                           ),
@@ -316,14 +348,14 @@ class AlertBottomSheet {
                   )
                 : ReusableButton(
                     onTap: () {
-                      controller.toggleButtonState(alert.id);
+                      controller.toggleButtonState(alertIndex);
                     },
-                    text: controller.getButtonText(alert.id, context),
+                    text: controller.getButtonText(alertIndex, context),
                     height: sizer.h(30),
                     fontSize: sizer.w(12),
                     fontWeight: FontWeight.w500,
                     textColor: AppColors.white,
-                    buttonColor: controller.getButtonColor(alert.id),
+                    buttonColor: controller.getButtonColor(alertIndex),
                     borderRadius: sizer.w(5),
                     borderColor: AppColors.red,
                     width: double.infinity,
@@ -337,15 +369,5 @@ class AlertBottomSheet {
         ],
       ),
     );
-  }
-
-  static String _formatDistance(NearbyAlertItem alert) {
-    final coords = alert.user.location.coordinates;
-    if (coords.length >= 2) {
-      final lat = coords[1];
-      final lng = coords[0];
-      return "${lat.toStringAsFixed(2)}, ${lng.toStringAsFixed(2)}";
-    }
-    return '--';
   }
 }

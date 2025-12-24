@@ -105,7 +105,6 @@ class HomeRepo {
     }
   }
 
-  /// Fetch nearby SOS alerts for the current user (requires auth token).
   Future<MapSD> nearbyAlerts() async {
     try {
       return await services.sendHttpRequest0(

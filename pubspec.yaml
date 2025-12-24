@@ -55,6 +55,8 @@ dependencies:
   connectivity_plus: ^6.1.0
   cached_network_image: ^3.4.1
   smooth_page_indicator: ^1.2.0
+  flutter_inappwebview: ^6.1.5
+
 
   #local storage
   get_storage: ^2.1.1

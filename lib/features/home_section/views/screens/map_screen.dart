@@ -20,7 +20,7 @@ import 'package:sovangels/utils/components/dashed_border/dashed_border.dart';
 import 'package:sovangels/utils/components/snackbar/app_snackbar.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
-import 'package:sovangels/utils/constants/app_sizer.dart';
+import 'package:sovangels/utils/constants/app_sizer.dart'; 
 import 'package:sovangels/utils/constants/app_strings.dart';
 import 'package:sovangels/utils/constants/app_svgs.dart';
 
@@ -76,7 +76,7 @@ class MapScreen extends StatelessWidget {
               },
 
               onCameraMove: mapController.onCameraMove,
-              onTap: (position ) =>
+              onTap: (position) =>
                   _handleMapTap(context, mapController, position),
               initialCameraPosition: CameraPosition(
                 target: mapController.userLocation.value ?? LatLng(0, 0),
@@ -538,5 +538,50 @@ class MapScreen extends StatelessWidget {
     );
   }
 
-  
+  // Reverse geocode to get address from coordinates
+  Future<String> getAddressFromLatLng(LatLng location) async {
+    try {
+      final placemarks = await placemarkFromCoordinates(
+        location.latitude,
+        location.longitude,
+      );
+
+      if (placemarks.isNotEmpty) {
+        final place = placemarks.first;
+        final addressParts = <String>[];
+
+        if (place.street != null && place.street!.isNotEmpty) {
+          addressParts.add(place.street!);
+        }
+        if (place.subLocality != null && place.subLocality!.isNotEmpty) {
+          addressParts.add(place.subLocality!);
+        }
+        if (place.locality != null && place.locality!.isNotEmpty) {
+          addressParts.add(place.locality!);
+        }
+        if (place.administrativeArea != null &&
+            place.administrativeArea!.isNotEmpty) {
+          addressParts.add(place.administrativeArea!);
+        }
+        if (place.country != null && place.country!.isNotEmpty) {
+          addressParts.add(place.country!);
+        }
+
+        return addressParts.isNotEmpty
+            ? addressParts.join(', ')
+            : 'Unknown Location';
+      } else {
+        return 'Unknown Location';
+      }
+    } catch (e) {
+      debugPrint('Error reverse geocoding: $e');
+      Fluttertoast.showToast(
+        msg: 'Failed to get address for selected location',
+        toastLength: Toast.LENGTH_SHORT,
+        gravity: ToastGravity.BOTTOM,
+      );
+    } finally {
+      return 'Unknown Location';
+    }
+  }
 }

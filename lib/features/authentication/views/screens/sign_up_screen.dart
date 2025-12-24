@@ -221,7 +221,6 @@ class SignUpScreen extends StatelessWidget {
                                       context.push(
                                         AppConstants.termsAndConditionsRoute,
                                       );
-                                      signUpController.clearControllers();
                                     },
                                     child: AppText(
                                       text: AppStrings.termsAndConditions(

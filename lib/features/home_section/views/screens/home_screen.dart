@@ -331,17 +331,6 @@ class _HomeScreenState extends State<HomeScreen> {
       // Collect all valid heatmap data points
       final List<WeightedLatLng> heatmapData = [];
 
-      // Add user location if available
-      // if (mapController.userLocation.value != null) {
-      //   final location = mapController.userLocation.value!;
-      //   // Validate coordinates
-      //   if (location.latitude >= -90 &&
-      //       location.latitude <= 90 &&
-      //       location.longitude >= -180 &&
-      //       location.longitude <= 180) {
-      //     heatmapData.add(WeightedLatLng(location, weight: 1.0));
-      //   }
-      // }
 
       // Add nearby report locations
       if (mapController.heatmapPoints.isNotEmpty) {
