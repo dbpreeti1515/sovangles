@@ -116,4 +116,19 @@ class HomeRepo {
       rethrow;
     }
   }
+
+  /// Like or dislike a report (support can be "like" or "dislike").
+  Future<MapSD> reportSupport(String reportId, String support) async {
+    try {
+      return await services.sendHttpRequest(
+        url: AppUrls.reportSupport,
+        id: reportId,
+        method: DioMethod.get,
+        queryParams: <String, String>{'support': support},
+        includeHeaders: true,
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
 }

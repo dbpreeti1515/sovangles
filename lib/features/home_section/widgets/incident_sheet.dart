@@ -2,16 +2,19 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:sovangels/features/home_section/controllers/current_user_controller.dart';
 import 'package:sovangels/features/home_section/controllers/incident_sheet_controller.dart';
 import 'package:sovangels/features/home_section/widgets/create_incident_report.dart';
 import 'package:sovangels/features/home_section/widgets/incident_card.dart';
+import 'package:sovangels/features/profile_section/setting_section/controllers/language_controller.dart';
 import 'package:sovangels/utils/components/buttons/app_button.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
-
+import 'package:sovangels/utils/helper/geocoding_helper.dart';
+import 'package:timeago/timeago.dart' as timeago;
 import '../models/route_report_model.dart';
 
 class IncidentReport {
@@ -36,11 +39,43 @@ class InsidentBottomSheet {
   static void incidentSheet(
     BuildContext context, {
     required List<RouteReportData> routeReportData,
-    required String address,
+    required LatLng position,
     VoidCallback? onReportSubmitted,
   }) {
     final sizer = AppSizer(context);
     final controller = Get.put(IncidentSheetController());
+    controller.incidents.value = routeReportData;
+    // controller.locationName.value = address;
+    controller.incidentTags.value =
+        routeReportData.first.incidentType?.map((e) => e.name ?? '').toList() ??
+        [];
+
+    // Format time from first route report data
+    if (routeReportData.isNotEmpty && routeReportData.first.createdAt != null) {
+      try {
+        final dateTime = DateTime.parse(
+          routeReportData.first.createdAt!,
+        ).toLocal();
+        // Get current locale from LanguageController or use context locale
+        String locale = 'en';
+        try {
+          if (Get.isRegistered<LanguageController>()) {
+            final languageController = Get.find<LanguageController>();
+            locale = languageController.appLocale.value.languageCode;
+          } else {
+            locale = Localizations.localeOf(context).languageCode;
+          }
+        } catch (e) {
+          locale = 'en';
+        }
+        controller.timeAgo.value = timeago.format(dateTime, locale: locale);
+      } catch (e) {
+        controller.timeAgo.value = 'just now';
+      }
+    } else {
+      controller.timeAgo.value = 'just now';
+    }
+
     final profileController = Get.find<CurrentUserController>();
     showModalBottomSheet(
       context: context,
@@ -50,24 +85,24 @@ class InsidentBottomSheet {
         borderRadius: BorderRadius.vertical(top: Radius.circular(sizer.w(20))),
       ),
       builder: (context) {
-        return SafeArea(
-          child: ConstrainedBox(
-            constraints: BoxConstraints(maxHeight: sizer.h(700)),
-            child: Container(
-              decoration: BoxDecoration(
-                color: AppColors.white1,
-                borderRadius: BorderRadius.only(
-                  topLeft: Radius.circular(sizer.w(20)),
-                  topRight: Radius.circular(sizer.w(20)),
-                ),
-                boxShadow: [
-                  BoxShadow(
-                    color: AppColors.black.withAlpha((0.1 * 255).round()),
-                    blurRadius: 10,
-                    offset: Offset(0, -2),
-                  ),
-                ],
+        return ConstrainedBox(
+          constraints: BoxConstraints(maxHeight: sizer.h(700)),
+          child: Container(
+            decoration: BoxDecoration(
+              color: AppColors.white1,
+              borderRadius: BorderRadius.only(
+                topLeft: Radius.circular(sizer.w(20)),
+                topRight: Radius.circular(sizer.w(20)),
               ),
+              boxShadow: [
+                BoxShadow(
+                  color: AppColors.black.withAlpha((0.1 * 255).round()),
+                  blurRadius: 10,
+                  offset: Offset(0, -2),
+                ),
+              ],
+            ),
+            child: SafeArea(
               child: Column(
                 children: [
                   Padding(
@@ -114,6 +149,41 @@ class InsidentBottomSheet {
                             ),
                           ],
                         ),
+                        SizedBox(height: sizer.h(4)),
+                        FutureBuilder<AddressResult>(
+                          future: getAddressFromLatLng(
+                            latitude: position.latitude,
+                            longitude: position.longitude,
+                          ),
+                          builder: (context, snapshot) {
+                            if (!snapshot.hasData) {
+                              return const Text('Fetching location...');
+                            }
+
+                            final data = snapshot.data!;
+
+                            return Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                AppText(
+                                  text: data.address,
+                                  fontSize: sizer.w(17),
+                                  fontWeight: FontWeight.w600,
+                                  color: AppColors.black,
+                                  maxLines: 2,
+                                ),
+                                if (data.subAddress.isNotEmpty)
+                                  AppText(
+                                    text: data.subAddress,
+                                    fontSize: sizer.w(14),
+                                    fontWeight: FontWeight.w400,
+                                    color: AppColors.greyText6,
+                                    maxLines: 2,
+                                  ),
+                              ],
+                            );
+                          },
+                        ),
                         SizedBox(height: sizer.h(15)),
                         Obx(
                           () => SizedBox(
@@ -154,25 +224,6 @@ class InsidentBottomSheet {
                           ),
                         ),
                         SizedBox(height: sizer.h(20)),
-                        // Location title
-                        Obx(
-                          () => AppText(
-                            text: controller.locationName.value,
-                            fontSize: sizer.w(22),
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.black,
-                          ),
-                        ),
-                        SizedBox(height: sizer.h(4)),
-                        // Location address
-                        Obx(
-                          () => AppText(
-                            text: controller.locationAddress.value,
-                            fontSize: sizer.w(13),
-                            fontWeight: FontWeight.w400,
-                            color: AppColors.greyText3,
-                          ),
-                        ),
                       ],
                     ),
                   ),

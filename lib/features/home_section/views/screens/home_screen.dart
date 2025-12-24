@@ -331,6 +331,7 @@ class _HomeScreenState extends State<HomeScreen> {
       // Collect all valid heatmap data points
       final List<WeightedLatLng> heatmapData = [];
 
+
       // Add nearby report locations
       if (mapController.heatmapPoints.isNotEmpty) {
         log(

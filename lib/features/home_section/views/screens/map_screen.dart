@@ -500,7 +500,7 @@ class MapScreen extends StatelessWidget {
     LatLng position,
   ) async {
     final selectedHit = controller.findNearestRoutePoint(position);
-    final address = await getAddressFromLatLng(position);
+  
     if (selectedHit == null) {
       AppSnackBar.showSnackbar(
         context: context,
@@ -526,7 +526,7 @@ class MapScreen extends StatelessWidget {
     InsidentBottomSheet.incidentSheet(
       context,
       routeReportData: controller.routeReportData,
-      address: address,
+      position: LatLng(selectedHit.point.latitude.toDouble(), selectedHit.point.longitude.toDouble()),
       onReportSubmitted: () {
         reportsController.createMapIncidentReport(
           context: context,

@@ -1,9 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sovangels/features/home_section/widgets/incident_sheet.dart';
+import 'package:fluttertoast/fluttertoast.dart';
+
+import '../models/route_report_model.dart';
+import '../repository/home_repo.dart';
 
 class IncidentSheetController extends GetxController {
   final formKey = GlobalKey<FormState>();
+  final HomeRepo homeRepo = HomeRepo();
+
   // Location data
   final RxString locationName = "Westheimer Rd.".obs;
   final RxString locationAddress = "Santa Ana, Illinois 85486".obs;
@@ -11,71 +16,116 @@ class IncidentSheetController extends GetxController {
   final Rx<TextEditingController> descriptionController =
       Rx<TextEditingController>(TextEditingController());
   // Incident tags
-  final RxList<String> incidentTags = [
-    "High Risk",
-    "🗣️ Harassment",
-    "👜 Theft/ Robber",
-    "�‍♂️ Assault",
-    "👮‍♂️ Rape",
-    "👮‍♂️ Kidnapping",
-    "👮‍♂️ Human Trafficking",
-    "�‍♂️ Drug Trafficking",
-    "👮‍♂️ Terrorism",
-    "👮‍♂️ Cybercrime",
-    "�‍♂️ Organized Crime",
-    "👮‍♂️ Corruption",
-    "👮‍♂️ Other",
-  ].obs;
+  final RxList<String> incidentTags = ["High Risk"].obs;
 
   // Incident reports list
-  final RxList<IncidentReport> incidents = <IncidentReport>[
-    IncidentReport(
-      userName: "Liam Paul",
-      profileImageUrl:
-          "https://images.pexels.com/photos/1091659/pexels-photo-1091659.jpeg?_gl=1*1au0mz*_ga*MTgwMzc4OTYxMC4xNzYyMzI3NjQ2*_ga_8JE65Q40S6*czE3NjIzMjc2NDYkbzEkZzEkdDE3NjIzMjg2ODIkajI1JGwwJGgw",
-      incidentType: "🗣️ Harassment",
-      comment:
-          "Someone kept catcalling me while I was walking home. It was uncomfortable and scary",
-      imageUrl:
-          "https://tse1.mm.bing.net/th/id/OIP.GsgWybFpvx5kQR-Y8IR02AHaE8?w=6016&h=4016&rs=1&pid=ImgDetMain&o=7&rm=3",
-      timestamp: "Friday 5:55pm",
-    ),
-    IncidentReport(
-      userName: "Jane Cooper",
-      profileImageUrl:
-          "https://images.pexels.com/photos/769772/pexels-photo-769772.jpeg?_gl=1*1k595qx*_ga*MTgwMzc4OTYxMC4xNzYyMzI3NjQ2*_ga_8JE65Q40S6*czE3NjIzMjc2NDYkbzEkZzEkdDE3NjIzMjg1OTgkajQ5JGwwJGgw",
-      incidentType: "👜 Theft/ Robber",
-      comment:
-          "My bag was snatched near the metro station around 8 PM. The area felt unsafe",
-      timestamp: "Today 6:55pm",
-    ),
-  ].obs;
+  final RxList<RouteReportData> incidents = <RouteReportData>[].obs;
 
   // Track like/dislike states for each incident
   final RxMap<int, bool> likedIncidents = <int, bool>{}.obs;
   final RxMap<int, bool> dislikedIncidents = <int, bool>{}.obs;
 
-  // Toggle like for an incident
-  void toggleLike(int index) {
-    if (index >= incidents.length) return;
+  // Track loading states for like/dislike
+  final RxMap<int, bool> isLiking = <int, bool>{}.obs;
+  final RxMap<int, bool> isDisliking = <int, bool>{}.obs;
 
-    if (likedIncidents[index] == true) {
+  // Toggle like for an incident
+  Future<void> toggleLike(int index) async {
+    if (index >= incidents.length) return;
+    if (isLiking[index] == true)
+      return; // Prevent multiple simultaneous requests
+
+    final incident = incidents[index];
+    if (incident.sId == null || incident.sId!.isEmpty) return;
+
+    final wasLiked = likedIncidents[index] == true;
+
+    // Optimistically update UI
+    if (wasLiked) {
       likedIncidents.remove(index);
     } else {
       likedIncidents[index] = true;
       dislikedIncidents.remove(index); // Remove dislike if exists
     }
+    isLiking[index] = true;
+
+    try {
+      final response = await homeRepo.reportSupport(incident.sId!, 'like');
+
+      if (response['status'] == true) {
+        // API call successful, UI already updated
+      } else {
+        // Revert UI change on failure
+        if (wasLiked) {
+          likedIncidents[index] = true;
+        } else {
+          likedIncidents.remove(index);
+        }
+        Fluttertoast.showToast(
+          msg: response['message'] ?? 'Failed to like report',
+        );
+      }
+    } catch (e) {
+      // Revert UI change on error
+      if (wasLiked) {
+        likedIncidents[index] = true;
+      } else {
+        likedIncidents.remove(index);
+      }
+      Fluttertoast.showToast(msg: 'Failed to like report. Please try again.');
+    } finally {
+      isLiking.remove(index);
+    }
   }
 
   // Toggle dislike for an incident
-  void toggleDislike(int index) {
+  Future<void> toggleDislike(int index) async {
     if (index >= incidents.length) return;
+    if (isDisliking[index] == true)
+      return; // Prevent multiple simultaneous requests
 
-    if (dislikedIncidents[index] == true) {
+    final incident = incidents[index];
+    if (incident.sId == null || incident.sId!.isEmpty) return;
+
+    final wasDisliked = dislikedIncidents[index] == true;
+
+    // Optimistically update UI
+    if (wasDisliked) {
       dislikedIncidents.remove(index);
     } else {
       dislikedIncidents[index] = true;
       likedIncidents.remove(index); // Remove like if exists
+    }
+    isDisliking[index] = true;
+
+    try {
+      final response = await homeRepo.reportSupport(incident.sId!, 'dislike');
+
+      if (response['status'] == true) {
+        // API call successful, UI already updated
+      } else {
+        // Revert UI change on failure
+        if (wasDisliked) {
+          dislikedIncidents[index] = true;
+        } else {
+          dislikedIncidents.remove(index);
+        }
+        Fluttertoast.showToast(
+          msg: response['message'] ?? 'Failed to dislike report',
+        );
+      }
+    } catch (e) {
+      // Revert UI change on error
+      if (wasDisliked) {
+        dislikedIncidents[index] = true;
+      } else {
+        dislikedIncidents.remove(index);
+      }
+      Fluttertoast.showToast(
+        msg: 'Failed to dislike report. Please try again.',
+      );
+    } finally {
+      isDisliking.remove(index);
     }
   }
 
@@ -90,12 +140,12 @@ class IncidentSheetController extends GetxController {
   }
 
   // Update incidents list
-  void updateIncidents(List<IncidentReport> newIncidents) {
+  void updateIncidents(List<RouteReportData> newIncidents) {
     incidents.value = newIncidents;
   }
 
   // Add new incident
-  void addIncident(IncidentReport incident) {
+  void addIncident(RouteReportData incident) {
     incidents.add(incident);
   }
 }

@@ -59,6 +59,7 @@ class AppUrls {
   static const String getReportRoutes = "$apiVersion/report/routes";
   static const String getReportNearby = "$apiVersion/report/near-by";
   static const String getReportDetails = "$apiVersion/report/report-near-by";
+  static const String reportSupport = "$apiVersion/report/support";
 
   // SOS section
   static const String sendEmergencyAlert = "$apiVersion/sos/send-sos";
