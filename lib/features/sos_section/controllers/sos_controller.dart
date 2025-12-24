@@ -128,7 +128,7 @@ class SosController extends GetxController {
 
         if (snackbarContext != null) {
           Future.delayed(const Duration(milliseconds: 200), () {
-            emergencySnackBar(context: snackbarContext, title: alertTitle);
+            emergencySnackBar(context: context!, title: alertTitle);
           });
         }
         await shareCurrentLocationToWhatsApp();
@@ -149,6 +149,10 @@ class SosController extends GetxController {
       if (response['status'] == true) {
         log('response: ${response['message']}');
         Fluttertoast.showToast(msg: response['message'] ?? '');
+        ScaffoldMessenger.of(context!).hideCurrentSnackBar();
+        isSnackBarActive.value = false;
+        context?.pop();
+        context?.pop();
       }
     } catch (e) {
       Fluttertoast.showToast(msg: AppStrings.somethingWentWrong(context!));

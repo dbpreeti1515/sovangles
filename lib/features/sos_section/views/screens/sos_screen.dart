@@ -459,10 +459,6 @@ void sendEmergencyAlert(BuildContext context) {
                       context,
                       submitTap: () {
                         controller.cancelEmergencyAlert();
-                        ScaffoldMessenger.of(context).hideCurrentSnackBar();
-                        controller.isSnackBarActive.value = false;
-                        context.pop();
-                        context.pop();
                       },
                       yesText: AppStrings.yes(context),
                       noText: AppStrings.no(context),
@@ -481,38 +477,39 @@ void sendEmergencyAlert(BuildContext context) {
 
                 SizedBox(height: as.h(10)),
                 GestureDetector(
-                  onTap: controller.isSnackBarActive.value
-                      ? () {
-                          // the alert is alredy activated
-                          Navigator.pop(context);
-                          Fluttertoast.showToast(
-                            msg: AppStrings.alertIsAlreadyActivated(context),
-                          );
-                        }
-                      : () async {
-                          final snackbarContext = GoRouter.of(
-                            context,
-                          ).routerDelegate.navigatorKey.currentContext;
-                          final alertTitle = AppStrings.alertSentSuccessfully(
-                            context,
-                          );
+                  onTap: () => context.pop(),
 
-                          context.pop();
+                  // onTap: controller.isSnackBarActive.value
+                  //     ? () {
+                  //         // the alert is alredy activated
+                  //         Navigator.pop(context);
+                  //         Fluttertoast.showToast(
+                  //           msg: AppStrings.alertIsAlreadyActivated(context),
+                  //         );
+                  //       }
+                  //     : () async {
+                  //         final snackbarContext = GoRouter.of(
+                  //           context,
+                  //         ).routerDelegate.navigatorKey.currentContext;
+                  //         final alertTitle = AppStrings.alertSentSuccessfully(
+                  //           context,
+                  //         );
 
-                          if (snackbarContext != null) {
-                            Future.delayed(
-                              const Duration(milliseconds: 200),
-                              () {
-                                emergencySnackBar(
-                                  context: snackbarContext,
-                                  title: alertTitle,
-                                );
-                              },
-                            );
-                          }
-                          await controller.shareCurrentLocationToWhatsApp();
-                        },
+                  //         context.pop();
 
+                  //         if (snackbarContext != null) {
+                  //           Future.delayed(
+                  //             const Duration(milliseconds: 200),
+                  //             () {
+                  //               emergencySnackBar(
+                  //                 context: snackbarContext,
+                  //                 title: alertTitle,
+                  //               );
+                  //             },
+                  //           );
+                  //         }
+                  //         await controller.shareCurrentLocationToWhatsApp();
+                  //       },
                   child: AppText(
                     text: AppStrings.keepAlertActiveAndClose(context),
                     fontSize: as.w(14),
