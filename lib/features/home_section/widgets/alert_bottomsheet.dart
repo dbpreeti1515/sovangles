@@ -14,6 +14,7 @@ import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
 import 'package:sovangels/utils/constants/app_svgs.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
+import 'package:sovangels/utils/routes/app_constants.dart';
 
 class AlertBottomSheet {
   static void showAlertBottomSheet(BuildContext context) {
@@ -209,7 +210,7 @@ class AlertBottomSheet {
                     SizedBox(height: sizer.h(3)),
                     AppText(
                       text:
-                          '${AppStrings.trustScore(context)}: ${alert.trustScorePercent}%',
+                          '${AppStrings.trustScore(context)}: ${alert.trustScorePercent}',
                       fontSize: sizer.w(12),
                       fontWeight: FontWeight.w500,
                       color: AppColors.greenText,
@@ -283,7 +284,8 @@ class AlertBottomSheet {
                       Expanded(
                         child: ReusableButton(
                           onTap: () {
-                            controller.toggleButtonState(alertIndex);
+                            // controller.toggleButtonState(alertIndex);
+                            context.push(AppConstants.mapRoute);
                           },
                           text: AppStrings.navigate(context),
                           height: sizer.h(30),
@@ -298,7 +300,7 @@ class AlertBottomSheet {
                             child: Icon(
                               CupertinoIcons.location,
                               size: sizer.w(16),
-                              color: Colors.black,
+                              color: AppColors.black,
                               fontWeight: FontWeight.w600,
                             ),
                           ),
