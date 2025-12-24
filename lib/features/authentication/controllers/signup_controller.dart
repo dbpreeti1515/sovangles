@@ -31,6 +31,14 @@ class SignUpController extends GetxController {
   final RxBool obscurePassword = false.obs;
   final RxBool checkBox = false.obs;
 
+  void clearControllers() {
+    nameController.clear();
+    emailController.clear();
+    passwordController.clear();
+    phoneController.value = const PhoneNumber(isoCode: IsoCode.ES, nsn: '');
+    checkBox.value = false;
+  }
+
   // ----------------------Helper Methods----------------------
 
   void togglePasswordVisibility() {
@@ -107,15 +115,18 @@ class SignUpController extends GetxController {
               'origin': "SignUp",
             },
           );
+          clearControllers();
         }
       } else {
         AppSnackBar.showToast(message: model.message ?? '');
+        clearControllers();
       }
     } catch (e, stackTrace) {
       log("Error: $e");
       log("StackTrace: $stackTrace");
     } finally {
       context.loaderOverlay.hide();
+      clearControllers();
     }
   }
 }

@@ -461,6 +461,7 @@ void sendEmergencyAlert(BuildContext context) {
                     AppBottomSheet.showCustomBottomSheet(
                       context,
                       submitTap: () {
+                        controller.cancelEmergencyAlert(context);
                         ScaffoldMessenger.of(context).hideCurrentSnackBar();
                         controller.isSnackBarActive.value = false;
                         context.pop();

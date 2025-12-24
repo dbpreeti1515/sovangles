@@ -130,6 +130,7 @@ class LoginScreen extends StatelessWidget {
                                 GestureDetector(
                                   onTap: () {
                                     context.push(AppConstants.forgotPassword);
+                                    loginScreenController.clearControllers();
                                   },
                                   child: AppText(
                                     text: AppStrings.forgotPassword(context),
@@ -151,6 +152,7 @@ class LoginScreen extends StatelessWidget {
                                 if (loginScreenController.formKey.currentState!
                                     .validate()) {
                                   loginScreenController.login(context);
+                                  loginScreenController.clearControllers();
                                   // context.push(AppConstants.locationAccesRoute);
                                   // AppSnackBar.showSnackbar(
                                   //   context: context,
@@ -174,6 +176,7 @@ class LoginScreen extends StatelessWidget {
                                 GestureDetector(
                                   onTap: () {
                                     context.go(AppConstants.signupRoute);
+                                    loginScreenController.clearControllers();
                                   },
                                   child: AppText(
                                     text: AppStrings.signup(context),
