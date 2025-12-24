@@ -1,16 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:sovangels/features/home_section/controllers/incident_sheet_controller.dart';
-import 'package:sovangels/features/home_section/widgets/incident_sheet.dart';
+import 'package:sovangels/features/profile_section/setting_section/controllers/language_controller.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:get/get.dart';
+import 'package:timeago/timeago.dart' as timeago;
+
+import '../models/route_report_model.dart';
 
 Widget buildIncidentCard(
   BuildContext context, {
   required AppSizer sizer,
   required IncidentSheetController controller,
-  required IncidentReport incident,
+  required RouteReportData incident,
   required int index,
 }) {
   return Container(
@@ -26,14 +29,18 @@ Widget buildIncidentCard(
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 color: AppColors.grey2,
-                image: incident.profileImageUrl.isNotEmpty
+                image:
+                    (incident.user?.profilePicture != null &&
+                        incident.user!.profilePicture!.isNotEmpty)
                     ? DecorationImage(
-                        image: NetworkImage(incident.profileImageUrl),
+                        image: NetworkImage(incident.user!.profilePicture!),
                         fit: BoxFit.cover,
                       )
                     : null,
               ),
-              child: incident.profileImageUrl.isEmpty
+              child:
+                  (incident.user?.profilePicture == null ||
+                      incident.user!.profilePicture!.isEmpty)
                   ? Icon(
                       Icons.person,
                       size: sizer.w(24),
@@ -45,7 +52,7 @@ Widget buildIncidentCard(
             // User name
             Expanded(
               child: AppText(
-                text: incident.userName,
+                text: incident.user?.fullName ?? 'Unknown User',
                 fontSize: sizer.w(14),
                 fontWeight: FontWeight.w500,
                 color: AppColors.grey1,
@@ -115,7 +122,7 @@ Widget buildIncidentCard(
         ),
         SizedBox(height: sizer.h(8)),
         // Incident type tag
-        controller.incidentTags[1] == incident.incidentType
+        (incident.incidentType != null && incident.incidentType!.isNotEmpty)
             ? Container(
                 padding: EdgeInsets.symmetric(
                   horizontal: sizer.w(12),
@@ -126,7 +133,7 @@ Widget buildIncidentCard(
                   borderRadius: BorderRadius.circular(sizer.w(14)),
                 ),
                 child: AppText(
-                  text: incident.incidentType,
+                  text: incident.incidentType!.first.name ?? '',
                   fontSize: sizer.w(12),
                   fontWeight: FontWeight.w600,
                   color: AppColors.red,
@@ -146,19 +153,19 @@ Widget buildIncidentCard(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               AppText(
-                text: incident.comment,
+                text: incident.description ?? '',
                 fontSize: sizer.w(14),
                 fontWeight: FontWeight.w400,
                 color: AppColors.black,
                 maxLines: 10,
               ),
-              if (incident.imageUrl != null &&
-                  incident.imageUrl!.isNotEmpty) ...[
+              if (incident.photoEvidence != null &&
+                  incident.photoEvidence!.isNotEmpty) ...[
                 SizedBox(height: sizer.h(12)),
                 ClipRRect(
                   borderRadius: BorderRadius.circular(sizer.w(8)),
                   child: Image.network(
-                    incident.imageUrl!,
+                    incident.photoEvidence!.first,
                     width: sizer.w(110),
                     height: sizer.h(74),
                     fit: BoxFit.cover,
@@ -181,7 +188,7 @@ Widget buildIncidentCard(
               Align(
                 alignment: Alignment.centerRight,
                 child: AppText(
-                  text: incident.timestamp,
+                  text: _formatTime(context, incident.createdAt),
                   fontSize: sizer.w(11),
                   fontWeight: FontWeight.w400,
                   color: AppColors.grey1,
@@ -193,5 +200,41 @@ Widget buildIncidentCard(
       ],
     ),
   );
+}
 
+String _formatTime(BuildContext context, String? createdAt) {
+  if (createdAt == null || createdAt.isEmpty) {
+    return '';
+  }
+
+  try {
+    final dateTime = DateTime.parse(createdAt).toLocal();
+    final now = DateTime.now();
+    final difference = now.difference(dateTime);
+
+    // If less than 1 minute, show "just now"
+    if (difference.inMinutes < 1) {
+      return 'just now';
+    }
+
+    // Get current locale from LanguageController or use context locale
+    String locale = 'en';
+    try {
+      if (Get.isRegistered<LanguageController>()) {
+        final languageController = Get.find<LanguageController>();
+        locale = languageController.appLocale.value.languageCode;
+      } else {
+        locale = Localizations.localeOf(context).languageCode;
+      }
+    } catch (e) {
+      // Fallback to 'en' if locale detection fails
+      locale = 'en';
+    }
+
+    // Use timeago for relative time formatting with current locale
+    return timeago.format(dateTime, locale: locale);
+  } catch (e) {
+    // If parsing fails, return the original string
+    return createdAt;
+  }
 }
