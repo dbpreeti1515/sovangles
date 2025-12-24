@@ -4,24 +4,11 @@ class LoginModel {
   String? token;
   LoginData? data;
 
-  LoginModel({this.status, this.message, this.token, this.data});
-
   LoginModel.fromJson(Map<String, dynamic> json) {
     status = json['status'];
     message = json['message'];
     token = json['token'];
     data = json['data'] != null ? LoginData.fromJson(json['data']) : null;
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['status'] = status;
-    data['message'] = message;
-    data['token'] = token;
-    if (this.data != null) {
-      data['data'] = this.data!.toJson();
-    }
-    return data;
   }
 }
 
@@ -45,24 +32,29 @@ class LoginData {
   });
 
   LoginData.fromJson(Map<String, dynamic> json) {
-    id = json['id'];
+    id = json['id']?.toString();
     fullName = json['fullName'];
     email = json['email'];
     phoneNo = json['phoneNo'];
     isVerified = json['isVerified'];
-    deviceToken = json['deviceToken'].cast<String>();
+
+    /// ✅ SAFE parsing
+    deviceToken = json['deviceToken'] != null
+        ? List<String>.from(json['deviceToken'])
+        : [];
+
     identityVerified = json['identityVerified'];
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['id'] = id;
-    data['fullName'] = fullName;
-    data['email'] = email;
-    data['phoneNo'] = phoneNo;
-    data['isVerified'] = isVerified;
-    data['deviceToken'] = deviceToken;
-    data['identityVerified'] = identityVerified;
-    return data;
+    return {
+      'id': id,
+      'fullName': fullName,
+      'email': email,
+      'phoneNo': phoneNo,
+      'isVerified': isVerified,
+      'deviceToken': deviceToken,
+      'identityVerified': identityVerified,
+    };
   }
 }

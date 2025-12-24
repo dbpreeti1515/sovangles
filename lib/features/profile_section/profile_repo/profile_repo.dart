@@ -212,4 +212,17 @@ class ProfileRepo {
       rethrow;
     }
   }
+
+  // For Get Veriff Web View
+  Future<MapSD> startVeriffSession() async {
+    try {
+      return await services.sendHttpRequest0(
+        url: AppUrls.startVeriffSession,
+        method: DioMethod.post,
+        useToken: true,
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
 }

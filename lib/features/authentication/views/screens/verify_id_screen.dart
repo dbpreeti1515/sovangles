@@ -94,14 +94,18 @@ class VerifyIdScreen extends StatelessWidget {
                   height: appSizer.h(44),
                   onPressed: origin == "Auth_FLow"
                       ? () async {
-                          await profileController.verifyId();
+                          await profileController.startVerificationFlow(
+                            context,
+                          );
                           if (context.mounted) {
                             context.go(AppConstants.locationAccesRoute);
                           }
                         }
                       : () async {
-                          await profileController.verifyId();
-                          if (context.mounted) {
+                          await profileController.startVerificationFlow(
+                            context,
+                          );
+                          if (context.mounted) { 
                             context.go(AppConstants.bottomBarRoute, extra: 4);
                           }
                         },

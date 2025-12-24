@@ -152,7 +152,6 @@ class LoginScreen extends StatelessWidget {
                                 if (loginScreenController.formKey.currentState!
                                     .validate()) {
                                   loginScreenController.login(context);
-                                  loginScreenController.clearControllers();
                                   // context.push(AppConstants.locationAccesRoute);
                                   // AppSnackBar.showSnackbar(
                                   //   context: context,
