@@ -87,6 +87,7 @@ class ChooseLocationMapScreen extends StatelessWidget {
                     ),
                   ),
                 ),
+
                 // Loading overlay
               ],
             ),
@@ -102,103 +103,65 @@ class ChooseLocationMapScreen extends StatelessWidget {
           }),
 
           // Bottom container with address and confirm button
-          Positioned(
-            bottom: 0,
-            left: 0,
-            right: 0,
-            child: Container(
-              decoration: BoxDecoration(
-                color: AppColors.white,
-                borderRadius: BorderRadius.only(
-                  topLeft: Radius.circular(sizer.w(20)),
-                  topRight: Radius.circular(sizer.w(20)),
-                ),
-                boxShadow: [
-                  BoxShadow(
-                    color: AppColors.black.withValues(alpha: 0.1),
-                    blurRadius: 10,
-                    offset: const Offset(0, -2),
-                  ),
-                ],
+          Container(
+            decoration: BoxDecoration(
+              color: AppColors.white,
+              borderRadius: BorderRadius.only(
+                topLeft: Radius.circular(sizer.w(20)),
+                topRight: Radius.circular(sizer.w(20)),
               ),
-              child: SafeArea(
-                child: Padding(
-                  padding: EdgeInsets.all(sizer.w(16)),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      // Address display
-                      Obx(() {
-                        if (controller.isGeocoding.value) {
-                          return Container(
-                            padding: EdgeInsets.symmetric(
-                              vertical: sizer.h(12),
-                              horizontal: sizer.w(16),
-                            ),
-                            decoration: BoxDecoration(
-                              color: AppColors.grey2,
-                              borderRadius: BorderRadius.circular(sizer.w(12)),
-                            ),
-                            child: Row(
-                              children: [
-                                SizedBox(
-                                  width: sizer.w(16),
-                                  height: sizer.w(16),
-                                  child: CircularProgressIndicator(
-                                    strokeWidth: 2,
-                                    valueColor: AlwaysStoppedAnimation<Color>(
-                                      AppColors.black1,
-                                    ),
+              boxShadow: [
+                BoxShadow(
+                  color: AppColors.black.withValues(alpha: 0.1),
+                  blurRadius: 10,
+                  offset: const Offset(0, -2),
+                ),
+              ],
+            ),
+            child: SafeArea(
+              child: Padding(
+                padding: EdgeInsets.all(sizer.w(16)),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // Address display
+                    Obx(() {
+                      if (controller.isGeocoding.value) {
+                        return Container(
+                          padding: EdgeInsets.symmetric(
+                            vertical: sizer.h(12),
+                            horizontal: sizer.w(16),
+                          ),
+                          decoration: BoxDecoration(
+                            color: AppColors.grey2,
+                            borderRadius: BorderRadius.circular(sizer.w(12)),
+                          ),
+                          child: Row(
+                            children: [
+                              SizedBox(
+                                width: sizer.w(16),
+                                height: sizer.w(16),
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                  valueColor: AlwaysStoppedAnimation<Color>(
+                                    AppColors.black1,
                                   ),
                                 ),
-                                SizedBox(width: sizer.w(12)),
-                                AppText(
-                                  text: 'Getting address...',
-                                  fontSize: sizer.w(14),
-                                  fontWeight: FontWeight.w500,
-                                  color: AppColors.shelterGrey,
-                                ),
-                              ],
-                            ),
-                          );
-                        }
+                              ),
+                              SizedBox(width: sizer.w(12)),
+                              AppText(
+                                text: 'Getting address...',
+                                fontSize: sizer.w(14),
+                                fontWeight: FontWeight.w500,
+                                color: AppColors.shelterGrey,
+                              ),
+                            ],
+                          ),
+                        );
+                      }
 
-                        if (controller.selectedAddress.value.isEmpty) {
-                          return Container(
-                            padding: EdgeInsets.symmetric(
-                              vertical: sizer.h(12),
-                              horizontal: sizer.w(16),
-                            ),
-                            decoration: BoxDecoration(
-                              color: AppColors.grey2,
-                              borderRadius: BorderRadius.circular(sizer.w(12)),
-                            ),
-                            child: Row(
-                              children: [
-                                SvgPicture.asset(
-                                  AppSvgs.locationOnIcon,
-                                  width: sizer.w(20),
-                                  colorFilter: ColorFilter.mode(
-                                    AppColors.shelterGrey,
-                                    BlendMode.srcIn,
-                                  ),
-                                ),
-                                SizedBox(width: sizer.w(12)),
-                                Expanded(
-                                  child: AppText(
-                                    text:
-                                        'Move the map to select a location. The pin stays fixed.',
-                                    fontSize: sizer.w(14),
-                                    fontWeight: FontWeight.w400,
-                                    color: AppColors.shelterGrey,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          );
-                        }
-
+                      if (controller.selectedAddress.value.isEmpty) {
                         return Container(
                           padding: EdgeInsets.symmetric(
                             vertical: sizer.h(12),
@@ -214,52 +177,85 @@ class ChooseLocationMapScreen extends StatelessWidget {
                                 AppSvgs.locationOnIcon,
                                 width: sizer.w(20),
                                 colorFilter: ColorFilter.mode(
-                                  AppColors.black1,
+                                  AppColors.shelterGrey,
                                   BlendMode.srcIn,
                                 ),
                               ),
                               SizedBox(width: sizer.w(12)),
                               Expanded(
                                 child: AppText(
-                                  text: controller.selectedAddress.value,
+                                  text:
+                                      'Move the map to select a location. The pin stays fixed.',
                                   fontSize: sizer.w(14),
-                                  fontWeight: FontWeight.w500,
-                                  color: AppColors.black1,
-                                  maxLines: 2,
+                                  fontWeight: FontWeight.w400,
+                                  color: AppColors.shelterGrey,
                                 ),
                               ),
                             ],
                           ),
                         );
-                      }),
+                      }
 
-                      SizedBox(height: sizer.h(16)),
+                      return Container(
+                        padding: EdgeInsets.symmetric(
+                          vertical: sizer.h(12),
+                          horizontal: sizer.w(16),
+                        ),
+                        decoration: BoxDecoration(
+                          color: AppColors.grey2,
+                          borderRadius: BorderRadius.circular(sizer.w(12)),
+                        ),
+                        child: Row(
+                          children: [
+                            SvgPicture.asset(
+                              AppSvgs.locationOnIcon,
+                              width: sizer.w(20),
+                              colorFilter: ColorFilter.mode(
+                                AppColors.black1,
+                                BlendMode.srcIn,
+                              ),
+                            ),
+                            SizedBox(width: sizer.w(12)),
+                            Expanded(
+                              child: AppText(
+                                text: controller.selectedAddress.value,
+                                fontSize: sizer.w(14),
+                                fontWeight: FontWeight.w500,
+                                color: AppColors.black1,
+                                maxLines: 2,
+                              ),
+                            ),
+                          ],
+                        ),
+                      );
+                    }),
 
-                      // Confirm button
-                      Obx(() {
-                        final isEnabled = controller.hasSelectedLocation;
-                        return ReusableButton(
-                          text: AppStrings.confirmLocation(context),
-                          onTap: isEnabled
-                              ? () {
-                                  final locationData = controller
-                                      .confirmLocation();
-                                  if (locationData != null) {
-                                    if (context.canPop()) {
-                                      context.pop(locationData);
-                                    }
+                    SizedBox(height: sizer.h(16)),
+
+                    // Confirm button
+                    Obx(() {
+                      final isEnabled = controller.hasSelectedLocation;
+                      return ReusableButton(
+                        text: AppStrings.confirmLocation(context),
+                        onTap: isEnabled
+                            ? () {
+                                final locationData = controller
+                                    .confirmLocation();
+                                if (locationData != null) {
+                                  if (context.canPop()) {
+                                    context.pop(locationData);
                                   }
                                 }
-                              : null,
-                          textColor: AppColors.white,
-                          buttonColor: isEnabled
-                              ? AppColors.goldenAmber
-                              : AppColors.greyText4,
-                          borderRadius: sizer.w(12),
-                        );
-                      }),
-                    ],
-                  ),
+                              }
+                            : null,
+                        textColor: AppColors.white,
+                        buttonColor: isEnabled
+                            ? AppColors.goldenAmber
+                            : AppColors.greyText4,
+                        borderRadius: sizer.w(12),
+                      );
+                    }),
+                  ],
                 ),
               ),
             ),

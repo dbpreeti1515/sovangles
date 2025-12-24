@@ -11,8 +11,9 @@ import 'package:sovangels/utils/constants/app_strings.dart';
 
 class SelectLocationOnMapController extends GetxController {
   // Google Maps Controller
-  final Rx<GoogleMapController?> googleMapController =
-      Rx<GoogleMapController?>(null);
+  final Rx<GoogleMapController?> googleMapController = Rx<GoogleMapController?>(
+    null,
+  );
 
   // Observable States
   final RxBool isLoading = false.obs;
@@ -23,7 +24,7 @@ class SelectLocationOnMapController extends GetxController {
   final RxSet<Marker> markers = <Marker>{}.obs;
 
   // Default location (fallback if user location unavailable)
-  static const LatLng defaultLocation = LatLng(28.6139, 77.2090); // New Delhi
+  static const LatLng defaultLocation = LatLng(28.6139, 77.2090);
 
   @override
   void onInit() {
@@ -65,7 +66,9 @@ class SelectLocationOnMapController extends GetxController {
         await _getCurrentLocation();
       } else if (status.isPermanentlyDenied) {
         Fluttertoast.showToast(
-          msg: AppStrings.pleaseEnableLocationPermissionFromSettings(Get.context!),
+          msg: AppStrings.pleaseEnableLocationPermissionFromSettings(
+            Get.context!,
+          ),
           toastLength: Toast.LENGTH_SHORT,
           gravity: ToastGravity.BOTTOM,
         );
@@ -208,4 +211,3 @@ class SelectLocationOnMapController extends GetxController {
   bool get hasSelectedLocation =>
       selectedLocation.value != null && selectedAddress.value.isNotEmpty;
 }
-

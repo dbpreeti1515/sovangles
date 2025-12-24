@@ -22,9 +22,7 @@ import 'package:sovangels/features/sos_section/controllers/sos_controller.dart';
 import 'package:sovangels/features/sos_section/views/widgets/custom_containers.dart';
 
 Future<void> showEmergencyAlertDialog(BuildContext context) async {
-  final HomeScreenController controller = Get.put(
-    HomeScreenController(context: context),
-  );
+  final HomeScreenController controller = Get.put(HomeScreenController());
   final String fullAddress = await controller.getAddressFromCoordinates(
     controller.userLocation.value!,
   );
