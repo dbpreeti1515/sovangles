@@ -2,7 +2,6 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
-import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:sovangels/features/bottom_bar/controllers/bottom_bar_controller.dart';
@@ -13,8 +12,6 @@ import 'package:sovangels/features/report_section/repository/report_repo.dart';
 import 'package:sovangels/utils/components/bottom_sheet/app_bottom_sheet.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
 import 'package:sovangels/utils/constants/app_svgs.dart';
-
-// enum ReportCategory { general, metro, createIncident }
 
 class ReportsController extends GetxController {
   // ******************* Dependency Injection *******************

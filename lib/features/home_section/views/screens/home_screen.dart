@@ -7,6 +7,7 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:lottie/lottie.dart' hide Marker;
+import 'package:sovangels/data/notificationSection/notification_service.dart';
 import 'package:sovangels/features/home_section/controllers/current_user_controller.dart';
 import 'package:sovangels/features/home_section/widgets/alert_bottomsheet.dart';
 import 'package:sovangels/features/home_section/widgets/shimmer_card.dart';
@@ -21,8 +22,27 @@ import 'package:sovangels/features/home_section/controllers/home_controller.dart
 import 'package:sovangels/utils/constants/app_svgs.dart';
 import 'package:sovangels/utils/routes/app_constants.dart';
 
-class HomeScreen extends StatelessWidget {
-  HomeScreen({super.key});
+class HomeScreen extends StatefulWidget {
+  const HomeScreen({super.key});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  final HomeScreenController mapController = Get.put(HomeScreenController());
+  final NotificationService notificationService = NotificationService();
+  @override
+  void initState() {
+    super.initState();
+    Future.microtask(() async {
+      // Notification service is already initialized in main.dart
+      // Just request permission if not already granted
+      await notificationService.requestPermission();
+      await mapController.requestLocationPermission(context);
+    });
+    mapController.loadCustomMarkerIcon(context);
+  }
 
   final CurrentUserController currentUserController = Get.put(
     CurrentUserController(),
@@ -30,9 +50,6 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final HomeScreenController mapController = Get.put(
-      HomeScreenController(context: context),
-    );
     final SosController sosController = Get.put(
       SosController(context: context),
     );
@@ -211,14 +228,14 @@ class HomeScreen extends StatelessWidget {
                 sizer,
                 Icons.my_location,
                 AppStrings.myLocation(context),
-                () => mapController.animateToUserLocation(),
+                () => mapController.animateToUserLocation(context),
               ),
               SizedBox(width: sizer.w(12)),
               _buildMapControlButton(
                 sizer,
                 Icons.refresh,
                 'Refresh',
-                () => mapController.refreshLocation(),
+                () => mapController.refreshLocation(context),
               ),
             ],
           ),

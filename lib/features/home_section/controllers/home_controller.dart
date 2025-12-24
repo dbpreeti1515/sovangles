@@ -18,8 +18,6 @@ import 'package:sovangels/utils/constants/app_image_png.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
 
 class HomeScreenController extends GetxController {
-  BuildContext? context;
-  HomeScreenController({this.context});
   // ------------------ Google Map controller -----------------
   final Rx<GoogleMapController?> googleMapController = Rx<GoogleMapController?>(
     null,
@@ -49,20 +47,20 @@ class HomeScreenController extends GetxController {
   Rx<BitmapDescriptor?> customIcon = Rx<BitmapDescriptor?>(null); // custom icon
 
   // ------------------- Initialization -----------------
-  @override
-  void onInit() {
-    super.onInit();
-    Future.microtask(() async {
-      // Notification service is already initialized in main.dart
-      // Just request permission if not already granted
-      await notificationService.requestPermission();
-      await _requestLocationPermission();
-    });
-    loadCustomMarkerIcon();
-  }
+  // @override
+  // void onInit() {
+  //   super.onInit();
+  //   Future.microtask(() async {
+  //     // Notification service is already initialized in main.dart
+  //     // Just request permission if not already granted
+  //     await notificationService.requestPermission();
+  //     await _requestLocationPermission();
+  //   });
+  //   loadCustomMarkerIcon();
+  // }
 
   // ------------------- Load Custom Marker Icon -----------------
-  Future<void> loadCustomMarkerIcon() async {
+  Future<void> loadCustomMarkerIcon(BuildContext context) async {
     try {
       final icon = await BitmapDescriptor.asset(
         ImageConfiguration(size: Size(20, 20)),
@@ -74,7 +72,9 @@ class HomeScreenController extends GetxController {
       // If markers are added before this, we need to refresh them
       if (userLocation.value != null) {
         // addUserLocationMarker();
-        addHeatmapMarkers();
+        if (context.mounted) {
+          addHeatmapMarkers(context);
+        }
       }
     } catch (e) {
       log("Error loading custom marker icon: $e");
@@ -85,19 +85,21 @@ class HomeScreenController extends GetxController {
   }
 
   // ------------------- Request location permission -----------------
-  Future<void> _requestLocationPermission() async {
+  Future<void> requestLocationPermission(BuildContext context) async {
     final status = await Permission.location.request();
     if (status.isGranted) {
-      _getCurrentLocation();
+      if (context.mounted) {
+        _getCurrentLocation(context);
+      }
     } else {
       Fluttertoast.showToast(
-        msg: AppStrings.locationPermissionRequired(context!),
+        msg: AppStrings.locationPermissionRequired(context),
       );
     }
   }
 
   // ------------------- Get current location -----------------
-  Future<void> _getCurrentLocation() async {
+  Future<void> _getCurrentLocation(BuildContext context) async {
     try {
       isLoading.value = true;
       final position = await Geolocator.getCurrentPosition(
@@ -109,7 +111,9 @@ class HomeScreenController extends GetxController {
       // addUserLocationMarker();
       await getReportNearby();
 
-      addHeatmapMarkers();
+      if (context.mounted) {
+        addHeatmapMarkers(context);
+      }
       print(
         "*************************heatmapPoints: ${heatmapPoints.length} ${heatmapPoints.toString()}",
       );
@@ -167,47 +171,8 @@ class HomeScreenController extends GetxController {
     }
   }
 
-  // ------------------- Add user location marker -----------------
-  // void addUserLocationMarker() {
-  //   try {
-  //     if (userLocation.value == null) return;
-
-  //     final location = userLocation.value!;
-
-  //     // Validate coordinates
-  //     if (location.latitude.isNaN ||
-  //         location.longitude.isNaN ||
-  //         location.latitude < -90 ||
-  //         location.latitude > 90 ||
-  //         location.longitude < -180 ||
-  //         location.longitude > 180) {
-  //       log(
-  //         "Invalid user location coordinates: ${location.latitude}, ${location.longitude}",
-  //       );
-  //       return;
-  //     }
-
-  //     markers.removeWhere((m) => m.markerId.value == 'user_location');
-
-  //     final marker = Marker(
-  //       markerId: const MarkerId('user_location'),
-  //       position: location,
-  //       icon:
-  //           customIcon.value ??
-  //           BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueAzure),
-  //       infoWindow: InfoWindow(title: AppStrings.myCurrentLocation(context!)),
-  //       onTap: () {
-  //         print("User location marker tapped");
-  //       },
-  //     );
-  //     markers.add(marker);
-  //   } catch (e) {
-  //     log("Error adding user location marker: $e");
-  //   }
-  // }
-
   // ------------------- Add Heatmap Data Markers -----------------
-  void addHeatmapMarkers() {
+  void addHeatmapMarkers(BuildContext context) {
     try {
       // Remove old heatmap markers
       markers.removeWhere((m) => m.markerId.value.startsWith('heatmap_'));
@@ -240,7 +205,9 @@ class HomeScreenController extends GetxController {
               "(${latLng.latitude}, ${latLng.longitude})",
             );
 
-            getReportDetails(point.id, context!);
+            if (context.mounted) {
+              getReportDetails(point.id, context);
+            }
           },
         );
 
@@ -274,7 +241,7 @@ class HomeScreenController extends GetxController {
   }
 
   // ------------------- Animate to user location -----------------
-  Future<void> animateToUserLocation() async {
+  Future<void> animateToUserLocation(BuildContext context) async {
     PermissionStatus status = await Permission.location.status;
 
     // If not granted, request permission
@@ -293,16 +260,20 @@ class HomeScreenController extends GetxController {
     }
     // User denied permission permanently
     else if (status.isPermanentlyDenied) {
-      Fluttertoast.showToast(
-        msg: AppStrings.locationPermissionRequired(context!),
-      );
+      if (context.mounted) {
+        Fluttertoast.showToast(
+          msg: AppStrings.locationPermissionRequired(context),
+        );
+      }
       await openAppSettings();
     }
     // Normal denial
     else {
-      Fluttertoast.showToast(
-        msg: AppStrings.locationPermissionRequired(context!),
-      );
+      if (context.mounted) {
+        Fluttertoast.showToast(
+          msg: AppStrings.locationPermissionRequired(context),
+        );
+      }
     }
   }
 
@@ -325,8 +296,10 @@ class HomeScreenController extends GetxController {
   }
 
   // ------------------- Refresh location -----------------
-  Future<void> refreshLocation() async {
-    await _getCurrentLocation();
+  Future<void> refreshLocation(BuildContext context) async {
+    if (context.mounted) {
+      await _getCurrentLocation(context);
+    }
     // updateUserCurrentLocation is already called in _getCurrentLocation
   }
 
@@ -351,14 +324,6 @@ class HomeScreenController extends GetxController {
             }
           }
         }
-
-        // if (reportNearbyModel.data != null) {
-        //   for (var reportData in reportNearbyModel.data!) {
-        //     if (reportData.lat != null && reportData.lng != null) {
-        //       listOfLatLng.add(LatLng(reportData.lat!, reportData.lng!));
-        //     }
-        //   }
-        // }
 
         log("✅ Report nearby fetched: ${heatmapPoints.length} locations");
       } else {
@@ -409,7 +374,9 @@ class HomeScreenController extends GetxController {
     } catch (e) {
       log('Error getting report details: $e');
     } finally {
-      context.loaderOverlay.hide();
+      if (context.mounted) {
+        context.loaderOverlay.hide();
+      }
     }
   }
 }
