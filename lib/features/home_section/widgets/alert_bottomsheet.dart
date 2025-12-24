@@ -5,8 +5,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:sovangels/features/bottom_bar/controllers/bottom_bar_controller.dart';
 import 'package:sovangels/features/home_section/controllers/alert_controller.dart';
+import 'package:sovangels/features/home_section/controllers/map_controller.dart';
 import 'package:sovangels/features/home_section/models/nearby_alerts_model.dart';
 import 'package:sovangels/utils/components/buttons/app_button.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
@@ -286,6 +288,20 @@ class AlertBottomSheet {
                           onTap: () {
                             // controller.toggleButtonState(alertIndex);
                             context.push(AppConstants.mapRoute);
+                            Get.put(
+                              MapController(),
+                            ).destinationController.text = alert
+                                .location
+                                .coordinates
+                                .toString()
+                                .replaceAll('[', '')
+                                .replaceAll(']', '');
+                            Get.put(MapController()).setDestinationLocation(
+                              LatLng(
+                                alert.location.coordinates[1],
+                                alert.location.coordinates[0],
+                              ),
+                            );
                           },
                           text: AppStrings.navigate(context),
                           height: sizer.h(30),
