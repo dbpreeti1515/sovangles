@@ -500,7 +500,7 @@ class MapScreen extends StatelessWidget {
     LatLng position,
   ) async {
     final selectedHit = controller.findNearestRoutePoint(position);
-    final address = await getAddressFromLatLng(position);
+  
     if (selectedHit == null) {
       AppSnackBar.showSnackbar(
         context: context,
@@ -526,7 +526,7 @@ class MapScreen extends StatelessWidget {
     InsidentBottomSheet.incidentSheet(
       context,
       routeReportData: controller.routeReportData,
-      address: address,
+      position: LatLng(selectedHit.point.latitude.toDouble(), selectedHit.point.longitude.toDouble()),
       onReportSubmitted: () {
         reportsController.createMapIncidentReport(
           context: context,
@@ -536,53 +536,6 @@ class MapScreen extends StatelessWidget {
         );
       },
     );
-  }
-  // Reverse geocode to get address from coordinates
-  Future<String> getAddressFromLatLng(LatLng location) async {
-    try {
-     
-      final placemarks = await placemarkFromCoordinates(
-        location.latitude,
-        location.longitude,
-      );
-
-      if (placemarks.isNotEmpty) {
-        final place = placemarks.first;
-        final addressParts = <String>[];
-
-        if (place.street != null && place.street!.isNotEmpty) {
-          addressParts.add(place.street!);
-        }
-        if (place.subLocality != null && place.subLocality!.isNotEmpty) {
-          addressParts.add(place.subLocality!);
-        }
-        if (place.locality != null && place.locality!.isNotEmpty) {
-          addressParts.add(place.locality!);
-        }
-        if (place.administrativeArea != null &&
-            place.administrativeArea!.isNotEmpty) {
-          addressParts.add(place.administrativeArea!);
-        }
-        if (place.country != null && place.country!.isNotEmpty) {
-          addressParts.add(place.country!);
-        }
-
-         return addressParts.isNotEmpty
-            ? addressParts.join(', ')
-            : 'Unknown Location';
-      } else {
-        return 'Unknown Location';
-      }
-    } catch (e) {
-      debugPrint('Error reverse geocoding: $e');
-      Fluttertoast.showToast(
-        msg: 'Failed to get address for selected location',
-        toastLength: Toast.LENGTH_SHORT,
-        gravity: ToastGravity.BOTTOM,
-      );
-    } finally  {
-      return 'Unknown Location';
-    }
   }
 
   

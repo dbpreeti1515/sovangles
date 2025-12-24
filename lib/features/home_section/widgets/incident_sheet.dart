@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:sovangels/features/home_section/controllers/current_user_controller.dart';
 import 'package:sovangels/features/home_section/controllers/incident_sheet_controller.dart';
 import 'package:sovangels/features/home_section/widgets/create_incident_report.dart';
@@ -12,6 +13,7 @@ import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
+import 'package:sovangels/utils/helper/geocoding_helper.dart';
 import 'package:timeago/timeago.dart' as timeago;
 import '../models/route_report_model.dart';
 
@@ -37,13 +39,13 @@ class InsidentBottomSheet {
   static void incidentSheet(
     BuildContext context, {
     required List<RouteReportData> routeReportData,
-    required String address,
+    required LatLng position,
     VoidCallback? onReportSubmitted,
   }) {
     final sizer = AppSizer(context);
     final controller = Get.put(IncidentSheetController());
     controller.incidents.value = routeReportData;
-    controller.locationName.value = address;
+    // controller.locationName.value = address;
     controller.incidentTags.value =
         routeReportData.first.incidentType?.map((e) => e.name ?? '').toList() ??
         [];
@@ -147,6 +149,41 @@ class InsidentBottomSheet {
                             ),
                           ],
                         ),
+                        SizedBox(height: sizer.h(4)),
+                        FutureBuilder<AddressResult>(
+                          future: getAddressFromLatLng(
+                            latitude: position.latitude,
+                            longitude: position.longitude,
+                          ),
+                          builder: (context, snapshot) {
+                            if (!snapshot.hasData) {
+                              return const Text('Fetching location...');
+                            }
+
+                            final data = snapshot.data!;
+
+                            return Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                AppText(
+                                  text: data.address,
+                                  fontSize: sizer.w(17),
+                                  fontWeight: FontWeight.w600,
+                                  color: AppColors.black,
+                                  maxLines: 2,
+                                ),
+                                if (data.subAddress.isNotEmpty)
+                                  AppText(
+                                    text: data.subAddress,
+                                    fontSize: sizer.w(14),
+                                    fontWeight: FontWeight.w400,
+                                    color: AppColors.greyText6,
+                                    maxLines: 2,
+                                  ),
+                              ],
+                            );
+                          },
+                        ),
                         SizedBox(height: sizer.h(15)),
                         Obx(
                           () => SizedBox(
@@ -187,25 +224,6 @@ class InsidentBottomSheet {
                           ),
                         ),
                         SizedBox(height: sizer.h(20)),
-                        // Location title
-                        Obx(
-                          () => AppText(
-                            text: controller.locationName.value,
-                            fontSize: sizer.w(22),
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.black,
-                          ),
-                        ),
-                        SizedBox(height: sizer.h(4)),
-                        // Location address
-                        Obx(
-                          () => AppText(
-                            text: controller.locationAddress.value,
-                            fontSize: sizer.w(13),
-                            fontWeight: FontWeight.w400,
-                            color: AppColors.greyText3,
-                          ),
-                        ),
                       ],
                     ),
                   ),

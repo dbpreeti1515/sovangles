@@ -4,6 +4,7 @@ import 'package:sovangels/features/profile_section/setting_section/controllers/l
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
+import 'package:sovangels/utils/components/image_view/image_view.dart';
 import 'package:get/get.dart';
 import 'package:timeago/timeago.dart' as timeago;
 
@@ -162,21 +163,54 @@ Widget buildIncidentCard(
               if (incident.photoEvidence != null &&
                   incident.photoEvidence!.isNotEmpty) ...[
                 SizedBox(height: sizer.h(12)),
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(sizer.w(8)),
-                  child: Image.network(
-                    incident.photoEvidence!.first,
-                    width: sizer.w(110),
-                    height: sizer.h(74),
-                    fit: BoxFit.cover,
-                    errorBuilder: (context, error, stackTrace) {
-                      return Container(
-                        width: double.infinity,
-                        height: sizer.h(150),
-                        color: AppColors.grey2,
-                        child: Icon(
-                          Icons.image_not_supported,
-                          color: AppColors.greyText3,
+                SizedBox(
+                  height: sizer.h(74),
+                  child: ListView.builder(
+                    scrollDirection: Axis.horizontal,
+                    itemCount: incident.photoEvidence?.length ?? 0,
+                    itemBuilder: (context, imageIndex) {
+                      return GestureDetector(
+                        onTap: () {
+                          if (incident.photoEvidence != null &&
+                              incident.photoEvidence!.isNotEmpty) {
+                            ImageView.showImageGallery(
+                              context: context,
+                              images: incident.photoEvidence!
+                                  .where((url) => url.isNotEmpty)
+                                  .toList(),
+                              initialIndex: imageIndex,
+                            );
+                          }
+                        },
+                        child: Container(
+                          margin: EdgeInsets.only(
+                            right:
+                                imageIndex <
+                                    (incident.photoEvidence?.length ?? 0) - 1
+                                ? sizer.w(8)
+                                : 0,
+                          ),
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(sizer.w(8)),
+                            child: Image.network(
+                              incident.photoEvidence?[imageIndex] ?? '',
+                              width: sizer.w(110),
+                              height: sizer.h(74),
+                              fit: BoxFit.cover,
+                              errorBuilder: (context, error, stackTrace) {
+                                return Container(
+                                  width: sizer.w(110),
+                                  height: sizer.h(74),
+                                  color: AppColors.grey2,
+                                  child: Icon(
+                                    Icons.image_not_supported,
+                                    color: AppColors.greyText3,
+                                    size: sizer.w(24),
+                                  ),
+                                );
+                              },
+                            ),
+                          ),
                         ),
                       );
                     },
