@@ -12,6 +12,8 @@ import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
 
+import '../models/route_report_model.dart';
+
 class IncidentReport {
   final String userName;
   final String profileImageUrl;
@@ -33,6 +35,8 @@ class IncidentReport {
 class InsidentBottomSheet {
   static void incidentSheet(
     BuildContext context, {
+    required List<RouteReportData> routeReportData,
+    required String address,
     VoidCallback? onReportSubmitted,
   }) {
     final sizer = AppSizer(context);

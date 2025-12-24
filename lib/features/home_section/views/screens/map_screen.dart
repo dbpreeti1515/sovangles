@@ -3,6 +3,8 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:fluttertoast/fluttertoast.dart';
+import 'package:geocoding/geocoding.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -74,7 +76,7 @@ class MapScreen extends StatelessWidget {
               },
 
               onCameraMove: mapController.onCameraMove,
-              onTap: (position) =>
+              onTap: (position ) =>
                   _handleMapTap(context, mapController, position),
               initialCameraPosition: CameraPosition(
                 target: mapController.userLocation.value ?? LatLng(0, 0),
@@ -494,7 +496,7 @@ class MapScreen extends StatelessWidget {
     LatLng position,
   ) async {
     final selectedHit = controller.findNearestRoutePoint(position);
-
+    final address = await getAddressFromLatLng(position);
     if (selectedHit == null) {
       AppSnackBar.showSnackbar(
         context: context,
@@ -519,6 +521,8 @@ class MapScreen extends StatelessWidget {
 
     InsidentBottomSheet.incidentSheet(
       context,
+      routeReportData: controller.routeReportData,
+      address: address,
       onReportSubmitted: () {
         log("----------${controller.incidentPolylines.length}");
         reportsController.createMapIncidentReport(
@@ -530,4 +534,53 @@ class MapScreen extends StatelessWidget {
       },
     );
   }
+  // Reverse geocode to get address from coordinates
+  Future<String> getAddressFromLatLng(LatLng location) async {
+    try {
+     
+      final placemarks = await placemarkFromCoordinates(
+        location.latitude,
+        location.longitude,
+      );
+
+      if (placemarks.isNotEmpty) {
+        final place = placemarks.first;
+        final addressParts = <String>[];
+
+        if (place.street != null && place.street!.isNotEmpty) {
+          addressParts.add(place.street!);
+        }
+        if (place.subLocality != null && place.subLocality!.isNotEmpty) {
+          addressParts.add(place.subLocality!);
+        }
+        if (place.locality != null && place.locality!.isNotEmpty) {
+          addressParts.add(place.locality!);
+        }
+        if (place.administrativeArea != null &&
+            place.administrativeArea!.isNotEmpty) {
+          addressParts.add(place.administrativeArea!);
+        }
+        if (place.country != null && place.country!.isNotEmpty) {
+          addressParts.add(place.country!);
+        }
+
+         return addressParts.isNotEmpty
+            ? addressParts.join(', ')
+            : 'Unknown Location';
+      } else {
+        return 'Unknown Location';
+      }
+    } catch (e) {
+      debugPrint('Error reverse geocoding: $e');
+      Fluttertoast.showToast(
+        msg: 'Failed to get address for selected location',
+        toastLength: Toast.LENGTH_SHORT,
+        gravity: ToastGravity.BOTTOM,
+      );
+    } finally  {
+      return 'Unknown Location';
+    }
+  }
+
+  
 }

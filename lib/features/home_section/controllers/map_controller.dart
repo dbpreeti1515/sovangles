@@ -12,6 +12,7 @@ import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_image_png.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
 import 'package:sovangels/features/home_section/repository/home_repo.dart';
+import 'package:sovangels/features/home_section/models/route_report_model.dart';
 
 class MapController extends GetxController {
   // -------------------------Context------------------------------
@@ -55,6 +56,8 @@ class MapController extends GetxController {
   final RxString selectedRouteId = ''.obs; // ID of the currently selected route
 
   Rx<BitmapDescriptor?> customIcon = Rx<BitmapDescriptor?>(null); // Alert Icon
+
+final RxList<RouteReportData> routeReportData = <RouteReportData>[].obs;
 
   final Map<String, List<LatLng>> routePoints =
       {}; // Map of route IDs to their decoded coordinate points
@@ -706,31 +709,22 @@ class MapController extends GetxController {
     try {
       final response = await userRepo.getEncodedPolyline(encodedPolyline);
 
-      if (response['status'] == true && response['data'] != null) {
-        final List<dynamic> reportRoutes = response['data'];
+      // Parse response using RouteReportModel
+      final routeReportModel = RouteReportModel.fromJson(response);
 
+      if (routeReportModel.status == true && routeReportModel.data != null) {
         // Process each report route and add markers
-        for (var reportRoute in reportRoutes) {
-          final String? routeId = reportRoute['_id'];
-          final dynamic latValue = reportRoute['lat'];
-          final dynamic lngValue = reportRoute['lng'];
-
-          double? lat;
-          double? lng;
-
-          if (latValue != null) {
-            lat = latValue is double ? latValue : (latValue as num).toDouble();
-          }
-          if (lngValue != null) {
-            lng = lngValue is double ? lngValue : (lngValue as num).toDouble();
-          }
+        routeReportData.value = routeReportModel.data!;
+        for (var reportRoute in routeReportModel.data!) {
+          final String? routeId = reportRoute.sId;
+          final double? lat = reportRoute.lat;
+          final double? lng = reportRoute.lng;
 
           if (routeId != null && lat != null && lng != null) {
             final position = LatLng(lat, lng);
 
             // Add marker for the incident
             addMarker(position);
-            
 
             // Try to find the nearest route point and mark it as an incident
             final hit = findNearestRoutePoint(position, thresholdInMeters: 200);
