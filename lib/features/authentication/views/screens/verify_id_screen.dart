@@ -105,7 +105,7 @@ class VerifyIdScreen extends StatelessWidget {
                           await profileController.startVerificationFlow(
                             context,
                           );
-                          if (context.mounted) { 
+                          if (context.mounted) {
                             context.go(AppConstants.bottomBarRoute, extra: 4);
                           }
                         },
@@ -115,7 +115,7 @@ class VerifyIdScreen extends StatelessWidget {
                 origin == "Auth_FLow"
                     ? GestureDetector(
                         onTap: () {
-                          context.go(AppConstants.bottomBarRoute);
+                          context.go(AppConstants.locationAccesRoute);
                         },
                         child: AppText(
                           text: AppStrings.skipForNow(context),

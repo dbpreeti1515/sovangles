@@ -12,37 +12,30 @@ class ImageView {
       barrierDismissible: true,
       barrierColor: Colors.black.withAlpha(200),
       builder: (_) {
-        return Scaffold(
-          backgroundColor: Colors.transparent,
-          body: Stack(
-            children: [
-              // Full screen image
-              SizedBox.expand(
-                child: InteractiveViewer(
-                  minScale: 1,
-                  maxScale: 4,
-                  child: CacheImage(
-                    image: image,
-                    fit: BoxFit.contain, // ✅ MOST IMPORTANT
-                  ),
+        return Stack(
+          children: [
+            // Full screen image
+            SizedBox.expand(
+              child: InteractiveViewer(
+                minScale: 1,
+                maxScale: 4,
+                child: CacheImage(
+                  image: image,
+                  fit: BoxFit.contain, // ✅ MOST IMPORTANT
                 ),
               ),
+            ),
 
-              // Close button
-              Positioned(
-                top: MediaQuery.of(context).padding.top + 12,
-                right: 16,
-                child: IconButton(
-                  icon: const Icon(
-                    Icons.close,
-                    color: AppColors.white,
-                    size: 25,
-                  ),
-                  onPressed: () => Navigator.pop(context),
-                ),
+            // Close button
+            Positioned(
+              top: MediaQuery.of(context).padding.top + 12,
+              right: 16,
+              child: IconButton(
+                icon: const Icon(Icons.close, color: AppColors.white, size: 25),
+                onPressed: () => Navigator.pop(context),
               ),
-            ],
-          ),
+            ),
+          ],
         );
       },
     );

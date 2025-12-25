@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-
-import '../models/route_report_model.dart';
-import '../repository/home_repo.dart';
+import 'package:sovangels/features/home_section/models/get_report_detail_model.dart';
+import 'package:sovangels/features/home_section/models/route_report_model.dart';
+import 'package:sovangels/features/home_section/repository/home_repo.dart';
 
 class IncidentSheetController extends GetxController {
   final formKey = GlobalKey<FormState>();
@@ -18,8 +18,8 @@ class IncidentSheetController extends GetxController {
   // Incident tags
   final RxList<String> incidentTags = <String>[].obs;
 
-  // Incident reports list
-  final RxList<RouteReportData> incidents = <RouteReportData>[].obs;
+  // Incident reports list - supports both RouteReportData and ReportDetailData
+  final RxList<dynamic> incidents = <dynamic>[].obs;
 
   // Track like/dislike states for each incident
   final RxMap<int, bool> likedIncidents = <int, bool>{}.obs;
@@ -29,14 +29,26 @@ class IncidentSheetController extends GetxController {
   final RxMap<int, bool> isLiking = <int, bool>{}.obs;
   final RxMap<int, bool> isDisliking = <int, bool>{}.obs;
 
+  // Helper method to get report ID from either type
+  String? _getReportId(dynamic incident) {
+    if (incident is RouteReportData) {
+      return incident.sId;
+    } else if (incident is ReportDetailData) {
+      return incident.sId;
+    }
+    return null;
+  }
+
   // Toggle like for an incident
   Future<void> toggleLike(int index) async {
     if (index >= incidents.length) return;
-    if (isLiking[index] == true)
+    if (isLiking[index] == true) {
       return; // Prevent multiple simultaneous requests
+    }
 
     final incident = incidents[index];
-    if (incident.sId == null || incident.sId!.isEmpty) return;
+    final reportId = _getReportId(incident);
+    if (reportId == null || reportId.isEmpty) return;
 
     final wasLiked = likedIncidents[index] == true;
 
@@ -50,7 +62,7 @@ class IncidentSheetController extends GetxController {
     isLiking[index] = true;
 
     try {
-      final response = await homeRepo.reportSupport(incident.sId!, 'like');
+      final response = await homeRepo.reportSupport(reportId, 'like');
 
       if (response['status'] == true) {
         // API call successful, UI already updated
@@ -81,11 +93,13 @@ class IncidentSheetController extends GetxController {
   // Toggle dislike for an incident
   Future<void> toggleDislike(int index) async {
     if (index >= incidents.length) return;
-    if (isDisliking[index] == true)
+    if (isDisliking[index] == true) {
       return; // Prevent multiple simultaneous requests
+    }
 
     final incident = incidents[index];
-    if (incident.sId == null || incident.sId!.isEmpty) return;
+    final reportId = _getReportId(incident);
+    if (reportId == null || reportId.isEmpty) return;
 
     final wasDisliked = dislikedIncidents[index] == true;
 
@@ -99,7 +113,7 @@ class IncidentSheetController extends GetxController {
     isDisliking[index] = true;
 
     try {
-      final response = await homeRepo.reportSupport(incident.sId!, 'dislike');
+      final response = await homeRepo.reportSupport(reportId, 'dislike');
 
       if (response['status'] == true) {
         // API call successful, UI already updated
@@ -139,13 +153,23 @@ class IncidentSheetController extends GetxController {
     timeAgo.value = timeAgoText;
   }
 
-  // Update incidents list
-  void updateIncidents(List<RouteReportData> newIncidents) {
+  // Update incidents list - supports both types
+  void updateIncidents(List<dynamic> newIncidents) {
     incidents.value = newIncidents;
   }
 
-  // Add new incident
-  void addIncident(RouteReportData incident) {
+  // Add new incident - supports both types
+  void addIncident(dynamic incident) {
     incidents.add(incident);
+  }
+
+  // Update incidents from RouteReportData list
+  void updateRouteReportIncidents(List<RouteReportData> newIncidents) {
+    incidents.value = newIncidents;
+  }
+
+  // Update incidents from ReportDetailData list
+  void updateReportDetailIncidents(List<ReportDetailData> newIncidents) {
+    incidents.value = newIncidents;
   }
 }

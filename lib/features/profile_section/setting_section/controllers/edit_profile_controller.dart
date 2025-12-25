@@ -54,9 +54,11 @@ class EditProfileController extends GetxController {
     try {
       context.loaderOverlay.show();
 
+      final newPhoneNumber =
+          "+${phoneController.value.countryCode}${phoneController.value.nsn}";
+
       final body = {
-        "phoneNo":
-            "+${phoneController.value.countryCode}${phoneController.value.nsn}",
+        "phoneNo": newPhoneNumber,
         "fullName": nameController.text.trim(),
         "email": emailController.text.trim(),
       };
@@ -65,36 +67,29 @@ class EditProfileController extends GetxController {
       final model = UpdateProfileModel.fromJson(response);
 
       if (model.status == true) {
-        // Update local user model
+        // 🔥 Phone verification flow
+        if (model.verifyPhoneNumber == true) {
+          if (context.mounted) {
+            context.loaderOverlay.hide();
+            context.push(
+              AppConstants.verifyNewNumberRoute,
+              extra: {"number": newPhoneNumber},
+            );
+          }
+          return;
+        }
+
+        // ✅ Normal update (no verification)
         currentUserController.userModel.update((user) {
           if (user != null) {
             user.data?.fullName = nameController.text.trim();
             user.data?.email = emailController.text.trim();
-            user.data?.phoneNo =
-                "+${phoneController.value.countryCode}${phoneController.value.nsn}";
+            user.data?.phoneNo = newPhoneNumber;
           }
         });
 
         await currentUserController.getCurrentUser();
 
-        // --- 🔥 CHECK IF PHONE VERIFICATION REQUIRED ---
-        if (model.verifyPhoneNumber == true) {
-          final phoneNumber =
-              "+${phoneController.value.countryCode}${phoneController.value.nsn}";
-
-          if (context.mounted) {
-            context.loaderOverlay.hide();
-
-            // Redirect to Verify New Number Screen
-            context.push(
-              AppConstants.verifyNewNumberRoute,
-              extra: {"number": phoneNumber},
-            );
-          }
-          return; // stop further execution
-        }
-
-        // Normal profile update success (no verification required)
         if (context.mounted) {
           context.pop();
           AppSnackBar.showSnackbar(
@@ -103,12 +98,8 @@ class EditProfileController extends GetxController {
           );
         }
       }
-    } catch (e) {
-      log(e.toString());
     } finally {
-      if (context.mounted) {
-        context.loaderOverlay.hide();
-      }
+      if (context.mounted) context.loaderOverlay.hide();
     }
   }
 
