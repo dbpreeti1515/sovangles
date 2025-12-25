@@ -157,4 +157,21 @@ class UserPreferences {
   Future<void> removeUserData() async {
     await _storage.removeData('user_data');
   }
+
+  //------------------------------------ Emergency SnackBar Status Management ------------------------------------//
+
+  // -- Set emergency snackbar status
+  Future<void> setEmergencySnackBarStatus(bool isActive) async {
+    await _storage.writeData('emergencySnackBarActive', isActive);
+  }
+
+  // -- Get emergency snackbar status
+  Future<bool> getEmergencySnackBarStatus() async {
+    return _storage.readData<bool>('emergencySnackBarActive') ?? false;
+  }
+
+  // -- Remove emergency snackbar status
+  Future<void> removeEmergencySnackBarStatus() async {
+    await _storage.removeData('emergencySnackBarActive');
+  }
 }

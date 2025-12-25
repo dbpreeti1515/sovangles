@@ -97,6 +97,8 @@ void emergencySnackBar({
     if (context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(snackBar);
       controller.isSnackBarActive.value = true;
+      // Save status to local storage
+      controller.saveEmergencySnackBarStatus(true);
     }
   });
 }

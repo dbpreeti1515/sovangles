@@ -6,6 +6,7 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:go_router/go_router.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:sovangels/data/data sources/local/user_prefrence.dart';
 import 'package:sovangels/features/home_section/repository/home_repo.dart';
 import 'package:sovangels/features/sos_section/views/widgets/emergency_snackbar.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
@@ -24,12 +25,56 @@ class SosController extends GetxController {
   final RxInt _emergencyTime = 30.obs;
 
   final Rx<Position?> _userPosition = Rx<Position?>(null);
+  final UserPreferences _userPreferences = UserPreferences();
 
   bool get isSosActive => _isSosActive.value;
   int get emergencyCount => _emergencyCount.value;
   int get nearbyUsersCount => _nearbyUsersCount.value;
   int get emergencyContactsCount => _emergencyContactsCount.value;
   int get emergencyTime => _emergencyTime.value;
+
+  @override
+  void onInit() {
+    super.onInit();
+    _loadEmergencySnackBarStatus();
+  }
+
+  // Load emergency snackbar status from local storage
+  Future<void> _loadEmergencySnackBarStatus() async {
+    try {
+      final isActive = await _userPreferences.getEmergencySnackBarStatus();
+      isSnackBarActive.value = isActive;
+    } catch (e) {
+      log('Error loading emergency snackbar status: $e');
+    }
+  }
+
+  // Save emergency snackbar status to local storage
+  Future<void> saveEmergencySnackBarStatus(bool isActive) async {
+    try {
+      await _userPreferences.setEmergencySnackBarStatus(isActive);
+      isSnackBarActive.value = isActive;
+    } catch (e) {
+      log('Error saving emergency snackbar status: $e');
+    }
+  }
+
+  // Restore emergency snackbar if it was active
+  Future<void> restoreEmergencySnackBar() async {
+    try {
+      final isActive = await _userPreferences.getEmergencySnackBarStatus();
+      if (isActive && context != null && context!.mounted) {
+        final alertTitle = AppStrings.alertSentSuccessfully(context!);
+        Future.delayed(const Duration(milliseconds: 500), () {
+          if (context != null && context!.mounted) {
+            emergencySnackBar(context: context!, title: alertTitle);
+          }
+        });
+      }
+    } catch (e) {
+      log('Error restoring emergency snackbar: $e');
+    }
+  }
 
   Future<bool> requestLocationPermission() async {
     final serviceEnabled = await Geolocator.isLocationServiceEnabled();
@@ -134,8 +179,13 @@ class SosController extends GetxController {
         await shareCurrentLocationToWhatsApp();
         // Fluttertoast.showToast(msg: response['message'] ?? '');
       }
-    } catch (e) {
-      Fluttertoast.showToast(msg: AppStrings.somethingWentWrong(context!));
+    } catch (e, stackTrace) {
+      log('error: $e');
+      log('stackTrace: $stackTrace');
+      Fluttertoast.showToast(
+        msg: e.toString().replaceAll("Error during communication", ''),
+      );
+      context?.pop();
     } finally {
       isLoading.value = false;
     }
@@ -150,12 +200,14 @@ class SosController extends GetxController {
         log('response: ${response['message']}');
         Fluttertoast.showToast(msg: response['message'] ?? '');
         ScaffoldMessenger.of(context!).hideCurrentSnackBar();
-        isSnackBarActive.value = false;
+        await saveEmergencySnackBarStatus(false);
         context?.pop();
         context?.pop();
       }
-    } catch (e) {
-      Fluttertoast.showToast(msg: AppStrings.somethingWentWrong(context!));
+    } catch (e, stackTrace) {
+      log('error: $e');
+      log('stackTrace: $stackTrace');
+      context?.pop();
     } finally {
       isLoading.value = false;
     }
