@@ -52,9 +52,7 @@ class _HomeScreenState extends State<HomeScreen> {
           if (Get.isRegistered<SosController>()) {
             sosController = Get.find<SosController>();
             // Update context if needed
-            if (sosController.context == null) {
-              sosController.context = context;
-            }
+            sosController.context ??= context;
           } else {
             sosController = Get.put(SosController(context: context));
           }

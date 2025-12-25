@@ -101,6 +101,7 @@ Widget buildIncidentCard(
                     ? DecorationImage(
                         image: NetworkImage(_getProfilePicture(incident)!),
                         fit: BoxFit.cover,
+                   
                       )
                     : null,
               ),
@@ -290,6 +291,15 @@ Widget buildIncidentCard(
                                     color: AppColors.greyText3,
                                     size: sizer.w(24),
                                   ),
+                                );
+                              },
+                              loadingBuilder: (context, child, loadingProgress) {
+                                if (loadingProgress == null) return child;
+                                return Container(
+                                  width: sizer.w(110),
+                                  height: sizer.h(74),
+                                  color: AppColors.grey2,
+                                  child: Center(child: CircularProgressIndicator(color: AppColors.goldenAmber2,)),
                                 );
                               },
                             ),
