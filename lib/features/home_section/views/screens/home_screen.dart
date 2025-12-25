@@ -42,6 +42,28 @@ class _HomeScreenState extends State<HomeScreen> {
       await mapController.requestLocationPermission(context);
     });
     mapController.loadCustomMarkerIcon(context);
+
+    // Restore emergency snackbar if it was active
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (mounted) {
+        try {
+          // Try to find existing controller, or create new one
+          SosController sosController;
+          if (Get.isRegistered<SosController>()) {
+            sosController = Get.find<SosController>();
+            // Update context if needed
+            if (sosController.context == null) {
+              sosController.context = context;
+            }
+          } else {
+            sosController = Get.put(SosController(context: context));
+          }
+          await sosController.restoreEmergencySnackBar();
+        } catch (e) {
+          log('Error restoring emergency snackbar: $e');
+        }
+      }
+    });
   }
 
   final CurrentUserController currentUserController = Get.put(
