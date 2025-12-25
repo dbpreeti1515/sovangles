@@ -122,26 +122,44 @@ Widget buildIncidentCard(
           ],
         ),
         SizedBox(height: sizer.h(8)),
-        // Incident type tag
+        // Incident type tags - ListView with clip
         (incident.incidentType != null && incident.incidentType!.isNotEmpty)
-            ? Container(
-                padding: EdgeInsets.symmetric(
-                  horizontal: sizer.w(12),
-                  vertical: sizer.h(6),
-                ),
-                decoration: BoxDecoration(
-                  color: AppColors.lightRed, // Light pink
-                  borderRadius: BorderRadius.circular(sizer.w(14)),
-                ),
-                child: AppText(
-                  text: incident.incidentType!.first.name ?? '',
-                  fontSize: sizer.w(12),
-                  fontWeight: FontWeight.w600,
-                  color: AppColors.red,
+            ? ClipRRect(
+                borderRadius: BorderRadius.circular(sizer.w(14)),
+                child: SizedBox(
+                  height: sizer.h(30),
+                  child: ListView.builder(
+                    scrollDirection: Axis.horizontal,
+                    itemCount: incident.incidentType!.length,
+                    itemBuilder: (context, typeIndex) {
+                      final incidentType = incident.incidentType![typeIndex];
+                      return Container(
+                        margin: EdgeInsets.only(
+                          right: typeIndex < incident.incidentType!.length - 1
+                              ? sizer.w(8)
+                              : 0,
+                        ),
+                        padding: EdgeInsets.symmetric(
+                          horizontal: sizer.w(12),
+                          vertical: sizer.h(6),
+                        ),
+                        decoration: BoxDecoration(
+                          color: AppColors.lightRed, // Light pink
+                          borderRadius: BorderRadius.circular(sizer.w(14)),
+                        ),
+                        child: AppText(
+                          text: incidentType.name ?? '',
+                          fontSize: sizer.w(12),
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.red,
+                        ),
+                      );
+                    },
+                  ),
                 ),
               )
             : SizedBox.shrink(),
-        SizedBox(height: sizer.h(4)),
+        SizedBox(height: sizer.h(8)),
         // Incident description box
         Container(
           width: double.infinity,

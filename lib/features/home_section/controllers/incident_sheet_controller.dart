@@ -16,7 +16,7 @@ class IncidentSheetController extends GetxController {
   final Rx<TextEditingController> descriptionController =
       Rx<TextEditingController>(TextEditingController());
   // Incident tags
-  final RxList<String> incidentTags = ["High Risk"].obs;
+  final RxList<String> incidentTags = <String>[].obs;
 
   // Incident reports list
   final RxList<RouteReportData> incidents = <RouteReportData>[].obs;
