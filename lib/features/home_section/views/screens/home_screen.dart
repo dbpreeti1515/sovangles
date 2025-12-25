@@ -87,7 +87,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 zoom: mapController.zoom.value,
               ),
               webCameraControlPosition: WebCameraControlPosition.bottomLeft,
-              myLocationEnabled: false,
+              myLocationEnabled: true,
               myLocationButtonEnabled: false,
               compassEnabled: false,
               zoomControlsEnabled: true,
@@ -330,7 +330,6 @@ class _HomeScreenState extends State<HomeScreen> {
     try {
       // Collect all valid heatmap data points
       final List<WeightedLatLng> heatmapData = [];
-
 
       // Add nearby report locations
       if (mapController.heatmapPoints.isNotEmpty) {

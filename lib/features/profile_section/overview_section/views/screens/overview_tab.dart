@@ -237,7 +237,8 @@ class OverviewTab extends StatelessWidget {
                         ),
                         Spacer(),
                         AppText(
-                          text: '${userOverview?.totalScore}/100',
+                          text:
+                              '${userOverview?.totalScore ?? 0}/${userOverview?.maxPoints ?? 100}',
                           fontSize: mq.width * 0.032,
                           fontWeight: FontWeight.w400,
                           color: AppColors.green,

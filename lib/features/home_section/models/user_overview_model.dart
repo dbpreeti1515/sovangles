@@ -8,7 +8,9 @@ class UserOverviewModel {
   UserOverviewModel.fromJson(Map<String, dynamic> json) {
     status = json['status'];
     message = json['message'];
-    data = json['data'] != null ? UserOverviewData.fromJson(json['data']) : null;
+    data = json['data'] != null
+        ? UserOverviewData.fromJson(json['data'])
+        : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -33,6 +35,7 @@ class UserOverviewData {
   String? joiningDate;
   String? profileImage;
   Location? location;
+  int? maxPoints;
 
   UserOverviewData({
     this.id,
@@ -45,6 +48,7 @@ class UserOverviewData {
     this.joiningDate,
     this.profileImage,
     this.location,
+    this.maxPoints,
   });
 
   UserOverviewData.fromJson(Map<String, dynamic> json) {
@@ -60,6 +64,7 @@ class UserOverviewData {
     location = json['location'] != null
         ? Location.fromJson(json['location'])
         : null;
+    maxPoints = json['maxPoints'];
   }
 
   Map<String, dynamic> toJson() {
@@ -76,22 +81,26 @@ class UserOverviewData {
     if (location != null) {
       data['location'] = location!.toJson();
     }
+    data['maxPoints'] = maxPoints;
     return data;
   }
 }
 
 class Location {
-  String? type;
+  double? lng;
+  double? lat;
 
-  Location({this.type});
+  Location({this.lng, this.lat});
 
   Location.fromJson(Map<String, dynamic> json) {
-    type = json['type'];
+    lng = json['lng'];
+    lat = json['lat'];
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
-    data['type'] = type;
+    data['lng'] = lng;
+    data['lat'] = lat;
     return data;
   }
 }
