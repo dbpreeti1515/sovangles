@@ -193,11 +193,31 @@ class SosController extends GetxController {
         ).routerDelegate.navigatorKey.currentContext;
         final alertTitle = AppStrings.alertSentSuccessfully(context!);
 
-        context?.pop();
+        // Safely pop the context
+        try {
+          if (context != null) {
+            context!.pop();
+          } else {
+            Get.back();
+          }
+        } catch (e) {
+          // If context is deactivated, use Get.back() as fallback
+          try {
+            Get.back();
+          } catch (_) {
+            log('Could not navigate back: $e');
+          }
+        }
 
         if (snackbarContext != null) {
           Future.delayed(const Duration(milliseconds: 200), () {
-            emergencySnackBar(context: context!, title: alertTitle);
+            try {
+              if (context != null) {
+                emergencySnackBar(context: context!, title: alertTitle);
+              }
+            } catch (e) {
+              log('Could not show snackbar: $e');
+            }
           });
         }
         await shareCurrentLocationToWhatsApp();
@@ -209,7 +229,22 @@ class SosController extends GetxController {
       Fluttertoast.showToast(
         msg: e.toString().replaceAll("Error during communication", ''),
       );
-      context?.pop();
+      // Safely pop the context to avoid deactivated widget error
+      try {
+        if (context != null) {
+          context!.pop();
+        } else {
+          Get.back();
+        }
+      } catch (navigationError) {
+        // If navigation fails, try Get.back() as fallback
+        try {
+          Get.back();
+        } catch (_) {
+          // If both fail, just log the error
+          log('Could not navigate back: $navigationError');
+        }
+      }
     } finally {
       isLoading.value = false;
     }
