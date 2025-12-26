@@ -8,19 +8,41 @@ import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_json_image.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/constants/enums.dart';
-import 'package:sovangels/utils/helper/debouncing.dart';
-
-final AppDebouncer _debouncer = AppDebouncer(milliseconds: 500);
+import 'package:sovangels/utils/helper/context_helper.dart';
 
 void emergencySnackBar({
-  required BuildContext context,
+  BuildContext? context,
   required String title,
   String message = '',
   SnackbarType type = SnackbarType.success,
 }) {
-  final width = MediaQuery.sizeOf(context).width;
-  final SosController controller = Get.find();
+  // Get safe context - will try multiple sources
+  final safeContext = ContextHelper.getSafeContext(context);
 
+  if (safeContext == null) {
+    // If no context available, try to get controller and save status
+    // The snackbar will be restored when context becomes available
+    try {
+      final SosController controller = Get.find();
+      controller.isSnackBarActive.value = true;
+      controller.saveEmergencySnackBarStatus(true);
+    } catch (e) {
+      // Controller might not be registered yet
+    }
+    return;
+  }
+
+  final width = MediaQuery.sizeOf(safeContext).width;
+  SosController controller;
+
+  try {
+    controller = Get.find<SosController>();
+  } catch (e) {
+    // If controller not found, return early
+    return;
+  }
+
+  // Create snackbar with captured context for tap handler
   final snackBar = SnackBar(
     dismissDirection: DismissDirection.none,
     content: Center(
@@ -71,12 +93,41 @@ void emergencySnackBar({
                 ),
               ),
               GestureDetector(
+                behavior: HitTestBehavior.opaque,
                 onTap: () {
-                  sendEmergencyAlert(context);
+                  // Always get fresh context when tapped to handle navigation between screens
+                  // ContextHelper will try multiple sources to find a valid context
+                  BuildContext? tapContext = ContextHelper.getSafeContext();
+
+                  // If still null, try with controller's context as fallback
+                  if (tapContext == null && controller.context != null) {
+                    tapContext = ContextHelper.getSafeContext(
+                      controller.context,
+                    );
+                  }
+
+                  // If still null, try with captured safeContext as last resort
+                  if (tapContext == null) {
+                    tapContext = ContextHelper.getSafeContext(safeContext);
+                  }
+
+                  if (tapContext != null) {
+                    // Update controller's context with the fresh one
+                    controller.context = tapContext;
+                    sendEmergencyAlert(tapContext);
+                  } else {
+                    // Log error if no context found
+                    debugPrint(
+                      'Emergency snackbar: No valid context found for tap',
+                    );
+                  }
                 },
-                child: Icon(
-                  Icons.keyboard_arrow_up_rounded,
-                  color: AppColors.black,
+                child: Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: Icon(
+                    Icons.keyboard_arrow_up_rounded,
+                    color: AppColors.black,
+                  ),
                 ),
               ),
             ],
@@ -93,12 +144,52 @@ void emergencySnackBar({
     elevation: 6,
   );
 
-  _debouncer.run(() {
-    if (context.mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(snackBar);
-      controller.isSnackBarActive.value = true;
-      // Save status to local storage
-      controller.saveEmergencySnackBarStatus(true);
-    }
+  // Show snackbar immediately - no debounce delay for immediate display
+  // Use a very short delay only to ensure context is ready
+  Future.delayed(const Duration(milliseconds: 50), () {
+    _showSnackbarWithContext(snackBar, controller, safeContext);
   });
+}
+
+void _showSnackbarWithContext(
+  SnackBar snackBar,
+  SosController controller,
+  BuildContext? originalContext,
+) {
+  // Always get fresh context - this will work on any screen
+  BuildContext? contextToUse = ContextHelper.getSafeContext();
+
+  // If no context found, try with the original context
+  if (contextToUse == null) {
+    contextToUse = ContextHelper.getSafeContext(originalContext);
+  }
+
+  // If still no context, try one more time after a delay
+  if (contextToUse == null) {
+    Future.delayed(const Duration(milliseconds: 200), () {
+      final delayedContext = ContextHelper.getSafeContext();
+      if (delayedContext != null) {
+        controller.context = delayedContext;
+        ContextHelper.showSnackBar(snackBar, delayedContext);
+        controller.isSnackBarActive.value = true;
+        controller.saveEmergencySnackBarStatus(true);
+      } else {
+        // Save status even if we can't show snackbar now
+        controller.isSnackBarActive.value = true;
+        controller.saveEmergencySnackBarStatus(true);
+      }
+    });
+    return;
+  }
+
+  // Context found - show snackbar and update controller
+  controller.context = contextToUse;
+  // Store the context where snackbar is shown for later hiding
+  final scaffoldMessenger = ScaffoldMessenger.of(contextToUse);
+  scaffoldMessenger.showSnackBar(snackBar);
+  controller.isSnackBarActive.value = true;
+  // Save status to local storage
+  controller.saveEmergencySnackBarStatus(true);
+  // Note: The dialog will be automatically shown by the controller
+  // after the snackbar is displayed (handled in sos_controller.dart)
 }

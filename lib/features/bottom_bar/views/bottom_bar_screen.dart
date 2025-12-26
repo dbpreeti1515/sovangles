@@ -14,9 +14,49 @@ import 'package:sovangels/features/report_section/views/screens/reports_screen.d
 import 'package:sovangels/features/profile_section/common_screen/views/profile_screen.dart';
 import 'package:sovangels/features/sos_section/views/screens/sos_screen.dart';
 import 'package:sovangels/utils/helper/mobile_status_bar.dart';
+import 'package:sovangels/features/sos_section/controllers/sos_controller.dart';
+import 'package:sovangels/utils/helper/context_helper.dart';
+import 'dart:developer' as developer;
 
-class BottomBarScreen extends StatelessWidget {
+class BottomBarScreen extends StatefulWidget {
   const BottomBarScreen({super.key});
+
+  @override
+  State<BottomBarScreen> createState() => _BottomBarScreenState();
+}
+
+class _BottomBarScreenState extends State<BottomBarScreen> {
+  @override
+  void initState() {
+    super.initState();
+    // Update context and restore snackbar when screen is mounted
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _updateContextAndRestoreSnackbar();
+    });
+  }
+
+  void _updateContextAndRestoreSnackbar() {
+    if (!mounted) return;
+
+    try {
+      SosController sosController;
+      if (Get.isRegistered<SosController>()) {
+        sosController = Get.find<SosController>();
+      } else {
+        sosController = Get.put(SosController(context: context));
+      }
+
+      // Update context with current screen's context
+      final safeContext = ContextHelper.getSafeContext(context);
+      if (safeContext != null) {
+        sosController.context = safeContext;
+        // Restore snackbar if it was active
+        sosController.restoreEmergencySnackBar(safeContext);
+      }
+    } catch (e) {
+      developer.log('Error updating context in BottomBarScreen: $e');
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -38,6 +78,16 @@ class BottomBarScreen extends StatelessWidget {
           int index = controller.currentIndex > 2
               ? controller.currentIndex - 1
               : controller.currentIndex;
+
+          // Update context when tab changes - use a small delay to ensure screen is mounted
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            Future.delayed(const Duration(milliseconds: 100), () {
+              if (mounted) {
+                _updateContextAndRestoreSnackbar();
+              }
+            });
+          });
+
           return screens[index];
         }),
         bottomNavigationBar: Container(
