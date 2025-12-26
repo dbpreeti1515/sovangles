@@ -78,7 +78,7 @@ class AlertBottomSheet {
                           child: Icon(
                             CupertinoIcons.xmark_circle,
                             size: sizer.w(24),
-                            color: AppColors.goldenAmber,
+                            color: AppColors.primary,
                           ),
                         ),
                       ],
