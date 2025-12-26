@@ -18,6 +18,9 @@ import 'package:sovangels/utils/constants/app_svgs.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:sovangels/utils/routes/app_constants.dart';
 
+import '../../../data/data sources/local/user_prefrence.dart';
+import '../../../data/services/chat_service.dart';
+
 class AlertBottomSheet {
   static void showAlertBottomSheet(BuildContext context) {
     final sizer = AppSizer(context);
@@ -344,7 +347,11 @@ class AlertBottomSheet {
                     ],
                   )
                 : ReusableButton(
-                    onTap: () {
+                    onTap: () async {
+                      final prefs = UserPreferences();
+                      final userId = await prefs.getUserId();
+                      final sosId = alert.sosId;
+                      ChatService().sendChatRequest(userId ?? "", sosId);
                       controller.toggleButtonState(alertIndex);
                     },
                     text: controller.getButtonText(alertIndex, context),

@@ -6,16 +6,21 @@ class ChatService {
   late io.Socket socket;
   bool isConnected = false;
   String? userId;
-  String? _groupId;
+  String? _chatRoomId;
+  String? _otherUserId;
 
-  final List<Map<String, String>> _pendingMessages =
+  // Callbacks for UI updates
+  Function(String fromUserId)? onChatRequestReceived;
+  Function(String chatRoomId)? onChatStarted;
+  Function(String message, String fromUserId)? onMessageReceived;
+
+  final List<Map<String, dynamic>> _pendingMessages =
       []; // Store messages when not connected
 
-  void initializeSocket(String userId, String groupId) {
+  void initializeSocket(String userId) {
     this.userId = userId;
-    _groupId = groupId;
 
-    log("🔌 Initializing socket for $userId with group $groupId");
+    log("🔌 Initializing socket for $userId");
 
     socket = io.io(
       "https://sovangels-7zaau.ondigitalocean.app", // swap with server urls
@@ -36,8 +41,8 @@ class ChatService {
   void _setupListeners() {
     socket.onConnect((_) {
       isConnected = true;
-      log("✅ Socket connected. Rejoining group $_groupId");
-      _joinGroup();
+      log("✅ Socket connected. Joining with userId: $userId");
+      _join();
     });
 
     socket.onDisconnect((reason) {
@@ -47,12 +52,38 @@ class ChatService {
     });
 
     socket.on('reconnect', (_) {
-      log("🔁 Reconnected to socket. Rejoining group...");
-      _joinGroup();
+      log("🔁 Reconnected to socket. Rejoining...");
+      _join();
     });
 
-    socket.on('joinedGroup', (data) {
-      log("📥 Joined group successfully: $data");
+    // Listen for chat request received
+    socket.on('chat-request-received', (data) {
+      final fromUserId = data['fromUserId'] as String?;
+      if (fromUserId != null) {
+        _otherUserId = fromUserId;
+        log("📥 Chat request received from: $fromUserId");
+        onChatRequestReceived?.call(fromUserId);
+      }
+    });
+
+    // Listen for chat started
+    socket.on('chat-started', (data) {
+      final chatRoomId = data['chatRoomId'] as String?;
+      if (chatRoomId != null) {
+        _chatRoomId = chatRoomId;
+        log("💬 Chat started with room ID: $chatRoomId");
+        onChatStarted?.call(chatRoomId);
+      }
+    });
+
+    // Listen for incoming messages
+    socket.on('receive-message', (data) {
+      final message = data['message'] as String?;
+      final fromUserId = data['fromUserId'] as String?;
+      if (message != null && fromUserId != null) {
+        log("📩 New message received from $fromUserId: $message");
+        _handleNewMessage(message, fromUserId);
+      }
     });
 
     socket.on('connect_error', (err) {
@@ -63,45 +94,72 @@ class ChatService {
       // Implement more specific error messages as needed
     });
 
-    socket.on('errorMessage', (data) {
-      log("⚠️ Error from server: $data");
-      // Handle any error responses from the server
-    });
-
-    socket.on('newMessage', (data) {
-      log("📩 New message received: $data");
-      _handleNewMessage(data);
-    });
-
     socket.on('connect_timeout', (_) {
       log("⏱ Connection timeout reached.");
       // Optionally display a timeout message or retry button in UI
     });
   }
 
-  // Join the group after socket is connected
-  void _joinGroup() {
-    if (_groupId != null && isConnected) {
-      socket.emit('joinGroup', _groupId);
+  // Join socket with userId
+  void _join() {
+    if (userId != null && isConnected) {
+      socket.emit('join', {'userId': userId});
+      log("👋 Joined socket with userId: $userId");
+    }
+  }
+
+  // Accept chat request
+  void acceptChat(String fromUserId, String chatRoomId) {
+    if (isConnected && userId != null) {
+      socket.emit('chat-accepted', {
+        'fromUserId': fromUserId,
+        'toUserId': userId,
+        'chatRoomId': chatRoomId,
+      });
+      _chatRoomId = chatRoomId;
+      _otherUserId = fromUserId;
+      log("✅ Chat accepted with $fromUserId in room $chatRoomId");
+    }
+  }
+
+  void sendChatRequest(String toUserId, String sosId) {
+    if (isConnected && userId != null) {
+      socket.emit('chat-request', {
+        'fromUserId': userId,
+        'toUserId': toUserId,
+        'sosId': sosId,
+      });
+      log("🔌 Sent chat request to $toUserId for sos $sosId");
     }
   }
 
   // Function to handle receiving new messages
-  void _handleNewMessage(Map<String, dynamic> data) {
+  void _handleNewMessage(String message, String fromUserId) {
     // Process the incoming message here
-    log("💬 Received new message: ${data['text']}");
-    // You can add message to a message list and update UI
+    log("💬 Received new message from $fromUserId: $message");
+    // Call the callback to update UI
+    onMessageReceived?.call(message, fromUserId);
   }
 
-  // Send a message to the group
-  bool sendMessage(String groupId, String text) {
-    if (isConnected) {
-      socket.emit('sendMessage', {'groupId': groupId, 'text': text});
-      log("📤 Sent: $text to $groupId");
+  // Send a message to the chat room
+  bool sendMessage(String message) {
+    if (isConnected && _chatRoomId != null && userId != null) {
+      socket.emit('send-message', {
+        'chatRoomId': _chatRoomId,
+        'message': message,
+        'fromUserId': userId,
+      });
+      log("📤 Sent: $message to room $_chatRoomId");
       return true; // Return true when the message is sent successfully
     } else {
-      log("⚠️ Socket not connected. Storing message to send later.");
-      _pendingMessages.add({'groupId': groupId, 'text': text});
+      log(
+        "⚠️ Socket not connected or chat room not set. Storing message to send later.",
+      );
+      _pendingMessages.add({
+        'chatRoomId': _chatRoomId,
+        'message': message,
+        'fromUserId': userId,
+      });
       return false; // Return false when the socket is not connected
     }
   }
@@ -109,7 +167,7 @@ class ChatService {
   // Retry sending pending messages once reconnected
   void _retryPendingMessages() {
     for (var msg in _pendingMessages) {
-      socket.emit('sendMessage', msg);
+      socket.emit('send-message', msg);
     }
     _pendingMessages.clear();
   }
@@ -123,6 +181,7 @@ class ChatService {
   void handleReconnection() {
     socket.on('reconnect', (_) {
       log("🔁 Reconnected to socket.");
+      _join(); // Rejoin with userId
       _retryPendingMessages(); // Send all pending messages after reconnect
     });
   }
@@ -131,4 +190,10 @@ class ChatService {
   bool isSocketConnected() {
     return isConnected;
   }
+
+  // Get current chat room ID
+  String? get chatRoomId => _chatRoomId;
+
+  // Get other user ID
+  String? get otherUserId => _otherUserId;
 }

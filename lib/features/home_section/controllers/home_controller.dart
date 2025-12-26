@@ -32,7 +32,7 @@ class HomeScreenController extends GetxController {
   final RxSet<Marker> markers = <Marker>{}.obs; // markers for the map
   final RxBool isLoading = false.obs; // for manage a loading state
   final Rx<LatLng?> userLocation = Rx<LatLng?>(
-    null,
+    LatLng(22.7196, 75.8577),
   ); // user location (also used for initial map position)
   final RxBool isSearchLocation = false.obs; // is search location
   final RxDouble zoom = 14.0.obs; // zoom
