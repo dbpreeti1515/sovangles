@@ -78,7 +78,7 @@ class AlertBottomSheet {
                           child: Icon(
                             CupertinoIcons.xmark_circle,
                             size: sizer.w(24),
-                            color: AppColors.goldenAmber,
+                            color: AppColors.primary,
                           ),
                         ),
                       ],
@@ -216,7 +216,7 @@ class AlertBottomSheet {
                     SizedBox(height: sizer.h(3)),
                     AppText(
                       text:
-                          '${AppStrings.trustScore(context)}: ${alert.trustScorePercent}',
+                          '${AppStrings.trustScore(context)}: ${alert.trustScorePercent} %',
                       fontSize: sizer.w(12),
                       fontWeight: FontWeight.w500,
                       color: AppColors.greenText,
