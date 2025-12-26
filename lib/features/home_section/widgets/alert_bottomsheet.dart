@@ -91,7 +91,7 @@ class AlertBottomSheet {
                       if (alertController.isLoading.value) {
                         return Center(
                           child: CircularProgressIndicator(
-                            color: AppColors.primary,
+                            color: AppColors.goldenAmber,
                           ),
                         );
                       }
