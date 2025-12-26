@@ -15,6 +15,7 @@ import 'package:sovangels/utils/components/buttons/app_button.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:sovangels/features/sos_section/controllers/sos_controller.dart';
 import 'package:sovangels/features/sos_section/views/widgets/custom_containers.dart';
+import 'package:sovangels/utils/helper/context_helper.dart';
 
 Future<void> showEmergencyAlertDialog(BuildContext context) async {
   final HomeScreenController controller = Get.put(HomeScreenController());
@@ -38,8 +39,11 @@ Future<void> showEmergencyAlertDialog(BuildContext context) async {
           secondsLeft.value--;
         } else {
           t.cancel();
-          // context.pop();
-          sosController.sendEmergencyAlert();
+          // Pass the dialog's context to the controller method
+          final safeContext = ContextHelper.getSafeContext(context);
+          if (safeContext != null) {
+            sosController.sendEmergencyAlert(safeContext);
+          }
         }
       });
 
@@ -171,11 +175,12 @@ Future<void> showEmergencyAlertDialog(BuildContext context) async {
                   ReusableButton(
                     text: AppStrings.sendAlertNow(context),
                     onTap: () {
-                      // timer.cancel();
-                      // context.pop();
-                      // sendEmergencyAlert(context);
                       timer.cancel();
-                      sosController.sendEmergencyAlert();
+                      // Use safe context
+                      final safeContext = ContextHelper.getSafeContext(context);
+                      if (safeContext != null) {
+                        sosController.sendEmergencyAlert(safeContext);
+                      }
                     },
                     buttonColor: AppColors.red,
                     textColor: AppColors.white,
@@ -285,15 +290,35 @@ Widget _buildAlertPoint({
   );
 }
 
-void sendEmergencyAlert(BuildContext context) {
-  final SosController controller = Get.put(SosController(context: context));
+void sendEmergencyAlert([BuildContext? context]) {
+  // Get safe context from multiple sources
+  final effectiveContext = ContextHelper.getSafeContext(context);
 
+  // If no valid context, return early
+  if (effectiveContext == null) {
+    return;
+  }
+
+  // Get or create controller
+  SosController controller;
+  try {
+    controller = Get.find<SosController>();
+    // Update context if controller exists
+    controller.context = effectiveContext;
+  } catch (e) {
+    controller = Get.put(SosController(context: effectiveContext));
+  }
+
+  // Ensure we have a context with MaterialLocalizations for the dialog
+  // The builder context will automatically have MaterialLocalizations
+  // since it's within the MaterialApp tree when useRootNavigator is true
   showDialog(
-    context: context,
+    context: effectiveContext,
     barrierDismissible: false,
-    builder: (context) {
-      AppSizer as = AppSizer(context);
-      var mq = MediaQuery.of(context).size;
+    useRootNavigator: true,
+    builder: (builderContext) {
+      AppSizer as = AppSizer(builderContext);
+      var mq = MediaQuery.of(builderContext).size;
       // Start countdown
 
       return Dialog(
@@ -320,7 +345,7 @@ void sendEmergencyAlert(BuildContext context) {
                 SizedBox(height: as.h(10)),
                 // Title
                 AppText(
-                  text: AppStrings.alertSentSuccessfully(context),
+                  text: AppStrings.alertSentSuccessfully(builderContext),
                   fontSize: as.w(20),
                   fontWeight: FontWeight.w600,
                   color: AppColors.greenText,
@@ -330,7 +355,9 @@ void sendEmergencyAlert(BuildContext context) {
 
                 // Description
                 AppText(
-                  text: AppStrings.alertSentSuccessfullyDescription(context),
+                  text: AppStrings.alertSentSuccessfullyDescription(
+                    builderContext,
+                  ),
                   fontSize: as.w(14),
                   color: AppColors.greenText2,
                   textAlign: TextAlign.center,
@@ -341,7 +368,7 @@ void sendEmergencyAlert(BuildContext context) {
 
                 CommonContainer(
                   imageUrl: AppSvgs.groupIcon,
-                  title: AppStrings.nearbyUsersNotified(context),
+                  title: AppStrings.nearbyUsersNotified(builderContext),
                   value: "${controller.nearbyUsersCount} users",
                   containerColor: AppColors.greenContainer,
                   userContainerColor: AppColors.greenText3,
@@ -352,7 +379,7 @@ void sendEmergencyAlert(BuildContext context) {
 
                 CommonContainer(
                   imageUrl: AppSvgs.emergencyCallingIcon,
-                  title: AppStrings.emergencyContacts(context),
+                  title: AppStrings.emergencyContacts(builderContext),
                   value: "${controller.emergencyContactsCount} Contacted",
                   containerColor: AppColors.blueContainer,
                   userContainerColor: AppColors.blueText2,
@@ -385,7 +412,7 @@ void sendEmergencyAlert(BuildContext context) {
                             ),
                             SizedBox(width: as.w(6)),
                             AppText(
-                              text: AppStrings.alertActive(context),
+                              text: AppStrings.alertActive(builderContext),
                               fontWeight: FontWeight.w500,
                               fontSize: as.w(14),
                               color: AppColors.brownText,
@@ -394,7 +421,9 @@ void sendEmergencyAlert(BuildContext context) {
                         ),
                         SizedBox(width: as.w(10)),
                         AppText(
-                          text: AppStrings.alertActiveDescription(context),
+                          text: AppStrings.alertActiveDescription(
+                            builderContext,
+                          ),
                           fontSize: as.w(14),
                           color: AppColors.brownText2,
                           fontWeight: FontWeight.w400,
@@ -408,7 +437,7 @@ void sendEmergencyAlert(BuildContext context) {
                 Align(
                   alignment: Alignment.centerLeft,
                   child: AppText(
-                    text: AppStrings.whileYouWait(context),
+                    text: AppStrings.whileYouWait(builderContext),
                     fontSize: as.w(14),
                     fontWeight: FontWeight.w500,
                     color: AppColors.black1,
@@ -417,19 +446,23 @@ void sendEmergencyAlert(BuildContext context) {
                 SizedBox(height: as.h(5)),
                 _buildAlertPoint(
                   as: as,
-                  text: AppStrings.stayInAWellLitPublicAreaIfPossible(context),
+                  text: AppStrings.stayInAWellLitPublicAreaIfPossible(
+                    builderContext,
+                  ),
                 ),
                 _buildAlertPoint(
                   as: as,
-                  text: AppStrings.keepYourPhoneVisibleAndCharged(context),
+                  text: AppStrings.keepYourPhoneVisibleAndCharged(
+                    builderContext,
+                  ),
                 ),
                 _buildAlertPoint(
                   as: as,
-                  text: AppStrings.lookForApproachingHelp(context),
+                  text: AppStrings.lookForApproachingHelp(builderContext),
                 ),
                 _buildAlertPoint(
                   as: as,
-                  text: AppStrings.call911IfInImmediateDanger(context),
+                  text: AppStrings.call911IfInImmediateDanger(builderContext),
                 ),
 
                 // Align(
@@ -449,17 +482,23 @@ void sendEmergencyAlert(BuildContext context) {
                 SizedBox(height: as.h(15)),
 
                 ReusableButton(
-                  text: AppStrings.iAmSafe(context),
+                  text: AppStrings.iAmSafe(builderContext),
                   onTap: () {
-                    AppBottomSheet.showCustomBottomSheet(
-                      context,
-                      submitTap: () {
-                        controller.cancelEmergencyAlert();
-                      },
-                      yesText: AppStrings.yes(context),
-                      noText: AppStrings.no(context),
-                      message: AppStrings.iAmSafeDescription(context),
+                    final safeContext = ContextHelper.getSafeContext(
+                      builderContext,
                     );
+                    if (safeContext != null) {
+                      AppBottomSheet.showCustomBottomSheet(
+                        safeContext,
+                        submitTap: () {
+                          // Pass builderContext to ensure the dialog can be closed
+                          controller.cancelEmergencyAlert(builderContext);
+                        },
+                        yesText: AppStrings.yes(safeContext),
+                        noText: AppStrings.no(safeContext),
+                        message: AppStrings.iAmSafeDescription(safeContext),
+                      );
+                    }
                   },
                   buttonColor: AppColors.grey2,
                   textColor: AppColors.black1,
@@ -473,41 +512,10 @@ void sendEmergencyAlert(BuildContext context) {
 
                 SizedBox(height: as.h(10)),
                 GestureDetector(
-                  onTap: () => context.pop(),
+                  onTap: () => builderContext.pop(),
 
-                  // onTap: controller.isSnackBarActive.value
-                  //     ? () {
-                  //         // the alert is alredy activated
-                  //         Navigator.pop(context);
-                  //         Fluttertoast.showToast(
-                  //           msg: AppStrings.alertIsAlreadyActivated(context),
-                  //         );
-                  //       }
-                  //     : () async {
-                  //         final snackbarContext = GoRouter.of(
-                  //           context,
-                  //         ).routerDelegate.navigatorKey.currentContext;
-                  //         final alertTitle = AppStrings.alertSentSuccessfully(
-                  //           context,
-                  //         );
-
-                  //         context.pop();
-
-                  //         if (snackbarContext != null) {
-                  //           Future.delayed(
-                  //             const Duration(milliseconds: 200),
-                  //             () {
-                  //               emergencySnackBar(
-                  //                 context: snackbarContext,
-                  //                 title: alertTitle,
-                  //               );
-                  //             },
-                  //           );
-                  //         }
-                  //         await controller.shareCurrentLocationToWhatsApp();
-                  //       },
                   child: AppText(
-                    text: AppStrings.keepAlertActiveAndClose(context),
+                    text: AppStrings.keepAlertActiveAndClose(builderContext),
                     fontSize: as.w(14),
                     fontWeight: FontWeight.w500,
                     color: AppColors.red,
@@ -527,7 +535,7 @@ void sendEmergencyAlert(BuildContext context) {
                     SizedBox(width: as.w(6)),
                     AppText(
                       text:
-                          "${AppStrings.alertSent(context)} ${controller.emergencyTime} ${AppStrings.secondsAgo(context)}",
+                          "${AppStrings.alertSent(builderContext)} ${controller.emergencyTime} ${AppStrings.secondsAgo(builderContext)}",
                       fontSize: as.w(13),
                       fontWeight: FontWeight.w400,
                       color: AppColors.greyText,
