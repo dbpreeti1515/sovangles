@@ -28,6 +28,7 @@ class AlertBottomSheet {
 
     // Get user location for distance calculation
     alertController.getCurrentUserLocation();
+    alertController.fetchNearbyAlerts();
 
     showModalBottomSheet(
       context: context,
@@ -77,7 +78,7 @@ class AlertBottomSheet {
                           child: Icon(
                             CupertinoIcons.xmark_circle,
                             size: sizer.w(24),
-                            color: AppColors.primary,
+                            color: AppColors.goldenAmber,
                           ),
                         ),
                       ],
