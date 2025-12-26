@@ -113,24 +113,23 @@ class HelpSupportScreen extends StatelessWidget {
                 ),
               ),
       ),
-      bottomNavigationBar: SafeArea(
-        child: Container(
-          height: sizer.h(98),
-          width: sizer.w(402),
-          decoration: BoxDecoration(
-            color: AppColors.white,
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withAlpha((.2 * 255).round()),
-                blurRadius: 5,
-                offset: const Offset(0, 1),
-              ),
-            ],
-          ),
-          padding: EdgeInsets.symmetric(
-            horizontal: sizer.w(22),
-            vertical: sizer.h(22),
-          ),
+      bottomNavigationBar: Container(
+        width: sizer.w(402),
+        decoration: BoxDecoration(
+          color: AppColors.white,
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withAlpha((.2 * 255).round()),
+              blurRadius: 5,
+              offset: const Offset(0, 1),
+            ),
+          ],
+        ),
+        padding: EdgeInsets.symmetric(
+          horizontal: sizer.w(22),
+          vertical: sizer.h(22),
+        ),
+        child: SafeArea(
           child: AppButton(
             text: AppStrings.submit(context),
             color: AppColors.goldenAmber2,
