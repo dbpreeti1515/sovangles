@@ -10,7 +10,7 @@ plugins {
 android {
     namespace "com.app.sovangles"
     compileSdkVersion flutter.compileSdkVersion
-           // ndkVersion flutter.ndkVersion
+    ndkVersion flutter.ndkVersion
 
     compileOptions {
         coreLibraryDesugaringEnabled true

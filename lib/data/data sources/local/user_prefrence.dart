@@ -56,6 +56,9 @@ class UserPreferences {
   Future<String?> getUserName() async {
     return _storage.readData<String>('user_name');
   }
+  Future<String?> getUserId() async {
+    return _storage.readData<String>('user_id');
+  }
 
   // -- Get token (auth token)
   Future<String?> getToken() async {
