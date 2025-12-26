@@ -67,19 +67,20 @@ class AlertController extends GetxController {
 
   // Calculate distance between user and alert location
   String calculateDistance(NearbyAlertUser alert) {
-    if (currentUserPosition == null || alert.location.coordinates.length < 2) {
+    if (currentUserPosition == null ||
+        (alert.location?.coordinates.length ?? 0) < 2) {
       return '';
     }
 
     try {
-      final alertLat = alert.location.coordinates[1];
-      final alertLng = alert.location.coordinates[0];
+      final alertLat = alert.location?.coordinates[1];
+      final alertLng = alert.location?.coordinates[0];
 
       final distanceInMeters = Geolocator.distanceBetween(
         currentUserPosition!.latitude,
         currentUserPosition!.longitude,
-        alertLat,
-        alertLng,
+        alertLat ?? 0.0,
+        alertLng ?? 0.0,
       );
 
       if (distanceInMeters < 1000) {
