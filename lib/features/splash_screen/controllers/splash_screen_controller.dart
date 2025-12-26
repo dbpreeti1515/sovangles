@@ -7,6 +7,8 @@ import 'package:sovangels/data/data%20sources/local/user_prefrence.dart';
 import 'package:sovangels/utils/constants/app_image_png.dart';
 import 'package:sovangels/utils/routes/app_constants.dart';
 
+import '../../../data/services/chat_service.dart';
+
 class SplashScreenController extends GetxController {
   void startSplashTimer(BuildContext context, {Duration? duration}) {
     Timer(duration ?? Duration(milliseconds: 2300), () async {
@@ -21,6 +23,10 @@ class SplashScreenController extends GetxController {
           // Check location permission
           final hasLocationPermission = await _checkLocationPermission();
           if (hasLocationPermission) {
+            final user = await prefs.getUserId();
+            if (user != null) {
+              ChatService().initializeSocket(user);
+            }
             context.go(AppConstants.bottomBarRoute);
           } else {
             context.go(AppConstants.locationAccesRoute);
@@ -42,9 +48,9 @@ class SplashScreenController extends GetxController {
 
       // Check current permission status
       var permission = await Geolocator.checkPermission();
-      
+
       // If permission is granted or whileInUse, return true
-      if (permission == LocationPermission.whileInUse || 
+      if (permission == LocationPermission.whileInUse ||
           permission == LocationPermission.always) {
         return true;
       }

@@ -1,11 +1,8 @@
-  class NearbyAlertsModel {
+class NearbyAlertsModel {
   final bool status;
   final List<NearbyAlertUser> data;
 
-  NearbyAlertsModel({
-    required this.status,
-    required this.data,
-  });
+  NearbyAlertsModel({required this.status, required this.data});
 
   factory NearbyAlertsModel.fromJson(Map<String, dynamic> json) =>
       NearbyAlertsModel(
@@ -16,9 +13,9 @@
       );
 
   Map<String, dynamic> toJson() => {
-        "status": status,
-        "data": data.map((e) => e.toJson()).toList(),
-      };
+    "status": status,
+    "data": data.map((e) => e.toJson()).toList(),
+  };
 }
 
 // -------------------------------------------------
@@ -30,6 +27,8 @@ class NearbyAlertUser {
   final int trustScorePercent;
   final AlertLocation location;
   final String status;
+  final String sosId;
+  final String chatRoomId;
 
   NearbyAlertUser({
     required this.id,
@@ -38,6 +37,8 @@ class NearbyAlertUser {
     required this.trustScorePercent,
     required this.location,
     required this.status,
+    required this.sosId,
+    required this.chatRoomId,
   });
 
   factory NearbyAlertUser.fromJson(Map<String, dynamic> json) =>
@@ -48,16 +49,20 @@ class NearbyAlertUser {
         trustScorePercent: json["trustScorePercent"] ?? 0,
         location: AlertLocation.fromJson(json["location"]),
         status: json["status"] ?? "",
+        sosId: json["sosId"] ?? "",
+        chatRoomId: json["chatRoomId"] ?? "",
       );
 
   Map<String, dynamic> toJson() => {
-        "id": id,
-        "fullName": fullName,
-        "profileImage": profileImage,
-        "trustScorePercent": trustScorePercent,
-        "location": location.toJson(),
-        "status": status,
-      };
+    "id": id,
+    "fullName": fullName,
+    "profileImage": profileImage,
+    "trustScorePercent": trustScorePercent,
+    "location": location.toJson(),
+    "status": status,
+    "sosId": sosId,
+    "chatRoomId": chatRoomId,
+  };
 }
 
 // -------------------------------------------------
@@ -74,16 +79,16 @@ class AlertLocation {
   });
 
   factory AlertLocation.fromJson(Map<String, dynamic> json) => AlertLocation(
-        type: json["type"] ?? "",
-        coordinates: List<double>.from(
-          (json["coordinates"] as List).map((e) => e.toDouble()),
-        ),
-        fullAddress: json["fullAddress"] ?? "",
-      );
+    type: json["type"] ?? "",
+    coordinates: List<double>.from(
+      (json["coordinates"] as List).map((e) => e.toDouble()),
+    ),
+    fullAddress: json["fullAddress"] ?? "",
+  );
 
   Map<String, dynamic> toJson() => {
-        "type": type,
-        "coordinates": coordinates,
-        "fullAddress": fullAddress,
-      };
+    "type": type,
+    "coordinates": coordinates,
+    "fullAddress": fullAddress,
+  };
 }
