@@ -25,6 +25,7 @@ class AlertBottomSheet {
 
     // Get user location for distance calculation
     alertController.getCurrentUserLocation();
+    alertController.fetchNearbyAlerts();
 
     showModalBottomSheet(
       context: context,
@@ -87,7 +88,7 @@ class AlertBottomSheet {
                       if (alertController.isLoading.value) {
                         return Center(
                           child: CircularProgressIndicator(
-                            color: AppColors.primary,
+                            color: AppColors.goldenAmber,
                           ),
                         );
                       }
@@ -212,7 +213,7 @@ class AlertBottomSheet {
                     SizedBox(height: sizer.h(3)),
                     AppText(
                       text:
-                          '${AppStrings.trustScore(context)}: ${alert.trustScorePercent}',
+                          '${AppStrings.trustScore(context)}: ${alert.trustScorePercent} %',
                       fontSize: sizer.w(12),
                       fontWeight: FontWeight.w500,
                       color: AppColors.greenText,
@@ -289,10 +290,9 @@ class AlertBottomSheet {
                             // controller.toggleButtonState(alertIndex);
                             context.push(AppConstants.mapRoute);
                             Get.put(
-                              MapController(),
-                            ).destinationController.text = alert
-                                .location
-                                .fullAddress;
+                                  MapController(),
+                                ).destinationController.text =
+                                alert.location.fullAddress;
                             Get.put(MapController()).setDestinationLocation(
                               LatLng(
                                 alert.location.coordinates[1],
