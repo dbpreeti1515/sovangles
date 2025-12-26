@@ -20,21 +20,30 @@ import 'package:sovangels/utils/components/dashed_border/dashed_border.dart';
 import 'package:sovangels/utils/components/snackbar/app_snackbar.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
-import 'package:sovangels/utils/constants/app_sizer.dart'; 
+import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
 import 'package:sovangels/utils/constants/app_svgs.dart';
 
-class MapScreen extends StatelessWidget {
+class MapScreen extends StatefulWidget {
   MapScreen({super.key});
 
+  @override
+  State<MapScreen> createState() => _MapScreenState();
+}
+
+class _MapScreenState extends State<MapScreen> {
   final ReportsController reportsController = Get.put(ReportsController());
+  final MapController mapController = Get.put(MapController());
+
+  @override
+  void initState() {
+    super.initState();
+    mapController.loadCustomMarkerIcon();
+    mapController.requestLocationPermission();
+  }
 
   @override
   Widget build(BuildContext context) {
-    final MapController mapController = Get.put(
-      MapController(context: context),
-    );
-
     final AppSizer sizer = AppSizer(context);
 
     return Scaffold(
@@ -500,7 +509,7 @@ class MapScreen extends StatelessWidget {
     LatLng position,
   ) async {
     final selectedHit = controller.findNearestRoutePoint(position);
-  
+
     if (selectedHit == null) {
       AppSnackBar.showSnackbar(
         context: context,
@@ -526,7 +535,10 @@ class MapScreen extends StatelessWidget {
     InsidentBottomSheet.incidentSheet(
       context,
       routeReportData: controller.routeReportData,
-      position: LatLng(selectedHit.point.latitude.toDouble(), selectedHit.point.longitude.toDouble()),
+      position: LatLng(
+        selectedHit.point.latitude.toDouble(),
+        selectedHit.point.longitude.toDouble(),
+      ),
       onReportSubmitted: () {
         reportsController.createMapIncidentReport(
           context: context,

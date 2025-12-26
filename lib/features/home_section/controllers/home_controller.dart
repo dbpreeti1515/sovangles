@@ -107,6 +107,7 @@ class HomeScreenController extends GetxController {
       );
       final latLng = LatLng(position.latitude, position.longitude);
       userLocation.value = latLng;
+      await updateUserCurrentLocation();
 
       // addUserLocationMarker();
       await getReportNearby();
@@ -120,7 +121,6 @@ class HomeScreenController extends GetxController {
       // await animateToUserLocation();
 
       // Update user location on server after successfully getting location
-      await updateUserCurrentLocation();
 
       // Fetch nearby reports
     } catch (e, stackTrace) {

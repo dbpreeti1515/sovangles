@@ -57,7 +57,7 @@ class MapController extends GetxController {
 
   Rx<BitmapDescriptor?> customIcon = Rx<BitmapDescriptor?>(null); // Alert Icon
 
-final RxList<RouteReportData> routeReportData = <RouteReportData>[].obs;
+  final RxList<RouteReportData> routeReportData = <RouteReportData>[].obs;
 
   final Map<String, List<LatLng>> routePoints =
       {}; // Map of route IDs to their decoded coordinate points
@@ -1258,12 +1258,12 @@ final RxList<RouteReportData> routeReportData = <RouteReportData>[].obs;
   }
 
   // ------------------------- Life cycle methods -------------------------
-  @override
-  void onInit() {
-    super.onInit();
-    loadCustomMarkerIcon();
-    requestLocationPermission();
-  }
+  // @override
+  // void onInit() {
+  //   super.onInit();
+  //   loadCustomMarkerIcon();
+  //   requestLocationPermission();
+  // }
 
   @override
   void onClose() {

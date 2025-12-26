@@ -216,7 +216,7 @@ class OverviewTab extends StatelessWidget {
                               SizedBox(height: sizer.h(5)),
                               AppText(
                                 text:
-                                    'Member since ${DateFormater.formatMemberSince(userOverview?.joiningDate ?? '')}',
+                                    'Member since ${DateFormater.formatMemberSince(userOverview?.joiningDate ?? DateTime.now().toString())}',
                                 fontSize: sizer.w(14),
                                 fontWeight: FontWeight.w400,
                                 color: AppColors.grey1,
