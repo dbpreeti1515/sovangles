@@ -216,7 +216,7 @@ class AlertBottomSheet {
                     SizedBox(height: sizer.h(3)),
                     AppText(
                       text:
-                          '${AppStrings.trustScore(context)}: ${alert.trustScorePercent} %',
+                          '${AppStrings.trustScore(context)}: ${alert.trustScorePercent.toStringAsFixed(2)} %',
                       fontSize: sizer.w(12),
                       fontWeight: FontWeight.w500,
                       color: AppColors.greenText,
@@ -263,7 +263,7 @@ class AlertBottomSheet {
               SizedBox(
                 width: sizer.w(200),
                 child: AppText(
-                  text: alert.location.fullAddress,
+                  text: alert.location?.fullAddress ?? '',
                   fontSize: sizer.w(12),
                   fontWeight: FontWeight.w400,
                   color: AppColors.black1,
@@ -295,11 +295,11 @@ class AlertBottomSheet {
                             Get.put(
                                   MapController(),
                                 ).destinationController.text =
-                                alert.location.fullAddress;
+                                alert.location?.fullAddress ?? '';
                             Get.put(MapController()).setDestinationLocation(
                               LatLng(
-                                alert.location.coordinates[1],
-                                alert.location.coordinates[0],
+                                alert.location?.coordinates[1] ?? 0.0,
+                                alert.location?.coordinates[0] ?? 0.0,
                               ),
                             );
                           },
