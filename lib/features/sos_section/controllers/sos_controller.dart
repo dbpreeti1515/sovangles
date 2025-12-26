@@ -43,9 +43,12 @@ class SosController extends GetxController {
   Future<void> _loadEmergencySnackBarStatus() async {
     try {
       final isActive = await _userPreferences.getEmergencySnackBarStatus();
+      // Only set the value, but don't show snackbar here (context might not be ready)
+      // The snackbar will be restored in restoreEmergencySnackBar() when context is available
       isSnackBarActive.value = isActive;
     } catch (e) {
       log('Error loading emergency snackbar status: $e');
+      isSnackBarActive.value = false;
     }
   }
 
@@ -60,19 +63,40 @@ class SosController extends GetxController {
   }
 
   // Restore emergency snackbar if it was active
-  Future<void> restoreEmergencySnackBar() async {
+  Future<void> restoreEmergencySnackBar(BuildContext context) async {
     try {
       final isActive = await _userPreferences.getEmergencySnackBarStatus();
-      if (isActive && context != null && context!.mounted) {
-        final alertTitle = AppStrings.alertSentSuccessfully(context!);
+      if (isActive && context.mounted) {
+        // Update the context
+        this.context = context;
+        // Restore the snackbar
+        final alertTitle = AppStrings.alertSentSuccessfully(context);
         Future.delayed(const Duration(milliseconds: 500), () {
-          if (context != null && context!.mounted) {
-            emergencySnackBar(context: context!, title: alertTitle);
+          if (this.context != null && this.context!.mounted) {
+            // Show the snackbar - this will also set isSnackBarActive to true
+            emergencySnackBar(context: this.context!, title: alertTitle);
+          } else {
+            // If context is not available, reset the status
+            log(
+              'Context not available for restoring snackbar, resetting status',
+            );
+            isSnackBarActive.value = false;
+            _userPreferences.setEmergencySnackBarStatus(false);
           }
         });
+      } else {
+        // Make sure status is false if not active or context not mounted
+        isSnackBarActive.value = false;
+        if (!isActive) {
+          // Clear any stale status
+          await _userPreferences.setEmergencySnackBarStatus(false);
+        }
       }
     } catch (e) {
       log('Error restoring emergency snackbar: $e');
+      // On error, set to false to be safe
+      isSnackBarActive.value = false;
+      await _userPreferences.setEmergencySnackBarStatus(false);
     }
   }
 

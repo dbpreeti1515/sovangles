@@ -51,12 +51,12 @@ class _HomeScreenState extends State<HomeScreen> {
           SosController sosController;
           if (Get.isRegistered<SosController>()) {
             sosController = Get.find<SosController>();
-            // Update context if needed
-            sosController.context ??= context;
           } else {
             sosController = Get.put(SosController(context: context));
           }
-          await sosController.restoreEmergencySnackBar();
+          // Update context and restore snackbar
+          sosController.context = context;
+          await sosController.restoreEmergencySnackBar(context);
         } catch (e) {
           log('Error restoring emergency snackbar: $e');
         }
