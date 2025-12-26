@@ -216,6 +216,7 @@ class AlertBottomSheet {
                     SizedBox(height: sizer.h(3)),
                     AppText(
                       text:
+
                           '${AppStrings.trustScore(context)}: ${alert.trustScorePercent.toStringAsFixed(2)} %',
                       fontSize: sizer.w(12),
                       fontWeight: FontWeight.w500,

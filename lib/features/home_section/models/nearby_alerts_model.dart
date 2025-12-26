@@ -41,6 +41,7 @@ class NearbyAlertUser {
     required this.chatRoomId,
   });
 
+
   factory NearbyAlertUser.fromJson(Map<String, dynamic> json) {
     return NearbyAlertUser(
       id: json["id"] ?? "",

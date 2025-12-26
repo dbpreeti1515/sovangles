@@ -18,7 +18,7 @@ import 'package:sovangels/features/sos_section/views/widgets/custom_containers.d
 
 Future<void> showEmergencyAlertDialog(BuildContext context) async {
   final HomeScreenController controller = Get.put(HomeScreenController());
-  final SosController sosController = Get.put(SosController(context: context));
+  final SosController sosController = Get.put(SosController());
   final String fullAddress = await controller.getAddressFromCoordinates(
     controller.userLocation.value!,
   );
