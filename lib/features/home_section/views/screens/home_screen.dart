@@ -52,9 +52,7 @@ class _HomeScreenState extends State<HomeScreen> {
           if (Get.isRegistered<SosController>()) {
             sosController = Get.find<SosController>();
             // Update context if needed
-            if (sosController.context == null) {
-              sosController.context = context;
-            }
+            sosController.context ??= context;
           } else {
             sosController = Get.put(SosController(context: context));
           }
@@ -109,7 +107,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 zoom: mapController.zoom.value,
               ),
               webCameraControlPosition: WebCameraControlPosition.bottomLeft,
-              myLocationEnabled: false,
+              myLocationEnabled: true,
               myLocationButtonEnabled: false,
               compassEnabled: false,
               zoomControlsEnabled: true,

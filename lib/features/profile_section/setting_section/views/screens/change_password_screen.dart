@@ -64,7 +64,6 @@ class ChangePasswordScreen extends StatelessWidget {
                 }),
 
                 SizedBox(height: appSizer.h(10)),
-
                 // Confirm New Password Field
                 Obx(() {
                   return AppPasswordField(
@@ -86,24 +85,23 @@ class ChangePasswordScreen extends StatelessWidget {
             ),
           ),
         ),
-        bottomNavigationBar: SafeArea(
-          child: Container(
-            height: appSizer.h(98),
-            width: appSizer.w(402),
-            decoration: BoxDecoration(
-              color: AppColors.white,
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withAlpha((.2 * 255).round()),
-                  blurRadius: 5,
-                  offset: const Offset(0, 1),
-                ),
-              ],
-            ),
-            padding: EdgeInsets.symmetric(
-              horizontal: appSizer.w(22),
-              vertical: appSizer.h(22),
-            ),
+        bottomNavigationBar: Container(
+          width: appSizer.w(402),
+          decoration: BoxDecoration(
+            color: AppColors.white,
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withAlpha((.2 * 255).round()),
+                blurRadius: 5,
+                offset: const Offset(0, 1),
+              ),
+            ],
+          ),
+          padding: EdgeInsets.symmetric(
+            horizontal: appSizer.w(22),
+            vertical: appSizer.h(22),
+          ),
+          child: SafeArea(
             child: AppButton(
               text: AppStrings.submit(context),
               color: AppColors.goldenAmber2,

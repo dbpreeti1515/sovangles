@@ -44,7 +44,7 @@ class InsidentBottomSheet {
   }) {
     final sizer = AppSizer(context);
     final controller = Get.put(IncidentSheetController());
-    controller.incidents.value = routeReportData;
+    controller.updateRouteReportIncidents(routeReportData);
     // controller.locationName.value = address;
     controller.incidentTags.value =
         routeReportData.first.incidentType?.map((e) => e.name ?? '').toList() ??

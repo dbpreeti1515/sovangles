@@ -9,12 +9,78 @@ import 'package:get/get.dart';
 import 'package:timeago/timeago.dart' as timeago;
 
 import '../models/route_report_model.dart';
+import '../models/get_report_detail_model.dart';
+
+// Helper functions to extract data from either type
+String? _getUserName(dynamic incident) {
+  if (incident is RouteReportData) {
+    return incident.user?.fullName;
+  } else if (incident is ReportDetailData) {
+    return incident.user?.fullName;
+  }
+  return null;
+}
+
+String? _getProfilePicture(dynamic incident) {
+  if (incident is RouteReportData) {
+    return incident.user?.profilePicture;
+  } else if (incident is ReportDetailData) {
+    return incident.user?.profilePicture;
+  }
+  return null;
+}
+
+List<dynamic>? _getIncidentTypes(dynamic incident) {
+  if (incident is RouteReportData) {
+    return incident.incidentType;
+  } else if (incident is ReportDetailData) {
+    return incident.incidentType;
+  }
+  return null;
+}
+
+String? _getDescription(dynamic incident) {
+  if (incident is RouteReportData) {
+    return incident.description;
+  } else if (incident is ReportDetailData) {
+    return incident.description;
+  }
+  return null;
+}
+
+List<String>? _getPhotoEvidence(dynamic incident) {
+  if (incident is RouteReportData) {
+    return incident.photoEvidence;
+  } else if (incident is ReportDetailData) {
+    return incident.photoEvidence;
+  }
+  return null;
+}
+
+String? _getCreatedAt(dynamic incident) {
+  if (incident is RouteReportData) {
+    return incident.createdAt;
+  } else if (incident is ReportDetailData) {
+    return incident.createdAt;
+  }
+  return null;
+}
+
+String? _getIncidentTypeName(dynamic incidentType) {
+  // Both RouteReportModel.IncidentType and GetReportDetailModel.IncidentType
+  // have the same structure, so we can access the name property directly
+  try {
+    return incidentType?.name as String?;
+  } catch (e) {
+    return null;
+  }
+}
 
 Widget buildIncidentCard(
   BuildContext context, {
   required AppSizer sizer,
   required IncidentSheetController controller,
-  required RouteReportData incident,
+  required dynamic incident,
   required int index,
 }) {
   return Container(
@@ -30,18 +96,17 @@ Widget buildIncidentCard(
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 color: AppColors.grey2,
-                image:
-                    (incident.user?.profilePicture != null &&
-                        incident.user!.profilePicture!.isNotEmpty)
+                image: _getProfilePicture(incident) != null &&
+                        _getProfilePicture(incident)!.isNotEmpty
                     ? DecorationImage(
-                        image: NetworkImage(incident.user!.profilePicture!),
+                        image: NetworkImage(_getProfilePicture(incident)!),
                         fit: BoxFit.cover,
+                   
                       )
                     : null,
               ),
-              child:
-                  (incident.user?.profilePicture == null ||
-                      incident.user!.profilePicture!.isEmpty)
+              child: _getProfilePicture(incident) == null ||
+                      _getProfilePicture(incident)!.isEmpty
                   ? Icon(
                       Icons.person,
                       size: sizer.w(24),
@@ -53,7 +118,7 @@ Widget buildIncidentCard(
             // User name
             Expanded(
               child: AppText(
-                text: incident.user?.fullName ?? 'Unknown User',
+                text: _getUserName(incident) ?? 'Unknown User',
                 fontSize: sizer.w(14),
                 fontWeight: FontWeight.w500,
                 color: AppColors.grey1,
@@ -123,19 +188,21 @@ Widget buildIncidentCard(
         ),
         SizedBox(height: sizer.h(8)),
         // Incident type tags - ListView with clip
-        (incident.incidentType != null && incident.incidentType!.isNotEmpty)
+        (_getIncidentTypes(incident) != null &&
+                _getIncidentTypes(incident)!.isNotEmpty)
             ? ClipRRect(
                 borderRadius: BorderRadius.circular(sizer.w(14)),
                 child: SizedBox(
                   height: sizer.h(30),
                   child: ListView.builder(
                     scrollDirection: Axis.horizontal,
-                    itemCount: incident.incidentType!.length,
+                    itemCount: _getIncidentTypes(incident)!.length,
                     itemBuilder: (context, typeIndex) {
-                      final incidentType = incident.incidentType![typeIndex];
+                      final incidentType = _getIncidentTypes(incident)![typeIndex];
                       return Container(
                         margin: EdgeInsets.only(
-                          right: typeIndex < incident.incidentType!.length - 1
+                          right: typeIndex <
+                                  _getIncidentTypes(incident)!.length - 1
                               ? sizer.w(8)
                               : 0,
                         ),
@@ -148,7 +215,7 @@ Widget buildIncidentCard(
                           borderRadius: BorderRadius.circular(sizer.w(14)),
                         ),
                         child: AppText(
-                          text: incidentType.name ?? '',
+                          text: _getIncidentTypeName(incidentType) ?? '',
                           fontSize: sizer.w(12),
                           fontWeight: FontWeight.w600,
                           color: AppColors.red,
@@ -172,28 +239,29 @@ Widget buildIncidentCard(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               AppText(
-                text: incident.description ?? '',
+                text: _getDescription(incident) ?? '',
                 fontSize: sizer.w(14),
                 fontWeight: FontWeight.w400,
                 color: AppColors.black,
                 maxLines: 10,
               ),
-              if (incident.photoEvidence != null &&
-                  incident.photoEvidence!.isNotEmpty) ...[
+              if (_getPhotoEvidence(incident) != null &&
+                  _getPhotoEvidence(incident)!.isNotEmpty) ...[
                 SizedBox(height: sizer.h(12)),
                 SizedBox(
                   height: sizer.h(74),
                   child: ListView.builder(
                     scrollDirection: Axis.horizontal,
-                    itemCount: incident.photoEvidence?.length ?? 0,
+                    itemCount: _getPhotoEvidence(incident)?.length ?? 0,
                     itemBuilder: (context, imageIndex) {
+                      final photoEvidence = _getPhotoEvidence(incident);
                       return GestureDetector(
                         onTap: () {
-                          if (incident.photoEvidence != null &&
-                              incident.photoEvidence!.isNotEmpty) {
+                          if (photoEvidence != null &&
+                              photoEvidence.isNotEmpty) {
                             ImageView.showImageGallery(
                               context: context,
-                              images: incident.photoEvidence!
+                              images: photoEvidence
                                   .where((url) => url.isNotEmpty)
                                   .toList(),
                               initialIndex: imageIndex,
@@ -202,16 +270,14 @@ Widget buildIncidentCard(
                         },
                         child: Container(
                           margin: EdgeInsets.only(
-                            right:
-                                imageIndex <
-                                    (incident.photoEvidence?.length ?? 0) - 1
+                            right: imageIndex < (photoEvidence?.length ?? 0) - 1
                                 ? sizer.w(8)
                                 : 0,
                           ),
                           child: ClipRRect(
                             borderRadius: BorderRadius.circular(sizer.w(8)),
                             child: Image.network(
-                              incident.photoEvidence?[imageIndex] ?? '',
+                              photoEvidence?[imageIndex] ?? '',
                               width: sizer.w(110),
                               height: sizer.h(74),
                               fit: BoxFit.cover,
@@ -227,6 +293,15 @@ Widget buildIncidentCard(
                                   ),
                                 );
                               },
+                              loadingBuilder: (context, child, loadingProgress) {
+                                if (loadingProgress == null) return child;
+                                return Container(
+                                  width: sizer.w(110),
+                                  height: sizer.h(74),
+                                  color: AppColors.grey2,
+                                  child: Center(child: CircularProgressIndicator(color: AppColors.goldenAmber2,)),
+                                );
+                              },
                             ),
                           ),
                         ),
@@ -240,7 +315,7 @@ Widget buildIncidentCard(
               Align(
                 alignment: Alignment.centerRight,
                 child: AppText(
-                  text: _formatTime(context, incident.createdAt),
+                  text: _formatTime(context, _getCreatedAt(incident)),
                   fontSize: sizer.w(11),
                   fontWeight: FontWeight.w400,
                   color: AppColors.grey1,
