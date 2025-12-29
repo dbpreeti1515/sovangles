@@ -94,6 +94,7 @@
     "createPassword": "Créer un mot de passe",
     "currentPassword": "Mot de passe actuel",
     "confirmPassword": "Confirmer le mot de passe",
+    "enterConfirmPassword": "Saisissez la confirmation du mot de passe",
     "newPassword": "Nouveau mot de passe",
     "createNewPassword": "Créer un nouveau mot de passe",
     "confirmNewPassword": "Confirmer le nouveau mot de passe",
@@ -162,6 +163,7 @@
     "stalkingFollowing": "Filature / Harcèlement",
     "other": "Autre",
 
+    "emergencyAlertAlreadyActive": "L'alerte d'urgence est déjà active",
     "emergencyAlertTitle": "Alerte d'urgence",
     "emergencyAlertDescription": "Cela informera les utilisateurs à proximité et vos contacts d'urgence",
     "emergencyCountdown": "Envoi automatique de l'alerte dans 10\n secondes",

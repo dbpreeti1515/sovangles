@@ -23,18 +23,21 @@ class SignUpController extends GetxController {
   );
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
+  final TextEditingController confirmPasswordController = TextEditingController();
 
   // ------------------------------- Form Keys -------------------------------
   final formKey = GlobalKey<FormState>();
 
   // ---------------------Variables---------------------
   final RxBool obscurePassword = false.obs;
+  final RxBool obscureConfirmPassword = false.obs;
   final RxBool checkBox = false.obs;
 
   void clearControllers() {
     nameController.clear();
     emailController.clear();
     passwordController.clear();
+    confirmPasswordController.clear();
     phoneController.value = const PhoneNumber(isoCode: IsoCode.ES, nsn: '');
     checkBox.value = false;
   }
@@ -43,6 +46,10 @@ class SignUpController extends GetxController {
 
   void togglePasswordVisibility() {
     obscurePassword.value = !obscurePassword.value;
+  }
+
+  void toggleConfirmPasswordVisibility() {
+    obscureConfirmPassword.value = !obscureConfirmPassword.value;
   }
 
   // ----------------------Repository----------------------

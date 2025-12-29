@@ -161,6 +161,15 @@ class _BottomBarScreenState extends State<BottomBarScreen> {
     return GestureDetector(
       onTap: () {
         showEmergencyAlertDialog(context);
+        // UserPreferences().getEmergencySnackBarStatus().then((value) {
+        //   if (value == false) {
+        //     showEmergencyAlertDialog(context);
+        //   } else {
+        //     Fluttertoast.showToast(
+        //       msg: AppStrings.emergencyAlertAlreadyActive(context),
+        //     );
+        //   }
+        // });
       },
       child: SvgPicture.asset(
         AppSvgs.sosIcon,

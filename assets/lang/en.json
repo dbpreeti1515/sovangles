@@ -94,6 +94,7 @@
     "createPassword": "Create Password",
     "currentPassword": "Current Password",
     "confirmPassword": "Confirm Password",
+    "enterConfirmPassword": "Enter Confirm Password",
     "newPassword": "New Password",
     "createNewPassword": "Create New Password",
     "confirmNewPassword": "Confirm New Password",
@@ -162,6 +163,7 @@
     "stalkingFollowing": "Stalking / Following",
     "other": "Other",
   
+    "emergencyAlertAlreadyActive": "Emergency alert is already active",
     "emergencyAlertTitle": "Emergency Alert",
     "emergencyAlertDescription": "This will notify your nearby users and your emergency contacts",
     "emergencyCountdown": "Sending alert automatically in 10\n seconds",

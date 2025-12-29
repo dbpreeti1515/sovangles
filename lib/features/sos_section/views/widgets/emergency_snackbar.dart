@@ -25,7 +25,6 @@ void emergencySnackBar({
     try {
       final SosController controller = Get.find();
       controller.isSnackBarActive.value = true;
-      controller.saveEmergencySnackBarStatus(true);
     } catch (e) {
       // Controller might not be registered yet
     }
@@ -172,11 +171,9 @@ void _showSnackbarWithContext(
         controller.context = delayedContext;
         ContextHelper.showSnackBar(snackBar, delayedContext);
         controller.isSnackBarActive.value = true;
-        controller.saveEmergencySnackBarStatus(true);
       } else {
         // Save status even if we can't show snackbar now
         controller.isSnackBarActive.value = true;
-        controller.saveEmergencySnackBarStatus(true);
       }
     });
     return;
@@ -189,7 +186,6 @@ void _showSnackbarWithContext(
   scaffoldMessenger.showSnackBar(snackBar);
   controller.isSnackBarActive.value = true;
   // Save status to local storage
-  controller.saveEmergencySnackBarStatus(true);
   // Note: The dialog will be automatically shown by the controller
   // after the snackbar is displayed (handled in sos_controller.dart)
 }

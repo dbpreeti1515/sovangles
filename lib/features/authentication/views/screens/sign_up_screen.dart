@@ -181,6 +181,31 @@ class SignUpScreen extends StatelessWidget {
                                   appSizer: sizer,
                                 ),
                               ),
+                              SizedBox(height: sizer.h(8)),
+                              Obx(
+                                () => AppPasswordField(
+                                  validator: (value) =>
+                                      Validator.validateConfirmPassword(
+                                        value: value,
+                                        valController: signUpController
+                                            .passwordController
+                                            .text,
+                                        context: context,
+                                      ),
+                                  label: AppStrings.confirmPassword(context),
+                                  hintText: AppStrings.enterConfirmPassword(
+                                    context,
+                                  ),
+                                  controller: signUpController
+                                      .confirmPasswordController,
+                                  isVisible: signUpController
+                                      .obscureConfirmPassword
+                                      .value,
+                                  onToggleVisibility: signUpController
+                                      .toggleConfirmPasswordVisibility,
+                                  appSizer: sizer,
+                                ),
+                              ),
                               SizedBox(height: sizer.h(12)),
                               Row(
                                 children: [

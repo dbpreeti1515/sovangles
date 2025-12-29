@@ -262,6 +262,7 @@ class DioNetworkApiServices {
     Map<String, String>?
     headers, // Custom headers bypass the interceptor if provided
     bool useToken = false,
+    bool showToastOnError = true,
   }) async {
     // **WARNING:** The 'files' parameter here (List<Map<String, dynamic>>) is
     // inconsistent with the Dio-friendly Map<String, XFile>.
@@ -277,7 +278,7 @@ class DioNetworkApiServices {
       queryParams: queryParams,
       files: null,
       includeHeaders: useToken,
-      showToastOnError: true,
+      showToastOnError: showToastOnError,
     );
   }
 }

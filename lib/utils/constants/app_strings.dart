@@ -193,6 +193,8 @@ class AppStrings {
       _translate(context, 'currentPassword');
   static String confirmPassword(BuildContext context) =>
       _translate(context, 'confirmPassword');
+  static String enterConfirmPassword(BuildContext context) =>
+      _translate(context, 'enterConfirmPassword');
   static String newPassword(BuildContext context) =>
       _translate(context, 'newPassword');
   static String createNewPassword(BuildContext context) =>
@@ -345,6 +347,8 @@ class AppStrings {
   static String other(BuildContext context) => _translate(context, 'other');
 
   // --- SOS Screens ---
+  static String emergencyAlertAlreadyActive(BuildContext context) =>
+      _translate(context, 'emergencyAlertAlreadyActive');
   static String emergencyAlertTitle(BuildContext context) =>
       _translate(context, 'emergencyAlertTitle');
   static String emergencyAlertDescription(BuildContext context) =>
