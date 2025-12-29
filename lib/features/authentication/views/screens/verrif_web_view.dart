@@ -91,10 +91,10 @@ QUERY  : ${url?.query}
       },
       child: Scaffold(
         appBar: SimpleAppBar(
-          title: "Identity Verification",
+          title: AppStrings.identityVerificationTitle(context),
           showBackButton: true,
           leadingTap: () {
-            Fluttertoast.showToast(msg: "Identity verification not completed.");
+            Fluttertoast.showToast(msg: AppStrings.identityVerificationNotCompleted(context));
             context.pop(false);
           },
         ),

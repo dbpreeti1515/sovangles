@@ -360,5 +360,7 @@
 
     "identityVerificationNotCompleted": "Identity verification not completed.",
 
-    "youCanSelectAMaximumOf3Images": "You can select a maximum of 3 images."
+    "youCanSelectAMaximumOf3Images": "You can select a maximum of 3 images.",
+
+    "identityVerificationTitle": "Identity Verification"
   }
