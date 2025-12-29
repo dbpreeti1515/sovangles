@@ -111,6 +111,7 @@ class HomeRepo {
         url: AppUrls.getEmergencyAlertStatus,
         method: DioMethod.get,
         useToken: true,
+        showToastOnError: false,
       );
     } catch (e) {
       rethrow;

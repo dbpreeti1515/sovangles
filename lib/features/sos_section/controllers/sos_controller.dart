@@ -6,7 +6,6 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:go_router/go_router.dart';
 import 'package:share_plus/share_plus.dart';
-import 'package:sovangels/data/data sources/local/user_prefrence.dart';
 import 'package:sovangels/features/home_section/repository/home_repo.dart';
 import 'package:sovangels/features/sos_section/views/widgets/emergency_snackbar.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
@@ -28,7 +27,6 @@ class SosController extends GetxController {
   final RxInt _emergencyTime = 30.obs;
 
   final Rx<Position?> _userPosition = Rx<Position?>(null);
-  final UserPreferences _userPreferences = UserPreferences();
 
   bool get isSosActive => _isSosActive.value;
   int get emergencyCount => _emergencyCount.value;
@@ -39,36 +37,17 @@ class SosController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    _loadEmergencySnackBarStatus();
-  }
-
-  // Load emergency snackbar status from local storage
-  Future<void> _loadEmergencySnackBarStatus() async {
-    try {
-      final isActive = await _userPreferences.getEmergencySnackBarStatus();
-      // Only set the value, but don't show snackbar here (context might not be ready)
-      // The snackbar will be restored in restoreEmergencySnackBar() when context is available
-      isSnackBarActive.value = isActive;
-    } catch (e) {
-      log('Error loading emergency snackbar status: $e');
-      isSnackBarActive.value = false;
-    }
-  }
-
-  // Save emergency snackbar status to local storage
-  Future<void> saveEmergencySnackBarStatus(bool isActive) async {
-    try {
-      await _userPreferences.setEmergencySnackBarStatus(isActive);
-      isSnackBarActive.value = isActive;
-    } catch (e) {
-      log('Error saving emergency snackbar status: $e');
-    }
+    getEmergencyAlertStatus().then((value) {
+      if (value) {
+        isSnackBarActive.value = true;
+      }
+    });
   }
 
   // Restore emergency snackbar if it was active
   Future<void> restoreEmergencySnackBar([BuildContext? context]) async {
     try {
-      final isActive = await _userPreferences.getEmergencySnackBarStatus();
+      final isActive = await getEmergencyAlertStatus();
       if (isActive) {
         // Update the context if provided
         if (context != null && context.mounted) {
@@ -105,14 +84,11 @@ class SosController extends GetxController {
       } else {
         // Make sure status is false if not active
         isSnackBarActive.value = false;
-        // Clear any stale status
-        await _userPreferences.setEmergencySnackBarStatus(false);
       }
     } catch (e) {
       log('Error restoring emergency snackbar: $e');
       // On error, set to false to be safe
       isSnackBarActive.value = false;
-      await _userPreferences.setEmergencySnackBarStatus(false);
     }
   }
 
@@ -224,7 +200,6 @@ class SosController extends GetxController {
       final response = await HomeRepo().sendEmergencyAlert();
       if (response['status'] == true) {
         log('response: ${response['message']}');
-        await saveEmergencySnackBarStatus(true);
 
         // Get context BEFORE closing dialog to ensure we have valid context
         final snackbarContext = ContextHelper.getSafeContext(safeContext);
@@ -400,7 +375,6 @@ class SosController extends GetxController {
         }
 
         // Update status immediately
-        await saveEmergencySnackBarStatus(false);
         isSnackBarActive.value = false;
 
         // Show toast message
