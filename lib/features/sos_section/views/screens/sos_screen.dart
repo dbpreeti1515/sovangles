@@ -16,6 +16,7 @@ import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:sovangels/features/sos_section/controllers/sos_controller.dart';
 import 'package:sovangels/features/sos_section/views/widgets/custom_containers.dart';
 import 'package:sovangels/utils/helper/context_helper.dart';
+import 'package:sovangels/utils/helper/date_formater.dart';
 
 Future<void> showEmergencyAlertDialog(BuildContext context) async {
   final HomeScreenController controller = Get.put(HomeScreenController());
@@ -369,7 +370,8 @@ void sendEmergencyAlert([BuildContext? context]) {
                 CommonContainer(
                   imageUrl: AppSvgs.groupIcon,
                   title: AppStrings.nearbyUsersNotified(builderContext),
-                  value: "${controller.nearbyUsersCount} users",
+                  value:
+                      "${controller.sendSosData.value?.countOfNearbyUsers ?? controller.sosModel.value?.nearbyUsersCount} users",
                   containerColor: AppColors.greenContainer,
                   userContainerColor: AppColors.greenText3,
                   imageColor: AppColors.green,
@@ -380,7 +382,8 @@ void sendEmergencyAlert([BuildContext? context]) {
                 CommonContainer(
                   imageUrl: AppSvgs.emergencyCallingIcon,
                   title: AppStrings.emergencyContacts(builderContext),
-                  value: "${controller.emergencyContactsCount} Contacted",
+                  value:
+                      "${controller.sosModel.value?.emergencyContactsCount} Contacted",
                   containerColor: AppColors.blueContainer,
                   userContainerColor: AppColors.blueText2,
                   userContainerTextColor: AppColors.blueText,
@@ -535,7 +538,7 @@ void sendEmergencyAlert([BuildContext? context]) {
                     SizedBox(width: as.w(6)),
                     AppText(
                       text:
-                          "${AppStrings.alertSent(builderContext)} ${controller.emergencyTime} ${AppStrings.secondsAgo(builderContext)}",
+                          "${AppStrings.alertSent(builderContext)} ${DateFormater.timeAgo(controller.sosModel.value?.createdAt ?? DateTime.now().toString())} ${AppStrings.secondsAgo(builderContext)}",
                       fontSize: as.w(13),
                       fontWeight: FontWeight.w400,
                       color: AppColors.greyText,

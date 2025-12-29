@@ -106,9 +106,7 @@ void emergencySnackBar({
                   }
 
                   // If still null, try with captured safeContext as last resort
-                  if (tapContext == null) {
-                    tapContext = ContextHelper.getSafeContext(safeContext);
-                  }
+                  tapContext ??= ContextHelper.getSafeContext(safeContext);
 
                   if (tapContext != null) {
                     // Update controller's context with the fresh one
@@ -159,9 +157,7 @@ void _showSnackbarWithContext(
   BuildContext? contextToUse = ContextHelper.getSafeContext();
 
   // If no context found, try with the original context
-  if (contextToUse == null) {
-    contextToUse = ContextHelper.getSafeContext(originalContext);
-  }
+  contextToUse ??= ContextHelper.getSafeContext(originalContext);
 
   // If still no context, try one more time after a delay
   if (contextToUse == null) {

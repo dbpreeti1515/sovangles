@@ -158,25 +158,27 @@ class _BottomBarScreenState extends State<BottomBarScreen> {
   }
 
   Widget _buildSosButton(BuildContext context, AppSizer sizer) {
-    return GestureDetector(
-      onTap: () {
-        showEmergencyAlertDialog(context);
-        // UserPreferences().getEmergencySnackBarStatus().then((value) {
-        //   if (value == false) {
-        //     showEmergencyAlertDialog(context);
-        //   } else {
-        //     Fluttertoast.showToast(
-        //       msg: AppStrings.emergencyAlertAlreadyActive(context),
-        //     );
-        //   }
-        // });
-      },
-      child: SvgPicture.asset(
-        AppSvgs.sosIcon,
-        width: sizer.w(70),
-        height: sizer.h(70),
-      ),
-    );
+    final SosController sosController = Get.put(SosController());
+
+    return Obx(() {
+      final bool isDisabled = sosController.isSnackBarActive.value;
+
+      return GestureDetector(
+        onTap: isDisabled
+            ? null
+            : () {
+                showEmergencyAlertDialog(context);
+              },
+        child: Opacity(
+          opacity: isDisabled ? 0.5 : 1.0,
+          child: SvgPicture.asset(
+            AppSvgs.sosIcon,
+            width: sizer.w(70),
+            height: sizer.h(70),
+          ),
+        ),
+      );
+    });
   }
 
   Widget _buildTabItem({
