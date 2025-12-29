@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:sovangels/features/home_section/controllers/incident_sheet_controller.dart';
 import 'package:sovangels/features/report_section/controller/reports_controller.dart';
 import 'package:sovangels/features/report_section/views/widgets/incident_type_chip.dart';
@@ -13,12 +14,14 @@ import 'package:sovangels/utils/components/textfields/app_textfield.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
+import 'package:sovangels/utils/helper/geocoding_helper.dart';
 import 'package:sovangels/utils/validators/validators.dart';
 
 class CreateIncidentReport {
   static void createIncidentReport(
     BuildContext context, {
     VoidCallback? onReportSubmitted,
+    required LatLng position,
   }) {
     final sizer = AppSizer(context);
     final ReportsController reportsController = Get.put(ReportsController());
@@ -72,32 +75,42 @@ class CreateIncidentReport {
                             ],
                           ),
                           // Location title
-                          Obx(
-                            () => AppText(
-                              text: controller.locationName.value,
-                              fontSize: sizer.w(22),
-                              fontWeight: FontWeight.w700,
-                              color: AppColors.black,
+                          FutureBuilder<AddressResult>(
+                            future: getAddressFromLatLng(
+                              latitude: position.latitude,
+                              longitude: position.longitude,
                             ),
+                            builder: (context, snapshot) {
+                              if (!snapshot.hasData) {
+                                return const Text('Fetching location...');
+                              }
+
+                              final data = snapshot.data!;
+
+                              return Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  AppText(
+                                    text: data.address,
+                                    fontSize: sizer.w(17),
+                                    fontWeight: FontWeight.w600,
+                                    color: AppColors.black,
+                                    maxLines: 2,
+                                  ),
+                                  if (data.subAddress.isNotEmpty)
+                                    AppText(
+                                      text: data.subAddress,
+                                      fontSize: sizer.w(14),
+                                      fontWeight: FontWeight.w400,
+                                      color: AppColors.greyText6,
+                                      maxLines: 2,
+                                    ),
+                                ],
+                              );
+                            },
                           ),
                           SizedBox(height: sizer.h(4)),
-                          // Location address
-                          Obx(
-                            () => AppText(
-                              text: controller.locationAddress.value,
-                              fontSize: sizer.w(13),
-                              fontWeight: FontWeight.w400,
-                              color: AppColors.greyText3,
-                            ),
-                          ),
-                          SizedBox(height: sizer.h(12)),
-                          AppText(
-                            text: AppStrings.description(context),
-                            fontSize: sizer.w(14),
-                            fontWeight: FontWeight.w500,
-                            color: AppColors.shelterBlack,
-                          ),
-                          SizedBox(height: sizer.w(4)),
+
                           AppTextfield(
                             validator: (value) =>
                                 Validator.nullValidator(value, context),
