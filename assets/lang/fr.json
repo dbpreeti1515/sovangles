@@ -133,7 +133,7 @@
     "addLocation": "Ajouter un lieu",
     "selectLocationForReport": "Sélectionnez un lieu pour le rapport",
     "provideDetailsAboutWhatHappened": "Fournissez des détails sur ce qui s'est passé",
-    "photoEvidenceOptional": "Preuve photo (facultatif)",
+    "photoEvidenceOptional": "Preuve photo (facultatif - Max 3 images)",
     "addPhotoOfIncident": "Ajouter une photo de l'incident.",
     "incidentType": "Type d'incident",
     "incidentArea": "Zone d'incident",
@@ -353,6 +353,10 @@
     "pleaseEnterDescription": "Veuillez entrer la description",
     "descriptionTooShort": "La description doit contenir au moins 10 caractères.",
 
-    "confirmLocation": "Confirmer la localisation"
+    "confirmLocation": "Confirmer la localisation",
+
+    "identityVerificationNotCompleted": "La vérification d'identité n'a pas été complétée.",
+
+    "youCanSelectAMaximumOf3Images": "Vous pouvez sélectionner un maximum de 3 images."
 }
 

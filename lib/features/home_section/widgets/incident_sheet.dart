@@ -68,7 +68,10 @@ class InsidentBottomSheet {
         } catch (e) {
           locale = 'en';
         }
-        controller.timeAgo.value = timeago.format(dateTime, locale: locale);
+        routeReportData.first.createdAt = timeago.format(
+          dateTime,
+          locale: locale,
+        );
       } catch (e) {
         controller.timeAgo.value = 'just now';
       }
@@ -82,7 +85,7 @@ class InsidentBottomSheet {
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(sizer.w(20))),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(sizer.w(20))), 
       ),
       builder: (context) {
         return ConstrainedBox(

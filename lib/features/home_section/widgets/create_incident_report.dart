@@ -74,6 +74,7 @@ class CreateIncidentReport {
                               ),
                             ],
                           ),
+                          SizedBox(height: sizer.h(4)),
                           // Location title
                           FutureBuilder<AddressResult>(
                             future: getAddressFromLatLng(
@@ -109,8 +110,14 @@ class CreateIncidentReport {
                               );
                             },
                           ),
-                          SizedBox(height: sizer.h(4)),
-
+                          SizedBox(height: sizer.h(15)),
+                          AppText(
+                            text: AppStrings.description(context),
+                            fontSize: sizer.w(14),
+                            fontWeight: FontWeight.w500,
+                            color: AppColors.shelterBlack,
+                          ),
+                          SizedBox(height: sizer.w(4)),
                           AppTextfield(
                             validator: (value) =>
                                 Validator.nullValidator(value, context),
@@ -207,6 +214,11 @@ class CreateIncidentReport {
           ),
         ),
       ),
-    );
+    ).whenComplete(() {
+      if (Get.isRegistered<ReportsController>()) {
+        Get.find<ReportsController>().clearControllers();
+        Get.delete<ReportsController>();
+      }
+    });
   }
 }

@@ -119,6 +119,10 @@ class ReportsController extends GetxController {
       targetList = selectedAreaImages;
       targetPath = selectedAreaImagePath;
 
+      if (targetList.length >= 3) {
+        return;
+      }
+
       if (source == ImageSource.camera) {
         final XFile? image = await imagePicker.pickImage(
           source: ImageSource.camera,
@@ -128,9 +132,19 @@ class ReportsController extends GetxController {
           targetPath.value = image.path;
         }
       } else {
+        int remainingSlots = 3 - targetList.length;
+
         final List<XFile> images = await imagePicker.pickMultiImage();
+
         if (images.isNotEmpty) {
-          targetList.addAll(images);
+          if (images.length > remainingSlots) {
+            targetList.addAll(images.take(remainingSlots));
+            log("Limit exceeded: Only added first $remainingSlots images.");
+          } else {
+            targetList.addAll(images);
+          }
+
+          // Update the path to the most recently added image
           targetPath.value = images.first.path;
         }
       }
@@ -199,6 +213,9 @@ class ReportsController extends GetxController {
     } catch (e, st) {
       log("❌ Error creating incident report: $e");
       log("❌ Stack trace: $st");
+      Fluttertoast.showToast(
+        msg: e.toString().replaceAll('Error during communication', '').trim(),
+      );
     } finally {
       if (context.mounted) {
         context.loaderOverlay.hide();
@@ -258,6 +275,9 @@ class ReportsController extends GetxController {
     } catch (e, st) {
       log("❌ Error creating incident report: $e");
       log("❌ Stack trace: $st");
+      Fluttertoast.showToast(
+        msg: e.toString().replaceAll('Error during communication', '').trim(),
+      );
     } finally {
       if (context.mounted) {
         context.loaderOverlay.hide();
@@ -309,6 +329,9 @@ class ReportsController extends GetxController {
     } catch (e, st) {
       log("❌ Error creating incident report: $e");
       log("❌ Stack trace: $st");
+      Fluttertoast.showToast(
+        msg: e.toString().replaceAll('Error during communication', '').trim(),
+      );
     } finally {
       if (context.mounted) {
         context.loaderOverlay.hide();

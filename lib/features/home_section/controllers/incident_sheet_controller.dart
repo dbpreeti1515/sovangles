@@ -9,9 +9,6 @@ class IncidentSheetController extends GetxController {
   final formKey = GlobalKey<FormState>();
   final HomeRepo homeRepo = HomeRepo();
 
-  // Location data
-  final RxString locationName = "Westheimer Rd.".obs;
-  final RxString locationAddress = "Santa Ana, Illinois 85486".obs;
   final RxString timeAgo = "3 day ago".obs;
   final Rx<TextEditingController> descriptionController =
       Rx<TextEditingController>(TextEditingController());
@@ -146,30 +143,8 @@ class IncidentSheetController extends GetxController {
   bool isLiked(int index) => likedIncidents[index] == true;
   bool isDisliked(int index) => dislikedIncidents[index] == true;
 
-  // Update location data
-  void updateLocation(String name, String address, String timeAgoText) {
-    locationName.value = name;
-    locationAddress.value = address;
-    timeAgo.value = timeAgoText;
-  }
-
-  // Update incidents list - supports both types
-  void updateIncidents(List<dynamic> newIncidents) {
-    incidents.value = newIncidents;
-  }
-
-  // Add new incident - supports both types
-  void addIncident(dynamic incident) {
-    incidents.add(incident);
-  }
-
   // Update incidents from RouteReportData list
   void updateRouteReportIncidents(List<RouteReportData> newIncidents) {
-    incidents.value = newIncidents;
-  }
-
-  // Update incidents from ReportDetailData list
-  void updateReportDetailIncidents(List<ReportDetailData> newIncidents) {
     incidents.value = newIncidents;
   }
 }

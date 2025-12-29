@@ -4,6 +4,7 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:go_router/go_router.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:sovangels/utils/components/appbar/simple_app_bar.dart';
+import 'package:sovangels/utils/constants/app_strings.dart';
 
 class VeriffWebViewScreen extends StatefulWidget {
   final String sessionUrl;
@@ -39,12 +40,53 @@ class _VeriffWebViewScreenState extends State<VeriffWebViewScreen> {
     }
   }
 
+  void _logUrl(String source, Uri? url) {
+    debugPrint('''
+================ VERIFF WEBVIEW ================
+SOURCE : $source
+URL    : ${url?.toString()}
+SCHEME : ${url?.scheme}
+HOST   : ${url?.host}
+PATH   : ${url?.path}
+QUERY  : ${url?.query}
+===============================================
+''');
+  }
+
+  bool _detectCallback(Uri? uri) {
+    if (uri == null) return false;
+
+    /// ✅ CASE 1: Website callback
+    if (uri.scheme == 'https' &&
+        uri.host == 'yourdomain.com' &&
+        uri.path.contains('veriff-callback')) {
+      final status = uri.queryParameters['status'];
+      debugPrint('✅ VERIFF CALLBACK STATUS: $status');
+
+      context.pop(status == 'approved');
+      return true;
+    }
+
+    /// ✅ CASE 2: Deep link callback
+    if (uri.scheme == 'myapp' && uri.host == 'veriff-result') {
+      final status = uri.queryParameters['status'];
+      debugPrint('✅ VERIFF DEEPLINK STATUS: $status');
+
+      context.pop(status == 'approved');
+      return true;
+    }
+
+    return false;
+  }
+
   @override
   Widget build(BuildContext context) {
     return PopScope(
       onPopInvokedWithResult: (didPop, result) {
         if (didPop) {
-          Fluttertoast.showToast(msg: "Identity verification not completed.");
+          Fluttertoast.showToast(
+            msg: AppStrings.identityVerificationNotCompleted(context),
+          );
         }
       },
       child: Scaffold(
@@ -76,24 +118,22 @@ class _VeriffWebViewScreenState extends State<VeriffWebViewScreen> {
               },
               onLoadStart: (controller, url) {
                 setState(() => _isLoading = true);
+                _logUrl('onLoadStart', url);
               },
               onLoadStop: (controller, url) {
                 setState(() => _isLoading = false);
+
+                _logUrl('onLoadStop', url);
+
+                _detectCallback(url);
               },
               shouldOverrideUrlLoading: (controller, navigationAction) async {
-                final url = navigationAction.request.url.toString();
+                final uri = navigationAction.request.url;
+                _logUrl('shouldOverrideUrlLoading', uri);
 
-                if (url.contains("verification-success")) {
-                  context.pop(true);
-                  return NavigationActionPolicy.CANCEL;
-                }
-
-                if (url.contains("verification-cancel")) {
-                  context.pop(false);
-                  return NavigationActionPolicy.CANCEL;
-                }
-
-                return NavigationActionPolicy.ALLOW;
+                return _detectCallback(uri)
+                    ? NavigationActionPolicy.CANCEL
+                    : NavigationActionPolicy.ALLOW;
               },
             ),
 

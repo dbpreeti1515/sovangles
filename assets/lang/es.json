@@ -131,7 +131,7 @@
     "addLocation": "Agregar ubicación",
     "selectLocationForReport": "Selecciona una ubicación para el reporte",
     "provideDetailsAboutWhatHappened": "Proporciona detalles sobre lo sucedido",
-    "photoEvidenceOptional": "Evidencia fotográfica (opcional)",
+    "photoEvidenceOptional": "Evidencia fotográfica (opcional - Máximo 3 imágenes)",
     "addPhotoOfIncident": "Agregar foto del incidente.",
     "incidentType": "Tipo de incidente",
     "incidentArea": "Área del incidente",
@@ -352,6 +352,10 @@
     "pleaseEnterDescription": "Por favor ingresa la descripción",
     "descriptionTooShort": "La descripción debe tener al menos 10 caracteres.",
 
-    "confirmLocation": "Confirmar ubicación"
+    "confirmLocation": "Confirmar ubicación",
+
+    "identityVerificationNotCompleted": "La verificación de identidad no ha sido completada.",
+
+    "youCanSelectAMaximumOf3Images": "Puedes seleccionar un máximo de 3 imágenes."
 }
 
