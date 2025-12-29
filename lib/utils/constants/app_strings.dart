@@ -707,4 +707,7 @@ class AppStrings {
   // --- Reports Screen ---
   static String youCanSelectAMaximumOf3Images(BuildContext context) =>
       _translate(context, 'youCanSelectAMaximumOf3Images');
+
+  static String identityVerificationTitle(BuildContext context) =>
+      _translate(context, 'identityVerificationTitle');
 }
