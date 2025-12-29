@@ -193,6 +193,8 @@ class AppStrings {
       _translate(context, 'currentPassword');
   static String confirmPassword(BuildContext context) =>
       _translate(context, 'confirmPassword');
+  static String enterConfirmPassword(BuildContext context) =>
+      _translate(context, 'enterConfirmPassword');
   static String newPassword(BuildContext context) =>
       _translate(context, 'newPassword');
   static String createNewPassword(BuildContext context) =>

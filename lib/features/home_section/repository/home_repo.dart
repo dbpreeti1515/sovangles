@@ -105,6 +105,17 @@ class HomeRepo {
     }
   }
 
+  Future<MapSD> getActiveEmergencyAlert() async {
+    try {
+      return await services.sendHttpRequest0(
+        url: AppUrls.getActiveEmergencyAlert,
+        method: DioMethod.get,
+        useToken: true,
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
   Future<MapSD> nearbyAlerts() async {
     try {
       return await services.sendHttpRequest0(

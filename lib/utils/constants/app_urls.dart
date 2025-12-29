@@ -64,6 +64,7 @@ class AppUrls {
   // SOS section
   static const String sendEmergencyAlert = "$apiVersion/sos/send-sos";
   static const String cancelEmergencyAlert = "$apiVersion/sos/cancel-sos";
+  static const String getActiveEmergencyAlert = "$apiVersion/sos/summary";
   static const String nearbyAlerts = "$apiVersion/sos/nearby";
 
   // For Veriff Web View

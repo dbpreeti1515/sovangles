@@ -94,6 +94,7 @@
     "createPassword": "Create Password",
     "currentPassword": "Current Password",
     "confirmPassword": "Confirm Password",
+    "enterConfirmPassword": "Enter Confirm Password",
     "newPassword": "New Password",
     "createNewPassword": "Create New Password",
     "confirmNewPassword": "Confirm New Password",

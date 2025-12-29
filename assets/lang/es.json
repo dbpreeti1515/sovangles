@@ -92,6 +92,7 @@
     "createPassword": "Crear contraseña",
     "currentPassword": "Contraseña actual",
     "confirmPassword": "Confirmar contraseña",
+    "enterConfirmPassword": "Ingresa la confirmación de la contraseña",
     "newPassword": "Nueva contraseña",
     "createNewPassword": "Crear nueva contraseña",
     "confirmNewPassword": "Confirmar nueva contraseña",
