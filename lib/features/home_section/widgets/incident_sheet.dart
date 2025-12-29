@@ -275,10 +275,12 @@ class InsidentBottomSheet {
                                 CreateIncidentReport.createIncidentReport(
                                   context,
                                   onReportSubmitted: onReportSubmitted,
+                                  position: LatLng(
+                                    position.latitude,
+                                    position.longitude,
+                                  ),
                                 );
                               },
-                          // :
-                          // () {
                           //     context.push(
                           //       AppConstants.verifyIdScreen,
                           //       extra: "Profile_Flow",
