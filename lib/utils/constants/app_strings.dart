@@ -699,4 +699,12 @@ class AppStrings {
   // --- Choose Location Map Screen ---
   static String confirmLocation(BuildContext context) =>
       _translate(context, 'confirmLocation');
+
+  // --- Veriff Web View Screen ---
+  static String identityVerificationNotCompleted(BuildContext context) =>
+      _translate(context, 'identityVerificationNotCompleted');
+
+  // --- Reports Screen ---
+  static String youCanSelectAMaximumOf3Images(BuildContext context) =>
+      _translate(context, 'youCanSelectAMaximumOf3Images');
 }

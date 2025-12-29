@@ -16,7 +16,6 @@ void showReportDetailsBottomSheet(
 ) {
   // Initialize controller with the single report
   final controller = Get.put(IncidentSheetController());
-  controller.updateReportDetailIncidents([report]);
   // Set incident tags from the report
   controller.incidentTags.value =
       report.incidentType?.map((e) => e.name ?? '').toList() ?? [];
