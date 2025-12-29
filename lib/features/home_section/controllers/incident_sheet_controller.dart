@@ -11,140 +11,132 @@ class IncidentSheetController extends GetxController {
 
   final RxString timeAgo = "3 day ago".obs;
   final Rx<TextEditingController> descriptionController =
-      Rx<TextEditingController>(TextEditingController());
-  // Incident tags
+      TextEditingController().obs;
+
+  /// Incident tags
   final RxList<String> incidentTags = <String>[].obs;
 
-  // Incident reports list - supports both RouteReportData and ReportDetailData
+  /// Incidents list (RouteReportData / ReportDetailData)
   final RxList<dynamic> incidents = <dynamic>[].obs;
 
-  // Track like/dislike states for each incident
-  final RxMap<int, bool> likedIncidents = <int, bool>{}.obs;
-  final RxMap<int, bool> dislikedIncidents = <int, bool>{}.obs;
+  /// 🔥 SINGLE SOURCE OF TRUTH
+  /// reportId -> "like" | "dislike" | null
+  final RxMap<String, String?> supportStatusById = <String, String?>{}.obs;
 
-  // Track loading states for like/dislike
-  final RxMap<int, bool> isLiking = <int, bool>{}.obs;
-  final RxMap<int, bool> isDisliking = <int, bool>{}.obs;
+  /// Loading states
+  final RxSet<String> liking = <String>{}.obs;
+  final RxSet<String> disliking = <String>{}.obs;
 
-  // Helper method to get report ID from either type
+  // --------------------------------------------------
+  // Helpers
+  // --------------------------------------------------
+
   String? _getReportId(dynamic incident) {
-    if (incident is RouteReportData) {
-      return incident.sId;
-    } else if (incident is ReportDetailData) {
-      return incident.sId;
-    }
+    if (incident is RouteReportData) return incident.sId;
+    if (incident is ReportDetailData) return incident.sId;
     return null;
   }
 
-  // Toggle like for an incident
-  Future<void> toggleLike(int index) async {
-    if (index >= incidents.length) return;
-    if (isLiking[index] == true) {
-      return; // Prevent multiple simultaneous requests
-    }
+  String? _getSupportStatus(dynamic incident) {
+    if (incident is RouteReportData) return incident.supportStatus;
+    if (incident is ReportDetailData) return incident.supportStatus;
+    return null;
+  }
 
-    final incident = incidents[index];
+  // --------------------------------------------------
+  // Init from API
+  // --------------------------------------------------
+
+  void updateRouteReportIncidents(List<RouteReportData> newIncidents) {
+    incidents.assignAll(newIncidents);
+    _initSupportStatusFromApi();
+  }
+
+  void updateSingleIncident(dynamic incident) {
+    incidents.assignAll([incident]);
+    _initSupportStatusFromApi();
+  }
+
+  void _initSupportStatusFromApi() {
+    supportStatusById.clear();
+
+    for (final incident in incidents) {
+      final id = _getReportId(incident);
+      final status = _getSupportStatus(incident);
+
+      if (id != null && status != null && status.isNotEmpty) {
+        supportStatusById[id] = status; // "like" or "dislike"
+      }
+    }
+  }
+
+  // --------------------------------------------------
+  // UI helpers
+  // --------------------------------------------------
+
+  bool isLiked(String reportId) => supportStatusById[reportId] == 'like';
+
+  bool isDisliked(String reportId) => supportStatusById[reportId] == 'dislike';
+
+  // --------------------------------------------------
+  // Actions
+  // --------------------------------------------------
+
+  Future<void> toggleLike(dynamic incident) async {
     final reportId = _getReportId(incident);
-    if (reportId == null || reportId.isEmpty) return;
+    if (reportId == null || liking.contains(reportId)) return;
 
-    final wasLiked = likedIncidents[index] == true;
+    liking.add(reportId);
 
-    // Optimistically update UI
-    if (wasLiked) {
-      likedIncidents.remove(index);
-    } else {
-      likedIncidents[index] = true;
-      dislikedIncidents.remove(index); // Remove dislike if exists
-    }
-    isLiking[index] = true;
+    final previous = supportStatusById[reportId];
+
+    /// Optimistic update
+    supportStatusById[reportId] = previous == 'like' ? null : 'like';
 
     try {
       final response = await homeRepo.reportSupport(reportId, 'like');
 
-      if (response['status'] == true) {
-        // API call successful, UI already updated
-      } else {
-        // Revert UI change on failure
-        if (wasLiked) {
-          likedIncidents[index] = true;
-        } else {
-          likedIncidents.remove(index);
-        }
+      if (response['status'] != true) {
+        supportStatusById[reportId] = previous;
         Fluttertoast.showToast(
           msg: response['message'] ?? 'Failed to like report',
         );
       }
-    } catch (e) {
-      // Revert UI change on error
-      if (wasLiked) {
-        likedIncidents[index] = true;
-      } else {
-        likedIncidents.remove(index);
-      }
+    } catch (_) {
+      supportStatusById[reportId] = previous;
       Fluttertoast.showToast(msg: 'Failed to like report. Please try again.');
     } finally {
-      isLiking.remove(index);
+      liking.remove(reportId);
     }
   }
 
-  // Toggle dislike for an incident
-  Future<void> toggleDislike(int index) async {
-    if (index >= incidents.length) return;
-    if (isDisliking[index] == true) {
-      return; // Prevent multiple simultaneous requests
-    }
-
-    final incident = incidents[index];
+  Future<void> toggleDislike(dynamic incident) async {
     final reportId = _getReportId(incident);
-    if (reportId == null || reportId.isEmpty) return;
+    if (reportId == null || disliking.contains(reportId)) return;
 
-    final wasDisliked = dislikedIncidents[index] == true;
+    disliking.add(reportId);
 
-    // Optimistically update UI
-    if (wasDisliked) {
-      dislikedIncidents.remove(index);
-    } else {
-      dislikedIncidents[index] = true;
-      likedIncidents.remove(index); // Remove like if exists
-    }
-    isDisliking[index] = true;
+    final previous = supportStatusById[reportId];
+
+    /// Optimistic update
+    supportStatusById[reportId] = previous == 'dislike' ? null : 'dislike';
 
     try {
       final response = await homeRepo.reportSupport(reportId, 'dislike');
 
-      if (response['status'] == true) {
-        // API call successful, UI already updated
-      } else {
-        // Revert UI change on failure
-        if (wasDisliked) {
-          dislikedIncidents[index] = true;
-        } else {
-          dislikedIncidents.remove(index);
-        }
+      if (response['status'] != true) {
+        supportStatusById[reportId] = previous;
         Fluttertoast.showToast(
           msg: response['message'] ?? 'Failed to dislike report',
         );
       }
-    } catch (e) {
-      // Revert UI change on error
-      if (wasDisliked) {
-        dislikedIncidents[index] = true;
-      } else {
-        dislikedIncidents.remove(index);
-      }
+    } catch (_) {
+      supportStatusById[reportId] = previous;
       Fluttertoast.showToast(
         msg: 'Failed to dislike report. Please try again.',
       );
     } finally {
-      isDisliking.remove(index);
+      disliking.remove(reportId);
     }
-  }
-
-  bool isLiked(int index) => likedIncidents[index] == true;
-  bool isDisliked(int index) => dislikedIncidents[index] == true;
-
-  // Update incidents from RouteReportData list
-  void updateRouteReportIncidents(List<RouteReportData> newIncidents) {
-    incidents.value = newIncidents;
   }
 }

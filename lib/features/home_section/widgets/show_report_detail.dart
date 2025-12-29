@@ -14,9 +14,10 @@ void showReportDetailsBottomSheet(
   BuildContext context,
   ReportDetailData report,
 ) {
-  // Initialize controller with the single report
   final controller = Get.put(IncidentSheetController());
-  // Set incident tags from the report
+
+  controller.updateSingleIncident(report);
+
   controller.incidentTags.value =
       report.incidentType?.map((e) => e.name ?? '').toList() ?? [];
 
@@ -37,7 +38,6 @@ void showReportDetailsBottomSheet(
         ),
         padding: EdgeInsets.all(sizer.w(16)),
         child: Column(
-          mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
             Center(
@@ -66,8 +66,6 @@ void showReportDetailsBottomSheet(
               ),
             ),
             SizedBox(height: sizer.h(12)),
-
-            /// CONTENT
             Expanded(
               child: SingleChildScrollView(
                 child: Column(
@@ -82,9 +80,7 @@ void showReportDetailsBottomSheet(
                         if (!snapshot.hasData) {
                           return const Text('Fetching location...');
                         }
-
                         final data = snapshot.data!;
-
                         return Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -108,13 +104,16 @@ void showReportDetailsBottomSheet(
                       },
                     ),
                     SizedBox(height: sizer.h(12)),
-                    // Use incident_card.dart for the report display
-                    buildIncidentCard(
-                      context,
-                      sizer: sizer,
-                      controller: controller,
-                      incident: report,
-                      index: 0, // Only one report, so index is always 0
+
+                    /// ✅ Like / Dislike WILL NOW WORK
+                    Obx(
+                      () => buildIncidentCard(
+                        context,
+                        sizer: sizer,
+                        controller: controller,
+                        incident: controller.incidents.first,
+                        index: 0,
+                      ),
                     ),
                   ],
                 ),

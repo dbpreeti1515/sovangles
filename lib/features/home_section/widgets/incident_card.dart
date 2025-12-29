@@ -83,6 +83,8 @@ Widget buildIncidentCard(
   required dynamic incident,
   required int index,
 }) {
+  final String reportId = incident.sId ?? '';
+
   return Container(
     margin: EdgeInsets.only(bottom: sizer.h(16)),
     child: Column(
@@ -90,22 +92,24 @@ Widget buildIncidentCard(
       children: [
         Row(
           children: [
+            // ---------------- Profile ----------------
             Container(
               width: sizer.w(40),
               height: sizer.w(40),
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 color: AppColors.grey2,
-                image: _getProfilePicture(incident) != null &&
+                image:
+                    _getProfilePicture(incident) != null &&
                         _getProfilePicture(incident)!.isNotEmpty
                     ? DecorationImage(
                         image: NetworkImage(_getProfilePicture(incident)!),
                         fit: BoxFit.cover,
-                   
                       )
                     : null,
               ),
-              child: _getProfilePicture(incident) == null ||
+              child:
+                  _getProfilePicture(incident) == null ||
                       _getProfilePicture(incident)!.isEmpty
                   ? Icon(
                       Icons.person,
@@ -114,8 +118,10 @@ Widget buildIncidentCard(
                     )
                   : null,
             ),
+
             SizedBox(width: sizer.w(12)),
-            // User name
+
+            // ---------------- User Name ----------------
             Expanded(
               child: AppText(
                 text: _getUserName(incident) ?? 'Unknown User',
@@ -124,20 +130,22 @@ Widget buildIncidentCard(
                 color: AppColors.grey1,
               ),
             ),
-            // Like/Dislike buttons
+
+            // ---------------- Like / Dislike ----------------
             Obx(
               () => Row(
                 children: [
+                  /// 👍 LIKE
                   GestureDetector(
-                    onTap: () => controller.toggleLike(index),
+                    onTap: () => controller.toggleLike(incident), // ✅ FIXED
                     child: Container(
                       width: sizer.w(35),
                       height: sizer.w(35),
                       decoration: BoxDecoration(
-                        color: controller.isLiked(index)
+                        color: controller.isLiked(reportId)
                             ? AppColors.goldenAmber
                             : Colors.transparent,
-                        border: controller.isLiked(index)
+                        border: controller.isLiked(reportId)
                             ? null
                             : Border.all(
                                 color: AppColors.borderColor2,
@@ -148,23 +156,26 @@ Widget buildIncidentCard(
                       child: Icon(
                         Icons.thumb_up_outlined,
                         size: sizer.w(16),
-                        color: controller.isLiked(index)
+                        color: controller.isLiked(reportId)
                             ? AppColors.white
                             : AppColors.black,
                       ),
                     ),
                   ),
+
                   SizedBox(width: sizer.w(8)),
+
+                  /// 👎 DISLIKE
                   GestureDetector(
-                    onTap: () => controller.toggleDislike(index),
+                    onTap: () => controller.toggleDislike(incident), // ✅ FIXED
                     child: Container(
                       width: sizer.w(35),
                       height: sizer.w(35),
                       decoration: BoxDecoration(
-                        color: controller.isDisliked(index)
+                        color: controller.isDisliked(reportId)
                             ? AppColors.goldenAmber
                             : Colors.transparent,
-                        border: controller.isDisliked(index)
+                        border: controller.isDisliked(reportId)
                             ? null
                             : Border.all(
                                 color: AppColors.borderColor2,
@@ -175,7 +186,7 @@ Widget buildIncidentCard(
                       child: Icon(
                         Icons.thumb_down_outlined,
                         size: sizer.w(16),
-                        color: controller.isDisliked(index)
+                        color: controller.isDisliked(reportId)
                             ? AppColors.white
                             : AppColors.black,
                       ),
@@ -198,10 +209,13 @@ Widget buildIncidentCard(
                     scrollDirection: Axis.horizontal,
                     itemCount: _getIncidentTypes(incident)!.length,
                     itemBuilder: (context, typeIndex) {
-                      final incidentType = _getIncidentTypes(incident)![typeIndex];
+                      final incidentType = _getIncidentTypes(
+                        incident,
+                      )![typeIndex];
                       return Container(
                         margin: EdgeInsets.only(
-                          right: typeIndex <
+                          right:
+                              typeIndex <
                                   _getIncidentTypes(incident)!.length - 1
                               ? sizer.w(8)
                               : 0,
@@ -293,15 +307,20 @@ Widget buildIncidentCard(
                                   ),
                                 );
                               },
-                              loadingBuilder: (context, child, loadingProgress) {
-                                if (loadingProgress == null) return child;
-                                return Container(
-                                  width: sizer.w(110),
-                                  height: sizer.h(74),
-                                  color: AppColors.grey2,
-                                  child: Center(child: CircularProgressIndicator(color: AppColors.goldenAmber2,)),
-                                );
-                              },
+                              loadingBuilder:
+                                  (context, child, loadingProgress) {
+                                    if (loadingProgress == null) return child;
+                                    return Container(
+                                      width: sizer.w(110),
+                                      height: sizer.h(74),
+                                      color: AppColors.grey2,
+                                      child: Center(
+                                        child: CircularProgressIndicator(
+                                          color: AppColors.goldenAmber2,
+                                        ),
+                                      ),
+                                    );
+                                  },
                             ),
                           ),
                         ),

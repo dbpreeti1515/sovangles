@@ -7,6 +7,8 @@ import 'package:geolocator/geolocator.dart';
 import 'package:go_router/go_router.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:sovangels/features/home_section/repository/home_repo.dart';
+import 'package:sovangels/features/sos_section/models/send_sos_model.dart';
+import 'package:sovangels/features/sos_section/models/sos_model.dart';
 import 'package:sovangels/features/sos_section/views/widgets/emergency_snackbar.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
 import 'package:sovangels/utils/helper/context_helper.dart';
@@ -17,22 +19,13 @@ class SosController extends GetxController {
   BuildContext? context;
   SosController({this.context});
   // Observable variable for SOS button state
-  final RxBool _isSosActive = false.obs;
   final isSnackBarActive = false.obs;
   final isLoading = false.obs;
 
-  final RxInt _emergencyCount = 0.obs;
-  final RxInt _nearbyUsersCount = 12.obs;
-  final RxInt _emergencyContactsCount = 3.obs;
-  final RxInt _emergencyTime = 30.obs;
+  var sendSosData = Rxn<SendSosData>();
+  var sosModel = Rxn<SosData>();
 
   final Rx<Position?> _userPosition = Rx<Position?>(null);
-
-  bool get isSosActive => _isSosActive.value;
-  int get emergencyCount => _emergencyCount.value;
-  int get nearbyUsersCount => _nearbyUsersCount.value;
-  int get emergencyContactsCount => _emergencyContactsCount.value;
-  int get emergencyTime => _emergencyTime.value;
 
   @override
   void onInit() {
@@ -43,6 +36,9 @@ class SosController extends GetxController {
       }
     });
   }
+
+  // ------------------- Dependency Injection -----------------
+  final HomeRepo homeRepo = HomeRepo();
 
   // Restore emergency snackbar if it was active
   Future<void> restoreEmergencySnackBar([BuildContext? context]) async {
@@ -197,10 +193,11 @@ class SosController extends GetxController {
 
     try {
       isLoading.value = true;
-      final response = await HomeRepo().sendEmergencyAlert();
-      if (response['status'] == true) {
-        log('response: ${response['message']}');
-
+      final response = await homeRepo.sendEmergencyAlert();
+      final sendSosModel = SendSosModel.fromJson(response);
+      if (sendSosModel.status == true) {
+        log('response: ${sendSosModel.message}');
+        sendSosData.value = sendSosModel.data;
         // Get context BEFORE closing dialog to ensure we have valid context
         final snackbarContext = ContextHelper.getSafeContext(safeContext);
 
@@ -296,7 +293,7 @@ class SosController extends GetxController {
 
     try {
       isLoading.value = true;
-      final response = await HomeRepo().cancelEmergencyAlert();
+      final response = await homeRepo.cancelEmergencyAlert();
       if (response['status'] == true) {
         log('response: ${response['message']}');
 
@@ -438,11 +435,13 @@ class SosController extends GetxController {
   }
 
   Future<bool> getEmergencyAlertStatus() async {
-    final response = await HomeRepo().getEmergencyAlertStatus();
     try {
       isLoading.value = true;
-      if (response['status'] == true) {
-        log('response: $response');
+      final response = await homeRepo.getEmergencyAlertStatus();
+      final model = SosModel.fromJson(response);
+      if (model.status == true) {
+        log('response: ${model.data?.toJson()}');
+        sosModel.value = model.data;
         return true;
       } else {
         return false;

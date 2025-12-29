@@ -6,24 +6,24 @@ class GetReportDetailModel {
   GetReportDetailModel({this.status, this.message, this.data});
 
   GetReportDetailModel.fromJson(Map<String, dynamic> json) {
-    status = json['status'];
+    status = json['status'] == true;
     message = json['message'];
+
     if (json['data'] != null) {
-      data = <ReportDetailData>[];
-      json['data'].forEach((v) {
-        data!.add(ReportDetailData.fromJson(v));
-      });
+      data = (json['data'] as List)
+          .map((e) => ReportDetailData.fromJson(e))
+          .toList();
+    } else {
+      data = [];
     }
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['status'] = status;
-    data['message'] = message;
-    if (this.data != null) {
-      data['data'] = this.data!.map((v) => v.toJson()).toList();
-    }
-    return data;
+    return {
+      'status': status,
+      'message': message,
+      'data': data?.map((e) => e.toJson()).toList(),
+    };
   }
 }
 
@@ -35,7 +35,11 @@ class ReportDetailData {
   String? createdAt;
   double? distance;
   User? user;
-  bool? supportStatus;
+
+  /// ✅ FIXED: now String instead of bool
+  /// values: "like", "dislike", null
+  String? supportStatus;
+
   List<String>? photoEvidence;
   double? lng;
   double? lat;
@@ -58,26 +62,29 @@ class ReportDetailData {
     sId = json['_id'];
     category = json['category'];
 
-    if (json['incidentType'] != null) {
-      incidentType = <IncidentType>[];
-      json['incidentType'].forEach((v) {
-        incidentType!.add(IncidentType.fromJson(v));
-      });
-    }
+    incidentType =
+        (json['incidentType'] as List<dynamic>?)
+            ?.map((e) => IncidentType.fromJson(e))
+            .toList() ??
+        [];
 
     description = json['description'];
     createdAt = json['createdAt'];
 
-    /// 🔥 SAFE NUMBER PARSING
-    final dynamic distanceValue = json['distance'];
+    /// ✅ SAFE NUMBER PARSING
+    final distanceValue = json['distance'];
     distance = distanceValue is num ? distanceValue.toDouble() : null;
 
     user = json['user'] != null ? User.fromJson(json['user']) : null;
-    supportStatus = json['supportStatus'] as bool?;
 
-    photoEvidence = json['photoEvidence'] != null
-        ? List<String>.from(json['photoEvidence'])
-        : [];
+    /// ✅ FIX: String parsing instead of bool cast
+    supportStatus = json['supportStatus']?.toString();
+
+    photoEvidence =
+        (json['photoEvidence'] as List<dynamic>?)
+            ?.map((e) => e.toString())
+            .toList() ??
+        [];
 
     lng = (json['lng'] as num?)?.toDouble();
     lat = (json['lat'] as num?)?.toDouble();
@@ -87,7 +94,7 @@ class ReportDetailData {
     return {
       '_id': sId,
       'category': category,
-      'incidentType': incidentType?.map((v) => v.toJson()).toList(),
+      'incidentType': incidentType?.map((e) => e.toJson()).toList(),
       'description': description,
       'createdAt': createdAt,
       'distance': distance,
@@ -116,12 +123,7 @@ class IncidentType {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['_id'] = sId;
-    data['name'] = name;
-    data['icon'] = icon;
-    data['image'] = image;
-    return data;
+    return {'_id': sId, 'name': name, 'icon': icon, 'image': image};
   }
 }
 
@@ -139,10 +141,6 @@ class User {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['_id'] = sId;
-    data['fullName'] = fullName;
-    data['profilePicture'] = profilePicture;
-    return data;
+    return {'_id': sId, 'fullName': fullName, 'profilePicture': profilePicture};
   }
 }
