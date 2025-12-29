@@ -161,6 +161,7 @@
     "stalkingFollowing": "Acecho / Seguimiento",
     "other": "Otro",
 
+    "emergencyAlertAlreadyActive": "La alerta de emergencia ya está activa",
     "emergencyAlertTitle": "Alerta de emergencia",
     "emergencyAlertDescription": "Esto notificará a los usuarios cercanos y a tus contactos de emergencia",
     "emergencyCountdown": "Enviando alerta automáticamente en 10\n segundos",

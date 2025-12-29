@@ -163,6 +163,7 @@
     "stalkingFollowing": "Filature / Harcèlement",
     "other": "Autre",
 
+    "emergencyAlertAlreadyActive": "L'alerte d'urgence est déjà active",
     "emergencyAlertTitle": "Alerte d'urgence",
     "emergencyAlertDescription": "Cela informera les utilisateurs à proximité et vos contacts d'urgence",
     "emergencyCountdown": "Envoi automatique de l'alerte dans 10\n secondes",

@@ -163,6 +163,7 @@
     "stalkingFollowing": "Stalking / Following",
     "other": "Other",
   
+    "emergencyAlertAlreadyActive": "Emergency alert is already active",
     "emergencyAlertTitle": "Emergency Alert",
     "emergencyAlertDescription": "This will notify your nearby users and your emergency contacts",
     "emergencyCountdown": "Sending alert automatically in 10\n seconds",

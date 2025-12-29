@@ -347,6 +347,8 @@ class AppStrings {
   static String other(BuildContext context) => _translate(context, 'other');
 
   // --- SOS Screens ---
+  static String emergencyAlertAlreadyActive(BuildContext context) =>
+      _translate(context, 'emergencyAlertAlreadyActive');
   static String emergencyAlertTitle(BuildContext context) =>
       _translate(context, 'emergencyAlertTitle');
   static String emergencyAlertDescription(BuildContext context) =>

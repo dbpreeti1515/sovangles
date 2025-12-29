@@ -462,4 +462,22 @@ class SosController extends GetxController {
       isLoading.value = false;
     }
   }
+
+  Future<bool> getEmergencyAlertStatus() async {
+    final response = await HomeRepo().getEmergencyAlertStatus();
+    try {
+      isLoading.value = true;
+      if (response['status'] == true) {
+        log('response: $response');
+        return true;
+      } else {
+        return false;
+      }
+    } catch (e) {
+      log('error: $e');
+      return false;
+    } finally {
+      isLoading.value = false;
+    }
+  }
 }

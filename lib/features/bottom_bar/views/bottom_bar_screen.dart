@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
+import 'package:sovangels/data/data%20sources/local/user_prefrence.dart';
 import 'package:sovangels/features/chatting_section/views/screens/chat_list_screen.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
@@ -161,6 +163,15 @@ class _BottomBarScreenState extends State<BottomBarScreen> {
     return GestureDetector(
       onTap: () {
         showEmergencyAlertDialog(context);
+        // UserPreferences().getEmergencySnackBarStatus().then((value) {
+        //   if (value == false) {
+        //     showEmergencyAlertDialog(context);
+        //   } else {
+        //     Fluttertoast.showToast(
+        //       msg: AppStrings.emergencyAlertAlreadyActive(context),
+        //     );
+        //   }
+        // });
       },
       child: SvgPicture.asset(
         AppSvgs.sosIcon,
