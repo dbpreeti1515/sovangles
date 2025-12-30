@@ -597,10 +597,13 @@ class AppStrings {
       _translate(context, 'acceptedChat');
 
   // --- Alert Bottomsheet ---
+  static String acceptChat(BuildContext context) =>
+      _translate(context, 'acceptChat');
   static String startChat(BuildContext context) =>
       _translate(context, 'startChat');
   static String noRequestsFound(BuildContext context) =>
       _translate(context, 'noRequestsFound');
+
 
   // --- Chat Detail Screen ---
   static String iAmSafeDescription(BuildContext context) =>

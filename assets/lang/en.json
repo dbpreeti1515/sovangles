@@ -10,14 +10,15 @@
     "unknown": "Unknown",
     "at": "at",
     "saveChanges": "Save",
+    "acceptChat": "Accept Chat",
     "nearbyIncidents": "Nearby Incidents",
-    
+
     "home": "Home",
     "routes": "Routes",
     "sos": "SOS",
     "reports": "Reports",
     "profile": "Profile",
-  
+
     "createYourAccount": "Create Your Account",
     "signupDesc": "Start your journey toward safer travel and instant alerts.",
     "fullName": "Full Name",
@@ -278,7 +279,6 @@
     "moreFromRecentHistory": "More from recent history",
     "remove": "Remove",
     "no": "No",
-
     "parents": "Parents",
     "spouse": "Spouse",
     "friend": "Friend",

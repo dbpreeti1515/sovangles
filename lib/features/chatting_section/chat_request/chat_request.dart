@@ -29,5 +29,22 @@ class ChatRequestRepo {
       rethrow;
     }
   }
-  
+
+  Future<MapSD> getChatMessages({
+    required String chatId,
+  }) async {
+    try {
+      final response = await services.sendHttpRequest(
+        url: AppUrls.chatMessage.replaceFirst('id', chatId),
+        method: DioMethod.get,
+        includeHeaders: true, // ✅ THIS injects Authorization
+        showToastOnError: true,
+      );
+
+      return response;
+    } catch (e) {
+      debugPrint('Error in getChatMessages: $e');
+      rethrow;
+    }
+  }
 }

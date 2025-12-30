@@ -19,14 +19,17 @@ import 'package:sovangels/utils/constants/app_svgs.dart';
 enum ChatMenuAction { report, block }
 
 class ChatDetailScreen extends StatelessWidget {
-  
-  ChatDetailScreen({super.key});
-  final ChatDetailScreenController controller = Get.put(
-    ChatDetailScreenController(),
-  );
+
+  final String chatId;
+
+   ChatDetailScreen({super.key, required this.chatId});
+
 
   @override
   Widget build(BuildContext context) {
+    final ChatDetailScreenController controller = Get.put(
+      ChatDetailScreenController(chatId),
+    );
     AppSizer sizer = AppSizer(context);
     return Scaffold(
       resizeToAvoidBottomInset: true,
@@ -163,7 +166,7 @@ class ChatDetailScreen extends StatelessWidget {
                   SizedBox(width: sizer.w(18)),
                   GestureDetector(
                     onTap: () {
-                      controller.sendMessage(controller.messageController);
+                    //  controller.sendMessage(controller.messageController);
                     },
                     child: CircleAvatar(
                       backgroundColor: AppColors.black,

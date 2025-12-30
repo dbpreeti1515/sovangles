@@ -9,6 +9,7 @@ class ChatTile extends StatelessWidget {
   final String? message;
   final String? imageUrl;
   final double? padding;
+  final bool? isRequestList;
   final void Function()? onTap;
   const ChatTile({
     super.key,
@@ -17,6 +18,7 @@ class ChatTile extends StatelessWidget {
     this.imageUrl,
     this.onTap,
     this.padding,
+    this.isRequestList,
   });
 
   @override
@@ -72,7 +74,7 @@ class ChatTile extends StatelessWidget {
                 ),
                 child: Center(
                   child: AppText(
-                    text: AppStrings.startChat(context),
+                    text: isRequestList!?AppStrings.acceptChat(context):AppStrings.startChat(context),
                     fontSize: sizer.w(12),
                     fontWeight: FontWeight.w400,
                     color: AppColors.white,

@@ -1,4 +1,6 @@
+
 {
+
     "appName": "Sovangles",
     "skipForNow": "Omitir por ahora",
     "cancel": "Cancelar",
@@ -295,6 +297,9 @@
     "requestChat": "Solicitar chat",
     "acceptedChat": "Chat aceptado",
     "startChat": "Iniciar chat",
+
+    "acceptChat": "Aceptar Chat",
+
     "noRequestsFound": "No se encontraron solicitudes",
     "sosChat": "Chat SOS",
 

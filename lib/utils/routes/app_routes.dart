@@ -211,11 +211,40 @@ class AppRoutes {
         pageBuilder: (context, state) =>
             _buildTransitionPage(context, state, ChatListScreen()),
       ),
+
+      //Chat list route
+      // GoRoute(
+      //   path: AppConstants.chatScreenRoute,
+      //   pageBuilder: (context, state) =>
+      //       _buildTransitionPage(context, state, ChatDetailScreen()),
+      // ),
       GoRoute(
         path: AppConstants.chatScreenRoute,
-        pageBuilder: (context, state) =>
-            _buildTransitionPage(context, state, ChatDetailScreen()),
+        pageBuilder: (context, state) {
+          final args = state.extra as Map<String, dynamic>?;
+
+          final chatId = args?['chatId'] as String?;
+
+          if (chatId == null) {
+            // Safety fallback – prevents app crash
+            return _buildTransitionPage(
+              context,
+              state,
+              const Scaffold(
+                body: Center(child: Text('Chat room not found')),
+              ),
+            );
+          }
+
+          return _buildTransitionPage(
+            context,
+            state,
+            ChatDetailScreen(chatId: chatId),
+          );
+        },
       ),
+
+
       GoRoute(
         path: AppConstants.selectLocationRoute,
         pageBuilder: (context, state) {
