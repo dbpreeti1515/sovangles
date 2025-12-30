@@ -466,7 +466,12 @@ class MapController extends GetxController {
       incidentCircles.clear();
 
       _rebuildPolylineSet();
-      _fitBoundsToRoutes(basePolylines.values.toSet());
+
+      // Zoom to show all routes on device screen after a short delay
+      // This ensures the map is ready and polylines are rendered
+      Future.delayed(const Duration(milliseconds: 400), () {
+        _fitBoundsToRoutes(basePolylines.values.toSet());
+      });
 
       // Fetch report routes for the selected route
       if (selectedRouteId.value.isNotEmpty &&
@@ -579,6 +584,13 @@ class MapController extends GetxController {
     }
 
     _rebuildPolylineSet();
+
+    // Zoom to show the selected route after route change
+    if (basePolylines.containsKey(routeId)) {
+      Future.delayed(const Duration(milliseconds: 200), () {
+        _fitBoundsToRoutes({basePolylines[routeId]!});
+      });
+    }
   }
 
   /// Shows a dialog when no routes are available
@@ -1145,14 +1157,17 @@ class MapController extends GetxController {
   }
 
   // ******************************** Map Utilities ********************************
-  // fit camera bounds to show all routes
+  // fit camera bounds to show all routes with proper zoom for device screen
   void _fitBoundsToRoutes([Set<Polyline>? source]) {
     final Set<Polyline> routes = source ?? polylines.toSet();
     if (routes.isEmpty || googleMapController.value == null) return;
 
     LatLngBounds? bounds;
 
+    // Calculate bounds from all polyline points
     for (var polyline in routes) {
+      if (polyline.points.isEmpty) continue;
+
       for (var point in polyline.points) {
         if (bounds == null) {
           bounds = LatLngBounds(southwest: point, northeast: point);
@@ -1179,14 +1194,66 @@ class MapController extends GetxController {
       }
     }
 
-    if (bounds != null) {
-      try {
-        googleMapController.value?.animateCamera(
-          CameraUpdate.newLatLngBounds(bounds, 60),
+    // Also include location markers (pickup and destination) in bounds
+    for (var marker in locationMarkers) {
+      final point = marker.position;
+      if (bounds == null) {
+        bounds = LatLngBounds(southwest: point, northeast: point);
+      } else {
+        bounds = LatLngBounds(
+          southwest: LatLng(
+            (point.latitude < bounds.southwest.latitude)
+                ? point.latitude
+                : bounds.southwest.latitude,
+            (point.longitude < bounds.southwest.longitude)
+                ? point.longitude
+                : bounds.southwest.longitude,
+          ),
+          northeast: LatLng(
+            (point.latitude > bounds.northeast.latitude)
+                ? point.latitude
+                : bounds.northeast.latitude,
+            (point.longitude > bounds.northeast.longitude)
+                ? point.longitude
+                : bounds.northeast.longitude,
+          ),
         );
-      } catch (e) {
-        debugPrint('Error fitting bounds: $e');
       }
+    }
+
+    if (bounds != null) {
+      // Add a small delay to ensure map is ready, then zoom to bounds
+      Future.delayed(const Duration(milliseconds: 300), () {
+        if (googleMapController.value == null) return;
+
+        try {
+          // Use smaller padding (100) for better zoom on device screens
+          // This ensures the polyline fits nicely on the screen
+          googleMapController.value?.animateCamera(
+            CameraUpdate.newLatLngBounds(bounds!, 100),
+          );
+        } catch (e) {
+          debugPrint('Error fitting bounds: $e');
+          // Fallback: try with larger padding if bounds calculation fails
+          try {
+            googleMapController.value?.animateCamera(
+              CameraUpdate.newLatLngBounds(bounds!, 150),
+            );
+          } catch (e2) {
+            debugPrint('Error with fallback bounds: $e2');
+            // Last resort: zoom to center of bounds
+            if (bounds != null) {
+              final center = LatLng(
+                (bounds.northeast.latitude + bounds.southwest.latitude) / 2,
+                (bounds.northeast.longitude + bounds.southwest.longitude) / 2,
+              );
+              googleMapController.value?.animateCamera(
+                CameraUpdate.newLatLngZoom(center, 14),
+              );
+            }
+          }
+        }
+      });
     }
   }
 

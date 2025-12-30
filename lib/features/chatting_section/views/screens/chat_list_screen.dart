@@ -11,13 +11,27 @@ import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
 import 'package:sovangels/utils/routes/app_constants.dart';
 
-class ChatListScreen extends StatelessWidget {
+import '../../../../data/data sources/local/user_prefrence.dart';
+
+class ChatListScreen extends StatefulWidget {
   const ChatListScreen({super.key});
+
+  @override
+  State<ChatListScreen> createState() => _ChatListScreenState();
+}
+
+class _ChatListScreenState extends State<ChatListScreen> {
+  final ChatScreenController controller = Get.put(ChatScreenController());
+  @override
+  void initState() {
+    super.initState();
+    controller.getChatRequest('pending');
+    controller.getChatRequest('active');
+  }
 
   @override
   Widget build(BuildContext context) {
     AppSizer sizer = AppSizer(context);
-    final ChatScreenController controller = Get.put(ChatScreenController());
 
     // Sync PageView with selectedTab when widget is built
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -178,23 +192,42 @@ class ChatListScreen extends StatelessWidget {
               children: [
                 // Request Chat Tab (Page 0)
                 Obx(() {
-                  return controller.alertController.isButtonTapped(0)
+                  return controller.isLoaded.value
                       ? ListView.separated(
                           padding: EdgeInsets.symmetric(
                             horizontal: sizer.w(10),
                           ),
                           separatorBuilder: (context, index) =>
                               SizedBox(height: sizer.h(5)),
-                          itemCount: 20,
-                          itemBuilder: (context, index) => ChatTile(
-                            imageUrl:
-                                "https://people.com/thmb/oiFF3GVAhN_G6Jinldcn7rkTHw4=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc():focal(959x345:961x347)/chris-evans-2-2000-7973e8b1e82648aeb47203ba0fedf2d6.jpg",
-                            name: 'Brooklyn Simmons',
-                            message: 'Trust 80%',
-                            onTap: () {
-                              context.push(AppConstants.chatScreenRoute);
-                            },
-                          ),
+                          itemCount:
+                              controller.chatListModel.value?.data?.length ?? 0,
+                          itemBuilder: (context, index) {
+                            final loggedInUserId = UserPreferences()
+                                .getUserId();
+                            final appointedUser = controller
+                                .chatListModel
+                                .value
+                                ?.data?[index]
+                                .participants
+                                ?.firstWhere(
+                                  (user) => user.sId != loggedInUserId,
+                                );
+                            return ChatTile(
+                              imageUrl:
+                                  appointedUser?.profilePicture?.url ?? '',
+                              name: appointedUser?.fullName ?? '',
+                              message:
+                                  controller
+                                      .chatListModel
+                                      .value
+                                      ?.data?[index]
+                                      .lastMessage ??
+                                  '',
+                              onTap: () {
+                                context.push(AppConstants.chatScreenRoute);
+                              },
+                            );
+                          },
                         )
                       : Center(
                           child: Column(
@@ -218,7 +251,7 @@ class ChatListScreen extends StatelessWidget {
                 }),
                 // Accepted Chat Tab (Page 1)
                 Obx(() {
-                  return controller.alertController.isButtonTapped(1)
+                  return controller.isLoaded.value
                       ? ListView.separated(
                           padding: EdgeInsets.symmetric(
                             horizontal: sizer.w(10),
@@ -227,15 +260,33 @@ class ChatListScreen extends StatelessWidget {
                           separatorBuilder: (context, index) =>
                               SizedBox(height: sizer.h(5)),
                           itemCount: 1,
-                          itemBuilder: (context, index) => ChatTile(
-                            imageUrl:
-                                "https://people.com/thmb/oiFF3GVAhN_G6Jinldcn7rkTHw4=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc():focal(959x345:961x347)/chris-evans-2-2000-7973e8b1e82648aeb47203ba0fedf2d6.jpg",
-                            name: 'Brooklyn Simmons',
-                            message: 'Trust 80%',
-                            onTap: () {
-                              context.push(AppConstants.chatScreenRoute);
-                            },
-                          ),
+                          itemBuilder: (context, index) {
+                            final loggedInUserId = UserPreferences()
+                                .getUserId();
+                            final appointedUser = controller
+                                .chatListModel
+                                .value
+                                ?.data?[index]
+                                .participants
+                                ?.firstWhere(
+                                  (user) => user.sId != loggedInUserId,
+                                );
+                            return ChatTile(
+                              imageUrl:
+                                  appointedUser?.profilePicture?.url ?? '',
+                              name: appointedUser?.fullName ?? '',
+                              message:
+                                  controller
+                                      .chatListModel
+                                      .value
+                                      ?.data?[index]
+                                      .lastMessage ??
+                                  '',
+                              onTap: () {
+                                context.push(AppConstants.chatScreenRoute);
+                              },
+                            );
+                          },
                         )
                       : Center(
                           child: Column(
