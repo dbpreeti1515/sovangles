@@ -19,6 +19,7 @@ import 'package:sovangels/utils/constants/app_svgs.dart';
 enum ChatMenuAction { report, block }
 
 class ChatDetailScreen extends StatelessWidget {
+  
   ChatDetailScreen({super.key});
   final ChatDetailScreenController controller = Get.put(
     ChatDetailScreenController(),
@@ -30,7 +31,7 @@ class ChatDetailScreen extends StatelessWidget {
     return Scaffold(
       resizeToAvoidBottomInset: true,
       appBar: SimpleAppBar(
-        title: 'Unknown User',
+        title: 'Chat with Support',
         showBackButton: true,
         centerTitle: false,
         showShadow: true,
