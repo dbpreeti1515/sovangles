@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:shimmer/shimmer.dart';
 import 'package:sovangels/features/home_section/controllers/incident_sheet_controller.dart';
 import 'package:sovangels/features/profile_section/setting_section/controllers/language_controller.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:sovangels/utils/components/image_view/image_view.dart';
+import 'package:sovangels/utils/components/image/cache_image.dart';
 import 'package:get/get.dart';
 import 'package:timeago/timeago.dart' as timeago;
 
@@ -99,24 +101,29 @@ Widget buildIncidentCard(
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 color: AppColors.grey2,
-                image:
+              ),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(sizer.w(20)),
+                child:
                     _getProfilePicture(incident) != null &&
                         _getProfilePicture(incident)!.isNotEmpty
-                    ? DecorationImage(
-                        image: NetworkImage(_getProfilePicture(incident)!),
+                    ? CacheImage(
+                        image: _getProfilePicture(incident)!,
+                        width: sizer.w(40),
+                        height: sizer.w(40),
                         fit: BoxFit.cover,
+                        errorWidget: Icon(
+                          Icons.person,
+                          size: sizer.w(24),
+                          color: AppColors.greyText3,
+                        ),
                       )
-                    : null,
+                    : Icon(
+                        Icons.person,
+                        size: sizer.w(24),
+                        color: AppColors.greyText3,
+                      ),
               ),
-              child:
-                  _getProfilePicture(incident) == null ||
-                      _getProfilePicture(incident)!.isEmpty
-                  ? Icon(
-                      Icons.person,
-                      size: sizer.w(24),
-                      color: AppColors.greyText3,
-                    )
-                  : null,
             ),
 
             SizedBox(width: sizer.w(12)),
@@ -124,7 +131,8 @@ Widget buildIncidentCard(
             // ---------------- User Name ----------------
             Expanded(
               child: AppText(
-                text: _getUserName(incident) ?? 'Unknown User',
+                // text: _getUserName(incident) ?? 'Unknown User',
+                text: 'Unknown User',
                 fontSize: sizer.w(14),
                 fontWeight: FontWeight.w500,
                 color: AppColors.grey1,
@@ -310,13 +318,37 @@ Widget buildIncidentCard(
                               loadingBuilder:
                                   (context, child, loadingProgress) {
                                     if (loadingProgress == null) return child;
-                                    return Container(
-                                      width: sizer.w(110),
-                                      height: sizer.h(74),
-                                      color: AppColors.grey2,
-                                      child: Center(
-                                        child: CircularProgressIndicator(
-                                          color: AppColors.goldenAmber2,
+                                    return Shimmer.fromColors(
+                                      baseColor: Colors.grey.shade300,
+                                      highlightColor: Colors.grey.shade100,
+                                      child: ShaderMask(
+                                        shaderCallback: (rect) {
+                                          return LinearGradient(
+                                            colors: [
+                                              AppColors.greyText4,
+                                              AppColors.grey2,
+                                              AppColors.greyText4,
+                                            ],
+                                            begin: Alignment.topLeft,
+                                            end: Alignment.bottomRight,
+                                            stops: const [0.0, 0.5, 1.0],
+                                          ).createShader(rect);
+                                        },
+                                        blendMode: BlendMode.srcATop,
+                                        child: Container(
+                                          width: sizer.w(110),
+                                          height: sizer.h(74),
+                                          decoration: BoxDecoration(
+                                            gradient: LinearGradient(
+                                              colors: [
+                                                AppColors.grey2,
+                                                AppColors.greyText4,
+                                                AppColors.grey2,
+                                              ],
+                                              begin: Alignment.topLeft,
+                                              end: Alignment.bottomRight,
+                                            ),
+                                          ),
                                         ),
                                       ),
                                     );

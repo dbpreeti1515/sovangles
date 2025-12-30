@@ -37,7 +37,7 @@ class AppBottomSheet {
           Future.delayed(const Duration(seconds: 2), () {
             if (sheetContext.mounted) {
               if (navigateTo != null) {
-                context.go(navigateTo);
+                context.pop();
               } else {
                 Navigator.of(sheetContext).pop();
               }
