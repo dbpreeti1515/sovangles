@@ -6,6 +6,7 @@ import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:sovangels/utils/components/image_view/image_view.dart';
+import 'package:sovangels/utils/components/image/cache_image.dart';
 import 'package:get/get.dart';
 import 'package:timeago/timeago.dart' as timeago;
 
@@ -100,24 +101,29 @@ Widget buildIncidentCard(
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 color: AppColors.grey2,
-                image:
+              ),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(sizer.w(20)),
+                child:
                     _getProfilePicture(incident) != null &&
                         _getProfilePicture(incident)!.isNotEmpty
-                    ? DecorationImage(
-                        image: NetworkImage(_getProfilePicture(incident)!),
+                    ? CacheImage(
+                        image: _getProfilePicture(incident)!,
+                        width: sizer.w(40),
+                        height: sizer.w(40),
                         fit: BoxFit.cover,
+                        errorWidget: Icon(
+                          Icons.person,
+                          size: sizer.w(24),
+                          color: AppColors.greyText3,
+                        ),
                       )
-                    : null,
+                    : Icon(
+                        Icons.person,
+                        size: sizer.w(24),
+                        color: AppColors.greyText3,
+                      ),
               ),
-              child:
-                  _getProfilePicture(incident) == null ||
-                      _getProfilePicture(incident)!.isEmpty
-                  ? Icon(
-                      Icons.person,
-                      size: sizer.w(24),
-                      color: AppColors.greyText3,
-                    )
-                  : SizedBox.shrink(),
             ),
 
             SizedBox(width: sizer.w(12)),

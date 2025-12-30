@@ -23,10 +23,12 @@ class ChatRequestRepo {
           'status': status.toLowerCase(),
         },
       );
+      debugPrint('response in getSendChatRequest: $response');
       return response;
     } catch (e) {
       debugPrint('Error in getSendChatRequest: $e');
-      rethrow;
+      //rethrow;
+      return {'status': false, 'message': 'Error in getSendChatRequest: $e'};
     }
   }
   
