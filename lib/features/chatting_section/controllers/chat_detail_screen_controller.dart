@@ -1,40 +1,92 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class ChatMessage {
-  final String text;
-  final bool isMe;
-  final DateTime time;
 
-  ChatMessage({required this.text, required this.isMe, required this.time});
-}
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+
+import '../../../data/data sources/local/user_prefrence.dart';
+import '../chat_request/chat_request.dart';
+
 
 class ChatDetailScreenController extends GetxController {
+  final String chatId;
+
+  ChatDetailScreenController(this.chatId);
+  final ChatRequestRepo _repo = ChatRequestRepo();
+
   final TextEditingController messageController = TextEditingController();
   final ScrollController scrollController = ScrollController();
 
-  RxList<ChatMessage> messages = <ChatMessage>[
-    ChatMessage(
-      text: 'Hello 👋 How can I help you today?',
-      isMe: false,
-      time: DateTime.now().subtract(const Duration(minutes: 5)),
-    ),
-    ChatMessage(
-      text: 'Feel free to share your problem.',
-      isMe: false, // received message
-      time: DateTime.now().subtract(const Duration(minutes: 4)),
-    ),
-  ].obs;
+  RxList<ChatMessage> messages = <ChatMessage>[].obs;
+  RxBool isLoading = false.obs;
 
-  void sendMessage(TextEditingController controller) {
-    final text = controller.text.trim();
+
+  late String myUserId;
+  late String token;
+
+  @override
+  void onInit() {
+    super.onInit();
+    _initialize();
+  }
+
+  Future<void> _initialize() async {
+    myUserId = await UserPreferences().getUserId() ?? '';
+    token = await UserPreferences().getToken() ?? '';
+
+
+
+    await fetchChatMessages();
+  }
+
+  /// 🔹 GET Chat Messages API
+  Future<void> fetchChatMessages() async {
+    try {
+      isLoading.value = true;
+
+      final response = await _repo.getChatMessages(
+        chatId: chatId,
+      );
+
+      final List list = response['data'] ?? [];
+
+      messages.assignAll(
+        list.map((e) => ChatMessage.fromJson(e, myUserId)).toList(),
+      );
+
+      _scrollToBottom();
+    } catch (e) {
+      Get.snackbar(
+        'Error',
+        'Failed to load messages',
+        snackPosition: SnackPosition.BOTTOM,
+      );
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
+  /// 🔹 Send Message (UI only for now)
+  void sendMessage() {
+    final text = messageController.text.trim();
     if (text.isEmpty) return;
 
-    messages.add(ChatMessage(text: text, isMe: true, time: DateTime.now()));
+    messages.add(
+      ChatMessage(
+        text: text,
+        isMe: true,
+        time: DateTime.now(),
+      ),
+    );
 
-    controller.clear();
+    messageController.clear();
+    _scrollToBottom();
 
-    // Auto scroll to bottom
+    // TODO: call SEND MESSAGE API / socket emit
+  }
+
+  void _scrollToBottom() {
     Future.delayed(const Duration(milliseconds: 100), () {
       if (scrollController.hasClients) {
         scrollController.animateTo(
@@ -44,5 +96,36 @@ class ChatDetailScreenController extends GetxController {
         );
       }
     });
+  }
+
+  @override
+  void onClose() {
+    messageController.dispose();
+    scrollController.dispose();
+    super.onClose();
+  }
+}
+
+
+class ChatMessage {
+  final String text;
+  final bool isMe;
+  final DateTime time;
+
+  ChatMessage({
+    required this.text,
+    required this.isMe,
+    required this.time,
+  });
+
+  factory ChatMessage.fromJson(
+      Map<String, dynamic> json,
+      String myUserId,
+      ) {
+    return ChatMessage(
+      text: json['message'] ?? '',
+      isMe: json['senderId'] == myUserId,
+      time: DateTime.parse(json['createdAt']),
+    );
   }
 }

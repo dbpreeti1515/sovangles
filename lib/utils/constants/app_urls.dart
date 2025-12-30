@@ -66,8 +66,12 @@ class AppUrls {
   static const String cancelEmergencyAlert = "$apiVersion/sos/cancel-sos";
   static const String getEmergencyAlertStatus = "$apiVersion/sos/summary";
   static const String nearbyAlerts = "$apiVersion/sos/nearby";
+
+  //Chat section
   static const String sendChatRequest = "$apiVersion/chat/rooms/:";
+  static const String chatMessage = '$apiVersion/chat/message/id';
 
   // For Veriff Web View
   static const String startVeriffSession = "$apiVersion/veriff/start-session";
+
 }

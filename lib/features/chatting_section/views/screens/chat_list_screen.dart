@@ -12,6 +12,8 @@ import 'package:sovangels/utils/constants/app_strings.dart';
 import 'package:sovangels/utils/routes/app_constants.dart';
 
 import '../../../../data/data sources/local/user_prefrence.dart';
+import '../../../../data/services/chat_service.dart';
+import '../../Model/chatListModel.dart';
 
 class ChatListScreen extends StatefulWidget {
   const ChatListScreen({super.key});
@@ -212,10 +214,16 @@ class _ChatListScreenState extends State<ChatListScreen> {
                                 ?.firstWhere(
                                   (user) => user.sId != loggedInUserId,
                                 );
+
+                            final ChatDataModel? chatIndex = controller.
+                            chatListModel
+                                .value
+                                ?.data?[index];
                             return ChatTile(
                               imageUrl:
                                   appointedUser?.profilePicture?.url ?? '',
                               name: appointedUser?.fullName ?? '',
+                              isRequestList: true,
                               message:
                                   controller
                                       .chatListModel
@@ -224,7 +232,16 @@ class _ChatListScreenState extends State<ChatListScreen> {
                                       .lastMessage ??
                                   '',
                               onTap: () {
-                                context.push(AppConstants.chatScreenRoute);
+                                ChatService().acceptChat(appointedUser!.sId??'', chatIndex!.chatRoomId??'');
+
+
+                                context.push(
+                                  AppConstants.chatScreenRoute,
+                                  extra: {
+                                    'chatId': chatIndex!.chatRoomId!,
+                                  },
+                                );
+
                               },
                             );
                           },
@@ -285,6 +302,7 @@ class _ChatListScreenState extends State<ChatListScreen> {
                               onTap: () {
                                 context.push(AppConstants.chatScreenRoute);
                               },
+                              isRequestList: false,
                             );
                           },
                         )
