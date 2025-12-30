@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:sovangels/features/report_section/controller/select_location_on_map_controller.dart';
+import 'package:sovangels/features/sos_section/controllers/sos_controller.dart';
 import 'package:sovangels/utils/components/buttons/app_button.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
@@ -18,6 +19,7 @@ class ChooseLocationMapScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final sizer = AppSizer(context);
     final controller = Get.put(SelectLocationOnMapController());
+    final sosController = Get.put(SosController());
 
     return Scaffold(
       backgroundColor: AppColors.white1,
@@ -120,7 +122,15 @@ class ChooseLocationMapScreen extends StatelessWidget {
             ),
             child: SafeArea(
               child: Padding(
-                padding: EdgeInsets.all(sizer.w(16)),
+                // padding: EdgeInsets.all(sizer.w(16)),
+                padding: sosController.isSnackBarActive.value
+                    ? EdgeInsets.only(
+                        top: sizer.h(16),
+                        left: sizer.w(16),
+                        right: sizer.w(16),
+                        bottom: sizer.h(70),
+                      )
+                    : EdgeInsets.all(sizer.w(16)),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
