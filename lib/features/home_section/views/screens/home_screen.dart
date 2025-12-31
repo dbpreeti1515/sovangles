@@ -369,7 +369,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
             colorGroups.putIfAbsent(colorKey, () => []);
             colorGroups[colorKey]!.add(
-              WeightedLatLng(heatmapPoint.position, weight: 1.0),
+              WeightedLatLng(heatmapPoint.position, weight: 3),
             );
           }
         }
