@@ -70,6 +70,11 @@ class IncidentSheetController extends GetxController {
     }
   }
 
+  // Public method to initialize support status from API
+  void initSupportStatusFromApi() {
+    _initSupportStatusFromApi();
+  }
+
   // --------------------------------------------------
   // UI helpers
   // --------------------------------------------------
