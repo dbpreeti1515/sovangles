@@ -43,32 +43,45 @@ class HomeScreenController extends GetxController {
     75.8577,
   ); // Indore, India
 
-  // Rx variable to hold the custom icon
-  Rx<BitmapDescriptor?> customIcon = Rx<BitmapDescriptor?>(null); // custom icon
+  // Rx variables to hold the custom icons for different colors
+  Rx<BitmapDescriptor?> customIconRed = Rx<BitmapDescriptor?>(
+    null,
+  ); // red icon (DC2626)
+  Rx<BitmapDescriptor?> customIconOrange = Rx<BitmapDescriptor?>(
+    null,
+  ); // orange icon (FF8C00)
+  Rx<BitmapDescriptor?> customIconYellow = Rx<BitmapDescriptor?>(
+    null,
+  ); // yellow icon (FFD700)
 
-  // ------------------- Initialization -----------------
-  // @override
-  // void onInit() {
-  //   super.onInit();
-  //   Future.microtask(() async {
-  //     // Notification service is already initialized in main.dart
-  //     // Just request permission if not already granted
-  //     await notificationService.requestPermission();
-  //     await _requestLocationPermission();
-  //   });
-  //   loadCustomMarkerIcon();
-  // }
-
-  // ------------------- Load Custom Marker Icon -----------------
+  // ------------------- Load Custom Marker Icons -----------------
   Future<void> loadCustomMarkerIcon(BuildContext context) async {
     try {
-      final icon = await BitmapDescriptor.asset(
+      // Load red icon (DC2626)
+      final iconRed = await BitmapDescriptor.asset(
         ImageConfiguration(size: Size(20, 20)),
-        AppImagesPng.dangerImage,
+        AppImagesPng.dangerRed,
         bitmapScaling: MapBitmapScaling.auto,
       );
-      customIcon.value = icon;
-      log("Custom marker icon loaded successfully.");
+      customIconRed.value = iconRed;
+
+      // Load orange icon (FF8C00)
+      final iconOrange = await BitmapDescriptor.asset(
+        ImageConfiguration(size: Size(20, 20)),
+        AppImagesPng.dangerOrange,
+        bitmapScaling: MapBitmapScaling.auto,
+      );
+      customIconOrange.value = iconOrange;
+
+      // Load yellow icon (FFD700)
+      final iconYellow = await BitmapDescriptor.asset(
+        ImageConfiguration(size: Size(20, 20)),
+        AppImagesPng.dangerYellow,
+        bitmapScaling: MapBitmapScaling.auto,
+      );
+      customIconYellow.value = iconYellow;
+
+      log("Custom marker icons loaded successfully (Red, Orange, Yellow).");
       // If markers are added before this, we need to refresh them
       if (userLocation.value != null) {
         // addUserLocationMarker();
@@ -77,10 +90,41 @@ class HomeScreenController extends GetxController {
         }
       }
     } catch (e) {
-      log("Error loading custom marker icon: $e");
-      customIcon.value = BitmapDescriptor.defaultMarkerWithHue(
-        BitmapDescriptor.hueBlue,
+      log("Error loading custom marker icons: $e");
+      // Fallback to default markers
+      customIconRed.value = BitmapDescriptor.defaultMarkerWithHue(
+        BitmapDescriptor.hueRed,
       );
+      customIconOrange.value = BitmapDescriptor.defaultMarkerWithHue(
+        BitmapDescriptor.hueOrange,
+      );
+      customIconYellow.value = BitmapDescriptor.defaultMarkerWithHue(
+        BitmapDescriptor.hueYellow,
+      );
+    }
+  }
+
+  // ------------------- Get Icon Based on Grid Color -----------------
+  BitmapDescriptor _getIconForGridColor(String gridColor) {
+    // Normalize color to uppercase and remove #
+    final normalizedColor = gridColor.replaceAll('#', '').trim().toUpperCase();
+
+    // Map API colors to icons
+    switch (normalizedColor) {
+      case 'DC2626': // Red
+        return customIconRed.value ??
+            BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueRed);
+      case 'FF8C00': // Orange
+        return customIconOrange.value ??
+            BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueOrange);
+      case 'FFD700': // Yellow
+        return customIconYellow.value ??
+            BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueYellow);
+      default:
+        // Default to red if color doesn't match
+        log("Unknown gridColor: $gridColor, defaulting to red icon");
+        return customIconRed.value ??
+            BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueRed);
     }
   }
 
@@ -193,16 +237,18 @@ class HomeScreenController extends GetxController {
           continue;
         }
 
+        // Get icon based on gridColor from API
+        final icon = _getIconForGridColor(point.gridColor);
+
         final marker = Marker(
           markerId: MarkerId(point.id), // ✅ STABLE ID
           position: LatLng(point.position.latitude, point.position.longitude),
-          icon:
-              customIcon.value ??
-              BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueRed),
+          icon: icon,
           onTap: () {
             log(
               "🟢 Marker tapped → reportId=${point.id} "
-              "(${latLng.latitude}, ${latLng.longitude})",
+              "(${latLng.latitude}, ${latLng.longitude}) "
+              "gridColor=${point.gridColor}",
             );
 
             if (context.mounted) {
@@ -226,13 +272,11 @@ class HomeScreenController extends GetxController {
 
   // ------------------- Get dynamic radius -----------------
   int getDynamicRadius(double zoom) {
-    log("Zoom: $zoom");
-    if (zoom >= 18) return 150;
-    if (zoom >= 17) return 120;
-    if (zoom >= 16) return 100;
-    if (zoom >= 15) return 80;
-    if (zoom >= 12) return 50;
-    return 18;
+    if (zoom >= 18) return 55;
+    if (zoom >= 16) return 48;
+    if (zoom >= 14) return 40;
+    if (zoom >= 12) return 32;
+    return 22;
   }
 
   // ------------------- Set map controller -----------------
@@ -308,17 +352,18 @@ class HomeScreenController extends GetxController {
   Future<void> getReportNearby() async {
     try {
       final response = await userRepo.getReportNearby();
-      if (response['status'] == true && response['data'] != null) {
+      if (response['status'] == true && response['data'].isNotEmpty) {
         final reportNearbyModel = ReportNearbyModel.fromJson(response);
 
         heatmapPoints.clear();
-        if (reportNearbyModel.data != null) {
-          for (var report in reportNearbyModel.data!) {
-            if (report.lat != null && report.lng != null) {
+        if (reportNearbyModel.data.isNotEmpty) {
+          for (var report in reportNearbyModel.data) {
+            if (report.lat != 0.0 && report.lng != 0.0) {
               heatmapPoints.add(
                 HeatmapPoint(
-                  id: report.sId!, // ✅ API ID
-                  position: LatLng(report.lat!, report.lng!),
+                  id: report.id, // ✅ API ID
+                  position: LatLng(report.lat, report.lng),
+                  gridColor: report.gridColor,
                 ),
               );
             }
@@ -365,10 +410,11 @@ class HomeScreenController extends GetxController {
       context.loaderOverlay.show();
       final response = await userRepo.getReportDetails(id);
       final model = GetReportDetailModel.fromJson(response);
-      if (model.status == true && model.data != null) {
-        final report = model.data!.first;
+      if (model.status == true &&
+          model.data != null &&
+          model.data!.isNotEmpty) {
         if (context.mounted) {
-          showReportDetailsBottomSheet(context, report);
+          showReportDetailsBottomSheet(context, model.data!);
         }
       }
     } catch (e) {
@@ -384,6 +430,11 @@ class HomeScreenController extends GetxController {
 class HeatmapPoint {
   final String id;
   final LatLng position;
+  final String gridColor;
 
-  HeatmapPoint({required this.id, required this.position});
+  HeatmapPoint({
+    required this.id,
+    required this.position,
+    required this.gridColor,
+  });
 }

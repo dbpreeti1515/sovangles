@@ -34,7 +34,7 @@ class LanguageController extends GetxController {
     String selectedLangCode = languageCodes[index];
     Locale newLocale = Locale(selectedLangCode);
     storage.write('language', selectedLangCode);
-    appLocale.value = newLocale; 
+    appLocale.value = newLocale;
     Get.updateLocale(newLocale);
     selectedLanguage.value = languages[index];
     Validator.setLanguage(selectedLangCode);

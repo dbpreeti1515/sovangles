@@ -223,14 +223,45 @@ class ReportsController extends GetxController {
     }
   }
 
+  String _mapMetroLocationToBackendFormat(String localizedLocation) {
+    // Normalize the input (trim whitespace)
+    final normalized = localizedLocation.trim();
+
+    if (normalized == 'Platform' ||
+        normalized == 'Plataforma' ||
+        normalized == 'Plateforme') {
+      return 'Platform';
+    } else if (normalized == 'Entrance / Exit' ||
+        normalized == 'Entrance/Exit' ||
+        normalized == 'Entrada / Salida' ||
+        normalized == 'Entrée / Sortie') {
+      return 'Entrance/Exit';
+    } else if (normalized == 'Inside the Train' ||
+        normalized == 'Dentro del tren' ||
+        normalized == 'À l\'intérieur du train') {
+      return 'Inside the Train';
+    } else if (normalized == 'Stairs' ||
+        normalized == 'Escaleras' ||
+        normalized == 'Escaliers') {
+      return 'Stairs';
+    }
+
+    return localizedLocation;
+  }
+
   Future<void> createMetroIncidentReport({
     required BuildContext context,
   }) async {
     try {
       context.loaderOverlay.show();
-      final String incidentArea = selectedMetroLocations.join(
-        ', ',
-      ); // "Platform" or "Platform, Gate 2"
+
+      // Convert localized strings to backend-expected English format
+      final List<String> backendFormattedLocations = selectedMetroLocations
+          .map((localized) => _mapMetroLocationToBackendFormat(localized))
+          .toList();
+
+      final String incidentArea = backendFormattedLocations.join(', ');
+
       final Map<String, String> body = {
         'category': 'metro',
         'incidentArea': incidentArea,

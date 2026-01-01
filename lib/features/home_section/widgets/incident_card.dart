@@ -104,25 +104,29 @@ Widget buildIncidentCard(
               ),
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(sizer.w(20)),
-                child:
-                    _getProfilePicture(incident) != null &&
-                        _getProfilePicture(incident)!.isNotEmpty
-                    ? CacheImage(
-                        image: _getProfilePicture(incident)!,
-                        width: sizer.w(40),
-                        height: sizer.w(40),
-                        fit: BoxFit.cover,
-                        errorWidget: Icon(
-                          Icons.person,
-                          size: sizer.w(24),
-                          color: AppColors.greyText3,
-                        ),
-                      )
-                    : Icon(
-                        Icons.person,
-                        size: sizer.w(24),
-                        color: AppColors.greyText3,
-                      ),
+                child: Icon(
+                  Icons.person,
+                  size: sizer.w(24),
+                  color: AppColors.greyText3,
+                ),
+                // _getProfilePicture(incident) != null &&
+                //     _getProfilePicture(incident)!.isNotEmpty
+                // ? CacheImage(
+                //     image: _getProfilePicture(incident)!,
+                //     width: sizer.w(40),
+                //     height: sizer.w(40),
+                //     fit: BoxFit.cover,
+                //     errorWidget: Icon(
+                //       Icons.person,
+                //       size: sizer.w(24),
+                //       color: AppColors.greyText3,
+                //     ),
+                //   )
+                // : Icon(
+                //     Icons.person,
+                //     size: sizer.w(24),
+                //     color: AppColors.greyText3,
+                //   ),
               ),
             ),
 

@@ -56,6 +56,7 @@ class UserPreferences {
   Future<String?> getUserName() async {
     return _storage.readData<String>('user_name');
   }
+
   Future<String?> getUserId() async {
     return _storage.readData<String>('user_id');
   }
@@ -161,4 +162,22 @@ class UserPreferences {
     await _storage.removeData('user_data');
   }
 
+  //------------------------------------ Notification Management ------------------------------------//
+
+  // -- Set user managed notifications flag
+  Future<void> setUserManagedNotifications(bool value) async {
+    await _storage.writeData('user_managed_notifications', value);
+    log("User Managed Notifications: $value");
+  }
+
+  // -- Get user managed notifications flag
+  Future<bool> getUserManagedNotifications() async {
+    return _storage.readData<bool>('user_managed_notifications') ?? false;
+  }
+
+  // -- Remove user managed notifications flag
+  Future<void> removeUserManagedNotifications() async {
+    await _storage.removeData('user_managed_notifications');
+    log("User Managed Notifications Removed");
+  }
 }

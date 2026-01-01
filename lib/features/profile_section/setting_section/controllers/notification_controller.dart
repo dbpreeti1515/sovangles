@@ -1,32 +1,100 @@
 import 'dart:developer';
+import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
+import 'package:permission_handler/permission_handler.dart';
+import 'package:sovangels/data/data sources/local/user_prefrence.dart';
 import 'package:sovangels/features/profile_section/profile_repo/profile_repo.dart';
 
-class NotificationController extends GetxController {
+class NotificationController extends GetxController
+    with WidgetsBindingObserver {
+  // ---------------- State ----------------
   final RxBool nearbyIncidents = false.obs;
   final RxBool trustScoreChanges = false.obs;
 
-  void toggleNearbyIncidents(bool value) {
-    nearbyIncidents.value = value;
-    updateNotificationSettings();
-  }
+  final RxBool isNotificationPermissionGranted = false.obs;
+  final RxString permissionMessage = ''.obs;
 
-  void toggleTrustScoreChanges(bool value) {
-    trustScoreChanges.value = value;
-    updateNotificationSettings();
-  }
-
-  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~ Repostories ~~~~~~~~~~~~~~~~~~~~~~~~~~~
   final ProfileRepo profileRepo = ProfileRepo();
+  final UserPreferences userPreferences = UserPreferences();
 
-  // *************************** Api Calling ***************************
+  // ---------------- User Preference Flag ----------------
+  Future<bool> hasUserManagedNotifications() async {
+    return await userPreferences.getUserManagedNotifications();
+  }
+
+  Future<void> markUserManagedNotifications() async {
+    await userPreferences.setUserManagedNotifications(true);
+  }
+
+  // ---------------- User Toggles ----------------
+
+  Future<void> toggleNearbyIncidents(bool value) async {
+    if (!isNotificationPermissionGranted.value) return;
+
+    nearbyIncidents.value = value;
+    await markUserManagedNotifications(); // ✅ IMPORTANT
+    await updateNotificationSettings();
+  }
+
+  Future<void> toggleTrustScoreChanges(bool value) async {
+    if (!isNotificationPermissionGranted.value) return;
+
+    trustScoreChanges.value = value;
+    await markUserManagedNotifications(); // ✅ IMPORTANT
+    await updateNotificationSettings();
+  }
+
+  // ---------------- Permission ----------------
+
+  Future<void> checkNotificationPermission() async {
+    final status = await Permission.notification.status;
+    isNotificationPermissionGranted.value = status.isGranted;
+
+    permissionMessage.value = status.isGranted
+        ? ''
+        : 'Notifications are disabled. Enable notification permission to receive alerts.';
+  }
+
+  Future<void> openNotificationSettings() async {
+    await openAppSettings();
+  }
+
+  // ---------------- Sync Logic (CORE) ----------------
+
+  Future<void> syncPermissionWithBackend() async {
+    await checkNotificationPermission();
+
+    /// ❌ Permission revoked → force backend false
+    if (!isNotificationPermissionGranted.value) {
+      if (nearbyIncidents.value || trustScoreChanges.value) {
+        nearbyIncidents.value = false;
+        trustScoreChanges.value = false;
+        await updateNotificationSettings();
+      }
+      return;
+    }
+
+    /// ✅ Permission granted
+    /// 🔥 Auto-enable ONLY if user NEVER managed settings
+    final hasUserManaged = await hasUserManagedNotifications();
+    if (!hasUserManaged &&
+        !nearbyIncidents.value &&
+        !trustScoreChanges.value) {
+      nearbyIncidents.value = true;
+      trustScoreChanges.value = true;
+      await updateNotificationSettings();
+    }
+  }
+
+  // ---------------- API ----------------
 
   Future<void> getNotificationSettings() async {
     try {
-      final respose = await profileRepo.getNotificationSettings();
-      if (respose['status'] == true) {
-        nearbyIncidents.value = respose['data']['nearByIncidents'] ?? false;
-        trustScoreChanges.value = respose['data']['trustScoreChanges'] ?? false;
+      final response = await profileRepo.getNotificationSettings();
+      if (response['status'] == true) {
+        nearbyIncidents.value = response['data']['nearByIncidents'] ?? false;
+        trustScoreChanges.value =
+            response['data']['trustScoreChanges'] ?? false;
       }
     } catch (e) {
       log('Error getting notification settings: $e');
@@ -35,24 +103,37 @@ class NotificationController extends GetxController {
 
   Future<void> updateNotificationSettings() async {
     try {
-      final body = {
+      await profileRepo.updateNotificationSettings({
         "nearByIncidents": nearbyIncidents.value,
         "trustScoreChanges": trustScoreChanges.value,
-      };
-      final respose = await profileRepo.updateNotificationSettings(body);
-      if (respose['status'] == true) {
-        nearbyIncidents.value = respose['data']['nearByIncidents'];
-        trustScoreChanges.value = respose['data']['trustScoreChanges'];
-      }
-    } catch (e, st) {
+      });
+    } catch (e) {
       log('Error updating notification settings: $e');
-      log('Stack trace: $st');
     }
   }
+
+  // ---------------- Lifecycle ----------------
 
   @override
   void onInit() {
     super.onInit();
-    getNotificationSettings();
+    WidgetsBinding.instance.addObserver(this);
+
+    getNotificationSettings().then((_) {
+      syncPermissionWithBackend();
+    });
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      syncPermissionWithBackend();
+    }
+  }
+
+  @override
+  void onClose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.onClose();
   }
 }

@@ -12,13 +12,11 @@
     "saveChanges": "Enregistrer",
     "nearbyIncidents": "Incidents à proximité",
     "continueText": "Continuer",
-
     "home": "Accueil",
     "routes": "Itinéraires",
     "sos": "SOS",
     "reports": "Rapports",
     "profile": "Profil",
-
     "createYourAccount": "Créez votre compte",
     "signupDesc": "Commencez votre voyage vers des trajets plus sûrs et des alertes instantanées.",
     "fullName": "Nom complet",
@@ -45,7 +43,6 @@
     "forgotPassword": "Mot de passe oublié",
     "verifyNewNumberDesc1": "Veuillez vérifier l’OTP pour mettre à jour votre ",
     "verifyNewNumberDesc2": "numéro de téléphone. Sans vérification, le nouveau numéro ne sera pas enregistré.",
-
     "verify": "Vérifier",
     "otpVerification": "Vérification du code",
     "letsVerifyPhNum": "Vérifions votre numéro de téléphone",
@@ -57,7 +54,6 @@
     "verifyDesc2": " , veuillez l'entrer ci-dessous",
     "youCanResendTheCodeIn": "Vous pourrez renvoyer le code dans",
     "seconds": "secondes",
-
     "yourProfile": "Votre profil",
     "trackYourContributionsAndSafetyImpact": "Suivez vos contributions et votre impact sur la sécurité",
     "logout": "Se déconnecter",
@@ -90,7 +86,6 @@
     "receiveNotificationsWhenANewMessageArrives": "Recevez une notification lorsqu'un nouveau message arrive.",
     "trustScoreChanges": "Changements du score de confiance",
     "notificationWhenYourTrustScoreChanges": "Notification lorsque votre score de confiance change",
-
     "createPassword": "Créer un mot de passe",
     "currentPassword": "Mot de passe actuel",
     "confirmPassword": "Confirmer le mot de passe",
@@ -104,7 +99,6 @@
     "passwordChangedSuccessfully": "Mot de passe modifié avec succès !",
     "changePassword": "Modifier le mot de passe",
     "changePasswordDesc": "Créez un mot de passe robuste pour sécuriser votre compte. Utilisez au moins 8 caractères, dont des majuscules, des chiffres et des symboles.",
-
     "residenceId": "Pièce d'identité",
     "verifyId": "Vérifier l'identité",
     "verifyYourIdentity": "Vérifiez votre identité",
@@ -127,10 +121,8 @@
     "verified": "Vérifié",
     "notVerified": "Non vérifié",
     "yourIdIsNotVerifiedPleaseVerifyYourId": "Votre identité n'est pas vérifiée. Veuillez la vérifier.",
-
     "reportSafetyIncident": "Signaler un incident de sécurité",
     "generalIncidentReport": "Rapport d'incident général",
-    
     "addLocation": "Ajouter un lieu",
     "selectLocationForReport": "Sélectionnez un lieu pour le rapport",
     "provideDetailsAboutWhatHappened": "Fournissez des détails sur ce qui s'est passé",
@@ -151,7 +143,6 @@
     "thankYouForReporting": "Merci pour votre signalement !",
     "yourInputMakesSovangelsStrongerStaySafe": "Votre contribution renforce Sovangels. Restez en sécurité !",
     "createIncidentReport": "Créer un rapport d'incident",
-
     "harassment": "Harcèlement",
     "theftRobbery": "Vol / Cambriolage",
     "suspicious": "Comportement suspect",
@@ -162,7 +153,6 @@
     "discrimination": "Discrimination",
     "stalkingFollowing": "Filature / Harcèlement",
     "other": "Autre",
-
     "emergencyAlertAlreadyActive": "L'alerte d'urgence est déjà active",
     "emergencyAlertTitle": "Alerte d'urgence",
     "emergencyAlertDescription": "Cela informera les utilisateurs à proximité et vos contacts d'urgence",
@@ -179,17 +169,14 @@
     "alertActive": "Alerte active",
     "alertActiveDescription": "Votre position est partagée avec les secours. L'alerte restera active jusqu'à ce que vous soyez en sécurité.",
     "whileYouWait": "En attendant :",
-
     "iAmSafe": "Je suis en sécurité - Annuler l'alerte",
     "keepAlertActiveAndClose": "Garder l'alerte active et fermer",
     "sendAlertNow": "Envoyer l'alerte maintenant",
     "currentLocation": "Position actuelle",
-
     "stayInAWellLitPublicAreaIfPossible": "• Restez si possible dans un endroit public et bien éclairé",
     "keepYourPhoneVisibleAndCharged": "• Gardez votre téléphone visible et chargé",
     "lookForApproachingHelp": "• Surveillez l'arrivée des secours",
     "call911IfInImmediateDanger": "• Appelez le 911 en cas de danger immédiat",
-
     "emergencyContactDescription": "Recevez une notification lorsqu'un nouveau message arrive.",
     "howEmergencyContactsWork": "Fonctionnement des contacts d'urgence",
     "instantlyNotified": "• Avertis instantanément lorsque vous envoyez une alerte d'urgence.",
@@ -203,7 +190,6 @@
     "relationship": "Relation",
     "addContactsMaximumReach": "Portée maximale du contact",
     "areYouSureYouWantToRemoveThisContact": "Voulez-vous vraiment supprimer ce contact ?",
-
     "dragTheMap": "Déplacez la carte pour sélectionner votre position",
     "chooseYourLocation": "Choisissez votre emplacement",
     "chooseOnMap": "Choisir sur la carte",
@@ -217,22 +203,16 @@
     "driversLicense": "Permis de conduire",
     "residenceIdPermit": "Pièce d'identité",
     "giveSovangelsAccessToYourPreciseLocation": "Donnez à Sovangels accès à votre\nemplacement précis",
-    "sovangelsNeedsYourPreciseLocationToGiveYouTurnByTurnDirectionsAndOtherUsefulFeatures":
-     "Sovangels utilise votre emplacement pour afficher les cartes, les itinéraires, les alertes à proximité et l'aide d'urgence. Sans accès à la localisation, les fonctionnalités de navigation et SOS ne seront pas disponibles.",
-    
+    "sovangelsNeedsYourPreciseLocationToGiveYouTurnByTurnDirectionsAndOtherUsefulFeatures": "Sovangels utilise votre emplacement pour afficher les cartes, les itinéraires, les alertes à proximité et l'aide d'urgence. Sans accès à la localisation, les fonctionnalités de navigation et SOS ne seront pas disponibles.",
     "nearbyEmergencyAlert": "Alerte d'urgence à proximité",
     "trustScore": "Confiance",
     "peopleResponding": "personnes en réponse",
     "navigate": "Naviguer",
     "iCanHelp": "Je peux aider",
-
     "loginSuccessful": "Connexion réussie",
-
     "active": "Actif",
-    
     "changeLanguage": "Changer de langue",
     "selectLanguage": "Sélectionner la langue",
-
     "pleaseEnterYourEmailAddress": "Saisissez votre adresse e-mail",
     "enterAValidEmailAddress": "Saisissez une adresse e-mail valide",
     "passwordIsRequired": "Saisissez un mot de passe fort",
@@ -278,16 +258,13 @@
     "entranceExit": "Entrée / Sortie",
     "insideTheTrain": "À l'intérieur du train",
     "stairs": "Escaliers",
-
     "remove": "Supprimer",
     "no": "Non",
-
     "parents": "Parents",
     "spouse": "Conjoint",
     "friend": "Ami",
     "colleague": "Collègue",
     "others": "Autres",
-    
     "haveAnyQuery": "Avez-vous une question ?",
     "writeUs": "Écrivez-nous :",
     "yes": "Oui",
@@ -300,14 +277,10 @@
     "acceptChat": "Accepter le chat",
     "noRequestsFound": "Aucune demande trouvée",
     "sosChat": "Chat SOS",
-
     "report": "Signaler",
     "block": "Bloquer",
-
     "userBlockedSuccessfully": "Utilisateur bloqué avec succès",
-
     "whereTo": "Où ?",
-
     "iAmSafeDescription": "Êtes-vous sûr de vouloir annuler cette alerte de SOS ?",
     "areYouSureYouWantToBlockThisUser": "Voulez-vous vraiment bloquer cet utilisateur ?",
     "reasonForReport": "Raison du rapport",
@@ -339,7 +312,7 @@
     "noRoutesAvailable": "Aucun itinéraire disponible. Veuillez sélectionner les emplacements de départ et d'arrivée d'abord.",
     "selectedRouteIsNoLongerAvailable": "L'itinéraire sélectionné n'est plus disponible.",
     "locationServicesDisabled": "Les services de localisation sont désactivés. Veuillez les activer.",
-    "routeUpdatedToMatchYourCurrentDirection": "Itinéraire mis à jour pour correspondre à votre direction actuelle.",   
+    "routeUpdatedToMatchYourCurrentDirection": "Itinéraire mis à jour pour correspondre à votre direction actuelle.",
     "youAreGoingTheWrongWayNoRouteAvailableToYourDestination": "Vous êtes sur la mauvaise voie. Aucun itinéraire disponible pour votre destination.",
     "privacyPolicyNotFound": "Politique de confidentialité non trouvée",
     "termsAndConditionsNotFound": "Conditions générales non trouvées",
@@ -348,20 +321,16 @@
     "areYouSureYouWantToChangeLanguage": "Êtes-vous sûr de vouloir changer la langue?",
     "pleaseDescribeYourIssueSoWeCanHelpYouBetter": "Veuillez décrire votre problème pour que nous puissions vous aider.",
     "issueMustBeAtLeast10CharactersLong": "Le problème doit contenir au moins 10 caractères.",
-
     "pleaseSelectLocation": "Veuillez sélectionner la localisation",
     "pleaseSelectIncidentArea": "Veuillez sélectionner la zone d'incident",
     "pleaseSelectIncidentType": "Veuillez sélectionner le type d'incident",
     "pleaseSelectPhotoEvidence": "Veuillez sélectionner la preuve photographique",
     "pleaseEnterDescription": "Veuillez entrer la description",
     "descriptionTooShort": "La description doit contenir au moins 10 caractères.",
-
     "confirmLocation": "Confirmer la localisation",
-
     "identityVerificationNotCompleted": "La vérification d'identité n'a pas été complétée.",
-
     "youCanSelectAMaximumOf3Images": "Vous pouvez sélectionner un maximum de 3 images.",
-
-    "identityVerificationTitle": "Vérification d'identité"
+    "identityVerificationTitle": "Vérification d'identité",
+    "notificationsAreDisabledEnableNotificationPermissionToReceiveAlerts": "Les notifications sont actuellement désactivées. Activez-les pour recevoir des mises à jour et des alertes.",
+    "enableNotifications": "Activer les notifications"
 }
-

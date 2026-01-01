@@ -91,6 +91,54 @@ class ChooseLocationMapScreen extends StatelessWidget {
                 ),
 
                 // Loading overlay
+                Positioned(
+                  bottom: sizer.h(20),
+                  right: sizer.w(16),
+                  child: GestureDetector(
+                    onTap: controller.moveToCurrentLocation,
+                    child: Container(
+                      width: sizer.w(40),
+                      height: sizer.h(40),
+                      decoration: BoxDecoration(
+                        color: AppColors.white,
+                        borderRadius: BorderRadius.circular(sizer.w(8)),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withAlpha((0.1 * 255).round()),
+                            blurRadius: 5,
+                            spreadRadius: 1,
+                          ),
+                        ],
+                      ),
+                      child: Icon(
+                        Icons.my_location,
+                        color: AppColors.primary,
+                        size: sizer.w(20),
+                      ),
+                    ),
+                  ),
+                  // child: GestureDetector(
+                  //   onTap: controller.moveToCurrentLocation,
+                  //   child: Container(
+                  //     width: sizer.w(44),
+                  //     height: sizer.w(44),
+                  //     decoration: BoxDecoration(
+                  //       color: AppColors.white,
+                  //       shape: BoxShape.circle,
+                  //       boxShadow: [
+                  //         BoxShadow(
+                  //           color: AppColors.black.withValues(alpha: 0.2),
+                  //           blurRadius: 6,
+                  //         ),
+                  //       ],
+                  //     ),
+                  //     child: const Icon(
+                  //       Icons.my_location,
+                  //       color: AppColors.black,
+                  //     ),
+                  //   ),
+                  // ),
+                ),
               ],
             ),
           ),

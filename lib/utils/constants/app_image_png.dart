@@ -20,5 +20,7 @@ class AppImagesPng {
   static const String bottomImage = '$svgURL/bottom_image.png';
   static const String mapImage = '$svgURL/map.png';
   static const String mapRouteImage = '$svgURL/map_route.png';
-  static const String dangerImage = 'assets/png/danger.png';
+  static const String dangerRed = 'assets/png/danger_red.png';
+  static const String dangerOrange = 'assets/png/danger_orange.png';
+  static const String dangerYellow = 'assets/png/danger_yellow.png';
 }
