@@ -153,10 +153,13 @@ class ProfileController extends GetxController {
       context.loaderOverlay.show();
       final response = await profileRepo.deleteAccount();
       if (response["status"] == true) {
-        prefs.removeIsLoggedIn();
         Get.deleteAll();
-        await prefs.setIsLoggedIn(false);
         await prefs.clearAll();
+        prefs.removeIsLoggedIn();
+        prefs.removeToken();
+        prefs.removeUserData();
+        await prefs.setIsFirstTime(true);
+
         Fluttertoast.showToast(
           msg: response["message"] ?? 'Account deleted successfully!.',
           toastLength: Toast.LENGTH_SHORT,

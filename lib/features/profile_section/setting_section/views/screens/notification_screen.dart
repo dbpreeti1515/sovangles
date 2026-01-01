@@ -27,6 +27,48 @@ class NotificationScreen extends StatelessWidget {
           vertical: sizer.h(16),
         ),
         children: [
+          /// 🔔 Permission Info Banner
+          Obx(() {
+            if (controller.isNotificationPermissionGranted.value) {
+              return const SizedBox.shrink();
+            }
+
+            return Container(
+              padding: EdgeInsets.all(sizer.w(12)),
+              margin: EdgeInsets.only(bottom: sizer.h(16)),
+              decoration: BoxDecoration(
+                color: AppColors.goldenAmber2.withValues(alpha: 0.08),
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  AppText(
+                    text:
+                        AppStrings.notificationsAreDisabledEnableNotificationPermissionToReceiveAlerts(
+                          context,
+                        ),
+                    fontSize: sizer.w(12),
+                    color: AppColors.shelterBlack,
+                    fontWeight: FontWeight.w400,
+                  ),
+                  SizedBox(height: sizer.h(8)),
+                  GestureDetector(
+                    onTap: controller.openNotificationSettings,
+                    child: AppText(
+                      text: AppStrings.enableNotifications(context),
+                      fontSize: sizer.w(12),
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.goldenAmber2,
+                    ),
+                  ),
+                ],
+              ),
+            );
+          }),
+
+          /// Nearby Incidents
+          /// Nearby Incidents
           Obx(
             () => _NotificationTile(
               title: AppStrings.nearbyIncidents(context),
@@ -34,11 +76,16 @@ class NotificationScreen extends StatelessWidget {
                 context,
               ),
               value: controller.nearbyIncidents.value,
-              onChanged: controller.toggleNearbyIncidents,
+              onChanged: controller.isNotificationPermissionGranted.value
+                  ? controller.toggleNearbyIncidents
+                  : null,
               sizer: sizer,
             ),
           ),
+
           SizedBox(height: sizer.h(16)),
+
+          /// Trust Score Changes
           Obx(
             () => _NotificationTile(
               title: AppStrings.trustScoreChanges(context),
@@ -46,7 +93,9 @@ class NotificationScreen extends StatelessWidget {
                 context,
               ),
               value: controller.trustScoreChanges.value,
-              onChanged: controller.toggleTrustScoreChanges,
+              onChanged: controller.isNotificationPermissionGranted.value
+                  ? controller.toggleTrustScoreChanges
+                  : null,
               sizer: sizer,
             ),
           ),
@@ -59,7 +108,7 @@ class NotificationScreen extends StatelessWidget {
 class _NotificationTile extends StatelessWidget {
   final String title;
   final String subtitle;
-  final void Function(bool) onChanged;
+  final void Function(bool)? onChanged;
   final bool value;
   final AppSizer sizer;
 
@@ -98,7 +147,7 @@ class _NotificationTile extends StatelessWidget {
         ),
         Switch(
           value: value,
-          onChanged: onChanged,
+          onChanged: onChanged, // 🔥 disabled if null
           activeThumbColor: AppColors.goldenAmber2,
         ),
       ],

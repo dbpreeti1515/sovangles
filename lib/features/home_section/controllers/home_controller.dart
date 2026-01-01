@@ -54,19 +54,6 @@ class HomeScreenController extends GetxController {
     null,
   ); // yellow icon (FFD700)
 
-  // ------------------- Initialization -----------------
-  // @override
-  // void onInit() {
-  //   super.onInit();
-  //   Future.microtask(() async {
-  //     // Notification service is already initialized in main.dart
-  //     // Just request permission if not already granted
-  //     await notificationService.requestPermission();
-  //     await _requestLocationPermission();
-  //   });
-  //   loadCustomMarkerIcon();
-  // }
-
   // ------------------- Load Custom Marker Icons -----------------
   Future<void> loadCustomMarkerIcon(BuildContext context) async {
     try {
@@ -423,7 +410,9 @@ class HomeScreenController extends GetxController {
       context.loaderOverlay.show();
       final response = await userRepo.getReportDetails(id);
       final model = GetReportDetailModel.fromJson(response);
-      if (model.status == true && model.data != null && model.data!.isNotEmpty) {
+      if (model.status == true &&
+          model.data != null &&
+          model.data!.isNotEmpty) {
         if (context.mounted) {
           showReportDetailsBottomSheet(context, model.data!);
         }

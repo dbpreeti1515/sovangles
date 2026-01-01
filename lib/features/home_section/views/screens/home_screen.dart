@@ -247,14 +247,12 @@ class _HomeScreenState extends State<HomeScreen> {
               _buildMapControlButton(
                 sizer,
                 Icons.my_location,
-                AppStrings.myLocation(context),
                 () => mapController.animateToUserLocation(context),
               ),
               SizedBox(width: sizer.w(12)),
               _buildMapControlButton(
                 sizer,
                 Icons.refresh,
-                'Refresh',
                 () => mapController.refreshLocation(context),
               ),
             ],
@@ -321,7 +319,6 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget _buildMapControlButton(
     AppSizer sizer,
     IconData icon,
-    String tooltip,
     VoidCallback onTap,
   ) {
     return GestureDetector(
