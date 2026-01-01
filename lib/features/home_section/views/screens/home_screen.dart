@@ -400,11 +400,10 @@ class _HomeScreenState extends State<HomeScreen> {
               mapController.getDynamicRadius(mapController.zoom.value),
             ),
             gradient: HeatmapGradient([
-              HeatmapGradientColor(baseColor.withAlpha(0), 0.0),
-              HeatmapGradientColor(baseColor.withAlpha(120), 0.2),
-              HeatmapGradientColor(baseColor.withAlpha(150), 0.5),
-              HeatmapGradientColor(baseColor.withAlpha(180), 0.8),
-              HeatmapGradientColor(baseColor.withAlpha(200), 1.0),
+              HeatmapGradientColor(baseColor.withAlpha(100), 0.1),
+              HeatmapGradientColor(baseColor.withAlpha(150), 0.3),
+              HeatmapGradientColor(baseColor.withAlpha(200), 0.6),
+              HeatmapGradientColor(baseColor.withAlpha(255), 1.0),
             ], colorMapSize: 256),
           );
 
