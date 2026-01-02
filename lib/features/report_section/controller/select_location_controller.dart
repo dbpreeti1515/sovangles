@@ -14,13 +14,14 @@ import 'package:sovangels/features/report_section/models/location_data.dart';
 class SelectLocationController extends GetxController {
   final Dio dio = Dio();
 
-  // ----------------------- Controllers -----------------------
+  // ---------------- Controllers ----------------
   final TextEditingController searchController = TextEditingController();
 
-  // ----------------------- Observables -----------------------
+  // ---------------- Observables ----------------
   final RxBool isLoading = false.obs;
   final Rx<LatLng?> _userLocation = Rx<LatLng?>(null);
-  final Rx<LatLng> _initialPosition = Rx<LatLng>(LatLng(0, 0));
+  final Rx<LatLng> _initialPosition = Rx<LatLng>(const LatLng(0, 0));
+  final RxList<Prediction> predictions = <Prediction>[].obs;
 
   LatLng? get userLocation => _userLocation.value;
   LatLng get initialPosition => _initialPosition.value;
@@ -31,81 +32,51 @@ class SelectLocationController extends GetxController {
     super.onClose();
   }
 
-  // ----------------------- Google Place Predictions -----------------------
-  final RxList<Prediction> predictions = <Prediction>[].obs;
-
-  /// FETCH PREDICTIONS (Metro Only / Normal)
   Future<void> fetchPredictions(String input, {bool metroOnly = false}) async {
     if (input.isEmpty) {
       predictions.clear();
       return;
     }
 
-    final apiKey = dotenv.env['GOOGLE_MAPS_API_KEY'];
-
-    final url =
-        "https://maps.googleapis.com/maps/api/place/autocomplete/json"
-        "?input=$input"
-        "&key=$apiKey"
-        "&types=establishment"
-        "&radius=50000";
-
-    final response = await dio.get(url);
-
-    if (response.statusCode == 200) {
-      final list = response.data['predictions'] as List;
-
-      final rawList = list.map((item) => Prediction.fromJson(item)).toList();
-
-      // If NOT metro-only → return all results.
-      if (!metroOnly) {
-        predictions.value = rawList;
+    try {
+      final apiKey = dotenv.env['GOOGLE_MAPS_API_KEY'];
+      if (apiKey == null || apiKey.isEmpty) {
+        log('Google Maps API key missing');
         return;
       }
 
-      // ------------------------------
-      // 🚇 STRICT METRO FILTERING
-      // ------------------------------
-      const keywords = [
-        "metro",
-        "subway",
-        "underground",
-        "metro station",
-        "subway station",
-        "train station",
-        "railway station",
-        "transit station",
-        "tube station",
-        "metro stop",
-        "subway stop",
+      final String url = metroOnly
+          // 🚇 METRO / TRANSIT STATIONS ONLY
+          ? "https://maps.googleapis.com/maps/api/place/autocomplete/json"
+                "?input=$input"
+                "&key=$apiKey"
+                "&types=transit_station"
+                "&keyword=metro"
+                "&components=country:in"
+          // 🌍 GENERAL PLACES
+          : "https://maps.googleapis.com/maps/api/place/autocomplete/json"
+                "?input=$input"
+                "&key=$apiKey"
+                "&types=geocode|establishment";
 
-        // INDIA
-        "delhi metro",
-        "mumbai metro",
-        "chennai metro",
-        "kolkata metro",
-        "bangalore metro",
-        "jaipur metro",
-      ];
+      final response = await dio.get(url);
 
-      final filtered = rawList.where((p) {
-        final desc = (p.description ?? "").toLowerCase();
-        return keywords.any((k) => desc.contains(k));
-      }).toList();
-
-      predictions.value = filtered;
+      if (response.statusCode == 200) {
+        final list = response.data['predictions'] as List;
+        predictions.value = list.map((e) => Prediction.fromJson(e)).toList();
+      } else {
+        predictions.clear();
+      }
+    } catch (e) {
+      log('Error fetching predictions: $e');
+      predictions.clear();
     }
   }
 
-  // ------------------- Request location permission -----------------
   Future<LocationData?> requestLocationPermission() async {
     final serviceEnabled = await Geolocator.isLocationServiceEnabled();
     if (!serviceEnabled) {
-      Fluttertoast.showToast(
-        msg: 'Please enable location services to continue.',
-        toastLength: Toast.LENGTH_SHORT,
-        gravity: ToastGravity.BOTTOM,
-      );
+      Fluttertoast.showToast(msg: 'Please enable location services.');
       return null;
     }
 
@@ -113,24 +84,14 @@ class SelectLocationController extends GetxController {
     if (status.isGranted) {
       return await _getCurrentLocation();
     } else if (status.isPermanentlyDenied) {
-      Fluttertoast.showToast(
-        msg: 'Please enable location permission from settings.',
-        toastLength: Toast.LENGTH_SHORT,
-        gravity: ToastGravity.BOTTOM,
-      );
+      Fluttertoast.showToast(msg: 'Enable location permission from settings.');
       openAppSettings();
     } else {
-      Fluttertoast.showToast(
-        msg: 'Location permission is required to show your position.',
-        toastLength: Toast.LENGTH_SHORT,
-        gravity: ToastGravity.BOTTOM,
-      );
+      Fluttertoast.showToast(msg: 'Location permission is required.');
     }
-
     return null;
   }
 
-  // ------------------- Get Current Location -----------------
   Future<LocationData?> _getCurrentLocation() async {
     try {
       isLoading.value = true;
@@ -143,7 +104,7 @@ class SelectLocationController extends GetxController {
       _userLocation.value = latLng;
       _initialPosition.value = latLng;
 
-      final address = await _setCurrentAddress(latLng);
+      final address = await _reverseGeocode(latLng);
       if (address != null) {
         return LocationData(
           name: address,
@@ -152,20 +113,14 @@ class SelectLocationController extends GetxController {
         );
       }
     } catch (e) {
-      Fluttertoast.showToast(
-        msg: 'Unable to fetch location. Please try again.',
-        toastLength: Toast.LENGTH_SHORT,
-        gravity: ToastGravity.BOTTOM,
-      );
+      Fluttertoast.showToast(msg: 'Unable to fetch location.');
     } finally {
       isLoading.value = false;
     }
-
     return null;
   }
 
-  // ------------------- Reverse Geocode -----------------
-  Future<String?> _setCurrentAddress(LatLng position) async {
+  Future<String?> _reverseGeocode(LatLng position) async {
     final placemarks = await placemarkFromCoordinates(
       position.latitude,
       position.longitude,
@@ -174,24 +129,23 @@ class SelectLocationController extends GetxController {
     if (placemarks.isEmpty) return null;
 
     final place = placemarks.first;
-
     final address = [
-      if (place.street != null && place.street!.isNotEmpty) place.street!,
-      if (place.subLocality != null && place.subLocality!.isNotEmpty)
-        place.subLocality!,
-      if (place.locality != null && place.locality!.isNotEmpty) place.locality!,
+      if (place.street?.isNotEmpty == true) place.street!,
+      if (place.subLocality?.isNotEmpty == true) place.subLocality!,
+      if (place.locality?.isNotEmpty == true) place.locality!,
     ].join(', ');
 
-    if (address.isEmpty) return null;
-
-    searchController.text = address;
-    return address;
+    if (address.isNotEmpty) {
+      searchController.text = address;
+      return address;
+    }
+    return null;
   }
 
-  // ------------------- Get Place Details (Lat/Lng from place_id) -----------------
   Future<LocationData?> getPlaceDetails(String placeId) async {
     try {
       final apiKey = dotenv.env['GOOGLE_MAPS_API_KEY'];
+
       final url =
           "https://maps.googleapis.com/maps/api/place/details/json"
           "?place_id=$placeId"
@@ -202,21 +156,18 @@ class SelectLocationController extends GetxController {
 
       if (response.statusCode == 200) {
         final result = response.data['result'];
-        if (result != null) {
-          final geometry = result['geometry'];
-          final location = geometry?['location'];
-          
-          if (location != null) {
-            return LocationData(
-              name: result['name'] ?? result['formatted_address'] ?? '',
-              latitude: location['lat']?.toDouble() ?? 0.0,
-              longitude: location['lng']?.toDouble() ?? 0.0,
-            );
-          }
+        final location = result?['geometry']?['location'];
+
+        if (location != null) {
+          return LocationData(
+            name: result['name'] ?? result['formatted_address'] ?? '',
+            latitude: location['lat']?.toDouble() ?? 0.0,
+            longitude: location['lng']?.toDouble() ?? 0.0,
+          );
         }
       }
     } catch (e) {
-      log("Error fetching place details: $e");
+      log('Error fetching place details: $e');
     }
     return null;
   }
