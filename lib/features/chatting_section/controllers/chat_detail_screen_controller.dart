@@ -6,6 +6,11 @@ import 'package:get/get.dart';
 
 import '../../../data/data sources/local/user_prefrence.dart';
 import '../../../data/services/chat_service.dart';
+import '../../../utils/components/snackbar/app_snackbar.dart';
+import '../../../utils/constants/app_strings.dart';
+import '../../../utils/helper/context_helper.dart';
+import '../../sos_section/controllers/sos_controller.dart';
+import '../../sos_section/views/widgets/emergency_snackbar.dart';
 import '../chat_request/chat_request.dart';
 
 class ChatDetailScreenController extends GetxController {
@@ -33,6 +38,9 @@ class ChatDetailScreenController extends GetxController {
     });
     _initialize();
     _bindSocket();
+    final sos = Get.find<SosController>();
+    sos.suppressSnackBar.value = true;
+    rootScaffoldMessengerKey.currentState?.clearSnackBars();
   }
 
   Future<void> _initialize() async {
@@ -239,6 +247,13 @@ class ChatDetailScreenController extends GetxController {
   void onClose() {
     messageController.dispose();
     scrollController.dispose();
+    final sos = Get.find<SosController>();
+    sos.suppressSnackBar.value = false;
+
+    if (sos.isSnackBarActive.value) {
+      emergencySnackBar(title: 'Alert Sent Successfully');
+    }
+
     super.onClose();
   }
 }

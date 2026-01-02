@@ -31,9 +31,6 @@ class ChatDetailScreen extends StatelessWidget {
       ChatDetailScreenController(chatId),
     );
     AppSizer sizer = AppSizer(context);
-
-    showEmergencyAlertDialog(context);
-
     //  return Obx(() {
     return Scaffold(
       resizeToAvoidBottomInset: false,
@@ -154,22 +151,22 @@ class _ChatInputBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final sizer = AppSizer(context);
 
-    return SafeArea(
-      child: Container(
-        padding: EdgeInsets.symmetric(
-          horizontal: sizer.w(10),
-          vertical: sizer.h(12),
-        ),
-        decoration: BoxDecoration(
-          color: AppColors.white,
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withOpacity(0.1),
-              blurRadius: 6,
-              offset: const Offset(0, -1),
-            ),
-          ],
-        ),
+    return Container(
+      padding: EdgeInsets.symmetric(
+        horizontal: sizer.w(10),
+        vertical: sizer.h(12),
+      ),
+      decoration: BoxDecoration(
+        color: AppColors.white,
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.1),
+            blurRadius: 6,
+            offset: const Offset(0, -1),
+          ),
+        ],
+      ),
+      child: SafeArea(
         child: Row(
           children: [
             Expanded(
