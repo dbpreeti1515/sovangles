@@ -1,3 +1,5 @@
+import '../../../utils/constants/enums.dart';
+
 class NearbyAlertsModel {
   final bool status;
   final List<NearbyAlertUser> data;
@@ -20,6 +22,8 @@ class NearbyAlertsModel {
 }
 
 // -------------------------------------------------
+
+
 class NearbyAlertUser {
   final String id;
   final String fullName;
@@ -30,6 +34,9 @@ class NearbyAlertUser {
   final String sosId;
   final String chatRoomId;
 
+  // 🔹 ENUM FIELD
+  final ChatRequestStatus chatRequestStatus;
+
   NearbyAlertUser({
     required this.id,
     required this.fullName,
@@ -39,21 +46,26 @@ class NearbyAlertUser {
     required this.status,
     required this.sosId,
     required this.chatRoomId,
+    required this.chatRequestStatus,
   });
-
 
   factory NearbyAlertUser.fromJson(Map<String, dynamic> json) {
     return NearbyAlertUser(
       id: json["id"] ?? "",
       fullName: json["fullName"] ?? "",
       profileImage: json["profileImage"] ?? "",
-      trustScorePercent: (json["trustScorePercent"] as num?)?.toDouble() ?? 0.0,
+      trustScorePercent:
+      (json["trustScorePercent"] as num?)?.toDouble() ?? 0.0,
       location: json["location"] != null
           ? AlertLocation.fromJson(json["location"])
           : null,
       status: json["status"] ?? "",
       sosId: json["sosId"] ?? "",
       chatRoomId: json["chatRoomId"] ?? "",
+
+      // ✅ ENUM MAPPING
+      chatRequestStatus:
+      ChatRequestStatusX.fromString(json["chatRequestStatus"]),
     );
   }
 
@@ -66,8 +78,28 @@ class NearbyAlertUser {
     "status": status,
     "sosId": sosId,
     "chatRoomId": chatRoomId,
+    // 🔹 enum → string
+    "chatRequestStatus": chatRequestStatus.value,
   };
+  NearbyAlertUser copyWith({
+    ChatRequestStatus? chatRequestStatus,
+  }) {
+    return NearbyAlertUser(
+      id: id,
+      fullName: fullName,
+      profileImage: profileImage,
+      trustScorePercent: trustScorePercent,
+      location: location,
+      status: status,
+      sosId: sosId,
+      chatRoomId: chatRoomId,
+      chatRequestStatus: chatRequestStatus ?? this.chatRequestStatus,
+    );
+  }
+
 }
+
+
 
 // -------------------------------------------------
 
@@ -97,4 +129,33 @@ class AlertLocation {
     "coordinates": coordinates,
     "fullAddress": fullAddress,
   };
+}
+extension ChatRequestStatusX on ChatRequestStatus {
+  /// enum → API string
+  String get value {
+    switch (this) {
+      case ChatRequestStatus.notRequested:
+        return 'not_requested';
+      case ChatRequestStatus.pending:
+        return 'pending';
+      case ChatRequestStatus.active:
+        return 'active';
+      case ChatRequestStatus.rejected:
+        return 'rejected';
+    }
+  }
+
+  /// API string → enum
+  static ChatRequestStatus fromString(String? status) {
+    switch (status) {
+      case 'pending':
+        return ChatRequestStatus.pending;
+      case 'active':
+        return ChatRequestStatus.active;
+      case 'rejected':
+        return ChatRequestStatus.rejected;
+      default:
+        return ChatRequestStatus.notRequested;
+    }
+  }
 }

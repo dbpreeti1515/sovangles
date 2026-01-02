@@ -146,7 +146,7 @@ class ChatBubble extends StatelessWidget {
                 Padding(
                   padding: EdgeInsets.only(left: sizer.w(8)),
                   child: AppText(
-                    text: 'Unknown User',
+                    text: senderName??'Unknown User',
                     fontSize: sizer.w(14),
                     fontWeight: FontWeight.w500,
                     color: AppColors.greyText2,

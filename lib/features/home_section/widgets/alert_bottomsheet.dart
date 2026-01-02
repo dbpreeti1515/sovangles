@@ -21,6 +21,7 @@ import 'package:sovangels/utils/routes/app_constants.dart';
 
 import '../../../data/data sources/local/user_prefrence.dart';
 import '../../../data/services/chat_service.dart';
+import '../../../utils/constants/enums.dart';
 
 class AlertBottomSheet {
   static void showAlertBottomSheet(BuildContext context) {
@@ -38,6 +39,7 @@ class AlertBottomSheet {
         borderRadius: BorderRadius.vertical(top: Radius.circular(sizer.w(20))),
       ),
       builder: (context) {
+
         return SafeArea(
           child: ConstrainedBox(
             constraints: BoxConstraints(maxHeight: sizer.h(700)),
@@ -165,6 +167,98 @@ class AlertBottomSheet {
         AppColors.red; // {isActive ? AppColors.red : AppColors.lightGreen;}
     final bottomBarController = Get.put(BottomBarController());
     final distance = controller.calculateDistance(alert);
+    final chatService = ChatService.instance;
+ Widget buildChatActionButton({
+      required NearbyAlertUser alert,
+      required BuildContext context,
+    }) {
+      final chatService = ChatService.instance;
+
+      switch (alert.chatRequestStatus) {
+        case ChatRequestStatus.notRequested:
+          return ReusableButton(
+            onTap: () {
+
+              controller.updateChatRequestStatus(
+                index: alertIndex,
+                status: ChatRequestStatus.pending,
+              );
+
+
+              chatService.sendChatRequest(alert.id, alert.sosId);
+             // chatService.sendChatRequest(alert.id, alert.sosId);
+            },
+            text: "Start Chat",
+            buttonColor: AppColors.white,
+            textColor: AppColors.black,
+            borderColor: AppColors.black,
+            height: sizer.h(30),
+            fontSize: sizer.w(12),
+            fontWeight: FontWeight.w500,
+            borderRadius: 5,
+            iconImage: SvgPicture.asset(
+              AppSvgs.unSelectChatIcon,
+              width: 16,
+            ),
+          );
+
+        case ChatRequestStatus.pending:
+          return ReusableButton(
+            onTap: null,
+            text: "Request Sent",
+            buttonColor: AppColors.grey2,
+            textColor: AppColors.grey1,
+            borderColor: AppColors.grey2,
+            height: sizer.h(30),
+            fontSize: sizer.w(12),
+            fontWeight: FontWeight.w500,
+            borderRadius: 5,
+            iconImage: Icon(
+              CupertinoIcons.clock,
+              color: AppColors.grey1,
+              size: 16,
+            ),
+          );
+
+        case ChatRequestStatus.active:
+          return ReusableButton(
+            onTap: () {
+              context.push(
+                AppConstants.chatScreenRoute,
+                extra: {
+                  'chatId': alert.chatRoomId,
+                },
+              );
+            },
+            text: "Open Chat",
+            buttonColor: AppColors.green,
+            textColor: AppColors.white,
+            borderColor: AppColors.green,
+            borderRadius: 5,
+            iconImage: SvgPicture.asset(
+              AppSvgs.unSelectChatIcon,
+              colorFilter:
+              const ColorFilter.mode(Colors.white, BlendMode.srcIn),
+              width: 16,
+            ),
+          );
+
+        case ChatRequestStatus.rejected:
+          return ReusableButton(
+            onTap: null,
+            text: "Rejected",
+            buttonColor: AppColors.red.withOpacity(0.1),
+            textColor: AppColors.red,
+            borderColor: AppColors.red,
+            iconImage: Icon(
+              CupertinoIcons.xmark_circle,
+              color: AppColors.red,
+              size: 16,
+            ),
+          );
+      }
+    }
+
 
     return Container(
       margin: EdgeInsets.only(bottom: sizer.h(16)),
@@ -332,34 +426,48 @@ class AlertBottomSheet {
                       ),
                       SizedBox(width: sizer.w(12)),
                       Expanded(
-                        child: ReusableButton(
-                          onTap: () {
-                            bottomBarController.changeTab(1);
-                            context.pop();
-                          },
-                          text: AppStrings.startChat(context),
-                          height: sizer.h(30),
-                          fontSize: sizer.w(12),
-                          fontWeight: FontWeight.w500,
-                          textColor: AppColors.black,
-                          buttonColor: AppColors.white,
-                          borderRadius: sizer.w(5),
-                          borderColor: AppColors.black,
-                          iconImage: SvgPicture.asset(
-                            AppSvgs.unSelectChatIcon,
-                            width: sizer.w(16),
-                            // fit: BoxFit.scaleDown,
-                          ),
+                        child: buildChatActionButton(
+                          alert: alert,
+                          context: context,
                         ),
                       ),
+
+
+                      // Expanded(
+                      //   child: ReusableButton(
+                      //     onTap: () async{
+                      //       bottomBarController.changeTab(1);
+                      //       final prefs = UserPreferences();
+                      //     //  final userId = await prefs.getUserId();
+                      //       final sosId = alert.sosId;
+                      //
+                      //       chatService.sendChatRequest(alert.id ?? "", sosId);
+                      //       context.pop();
+                      //     },
+                      //     text:alert.chatRequestStatus == "pending" ? AppStrings.startChat(context) : AppStrings.acceptedChat(context),
+                      //  //   AppStrings.startChat(context),
+                      //     height: sizer.h(30),
+                      //     fontSize: sizer.w(12),
+                      //     fontWeight: FontWeight.w500,
+                      //     textColor: AppColors.black,
+                      //     buttonColor: AppColors.white,
+                      //     borderRadius: sizer.w(5),
+                      //     borderColor: AppColors.black,
+                      //     iconImage: SvgPicture.asset(
+                      //       AppSvgs.unSelectChatIcon,
+                      //       width: sizer.w(16),
+                      //       // fit: BoxFit.scaleDown,
+                      //     ),
+                      //   ),
+                      // ),
                     ],
                   )
                 : ReusableButton(
                     onTap: () async {
-                      final prefs = UserPreferences();
-                      final userId = await prefs.getUserId();
-                      final sosId = alert.sosId;
-                      ChatService().sendChatRequest(userId ?? "", sosId);
+                      // final prefs = UserPreferences();
+                      // final userId = await prefs.getUserId();
+                      // final sosId = alert.sosId;
+                      // ChatService().sendChatRequest(userId ?? "", sosId);
                       controller.toggleButtonState(alertIndex);
                     },
                     text: controller.getButtonText(alertIndex, context),
@@ -381,5 +489,8 @@ class AlertBottomSheet {
         ],
       ),
     );
+
   }
+
+
 }

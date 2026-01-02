@@ -8,6 +8,8 @@ import 'package:sovangels/features/home_section/repository/home_repo.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
 
+import '../../../utils/constants/enums.dart';
+
 class AlertController extends GetxController {
   // ------------------- Repository -------------------
   final HomeRepo homeRepo = HomeRepo();
@@ -28,6 +30,17 @@ class AlertController extends GetxController {
     super.onInit();
     fetchNearbyAlerts();
   }
+
+  void updateChatRequestStatus({
+    required int index,
+    required ChatRequestStatus status,
+  }) {
+    final updatedUser =
+    nearbyAlerts[index].copyWith(chatRequestStatus: status);
+
+    nearbyAlerts[index] = updatedUser; // 🔥 THIS triggers UI rebuild
+  }
+
 
   // ------------------- API Call -------------------
   Future<void> fetchNearbyAlerts() async {

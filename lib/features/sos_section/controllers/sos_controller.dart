@@ -24,17 +24,19 @@ class SosController extends GetxController {
 
   var sendSosData = Rxn<SendSosData>();
   var sosModel = Rxn<SosData>();
+  final RxBool isSosActive = false.obs;
+
 
   final Rx<Position?> _userPosition = Rx<Position?>(null);
 
   @override
   void onInit() {
     super.onInit();
-    getEmergencyAlertStatus().then((value) {
-      if (value) {
-        isSnackBarActive.value = true;
-      }
-    });
+    // getEmergencyAlertStatus().then((value) {
+    //   if (value) {
+    //     isSnackBarActive.value = true;
+    //   }
+    // });
   }
 
   // ------------------- Dependency Injection -----------------
