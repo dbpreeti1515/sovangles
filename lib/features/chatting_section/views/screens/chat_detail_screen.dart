@@ -126,9 +126,6 @@ class ChatDetailScreen extends StatelessWidget {
                     message: msg.text,
                     isSender: msg.isMe,
                     time: DateFormat('EEEE HH:mm').format(msg.time),
-                    profileImage: msg.isMe
-                        ? 'https://static.vecteezy.com/system/resources/thumbnails/057/936/076/small/confident-businessman-smiling-with-arms-crossed-conveying-professionalism-and-success-photo.jpg'
-                        : "https://img.freepik.com/premium-photo/handsome-man-suit-working-desk_274222-7320.jpg?semt=ais_hybrid&w=740&q=80",
                   );
                 },
               ),
@@ -150,8 +147,7 @@ class _ChatInputBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final sizer = AppSizer(context);
-
-    return Container(
+   return Container(
       padding: EdgeInsets.symmetric(
         horizontal: sizer.w(10),
         vertical: sizer.h(12),

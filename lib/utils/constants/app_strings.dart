@@ -727,4 +727,19 @@ class AppStrings {
   );
   static String enableNotifications(BuildContext context) =>
       _translate(context, 'enableNotifications');
+
+  static String logoutUnavailable(BuildContext context) =>
+      _translate(context, 'logoutUnavailable');
+
+  static String logoutBlockedDueToActiveAlert(BuildContext context) =>
+      _translate(context, 'logoutBlockedDueToActiveAlert');
+
+  static String gotIt(BuildContext context) => _translate(context, 'gotIt');
+
+  static String deleteAccountUnavailable(BuildContext context) =>
+    _translate(context, 'deleteAccountUnavailable');
+
+static String deleteAccountBlockedDueToActiveAlert(BuildContext context) =>
+    _translate(context, 'deleteAccountBlockedDueToActiveAlert');
+
 }
