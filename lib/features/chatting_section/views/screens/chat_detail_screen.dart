@@ -16,6 +16,8 @@ import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
 import 'package:sovangels/utils/constants/app_svgs.dart';
 
+import '../../../sos_section/views/screens/sos_screen.dart';
+
 enum ChatMenuAction { report, block }
 
 class ChatDetailScreen extends StatelessWidget {
@@ -31,7 +33,7 @@ class ChatDetailScreen extends StatelessWidget {
     AppSizer sizer = AppSizer(context);
     //  return Obx(() {
     return Scaffold(
-      resizeToAvoidBottomInset: true,
+      resizeToAvoidBottomInset: false,
       appBar: SimpleAppBar(
         title: 'Chat with Support',
         showBackButton: true,

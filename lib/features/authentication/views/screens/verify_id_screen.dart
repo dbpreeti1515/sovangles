@@ -12,6 +12,7 @@ import '../../../../utils/constants/app_colors.dart';
 import '../../../../utils/constants/app_strings.dart';
 import '../../../../utils/components/text/app_text.dart';
 
+
 class VerifyIdScreen extends StatelessWidget {
   final String origin;
   VerifyIdScreen({super.key, required this.origin});
