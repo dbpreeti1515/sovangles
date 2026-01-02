@@ -8,6 +8,7 @@ class ChatBubble extends StatelessWidget {
   final String message;
   final bool isSender;
   final String time;
+  final String? senderName;
   // final String? senderName;
   // final String? profileImage;
 
@@ -15,6 +16,7 @@ class ChatBubble extends StatelessWidget {
     required this.message,
     required this.isSender,
     required this.time,
+    this.senderName,
     // this.senderName,
     // this.profileImage,
     super.key,
@@ -87,6 +89,7 @@ class ChatBubble extends StatelessWidget {
               ],
             ),
 
+
             // ---------------- Sender Profile Image (COMMENTED) ----------------
             // CircleAvatar(
             //   radius: sizer.w(22),
@@ -120,6 +123,18 @@ class ChatBubble extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: EdgeInsets.only(left: sizer.w(8)),
+                  child: AppText(
+                    text: senderName ?? 'Unknown User',
+                    fontSize: sizer.w(14),
+                    fontWeight: FontWeight.w500,
+                    color: AppColors.greyText2,
+                  ),
+                ),
             // ---------------- Receiver Profile Image (COMMENTED) ----------------
             // CircleAvatar(
             //   radius: sizer.w(22),

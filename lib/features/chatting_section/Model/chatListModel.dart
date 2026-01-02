@@ -88,15 +88,15 @@ class ChatDataModel {
 }
 
 class Participants {
-  String? sId;
+  String? userId;
   String? fullName;
   String? email;
   ProfilePicture? profilePicture;
 
-  Participants({this.sId, this.fullName, this.email, this.profilePicture});
+  Participants({this.userId, this.fullName, this.email, this.profilePicture});
 
   Participants.fromJson(Map<String, dynamic> json) {
-    sId = json['_id'];
+    userId = json['_id'];
     fullName = json['fullName'];
     email = json['email'];
     profilePicture = json['profilePicture'] != null
@@ -106,7 +106,7 @@ class Participants {
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
-    data['_id'] = sId;
+    data['_id'] = userId;
     data['fullName'] = fullName;
     data['email'] = email;
     if (profilePicture != null) {

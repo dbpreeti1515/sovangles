@@ -69,7 +69,7 @@ class AppUrls {
 
   //Chat section
   static const String sendChatRequest = "$apiVersion/chat/rooms/:";
-  static const String chatMessage = '$apiVersion/chat/message/id';
+  static const String chatMessages = '$apiVersion/chat/message/id';
 
   // For Veriff Web View
   static const String startVeriffSession = "$apiVersion/veriff/start-session";

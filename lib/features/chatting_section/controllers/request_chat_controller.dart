@@ -37,11 +37,11 @@ class RequestChatController extends GetxController {
   /// ✅ ACCEPT CHAT (socket + navigation)
   void acceptChat(ChatDataModel chat, BuildContext context) {
     final otherUser = chat.participants
-        ?.firstWhere((u) => u.sId != UserPreferences().getUserId());
+        ?.firstWhere((u) => u.userId != UserPreferences().getUserId());
 
     if (otherUser == null) return;
 
-    chatService.acceptChat(otherUser.sId!, chat.chatRoomId!);
+    chatService.acceptChat(otherUser.userId!, chat.chatRoomId!);
 
     context.push(
       AppConstants.chatScreenRoute,
