@@ -632,7 +632,9 @@ class MapController extends GetxController {
       if (points == null || points.isEmpty) {
         newPolylines.add(
           route.copyWith(
-            colorParam: isSelected ? AppColors.blueText1 : Colors.grey,
+            colorParam: isSelected
+                ? AppColors.blueText1
+                : AppColors.goldenAmber,
             widthParam: isSelected ? 7 : 5,
             zIndexParam: isSelected ? 4 : 1,
           ),
@@ -647,7 +649,7 @@ class MapController extends GetxController {
             polylineId: PolylineId(id),
             points: points,
             width: isSelected ? 7 : 5,
-            color: isSelected ? AppColors.blueText1 : Colors.grey,
+            color: isSelected ? AppColors.blueText1 : AppColors.goldenAmber,
             zIndex: isSelected ? 4 : 1,
             consumeTapEvents: false,
             onTap: () => selectRoute(id),
@@ -1144,7 +1146,7 @@ class MapController extends GetxController {
     try {
       final icon = await BitmapDescriptor.asset(
         const ImageConfiguration(size: Size(20, 20)),
-        AppImagesPng.dangerImage,
+        AppImagesPng.dangerRed,
       );
       customIcon.value = icon;
       debugPrint('Custom marker icon loaded successfully in MapController.');

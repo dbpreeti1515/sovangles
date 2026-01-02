@@ -128,6 +128,55 @@ class SelectLocationOnMapController extends GetxController {
     }
   }
 
+  /// 📍 Public method for "My Location" button
+  Future<void> moveToCurrentLocation() async {
+    try {
+      final serviceEnabled = await Geolocator.isLocationServiceEnabled();
+      if (!serviceEnabled) {
+        Fluttertoast.showToast(
+          msg: AppStrings.pleaseEnableLocationServicesToContinue(Get.context!),
+          toastLength: Toast.LENGTH_SHORT,
+        );
+        return;
+      }
+
+      LocationPermission permission = await Geolocator.checkPermission();
+      if (permission == LocationPermission.denied) {
+        permission = await Geolocator.requestPermission();
+      }
+
+      if (permission == LocationPermission.denied ||
+          permission == LocationPermission.deniedForever) {
+        Fluttertoast.showToast(
+          msg: AppStrings.pleaseEnableLocationPermissionFromSettings(
+            Get.context!,
+          ),
+          toastLength: Toast.LENGTH_SHORT,
+        );
+        return;
+      }
+
+      isLoading.value = true;
+
+      final position = await Geolocator.getCurrentPosition(
+        desiredAccuracy: LocationAccuracy.high,
+      );
+
+      final latLng = LatLng(position.latitude, position.longitude);
+
+      // 🔥 Reuse existing logic
+      _setInitialLocation(latLng);
+    } catch (e) {
+      debugPrint('Error moving to current location: $e');
+      Fluttertoast.showToast(
+        msg: AppStrings.failedToGetCurrentLocation(Get.context!),
+        toastLength: Toast.LENGTH_SHORT,
+      );
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
   // Update selection when camera target changes
   void onCameraMove(CameraPosition position) {
     _updateSelectedLocation(position.target);

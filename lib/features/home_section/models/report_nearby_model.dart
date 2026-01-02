@@ -1,57 +1,76 @@
 class ReportNearbyModel {
-  bool? success;
-  String? message;
-  List<ReportNearbyData>? data;
+  final bool status;
+  final String message;
+  final List<ReportNearbyData> data;
 
-  ReportNearbyModel({this.success, this.message, this.data});
+  ReportNearbyModel({
+    required this.status,
+    required this.message,
+    required this.data,
+  });
 
-  ReportNearbyModel.fromJson(Map<String, dynamic> json) {
-    success = json['success'];
-    message = json['message'];
-    if (json['data'] != null) {
-      data = <ReportNearbyData>[];
-      json['data'].forEach((v) {
-        data!.add(ReportNearbyData.fromJson(v));
-      });
-    }
+  factory ReportNearbyModel.fromJson(Map<String, dynamic> json) {
+    return ReportNearbyModel(
+      status: json['status'] ?? false,
+      message: json['message'] ?? "",
+      data: json['data'] != null
+          ? List<ReportNearbyData>.from(
+              json['data'].map((x) => ReportNearbyData.fromJson(x)),
+            )
+          : [],
+    );
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['success'] = success;
-    data['message'] = message;
-    if (this.data != null) {
-      data['data'] = this.data!.map((v) => v.toJson()).toList();
-    }
-    return data;
+    return {
+      "status": status,
+      "message": message,
+      "data": data.map((x) => x.toJson()).toList(),
+    };
   }
 }
 
 class ReportNearbyData {
-  String? sId;
-  double? lng;
-  double? lat;
+  final String id;
+  final int gridCount;
+  final double lng;
+  final double lat;
+  final String gridColor;
 
-  ReportNearbyData({this.sId, this.lng, this.lat});
+  ReportNearbyData({
+    required this.id,
+    required this.gridCount,
+    required this.lng,
+    required this.lat,
+    required this.gridColor,
+  });
 
-  ReportNearbyData.fromJson(Map<String, dynamic> json) {
-    sId = json['_id'];
-    final dynamic lngValue = json['lng'];
-    final dynamic latValue = json['lat'];
-
-    if (lngValue != null) {
-      lng = lngValue is double ? lngValue : (lngValue as num).toDouble();
-    }
-    if (latValue != null) {
-      lat = latValue is double ? latValue : (latValue as num).toDouble();
-    }
+  factory ReportNearbyData.fromJson(Map<String, dynamic> json) {
+    return ReportNearbyData(
+      id: json["_id"] ?? "",
+      gridCount: json["gridCount"] ?? 0,
+      lng: _toDouble(json["lng"]),
+      lat: _toDouble(json["lat"]),
+      gridColor: json["gridColor"] ?? "",
+    );
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['_id'] = sId;
-    data['lng'] = lng;
-    data['lat'] = lat;
-    return data;
+    return {
+      "_id": id,
+      "gridCount": gridCount,
+      "lng": lng,
+      "lat": lat,
+      "gridColor": gridColor,
+    };
+  }
+
+  /// Convert int/string/double → double safely
+  static double _toDouble(dynamic value) {
+    if (value == null) return 0.0;
+    if (value is double) return value;
+    if (value is int) return value.toDouble();
+    if (value is String) return double.tryParse(value) ?? 0.0;
+    return 0.0;
   }
 }

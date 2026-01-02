@@ -604,7 +604,6 @@ class AppStrings {
   static String noRequestsFound(BuildContext context) =>
       _translate(context, 'noRequestsFound');
 
-
   // --- Chat Detail Screen ---
   static String iAmSafeDescription(BuildContext context) =>
       _translate(context, 'iAmSafeDescription');
@@ -717,4 +716,15 @@ class AppStrings {
 
   static String identityVerificationTitle(BuildContext context) =>
       _translate(context, 'identityVerificationTitle');
+
+  // --- Notification Screen ---
+  static String
+  notificationsAreDisabledEnableNotificationPermissionToReceiveAlerts(
+    BuildContext context,
+  ) => _translate(
+    context,
+    'notificationsAreDisabledEnableNotificationPermissionToReceiveAlerts',
+  );
+  static String enableNotifications(BuildContext context) =>
+      _translate(context, 'enableNotifications');
 }

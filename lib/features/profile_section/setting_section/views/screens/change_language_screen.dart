@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sovangels/features/common/controllers/incident_type_controller.dart';
 import 'package:sovangels/features/profile_section/setting_section/controllers/language_controller.dart';
 import 'package:sovangels/features/profile_section/setting_section/views/widgets/custom_alert_popup.dart';
 import 'package:sovangels/utils/components/appbar/simple_app_bar.dart';
@@ -57,6 +58,10 @@ class ChangeLanguageScreen extends StatelessWidget {
   }
 
   Widget _languageTile(String label, int index, BuildContext context) {
+    final IncidentTypeController incidentController = Get.put(
+      IncidentTypeController(),
+    );
+
     return Obx(() {
       AppSizer sizer = AppSizer(context);
       final isSelected = controller.selectedLanguageIndex.value == index;
@@ -80,6 +85,7 @@ class ChangeLanguageScreen extends StatelessWidget {
             onTap: () {
               controller.selectLanguage(index, context);
               context.pop();
+              incidentController.getIncidentTypes();
               AppSnackBar.showSnackbar(
                 context: context,
                 message: AppStrings.languageChangedSuccessfully(context),
@@ -91,69 +97,4 @@ class ChangeLanguageScreen extends StatelessWidget {
       );
     });
   }
-
-  //------------------------------- Widget to build the list of languages--------------------------
-  // Widget _buildLanguageList(BuildContext context) {
-  //   return Obx(
-  //     () => Column(
-  //       children: List.generate(controller.languages.length, (index) {
-  //         return _buildLanguageRow(
-  //           controller.languages[index],
-  //           index == controller.selectedLanguageIndex.value,
-  //           () {
-  //             // Call method to select language
-  //             controller.selectLanguage(index, context);
-  //             // Use Future.microtask to update locale safely
-  //             Future.microtask(() {
-  //               Get.updateLocale(Locale(controller.languageCodes[index]));
-  //             });
-  //             print("Locale updated to: ${controller.languageCodes[index]}");
-  //           },
-  //           context,
-  //         );
-  //       }),
-  //     ),
-  //   );
-  // }
-
-  // --------------------------------Reusable widget for each language row-----------------------------------
-  // Widget _buildLanguageRow(
-  //   String languageName,
-  //   bool isSelected,
-  //   VoidCallback onTap,
-  //   BuildContext context,
-  // ) {
-  //   AppSizer sizer = AppSizer(context);
-  //   return GestureDetector(
-  //     onTap: onTap,
-  //     child: Padding(
-  //       padding: EdgeInsets.symmetric(
-  //         vertical: sizer.h(10),
-  //         horizontal: sizer.w(30),
-  //       ),
-  //       child: Row(
-  //         mainAxisAlignment: MainAxisAlignment.start,
-  //         children: [
-  //           isSelected
-  //               ? Icon(
-  //                   Icons.check_circle,
-  //                   color: AppColors.goldenAmber,
-  //                   size: sizer.w(20),
-  //                 )
-  //               : Icon(
-  //                   Icons.circle_outlined,
-  //                   color: AppColors.goldenAmber,
-  //                   size: sizer.w(20),
-  //                 ),
-  //           SizedBox(width: sizer.w(20)),
-  //           AppText(
-  //             text: languageName,
-  //             fontSize: sizer.w(12),
-  //             fontWeight: FontWeight.w500,
-  //           ),
-  //         ],
-  //       ),
-  //     ),
-  //   );
-  // }
 }

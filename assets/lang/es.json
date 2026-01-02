@@ -1,6 +1,4 @@
-
 {
-
     "appName": "Sovangles",
     "skipForNow": "Omitir por ahora",
     "cancel": "Cancelar",
@@ -12,15 +10,13 @@
     "unknown": "Desconocido",
     "at": "en",
     "saveChanges": "Guardar",
-    "nearbyIncidents": "Incidentes cercanos",   
+    "nearbyIncidents": "Incidentes cercanos",
     "continueText": "Continuar",
-
     "home": "Inicio",
     "routes": "Rutas",
     "sos": "SOS",
     "reports": "Reportes",
     "profile": "Perfil",
-
     "createYourAccount": "Crea tu cuenta",
     "signupDesc": "Comienza tu viaje hacia trayectos más seguros y alertas instantáneas.",
     "fullName": "Nombre completo",
@@ -46,7 +42,7 @@
     "forgotDesc": "Ingresa tu número registrado y te enviaremos un código para restablecer tu contraseña.",
     "forgotPassword": "Olvidaste tu contraseña?",
     "verifyNewNumberDesc1": "Por favor, verifica el OTP para actualizar tu ",
-     "verifyNewNumberDesc2": "número de teléfono. Sin la verificación, el nuevo número no se guardará.",
+    "verifyNewNumberDesc2": "número de teléfono. Sin la verificación, el nuevo número no se guardará.",
     "verify": "Verificar",
     "otpVerification": "Verificación de código",
     "letsVerifyPhNum": "Verifiquemos tu número de teléfono",
@@ -90,7 +86,6 @@
     "receiveNotificationsWhenANewMessageArrives": "Recibe una notificación cuando llegue un nuevo mensaje.",
     "trustScoreChanges": "Cambios en la puntuación de confianza",
     "notificationWhenYourTrustScoreChanges": "Notificación cuando cambie tu puntuación de confianza",
-
     "createPassword": "Crear contraseña",
     "currentPassword": "Contraseña actual",
     "confirmPassword": "Confirmar contraseña",
@@ -104,7 +99,6 @@
     "passwordChangedSuccessfully": "¡Contraseña cambiada correctamente!",
     "changePassword": "Cambiar contraseña",
     "changePasswordDesc": "Crea una contraseña segura para proteger tu cuenta. Usa al menos 8 caracteres, incluyendo mayúsculas, números y símbolos.",
-
     "residenceId": "Documento de identidad",
     "verifyId": "Verificar documento",
     "verifyYourIdentity": "Verifica tu identidad",
@@ -127,7 +121,6 @@
     "verified": "Verificado",
     "notVerified": "No verificado",
     "yourIdIsNotVerifiedPleaseVerifyYourId": "Tu documento no está verificado. Por favor verifícalo.",
-
     "reportSafetyIncident": "Reportar incidente de seguridad",
     "generalIncidentReport": "Reporte de incidente general",
     "description": "Descripción",
@@ -151,7 +144,6 @@
     "thankYouForReporting": "¡Gracias por reportar!",
     "yourInputMakesSovangelsStrongerStaySafe": "Tu aporte fortalece a Sovangels. ¡Mantente seguro!",
     "createIncidentReport": "Crear reporte de incidente",
-
     "harassment": "Acoso",
     "theftRobbery": "Robo / Asalto",
     "suspicious": "Sospechoso",
@@ -162,7 +154,6 @@
     "discrimination": "Discriminación",
     "stalkingFollowing": "Acecho / Seguimiento",
     "other": "Otro",
-
     "emergencyAlertAlreadyActive": "La alerta de emergencia ya está activa",
     "emergencyAlertTitle": "Alerta de emergencia",
     "emergencyAlertDescription": "Esto notificará a los usuarios cercanos y a tus contactos de emergencia",
@@ -179,12 +170,10 @@
     "alertActive": "Alerta activa",
     "alertActiveDescription": "Tu ubicación se comparte con los equipos de respuesta. La alerta permanecerá activa hasta que estés a salvo.",
     "whileYouWait": "Mientras esperas:",
-
     "iAmSafe": "Estoy a salvo - Cancelar alerta",
     "keepAlertActiveAndClose": "Mantener la alerta activa y cerrar",
     "sendAlertNow": "Enviar alerta ahora",
     "currentLocation": "Ubicación actual",
-
     "emergencyContactDescription": "Recibe una notificación cuando llegue un nuevo mensaje.",
     "howEmergencyContactsWork": "Cómo funcionan los contactos de emergencia",
     "instantlyNotified": "• Notificados al instante cuando envías una alerta de emergencia.",
@@ -198,7 +187,6 @@
     "relationship": "Relación",
     "addContactsMaximumReach": "Alcance máximo del contacto",
     "areYouSureYouWantToRemoveThisContact": "Seguro que deseas eliminar este contacto?",
-
     "dragTheMap": "Arrastra el mapa para seleccionar tu ubicación",
     "chooseYourLocation": "Selecciona tu ubicación",
     "chooseOnMap": "Elegir en el mapa",
@@ -212,28 +200,20 @@
     "driversLicense": "Licencia de conducir",
     "residenceIdPermit": "Documento de residencia",
     "giveSovangelsAccessToYourPreciseLocation": "Da a Sovangels acceso a tu\nubicación precisa",
-    "sovangelsNeedsYourPreciseLocationToGiveYouTurnByTurnDirectionsAndOtherUsefulFeatures":
-     "Sovangels usa tu ubicación para mostrar mapas, rutas, alertas cercanas y ayuda de emergencia. Sin acceso a la ubicación, las funciones de navegación y SOS no estarán disponibles.",
-
+    "sovangelsNeedsYourPreciseLocationToGiveYouTurnByTurnDirectionsAndOtherUsefulFeatures": "Sovangels usa tu ubicación para mostrar mapas, rutas, alertas cercanas y ayuda de emergencia. Sin acceso a la ubicación, las funciones de navegación y SOS no estarán disponibles.",
     "nearbyEmergencyAlert": "Alerta de emergencia cercana",
     "trustScore": "Confianza",
     "peopleResponding": "personas en respuesta",
     "navigate": "Navegar",
     "iCanHelp": "Puedo ayudar",
-
     "loginSuccessful": "Inicio de sesión exitoso",
-
-
     "stayInAWellLitPublicAreaIfPossible": "• Permanece, si es posible, en un área pública y bien iluminada",
     "keepYourPhoneVisibleAndCharged": "• Mantén tu teléfono visible y con batería",
     "lookForApproachingHelp": "• Busca la llegada de ayuda",
     "call911IfInImmediateDanger": "• Llama al 911 si estás en peligro inmediato",
-
     "active": "Activo",
-
     "changeLanguage": "Cambiar idioma",
     "selectLanguage": "Seleccionar idioma",
-
     "pleaseEnterYourEmailAddress": "Ingresa tu correo electrónico",
     "enterAValidEmailAddress": "Ingresa un correo electrónico válido",
     "passwordIsRequired": "Ingresa una contraseña fuerte",
@@ -279,7 +259,6 @@
     "entranceExit": "Entrada / Salida",
     "insideTheTrain": "Dentro del tren",
     "stairs": "Escaleras",
-    
     "remove": "Eliminar",
     "no": "No",
     "parents": "Padres",
@@ -287,7 +266,6 @@
     "friend": "Amigo",
     "colleague": "Colega",
     "others": "Otros",
-
     "haveAnyQuery": "Tienes alguna pregunta?",
     "writeUs": "Escribenos :",
     "yes": "Sí",
@@ -297,20 +275,13 @@
     "requestChat": "Solicitar chat",
     "acceptedChat": "Chat aceptado",
     "startChat": "Iniciar chat",
-
     "acceptChat": "Aceptar Chat",
-
     "noRequestsFound": "No se encontraron solicitudes",
     "sosChat": "Chat SOS",
-
     "report": "Reportar",
     "block": "Bloquear",
-
-
     "userBlockedSuccessfully": "Usuario bloqueado con éxito",
-
     "whereTo": "A dónde?",
-
     "iAmSafeDescription": "Estás seguro de querer cancelar esta alerta de SOS?",
     "areYouSureYouWantToBlockThisUser": "Seguro que deseas bloquear este usuario?",
     "reasonForReport": "Razón para reportar",
@@ -351,20 +322,16 @@
     "areYouSureYouWantToChangeLanguage": "Estás seguro de querer cambiar el idioma?",
     "pleaseDescribeYourIssueSoWeCanHelpYouBetter": "Por favor describe tu problema para que podamos ayudarte mejor.",
     "issueMustBeAtLeast10CharactersLong": "El problema debe tener al menos 10 caracteres.",
-
     "pleaseSelectLocation": "Por favor selecciona la ubicación",
     "pleaseSelectIncidentArea": "Por favor selecciona el área del incidente",
     "pleaseSelectIncidentType": "Por favor selecciona el tipo de incidente",
     "pleaseSelectPhotoEvidence": "Por favor selecciona la evidencia fotográfica",
     "pleaseEnterDescription": "Por favor ingresa la descripción",
     "descriptionTooShort": "La descripción debe tener al menos 10 caracteres.",
-
     "confirmLocation": "Confirmar ubicación",
-
     "identityVerificationNotCompleted": "La verificación de identidad no ha sido completada.",
-
     "youCanSelectAMaximumOf3Images": "Puedes seleccionar un máximo de 3 imágenes.",
-
-    "identityVerificationTitle": "Verificación de identidad"
+    "identityVerificationTitle": "Verificación de identidad",
+    "notificationsAreDisabledEnableNotificationPermissionToReceiveAlerts": "Las notificaciones están actualmente desactivadas. Actívalas para recibir actualizaciones y alertas.",
+    "enableNotifications": "Activar notificaciones"
 }
-

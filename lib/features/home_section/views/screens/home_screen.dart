@@ -247,14 +247,12 @@ class _HomeScreenState extends State<HomeScreen> {
               _buildMapControlButton(
                 sizer,
                 Icons.my_location,
-                AppStrings.myLocation(context),
                 () => mapController.animateToUserLocation(context),
               ),
               SizedBox(width: sizer.w(12)),
               _buildMapControlButton(
                 sizer,
                 Icons.refresh,
-                'Refresh',
                 () => mapController.refreshLocation(context),
               ),
             ],
@@ -321,7 +319,6 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget _buildMapControlButton(
     AppSizer sizer,
     IconData icon,
-    String tooltip,
     VoidCallback onTap,
   ) {
     return GestureDetector(
@@ -348,10 +345,10 @@ class _HomeScreenState extends State<HomeScreen> {
   // ------------------- Build Heatmaps with null safety -----------------
   Set<Heatmap> _buildHeatmaps(HomeScreenController mapController) {
     try {
-      // Collect all valid heatmap data points
-      final List<WeightedLatLng> heatmapData = [];
+      // Group heatmap points by gridColor
+      final Map<String, List<WeightedLatLng>> colorGroups = {};
 
-      // Add nearby report locations
+      // Add nearby report locations grouped by color
       if (mapController.heatmapPoints.isNotEmpty) {
         log(
           "Adding ${mapController.heatmapPoints.length} nearby report locations",
@@ -362,36 +359,93 @@ class _HomeScreenState extends State<HomeScreen> {
               heatmapPoint.position.latitude <= 90 &&
               heatmapPoint.position.longitude >= -180 &&
               heatmapPoint.position.longitude <= 180) {
-            heatmapData.add(WeightedLatLng(heatmapPoint.position, weight: 1.0));
+            // Use gridColor from API, fallback to DC2626 (Red) if empty
+            final colorKey = heatmapPoint.gridColor.isNotEmpty
+                ? heatmapPoint.gridColor.trim().toUpperCase()
+                : 'DC2626'; // Default red (DC2626) if no color provided
+
+            colorGroups.putIfAbsent(colorKey, () => []);
+            colorGroups[colorKey]!.add(
+              WeightedLatLng(heatmapPoint.position, weight: 3),
+            );
           }
         }
       }
 
-      // Only create heatmap if we have data
-      if (heatmapData.isEmpty) {
+      // Only create heatmaps if we have data
+      if (colorGroups.isEmpty) {
         return {};
       }
 
-      final heatmap = Heatmap(
-        heatmapId: const HeatmapId('heatmap'),
-        data: heatmapData,
-        radius: HeatmapRadius.fromPixels(
-          mapController.getDynamicRadius(mapController.zoom.value),
-        ),
-        gradient: HeatmapGradient([
-          HeatmapGradientColor(
-            AppColors.heatmapRed.withAlpha(0), // transparent edge
-            0.0,
-          ),
-          HeatmapGradientColor(AppColors.heatmapRed.withAlpha(140), 0.5),
-          HeatmapGradientColor(AppColors.heatmapRed.withAlpha(255), 1.0),
-        ], colorMapSize: 256),
-      );
+      // Create separate heatmap for each color group
+      final Set<Heatmap> heatmaps = {};
+      int heatmapIndex = 0;
 
-      return {heatmap};
+      colorGroups.forEach((gridColor, heatmapData) {
+        try {
+          // Parse hex color string to Color
+          final Color baseColor = _parseHexColor(gridColor);
+
+          log(
+            "Creating heatmap for color $gridColor with ${heatmapData.length} points",
+          );
+
+          final heatmap = Heatmap(
+            heatmapId: HeatmapId('heatmap_$heatmapIndex'),
+            data: heatmapData,
+            radius: HeatmapRadius.fromPixels(
+              mapController.getDynamicRadius(mapController.zoom.value),
+            ),
+            gradient: HeatmapGradient([
+              HeatmapGradientColor(baseColor.withAlpha(100), 0.1),
+              HeatmapGradientColor(baseColor.withAlpha(150), 0.3),
+              HeatmapGradientColor(baseColor.withAlpha(200), 0.6),
+              HeatmapGradientColor(baseColor.withAlpha(255), 1.0),
+            ], colorMapSize: 256),
+          );
+
+          heatmaps.add(heatmap);
+          heatmapIndex++;
+        } catch (e) {
+          log("Error creating heatmap for color $gridColor: $e");
+        }
+      });
+
+      return heatmaps;
     } catch (e) {
       log("Error building heatmaps: $e");
       return {};
+    }
+  }
+
+  // Helper function to parse hex color string to Color
+  // Supports: DC2626 (Red), FF8C00 (Orange), FFD700 (Yellow)
+  Color _parseHexColor(String hexColor) {
+    try {
+      // Remove # if present and convert to uppercase for consistency
+      String hex = hexColor.replaceAll('#', '').trim().toUpperCase();
+
+      // Handle 3-digit hex colors (e.g., #F00 -> #FF0000)
+      if (hex.length == 3) {
+        hex = hex.split('').map((char) => '$char$char').join();
+      }
+
+      // Validate hex length (should be 6 characters for RGB)
+      if (hex.length != 6) {
+        throw FormatException(
+          'Invalid hex color length: $hex (expected 6 characters)',
+        );
+      }
+
+      // Parse hex to int
+      final int colorValue = int.parse(hex, radix: 16);
+
+      // Add alpha channel (0xFF = fully opaque) and combine with RGB
+      return Color(0xFF000000 | colorValue);
+    } catch (e) {
+      log("Error parsing hex color $hexColor: $e");
+      // Fallback to DC2626 (Red from API)
+      return const Color(0xFFDC2626);
     }
   }
 }

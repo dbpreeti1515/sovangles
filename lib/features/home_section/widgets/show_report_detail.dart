@@ -12,14 +12,19 @@ import 'package:sovangels/utils/helper/geocoding_helper.dart';
 
 void showReportDetailsBottomSheet(
   BuildContext context,
-  ReportDetailData report,
+  List<ReportDetailData> reports,
 ) {
   final controller = Get.put(IncidentSheetController());
 
-  controller.updateSingleIncident(report);
+  // Update controller with all reports
+  controller.incidents.assignAll(reports);
+  controller.initSupportStatusFromApi();
 
-  controller.incidentTags.value =
-      report.incidentType?.map((e) => e.name ?? '').toList() ?? [];
+  // Set incident tags from the first report (or combine all if needed)
+  if (reports.isNotEmpty) {
+    controller.incidentTags.value =
+        reports.first.incidentType?.map((e) => e.name ?? '').toList() ?? [];
+  }
 
   showModalBottomSheet(
     context: context,
@@ -29,7 +34,7 @@ void showReportDetailsBottomSheet(
       final sizer = AppSizer(context);
 
       return Container(
-        constraints: BoxConstraints(maxHeight: sizer.h(450)),
+        constraints: BoxConstraints(maxHeight: sizer.h(600)),
         decoration: BoxDecoration(
           color: AppColors.white1,
           borderRadius: BorderRadius.vertical(
@@ -72,10 +77,15 @@ void showReportDetailsBottomSheet(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     FutureBuilder<AddressResult>(
-                      future: getAddressFromLatLng(
-                        latitude: report.lat,
-                        longitude: report.lng,
-                      ),
+                      future: reports.isNotEmpty
+                          ? getAddressFromLatLng(
+                              latitude: reports.first.lat ?? 0.0,
+                              longitude: reports.first.lng ?? 0.0,
+                            )
+                          : Future.value(AddressResult(
+                              address: 'Unknown location',
+                              subAddress: '',
+                            )),
                       builder: (context, snapshot) {
                         if (!snapshot.hasData) {
                           return const Text('Fetching location...');
@@ -105,15 +115,24 @@ void showReportDetailsBottomSheet(
                     ),
                     SizedBox(height: sizer.h(12)),
 
-                    /// ✅ Like / Dislike WILL NOW WORK
+                    /// ✅ List of reports with Like / Dislike
                     Obx(
-                      () => buildIncidentCard(
-                        context,
-                        sizer: sizer,
-                        controller: controller,
-                        incident: controller.incidents.first,
-                        index: 0,
-                      ),
+                      () => controller.incidents.isEmpty
+                          ? const SizedBox.shrink()
+                          : ListView.builder(
+                              shrinkWrap: true,
+                              physics: const NeverScrollableScrollPhysics(),
+                              itemCount: controller.incidents.length,
+                              itemBuilder: (context, index) {
+                                return buildIncidentCard(
+                                  context,
+                                  sizer: sizer,
+                                  controller: controller,
+                                  incident: controller.incidents[index],
+                                  index: index,
+                                );
+                              },
+                            ),
                     ),
                   ],
                 ),

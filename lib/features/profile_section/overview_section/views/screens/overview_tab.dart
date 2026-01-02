@@ -114,12 +114,15 @@ class OverviewTab extends StatelessWidget {
                               borderRadius: BorderRadius.circular(sizer.w(100)),
                               child: CacheImage(
                                 image: user?.data?.profilePicture ?? '',
-                                width: sizer.w(25),
-                                height: sizer.h(25),
+                                // width: sizer.w(25),
+                                // height: sizer.h(25),
                                 fit: BoxFit.cover,
-                                errorWidget: Image.asset(
-                                  AppImagesPng.profileUser,
-                                  fit: BoxFit.fill,
+                                errorWidget: Center(
+                                  child: Image.asset(
+                                    AppImagesPng.profileUser,
+
+                                    fit: BoxFit.contain,
+                                  ),
                                 ),
                               ),
                             ),
