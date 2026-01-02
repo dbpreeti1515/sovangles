@@ -77,9 +77,7 @@ class NotificationController extends GetxController
     /// ✅ Permission granted
     /// 🔥 Auto-enable ONLY if user NEVER managed settings
     final hasUserManaged = await hasUserManagedNotifications();
-    if (!hasUserManaged &&
-        !nearbyIncidents.value &&
-        !trustScoreChanges.value) {
+    if (!hasUserManaged && !nearbyIncidents.value && !trustScoreChanges.value) {
       nearbyIncidents.value = true;
       trustScoreChanges.value = true;
       await updateNotificationSettings();
@@ -103,12 +101,31 @@ class NotificationController extends GetxController
 
   Future<void> updateNotificationSettings() async {
     try {
-      await profileRepo.updateNotificationSettings({
+      final body = {
         "nearByIncidents": nearbyIncidents.value,
         "trustScoreChanges": trustScoreChanges.value,
-      });
-    } catch (e) {
+      };
+
+      log('Updating notification settings: $body');
+
+      final response = await profileRepo.updateNotificationSettings(body);
+
+      if (response['status'] == true) {
+        final data = response['data'];
+
+        // 🔥 Sync UI state with backend response
+        nearbyIncidents.value =
+            data['nearByIncidents'] ?? nearbyIncidents.value;
+        trustScoreChanges.value =
+            data['trustScoreChanges'] ?? trustScoreChanges.value;
+
+        log('Notification settings updated successfully: $data');
+      } else {
+        log('Failed to update notification settings: $response');
+      }
+    } catch (e, st) {
       log('Error updating notification settings: $e');
+      log('StackTrace: $st');
     }
   }
 
@@ -118,7 +135,6 @@ class NotificationController extends GetxController
   void onInit() {
     super.onInit();
     WidgetsBinding.instance.addObserver(this);
-
     getNotificationSettings().then((_) {
       syncPermissionWithBackend();
     });
