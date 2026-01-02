@@ -344,6 +344,7 @@ class _ChatListScreenState extends State<ChatListScreen> {
                                     AppConstants.chatScreenRoute,
                                     extra: {
                                       'chatId': acceptedChatIndex!.chatRoomId!,
+                                      'appointedUser': appointedUser ,
                                     },
                                   );
                                 }

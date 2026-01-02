@@ -13,6 +13,7 @@ class SimpleAppBar extends StatelessWidget implements PreferredSizeWidget {
   final VoidCallback? leadingTap;
   final bool showShadow;
   final List<Widget>? actions;
+  final String? imageUrl;
   const SimpleAppBar({
     super.key,
     required this.title,
@@ -21,6 +22,7 @@ class SimpleAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.showShadow = false,
     this.centerTitle = true,
     this.actions,
+    this.imageUrl,
   });
 
   @override

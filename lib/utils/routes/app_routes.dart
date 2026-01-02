@@ -26,6 +26,8 @@ import 'package:sovangels/features/profile_section/setting_section/views/screens
 import 'package:sovangels/features/profile_section/setting_section/views/screens/terms_and_conditions_screen.dart';
 import 'package:sovangels/features/profile_section/setting_section/views/screens/privacy_policy_screen.dart';
 
+import '../../features/chatting_section/Model/chatListModel.dart';
+
 class AppRoutes {
   static Page _buildTransitionPage(
     BuildContext context,
@@ -224,7 +226,7 @@ class AppRoutes {
           final args = state.extra as Map<String, dynamic>?;
 
           final chatId = args?['chatId'] as String?;
-
+          final appointedUser = args?['appointedUser'] as Participants?;
           if (chatId == null) {
             // Safety fallback – prevents app crash
             return _buildTransitionPage(
@@ -239,7 +241,7 @@ class AppRoutes {
           return _buildTransitionPage(
             context,
             state,
-            ChatDetailScreen(chatId: chatId),
+            ChatDetailScreen(chatId: chatId, appointedUser: appointedUser),
           );
         },
       ),

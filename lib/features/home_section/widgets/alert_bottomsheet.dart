@@ -22,6 +22,7 @@ import 'package:sovangels/utils/routes/app_constants.dart';
 import '../../../data/data sources/local/user_prefrence.dart';
 import '../../../data/services/chat_service.dart';
 import '../../../utils/constants/enums.dart';
+import '../../chatting_section/Model/chatListModel.dart';
 
 class AlertBottomSheet {
   static void showAlertBottomSheet(BuildContext context) {
@@ -39,7 +40,6 @@ class AlertBottomSheet {
         borderRadius: BorderRadius.vertical(top: Radius.circular(sizer.w(20))),
       ),
       builder: (context) {
-
         return SafeArea(
           child: ConstrainedBox(
             constraints: BoxConstraints(maxHeight: sizer.h(700)),
@@ -168,7 +168,7 @@ class AlertBottomSheet {
     final bottomBarController = Get.put(BottomBarController());
     final distance = controller.calculateDistance(alert);
     final chatService = ChatService.instance;
- Widget buildChatActionButton({
+    Widget buildChatActionButton({
       required NearbyAlertUser alert,
       required BuildContext context,
     }) {
@@ -178,15 +178,13 @@ class AlertBottomSheet {
         case ChatRequestStatus.notRequested:
           return ReusableButton(
             onTap: () {
-
               controller.updateChatRequestStatus(
                 index: alertIndex,
                 status: ChatRequestStatus.pending,
               );
 
-
               chatService.sendChatRequest(alert.id, alert.sosId);
-             // chatService.sendChatRequest(alert.id, alert.sosId);
+              // chatService.sendChatRequest(alert.id, alert.sosId);
             },
             text: "Start Chat",
             buttonColor: AppColors.white,
@@ -196,10 +194,7 @@ class AlertBottomSheet {
             fontSize: sizer.w(12),
             fontWeight: FontWeight.w500,
             borderRadius: 5,
-            iconImage: SvgPicture.asset(
-              AppSvgs.unSelectChatIcon,
-              width: 16,
-            ),
+            iconImage: SvgPicture.asset(AppSvgs.unSelectChatIcon, width: 16),
           );
 
         case ChatRequestStatus.pending:
@@ -227,6 +222,11 @@ class AlertBottomSheet {
                 AppConstants.chatScreenRoute,
                 extra: {
                   'chatId': alert.chatRoomId,
+                  'appointedUser': Participants(
+                    userId: alert.id,
+                    fullName: alert.fullName,
+                    profilePicture: ProfilePicture(url: alert.profileImage),
+                  ),
                 },
               );
             },
@@ -237,8 +237,10 @@ class AlertBottomSheet {
             borderRadius: 5,
             iconImage: SvgPicture.asset(
               AppSvgs.unSelectChatIcon,
-              colorFilter:
-              const ColorFilter.mode(Colors.white, BlendMode.srcIn),
+              colorFilter: const ColorFilter.mode(
+                Colors.white,
+                BlendMode.srcIn,
+              ),
               width: 16,
             ),
           );
@@ -258,7 +260,6 @@ class AlertBottomSheet {
           );
       }
     }
-
 
     return Container(
       margin: EdgeInsets.only(bottom: sizer.h(16)),
@@ -432,7 +433,6 @@ class AlertBottomSheet {
                         ),
                       ),
 
-
                       // Expanded(
                       //   child: ReusableButton(
                       //     onTap: () async{
@@ -489,8 +489,5 @@ class AlertBottomSheet {
         ],
       ),
     );
-
   }
-
-
 }
