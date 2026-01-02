@@ -11,6 +11,7 @@ import 'package:sovangels/features/home_section/controllers/alert_controller.dar
 import 'package:sovangels/features/home_section/controllers/map_controller.dart';
 import 'package:sovangels/features/home_section/models/nearby_alerts_model.dart';
 import 'package:sovangels/utils/components/buttons/app_button.dart';
+import 'package:sovangels/utils/components/image/cache_image.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
@@ -279,20 +280,27 @@ class AlertBottomSheet {
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   color: AppColors.grey2,
-                  image: alert.profileImage.isNotEmpty
-                      ? DecorationImage(
-                          image: NetworkImage(alert.profileImage),
-                          fit: BoxFit.cover,
-                        )
-                      : null,
                 ),
-                child: alert.profileImage.isEmpty
-                    ? Icon(
-                        Icons.person,
-                        size: sizer.w(28),
-                        color: AppColors.grey1,
-                      )
-                    : null,
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(sizer.w(20)),
+                  child: alert.profileImage.isNotEmpty
+                      ? CacheImage(
+                          image: alert.profileImage,
+                          width: sizer.w(40),
+                          height: sizer.h(40),
+                          fit: BoxFit.cover,
+                          errorWidget: Icon(
+                            Icons.person,
+                            size: sizer.w(28),
+                            color: AppColors.grey1,
+                          ),
+                        )
+                      : Icon(
+                          Icons.person,
+                          size: sizer.w(28),
+                          color: AppColors.grey1,
+                        ),
+                ),
               ),
               SizedBox(width: sizer.w(12)),
 
@@ -310,7 +318,6 @@ class AlertBottomSheet {
                     SizedBox(height: sizer.h(3)),
                     AppText(
                       text:
-
                           '${AppStrings.trustScore(context)}: ${alert.trustScorePercent.toStringAsFixed(2)} %',
                       fontSize: sizer.w(12),
                       fontWeight: FontWeight.w500,

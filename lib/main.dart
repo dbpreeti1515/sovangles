@@ -51,15 +51,18 @@ Future<void> main() async {
     await notificationService.requestPermission();
     // Get token asynchronously - don't await to avoid blocking app startup
     // Token will be retrieved when needed (e.g., during signup/login)
-    notificationService.getToken().then((token) {
-      if (token.isNotEmpty) {
-        log('✅ FCM Token retrieved: $token');
-      } else {
-        log('⚠️ FCM Token not available yet (will retry when needed)');
-      }
-    }).catchError((e) {
-      log('⚠️ Token retrieval error (non-critical): $e');
-    });
+    notificationService
+        .getToken()
+        .then((token) {
+          if (token.isNotEmpty) {
+            log('✅ FCM Token retrieved: $token');
+          } else {
+            log('⚠️ FCM Token not available yet (will retry when needed)');
+          }
+        })
+        .catchError((e) {
+          log('⚠️ Token retrieval error (non-critical): $e');
+        });
     log('✅ Notification service initialized successfully');
   } catch (e) {
     log('🔥 Notification service init error: $e');
@@ -128,7 +131,7 @@ class _MyAppState extends State<MyApp> {
       overlayColor: Colors.grey.withAlpha((0.6 * 255).round()),
       overlayWidgetBuilder: (_) {
         return Center(
-          child: CircularProgressIndicator(color: AppColors.primary),
+          child: CircularProgressIndicator(color: AppColors.goldenAmber),
         );
       },
       child: Obx(

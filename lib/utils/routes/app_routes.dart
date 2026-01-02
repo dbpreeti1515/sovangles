@@ -50,7 +50,7 @@ class AppRoutes {
       key: state.pageKey,
       opaque: false,
       child: child,
-      transitionDuration: Duration(seconds: 2),
+      transitionDuration: Duration(seconds: 1),
       transitionsBuilder: (context, animation, secondaryAnimation, child) {
         final tween = Tween(
           begin: Offset(0, 1),
