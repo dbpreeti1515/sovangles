@@ -10,14 +10,20 @@ import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/constants/app_svgs.dart';
 
+import '../../Model/chatListModel.dart';
 import '../../Model/chatMessagesModel.dart';
 
 enum ChatMenuAction { report, block }
 
 class ChatDetailScreen extends StatefulWidget {
   final String chatId;
+  Participants? appointedUser;
 
-  const ChatDetailScreen({super.key, required this.chatId});
+  ChatDetailScreen({
+    super.key,
+    required this.chatId,
+    required this.appointedUser,
+  });
 
   @override
   State<ChatDetailScreen> createState() => _ChatDetailScreenState();
@@ -52,14 +58,16 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
   @override
   Widget build(BuildContext context) {
     AppSizer sizer = AppSizer(context);
+
     //  return Obx(() {
     return Scaffold(
       resizeToAvoidBottomInset: true,
       appBar: SimpleAppBar(
-        title: 'Chat with Support',
+        title: widget.appointedUser?.fullName ?? '',
         showBackButton: true,
         centerTitle: false,
         showShadow: true,
+        imageUrl: widget.appointedUser?.profilePicture?.url ?? '',
       ),
       backgroundColor: AppColors.white1,
       body: Column(
