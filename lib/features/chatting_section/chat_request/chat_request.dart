@@ -1,11 +1,8 @@
-
-
-
 import '../../../data/data sources/local/user_prefrence.dart';
 import '../../../data/data sources/remote/network_api_service.dart';
 import '../../../utils/constants/app_urls.dart';
 import '../../../utils/constants/enums.dart';
-
+import '../Model/chatMessagesModel.dart';
 
 class ChatRequestRepo {
   final services = DioNetworkApiServices();
@@ -20,9 +17,18 @@ class ChatRequestRepo {
     return await services.sendHttpRequest(
       url: AppUrls.sendChatRequest.replaceFirst(':', userId),
       method: DioMethod.get,
-      queryParams: {
-        'status': status.toLowerCase(),
-      },
+      queryParams: {'status': status.toLowerCase()},
     );
+  }
+
+  /// ✅ Fetch chat messages
+  Future<ChatMessagesModel> getChatMessages(String chatId) async {
+   
+    final response = await services.sendHttpRequest(
+      url: AppUrls.chatMessages.replaceFirst('id', chatId),
+      method: DioMethod.get,
+    );
+
+    return ChatMessagesModel.fromJson(response);
   }
 }

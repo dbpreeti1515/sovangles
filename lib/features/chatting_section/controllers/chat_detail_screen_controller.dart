@@ -3,12 +3,11 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
+import 'package:sovangels/features/chatting_section/Model/chatMessagesModel.dart';
 
 import '../../../data/data sources/local/user_prefrence.dart';
 import '../../../data/services/chat_service.dart';
 import '../../../utils/components/snackbar/app_snackbar.dart';
-import '../../../utils/constants/app_strings.dart';
-import '../../../utils/helper/context_helper.dart';
 import '../../sos_section/controllers/sos_controller.dart';
 import '../../sos_section/views/widgets/emergency_snackbar.dart';
 import '../chat_request/chat_request.dart';
@@ -23,7 +22,7 @@ class ChatDetailScreenController extends GetxController {
   final ScrollController scrollController = ScrollController();
   final ChatService socket = ChatService.instance;
 
-  RxList<ChatMessage> messages = <ChatMessage>[].obs;
+  RxList<ChatMessageModel> messages = <ChatMessageModel>[].obs;
   RxBool isLoading = false.obs;
   RxBool canSend = false.obs;
 
@@ -46,7 +45,7 @@ class ChatDetailScreenController extends GetxController {
   Future<void> _initialize() async {
     myUserId = await UserPreferences().getUserId() ?? '';
     token = await UserPreferences().getToken() ?? '';
-
+    await fetchChatMessages();
     log(
       "🔵 ChatDetailScreen: Initializing with chatId=$chatId, userId=$myUserId",
     );
@@ -88,8 +87,7 @@ class ChatDetailScreenController extends GetxController {
               // Give server a moment to process the join
               await Future.delayed(const Duration(milliseconds: 300));
               log(
-                "🔵 ChatDetailScreen: After join, chatRoomId=${socket.chatRoomId}",
-              );
+                "🔵 ChatDetailScreen: After join, chatRoomId=${socket.chatRoomId}", );
               // Update canSend after joining room
               _updateCanSend();
             }
@@ -101,33 +99,34 @@ class ChatDetailScreenController extends GetxController {
     } else {
       log("⚠️ ChatDetailScreen: userId is empty!");
     }
-
-    // await fetchChatMessages();
   }
 
   /// 🔹 GET Chat Messages API
-  // Future<void> fetchChatMessages() async {
-  //   try {
-  //     isLoading.value = true;
-  //
-  //     final response = await _repo.getChatMessages(
-  //       chatId: chatId,
-  //     );
-  //
-  //     final List list = response['data'] ?? [];
-  //
-  //     messages.assignAll(
-  //       list.map((e) => ChatMessage.fromJson(e, myUserId)).toList(),
-  //     );
-  //
-  //     _scrollToBottom();
-  //   } catch (e) {
-  //     log("ℹ️ No messages found for chatId=$chatId");
-  //     messages.clear();
-  //   } finally {
-  //     isLoading.value = false;
-  //   }
-  // }
+  Future<void> fetchChatMessages() async {
+    try {
+      isLoading.value = true;
+
+      final response = await _repo.getChatMessages(chatId);
+
+      if (response.status == true && response.data != null) {
+        // Update isMe for each message based on current user
+        final updatedMessages = response.data!.map((msg) {
+          msg.isMe = msg.sender?.sId == myUserId;
+          return msg;
+        }).toList();
+        messages.assignAll(updatedMessages);
+      } else {
+        messages.clear();
+      }
+
+      _scrollToBottom();
+    } catch (e) {
+      log("ℹ️ No messages found for chatId=$chatId, error: $e");
+      messages.clear();
+    } finally {
+      isLoading.value = false;
+    }
+  }
 
   void _bindSocket() {
     // Listen for when chat room is joined
@@ -147,7 +146,7 @@ class ChatDetailScreenController extends GetxController {
     socket.onMessageReceived = (message, fromUserId) {
       log("🔵 ChatDetailScreen: Message received: $message from $fromUserId");
       messages.add(
-        ChatMessage(
+        ChatMessageModel.fromSocketMessage(
           text: message,
           isMe: fromUserId == myUserId,
           time: DateTime.now(),
@@ -255,21 +254,5 @@ class ChatDetailScreenController extends GetxController {
     }
 
     super.onClose();
-  }
-}
-
-class ChatMessage {
-  final String text;
-  final bool isMe;
-  final DateTime time;
-
-  ChatMessage({required this.text, required this.isMe, required this.time});
-
-  factory ChatMessage.fromJson(Map<String, dynamic> json, String myUserId) {
-    return ChatMessage(
-      text: json['message'] ?? '',
-      isMe: json['senderId'] == myUserId,
-      time: DateTime.parse(json['createdAt']),
-    );
   }
 }

@@ -17,6 +17,7 @@ import 'package:sovangels/utils/constants/app_strings.dart';
 import 'package:sovangels/utils/constants/app_svgs.dart';
 
 import '../../../sos_section/views/screens/sos_screen.dart';
+import '../../Model/chatMessagesModel.dart';
 
 enum ChatMenuAction { report, block }
 
@@ -121,14 +122,14 @@ class ChatDetailScreen extends StatelessWidget {
                 padding: EdgeInsets.only(bottom: sizer.h(20)),
                 itemCount: controller.messages.length,
                 itemBuilder: (context, index) {
-                  final msg = controller.messages[index];
+                  print("msg: ${controller.messages[index]}");
+                  final ChatMessageModel msg = controller.messages[index];
                   return ChatBubble(
-                    message: msg.text,
-                    isSender: msg.isMe,
-                    time: DateFormat('EEEE HH:mm').format(msg.time),
-                    profileImage: msg.isMe
-                        ? 'https://static.vecteezy.com/system/resources/thumbnails/057/936/076/small/confident-businessman-smiling-with-arms-crossed-conveying-professionalism-and-success-photo.jpg'
-                        : "https://img.freepik.com/premium-photo/handsome-man-suit-working-desk_274222-7320.jpg?semt=ais_hybrid&w=740&q=80",
+                    message: msg.message ?? '',
+                    isSender: msg.isMe ?? false,
+                    time: DateFormat(
+                      'EEEE HH:mm',
+                    ).format(msg.time ?? DateTime.now()),
                   );
                 },
               ),
