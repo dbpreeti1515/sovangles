@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:developer';
 
 import 'package:socket_io_client/socket_io_client.dart' as io;
@@ -8,6 +9,12 @@ class ChatService {
   String? userId;
   String? _chatRoomId;
   String? _otherUserId;
+
+  ChatService._internal();
+  static final ChatService instance = ChatService._internal();
+  factory ChatService() => instance;
+
+
 
   // Callbacks for UI updates
   Function(String fromUserId)? onChatRequestReceived;
@@ -43,6 +50,9 @@ class ChatService {
       isConnected = true;
       log("✅ Socket connected. Joining with userId: $userId");
       _join();
+
+      _connectCompleter?.complete();
+      _connectCompleter = null;
     });
 
     socket.onDisconnect((reason) {
@@ -107,6 +117,22 @@ class ChatService {
       log("👋 Joined socket with userId: $userId");
     }
   }
+  void joinChatRoom(String chatRoomId) {
+    if (!isConnected) {
+      log("❌ Socket not connected, cannot join room");
+      return;
+    }
+
+    _chatRoomId = chatRoomId;
+
+    socket.emit('join-chat-room', {
+      'chatRoomId': chatRoomId,
+      'userId': userId,
+    });
+
+    log("✅ Joined chat room: $chatRoomId");
+  }
+
 
   // Accept chat request
   void acceptChat(String fromUserId, String chatRoomId) {
@@ -129,9 +155,23 @@ class ChatService {
         'toUserId': toUserId,
         'sosId': sosId,
       });
-      log("🔌 Sent chat request to $toUserId for sos $sosId");
+      log("🔌 Sent chat request to $toUserId for sos $sosId" );
+    }
+    else{
+      log("🔌 Sent chat request not connected $toUserId for sos $sosId and $isConnected" );
     }
   }
+
+  Completer<void>? _connectCompleter;
+
+  Future<void> waitUntilConnected() {
+    if (isConnected) return Future.value();
+
+    _connectCompleter ??= Completer<void>();
+    return _connectCompleter!.future;
+  }
+
+
 
   // Function to handle receiving new messages
   void _handleNewMessage(String message, String fromUserId) {

@@ -2,6 +2,8 @@
 # This is a generated file; do not edit or check into version control.
 export "FLUTTER_ROOT=C:\Users\hp\Downloads\flutter_windows_3.35.3-stable\flutter"
 export "FLUTTER_APPLICATION_PATH=C:\prashant\Sovangels-app"
+export "FLUTTER_ROOT=/Users/preetivishwakarma/Downloads/flutter"
+export "FLUTTER_APPLICATION_PATH=/Users/preetivishwakarma/AndroidStudioProjects/Sovangels-app"
 export "COCOAPODS_PARALLEL_CODE_SIGN=true"
 export "FLUTTER_BUILD_DIR=build"
 export "FLUTTER_BUILD_NAME=1.0.0"

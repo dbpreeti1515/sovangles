@@ -45,7 +45,7 @@ dependencies:
   lottie: ^3.3.2
 
   # state clean_architecture_with_state_management:
-  get: ^4.6.6
+  get: ^4.7.3
   go_router: ^14.6.0
   app_links: ^6.4.1
 

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sovangels/features/home_section/controllers/alert_controller.dart';
 
-import '../../../data/services/chat_service.dart';
 import '../Model/chatListModel.dart';
 import '../chat_request/chat_request.dart';
 
@@ -54,22 +53,39 @@ class ChatScreenController extends GetxController {
     }
   }
 
-  void getChatRequest(String status) async {
+  Future<void> getChatRequest(String status) async {
     isLoaded.value = false;
-    final response = await ChatRequestRepo().getSendChatRequest(status);
-    isLoaded.value = true;
-    if (response['status'] == true) {
-      chatListModel.value = ChatListModel.fromJson(response);
-      debugPrint(
-        'Chat request: ${chatListModel.value?.data?.map((e) => e.toJson()).toList()}',
-      );
-    } else {
-      debugPrint('Error: ${response['message']}');
+    try {
+      final response = await ChatRequestRepo().getChatRequest(status);
+      isLoaded.value = true;
+      if (response['status'] == true) {
+        chatListModel.value = ChatListModel.fromJson(response);
+        debugPrint(
+          'Chat request: ${chatListModel.value?.data?.map((e) => e.toJson()).toList()}',
+        );
+      } else {
+        debugPrint('Error: ${response['message']}');
+        chatListModel.value = null;
+      }
+    } catch (e) {
+      isLoaded.value = true;
+      debugPrint('Error fetching chat request: $e');
+      // Set chatListModel to null when no chats are found or error occurs
       chatListModel.value = null;
     }
+
+    
   }
 
   void onPageChanged(int index) {
     changeTab(index, fromPage: true);
+  }
+
+  Future<void> refreshChats() async {
+    isLoaded.value = false;
+    // Refresh both pending and active chats
+    // getChatRequest handles its own exceptions, so we can call them in parallel
+    await Future.wait([getChatRequest('pending'), getChatRequest('active')]);
+    isLoaded.value = true;
   }
 }

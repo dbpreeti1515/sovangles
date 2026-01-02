@@ -34,6 +34,7 @@ class _ChatListScreenState extends State<ChatListScreen> {
   @override
   Widget build(BuildContext context) {
     AppSizer sizer = AppSizer(context);
+    final chatService = ChatService.instance;
 
     // Sync PageView with selectedTab when widget is built
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -232,13 +233,12 @@ class _ChatListScreenState extends State<ChatListScreen> {
                                       .lastMessage ??
                                   '',
                               onTap: () {
-                                ChatService().acceptChat(appointedUser!.sId??'', chatIndex!.chatRoomId??'');
-
-
+                                chatService.acceptChat
+                                  (appointedUser!.sId??'', chatIndex!.chatRoomId??'');
                                 context.push(
                                   AppConstants.chatScreenRoute,
                                   extra: {
-                                    'chatId': chatIndex!.chatRoomId!,
+                                    'chatId': chatIndex.chatRoomId!,
                                   },
                                 );
 
@@ -280,6 +280,10 @@ class _ChatListScreenState extends State<ChatListScreen> {
                           itemBuilder: (context, index) {
                             final loggedInUserId = UserPreferences()
                                 .getUserId();
+                            final ChatDataModel? acceptedChatIndex = controller.
+                            chatListModel
+                                .value
+                                ?.data?[index];
                             final appointedUser = controller
                                 .chatListModel
                                 .value
@@ -293,14 +297,16 @@ class _ChatListScreenState extends State<ChatListScreen> {
                                   appointedUser?.profilePicture?.url ?? '',
                               name: appointedUser?.fullName ?? '',
                               message:
-                                  controller
-                                      .chatListModel
-                                      .value
-                                      ?.data?[index]
-                                      .lastMessage ??
+                                  acceptedChatIndex!.lastMessage ??
                                   '',
                               onTap: () {
-                                context.push(AppConstants.chatScreenRoute);
+
+                                context.push(
+                                  AppConstants.chatScreenRoute,
+                                  extra: {
+                                    'chatId': acceptedChatIndex.chatRoomId!,
+                                  },
+                                );
                               },
                               isRequestList: false,
                             );

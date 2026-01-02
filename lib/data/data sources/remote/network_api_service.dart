@@ -113,7 +113,7 @@ class DioNetworkApiServices {
 
       return _handleDioResponse(response, showToastOnError);
     } on DioException catch (e) {
-      return _handleDioException(e, showToastOnError);
+      _handleDioException(e, showToastOnError);
     } on SocketException {
       Fluttertoast.showToast(msg: "No Internet Connection");
       throw FetchDataException("No Internet Connection");
@@ -173,7 +173,7 @@ class DioNetworkApiServices {
     }
   }
 
-  MapSD _handleDioException(DioException e, bool showToastOnError) {
+  Never _handleDioException(DioException e, bool showToastOnError) {
     // Map Dio's specific errors to your custom exceptions
     if (e.type == DioExceptionType.connectionTimeout ||
         e.type == DioExceptionType.sendTimeout ||
