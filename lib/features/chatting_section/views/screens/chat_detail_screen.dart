@@ -16,6 +16,8 @@ import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
 import 'package:sovangels/utils/constants/app_svgs.dart';
 
+import '../../../sos_section/views/screens/sos_screen.dart';
+
 enum ChatMenuAction { report, block }
 
 class ChatDetailScreen extends StatelessWidget {
@@ -29,120 +31,121 @@ class ChatDetailScreen extends StatelessWidget {
       ChatDetailScreenController(chatId),
     );
     AppSizer sizer = AppSizer(context);
-  //  return Obx(() {
-      return Scaffold(
 
-        resizeToAvoidBottomInset: true,
-        appBar: SimpleAppBar(
-          title: 'Chat with Support',
-          showBackButton: true,
-          centerTitle: false,
-          showShadow: true,
-          actions: [
-            PopupMenuButton<ChatMenuAction>(
-              padding: EdgeInsets.only(right: sizer.w(15)),
-              color: AppColors.white,
-              icon: Icon(Icons.more_vert),
-              onSelected: (ChatMenuAction action) {
-                switch (action) {
-                  case ChatMenuAction.report:
-                    ReportBottomSheet.showReportBottomSheet(
+    showEmergencyAlertDialog(context);
+
+    //  return Obx(() {
+    return Scaffold(
+      resizeToAvoidBottomInset: false,
+      appBar: SimpleAppBar(
+        title: 'Chat with Support',
+        showBackButton: true,
+        centerTitle: false,
+        showShadow: true,
+        actions: [
+          PopupMenuButton<ChatMenuAction>(
+            padding: EdgeInsets.only(right: sizer.w(15)),
+            color: AppColors.white,
+            icon: Icon(Icons.more_vert),
+            onSelected: (ChatMenuAction action) {
+              switch (action) {
+                case ChatMenuAction.report:
+                  ReportBottomSheet.showReportBottomSheet(
+                    context,
+                    title: AppStrings.report(context),
+                    onReportTap: (reason) {},
+                  );
+                  break;
+                case ChatMenuAction.block:
+                  CustomAlertPopup.showCustomAlertPopup(
+                    context: context,
+                    icon: Icons.block,
+                    title: AppStrings.blockUser(context),
+                    description: AppStrings.areYouSureYouWantToBlockThisUser(
                       context,
-                      title: AppStrings.report(context),
-                      onReportTap: (reason) {},
-                    );
-                    break;
-                  case ChatMenuAction.block:
-                    CustomAlertPopup.showCustomAlertPopup(
-                      context: context,
-                      icon: Icons.block,
-                      title: AppStrings.blockUser(context),
-                      description: AppStrings.areYouSureYouWantToBlockThisUser(
-                        context,
-                      ),
-                      onTapText: AppStrings.yes(context),
-                      onTap: () {
-                        Fluttertoast.showToast(
-                          msg: AppStrings.userBlockedSuccessfully(context),
-                        );
-                        context.pop();
-                      },
-                    );
-                    break;
-                }
-              },
-              itemBuilder: (BuildContext context) =>
-                  <PopupMenuEntry<ChatMenuAction>>[
-                    PopupMenuItem<ChatMenuAction>(
-                      value: ChatMenuAction.report,
-                      child: Row(
-                        children: [
-                          Icon(Icons.report_gmailerrorred, size: 20),
-                          SizedBox(width: sizer.w(5)),
-                          AppText(
-                            text: AppStrings.report(context),
-                            fontSize: sizer.w(12),
-                            fontWeight: FontWeight.w400,
-                            color: AppColors.black,
-                          ),
-                        ],
-                      ),
                     ),
-                    PopupMenuItem<ChatMenuAction>(
-                      value: ChatMenuAction.block,
-                      child: Row(
-                        children: [
-                          Icon(Icons.block, size: 20),
-                          SizedBox(width: sizer.w(5)),
-                          AppText(
-                            text: AppStrings.block(context),
-                            fontSize: sizer.w(12),
-                            fontWeight: FontWeight.w400,
-                            color: AppColors.black,
-                          ),
-                        ],
-                      ),
+                    onTapText: AppStrings.yes(context),
+                    onTap: () {
+                      Fluttertoast.showToast(
+                        msg: AppStrings.userBlockedSuccessfully(context),
+                      );
+                      context.pop();
+                    },
+                  );
+                  break;
+              }
+            },
+            itemBuilder: (BuildContext context) =>
+                <PopupMenuEntry<ChatMenuAction>>[
+                  PopupMenuItem<ChatMenuAction>(
+                    value: ChatMenuAction.report,
+                    child: Row(
+                      children: [
+                        Icon(Icons.report_gmailerrorred, size: 20),
+                        SizedBox(width: sizer.w(5)),
+                        AppText(
+                          text: AppStrings.report(context),
+                          fontSize: sizer.w(12),
+                          fontWeight: FontWeight.w400,
+                          color: AppColors.black,
+                        ),
+                      ],
                     ),
-                  ],
-            ),
-          ],
-        ),
-        backgroundColor: AppColors.white1,
-        body: Column(
-          children: [
-            // CHAT LIST
-            Expanded(
-              child: Obx(
-                () => ListView.separated(
-                  separatorBuilder: (context, index) =>
-                      SizedBox(height: sizer.h(10)),
-                  controller: controller.scrollController,
-                  padding: EdgeInsets.only(bottom: sizer.h(20)),
-                  itemCount: controller.messages.length,
-                  itemBuilder: (context, index) {
-                    final msg = controller.messages[index];
-                    return ChatBubble(
-                      message: msg.text,
-                      isSender: msg.isMe,
-                      time: DateFormat('EEEE HH:mm').format(msg.time),
-                      profileImage: msg.isMe
-                          ? 'https://static.vecteezy.com/system/resources/thumbnails/057/936/076/small/confident-businessman-smiling-with-arms-crossed-conveying-professionalism-and-success-photo.jpg'
-                          : "https://img.freepik.com/premium-photo/handsome-man-suit-working-desk_274222-7320.jpg?semt=ais_hybrid&w=740&q=80",
-                    );
-                  },
-                ),
+                  ),
+                  PopupMenuItem<ChatMenuAction>(
+                    value: ChatMenuAction.block,
+                    child: Row(
+                      children: [
+                        Icon(Icons.block, size: 20),
+                        SizedBox(width: sizer.w(5)),
+                        AppText(
+                          text: AppStrings.block(context),
+                          fontSize: sizer.w(12),
+                          fontWeight: FontWeight.w400,
+                          color: AppColors.black,
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+          ),
+        ],
+      ),
+      backgroundColor: AppColors.white1,
+      body: Column(
+        children: [
+          // CHAT LIST
+          Expanded(
+            child: Obx(
+              () => ListView.separated(
+                separatorBuilder: (context, index) =>
+                    SizedBox(height: sizer.h(10)),
+                controller: controller.scrollController,
+                padding: EdgeInsets.only(bottom: sizer.h(20)),
+                itemCount: controller.messages.length,
+                itemBuilder: (context, index) {
+                  final msg = controller.messages[index];
+                  return ChatBubble(
+                    message: msg.text,
+                    isSender: msg.isMe,
+                    time: DateFormat('EEEE HH:mm').format(msg.time),
+                    profileImage: msg.isMe
+                        ? 'https://static.vecteezy.com/system/resources/thumbnails/057/936/076/small/confident-businessman-smiling-with-arms-crossed-conveying-professionalism-and-success-photo.jpg'
+                        : "https://img.freepik.com/premium-photo/handsome-man-suit-working-desk_274222-7320.jpg?semt=ais_hybrid&w=740&q=80",
+                  );
+                },
               ),
             ),
-            // INPUT BAR
-
-
-          ],
-        ),
-        bottomNavigationBar: _ChatInputBar(controller),
-      );
-  //  });
+          ),
+          // INPUT BAR
+          _ChatInputBar(controller),
+        ],
+      ),
+    );
+    //  });
   }
 }
+
 class _ChatInputBar extends StatelessWidget {
   final ChatDetailScreenController controller;
   const _ChatInputBar(this.controller);
@@ -177,9 +180,7 @@ class _ChatInputBar extends StatelessWidget {
             ),
             SizedBox(width: sizer.w(12)),
             GestureDetector(
-              onTap: controller.canSend.value
-                  ? controller.sendMessage
-                  : null,
+              onTap: controller.canSend.value ? controller.sendMessage : null,
               child: CircleAvatar(
                 backgroundColor: AppColors.black,
                 child: SvgPicture.asset(AppSvgs.sendIcon),

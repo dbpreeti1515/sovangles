@@ -20,6 +20,10 @@ import 'package:sovangels/utils/helper/date_formater.dart';
 import 'package:sovangels/utils/routes/app_constants.dart';
 
 Future<void> showEmergencyAlertDialog(BuildContext context) async {
+  // 🔴 EXIT EARLY
+  if (_isOnChatDetailScreen(context)) {
+    return;
+  }
   final HomeScreenController controller = Get.put(HomeScreenController());
   final SosController sosController = Get.put(SosController());
   final String fullAddress = await controller.getAddressFromCoordinates(
@@ -301,6 +305,10 @@ Widget _buildAlertPoint({
 }
 
 void sendEmergencyAlert([BuildContext? context]) {
+  // 🔴 EXIT EARLY
+  // if (_isOnChatDetailScreen(context)) {
+  //   return;
+  // }
   // Get safe context from multiple sources
   final effectiveContext = ContextHelper.getSafeContext(context);
 
@@ -344,7 +352,7 @@ void sendEmergencyAlert([BuildContext? context]) {
 
       // Add bottom padding if on chat detail screen to avoid covering chat input
       // Chat input field is approximately 80-100px tall, so we add extra padding
-      final double bottomPadding = isOnChatScreen ? as.h(120) : 0;
+      final double bottomPadding = isOnChatScreen ? as.h(0) : 0;
 
       return Dialog(
         insetPadding: EdgeInsets.only(
