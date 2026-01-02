@@ -107,6 +107,7 @@ class _ChatInputBar extends StatelessWidget {
             SizedBox(width: sizer.w(12)),
             GestureDetector(
               onTap: () {
+                
                 controller.sendMessage();
               },
               child: CircleAvatar(

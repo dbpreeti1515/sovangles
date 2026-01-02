@@ -124,7 +124,7 @@ class ChatDetailScreenController extends GetxController {
           msg.isMe = msg.sender?.sId == myUserId;
           return msg;
         }).toList();
-        
+
         messages.assignAll(updatedMessages);
         scrollController.jumpTo(scrollController.position.maxScrollExtent);
       } else {
@@ -155,7 +155,7 @@ class ChatDetailScreenController extends GetxController {
     };
 
     // Listen for incoming messages
-    socket.onMessageReceived = (message, fromUserId) {
+    socket.onMessageReceived = (message, fromUserId ) {
       log("🔵 ChatDetailScreen: Message received: $message from $fromUserId");
       messages.add(
         ChatMessageModel.fromSocketMessage(
@@ -231,7 +231,7 @@ class ChatDetailScreenController extends GetxController {
     _scrollToBottom();
 
     // Send message via socket service
-    final sent = socket.sendMessage(text);
+    final sent = socket.sendMessage(text, chatId);
 
     if (!sent) {
       // Remove optimistic message if send failed

@@ -88,8 +88,6 @@ class ChatBubble extends StatelessWidget {
                 ),
               ],
             ),
-
-         
           ],
         ),
       );
@@ -102,15 +100,15 @@ class ChatBubble extends StatelessWidget {
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Padding(
-                  padding: EdgeInsets.only(left: sizer.w(8)),
-                  child: AppText(
-                    text: senderName ?? 'Unknown User',
-                    fontSize: sizer.w(14),
-                    fontWeight: FontWeight.w500,
-                    color: AppColors.greyText2,
-                  ),
-                ),
+                // Padding(
+                //   padding: EdgeInsets.only(left: sizer.w(8)),
+                //   child: AppText(
+                //     text: senderName ?? 'Unknown User',
+                //     fontSize: sizer.w(14),
+                //     fontWeight: FontWeight.w500,
+                //     color: AppColors.greyText2,
+                //   ),
+                // ),
                 // ---------------- Receiver Profile Image (COMMENTED) ----------------
                 // CircleAvatar(
                 //   radius: sizer.w(22),
