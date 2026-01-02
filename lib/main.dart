@@ -14,6 +14,7 @@ import 'package:sovangels/core/localization/custom_material_localizations_delega
 import 'package:sovangels/core/localization/custom_cupertino_localizations.dart';
 import 'package:sovangels/features/profile_section/setting_section/controllers/language_controller.dart';
 import 'package:sovangels/firebase_options.dart';
+import 'package:sovangels/utils/components/snackbar/app_snackbar.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/routes/app_routes.dart';
@@ -130,11 +131,13 @@ class _MyAppState extends State<MyApp> {
       reverseDuration: Durations.medium4,
       overlayColor: Colors.grey.withAlpha((0.6 * 255).round()),
       overlayWidgetBuilder: (_) {
+        scaffoldMessengerKey: rootScaffoldMessengerKey;
         return Center(
           child: CircularProgressIndicator(color: AppColors.goldenAmber),
         );
       },
       child: Obx(
+
         () => MaterialApp.router(
           title: AppStrings.appName(context),
           debugShowCheckedModeBanner: false,

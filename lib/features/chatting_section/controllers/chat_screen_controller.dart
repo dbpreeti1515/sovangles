@@ -33,18 +33,32 @@ class ChatScreenController extends GetxController {
 
   // -----------------------Methods----------------------
   // Change tab and animate page view unless change came from page swipe.
+  // void changeTab(int index, {bool fromPage = false}) {
+  //   _selectedTab.value = index;
+  //   if (!fromPage) {
+  //     debugPrint('changeTab: $index');
+  //     if (index == 0) {
+  //       debugPrint('animateToPage: 0');
+  //       getChatRequest('pending');
+  //       //  ChatService().initializeSocket();
+  //     } else {
+  //       debugPrint('animateToPage: 1');
+  //       getChatRequest('active');
+  //     }
+  //     pageController.animateToPage(
+  //       index,
+  //       duration: const Duration(milliseconds: 250),
+  //       curve: Curves.easeInOut,
+  //     );
+  //   }
+  // }
   void changeTab(int index, {bool fromPage = false}) {
+    if (_selectedTab.value == index) return; // 🔑 PREVENT DUPLICATES
+
     _selectedTab.value = index;
+
     if (!fromPage) {
-      debugPrint('changeTab: $index');
-      if (index == 0) {
-        debugPrint('animateToPage: 0');
-        getChatRequest('pending');
-        //  ChatService().initializeSocket();
-      } else {
-        debugPrint('animateToPage: 1');
-        getChatRequest('active');
-      }
+      getChatRequest(index == 0 ? 'pending' : 'active');
       pageController.animateToPage(
         index,
         duration: const Duration(milliseconds: 250),
@@ -52,6 +66,7 @@ class ChatScreenController extends GetxController {
       );
     }
   }
+
 
   Future<void> getChatRequest(String status) async {
     isLoaded.value = false;

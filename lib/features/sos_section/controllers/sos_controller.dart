@@ -15,6 +15,8 @@ import 'package:sovangels/utils/helper/context_helper.dart';
 import 'package:sovangels/features/sos_section/views/screens/sos_screen.dart'
     as sos_screen;
 
+
+
 class SosController extends GetxController {
   BuildContext? context;
   SosController({this.context});
@@ -24,7 +26,8 @@ class SosController extends GetxController {
 
   var sendSosData = Rxn<SendSosData>();
   var sosModel = Rxn<SosData>();
-  final RxBool isSosActive = false.obs;
+  final RxBool suppressSnackBar = false.obs;
+
 
 
   final Rx<Position?> _userPosition = Rx<Position?>(null);
@@ -32,12 +35,14 @@ class SosController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    // getEmergencyAlertStatus().then((value) {
-    //   if (value) {
-    //     isSnackBarActive.value = true;
-    //   }
-    // });
+    getEmergencyAlertStatus().then((value) {
+      if (value) {
+        isSnackBarActive.value = true;
+      }
+    });
   }
+
+
 
   // ------------------- Dependency Injection -----------------
   final HomeRepo homeRepo = HomeRepo();
@@ -45,6 +50,10 @@ class SosController extends GetxController {
   // Restore emergency snackbar if it was active
   Future<void> restoreEmergencySnackBar([BuildContext? context]) async {
     try {
+      if (suppressSnackBar.value) {
+        log('🚫 Restore blocked (chat screen active)');
+        return;
+      }
       final isActive = await getEmergencyAlertStatus();
       if (isActive) {
         // Update the context if provided

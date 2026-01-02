@@ -317,6 +317,12 @@ void sendEmergencyAlert([BuildContext? context]) {
     return;
   }
 
+  // Check if we're on the chat detail screen - if so, don't show the dialog
+  if (_isOnChatDetailScreen(effectiveContext)) {
+    // Don't show dialog on chat screen, just return
+    return;
+  }
+
   // Get or create controller
   SosController controller;
   try {
