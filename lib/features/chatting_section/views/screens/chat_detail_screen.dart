@@ -14,16 +14,43 @@ import '../../Model/chatMessagesModel.dart';
 
 enum ChatMenuAction { report, block }
 
-class ChatDetailScreen extends StatelessWidget {
+class ChatDetailScreen extends StatefulWidget {
   final String chatId;
 
   const ChatDetailScreen({super.key, required this.chatId});
 
   @override
+  State<ChatDetailScreen> createState() => _ChatDetailScreenState();
+}
+
+class _ChatDetailScreenState extends State<ChatDetailScreen> {
+  late final ChatDetailScreenController controller;
+
+  @override
+  void initState() {
+    super.initState();
+    // Check if controller already exists (when coming back to screen)
+    if (Get.isRegistered<ChatDetailScreenController>(tag: widget.chatId)) {
+      controller = Get.find<ChatDetailScreenController>(tag: widget.chatId);
+      // Refresh messages when coming back to the screen
+      controller.fetchChatMessages();
+    } else {
+      // Initialize new controller
+      controller = Get.put(
+        ChatDetailScreenController(chatId: widget.chatId),
+        tag: widget.chatId,
+      );
+    }
+  }
+
+  @override
+  void dispose() {
+    // GetX will handle controller disposal automatically via onClose()
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final ChatDetailScreenController controller = Get.put(
-      ChatDetailScreenController(chatId),
-    );
     AppSizer sizer = AppSizer(context);
     //  return Obx(() {
     return Scaffold(
@@ -40,17 +67,14 @@ class ChatDetailScreen extends StatelessWidget {
           // CHAT LIST
           Expanded(
             child: Obx(() {
-              // Listen to keyboard height changes
-              final keyboardHeight = MediaQuery.of(context).viewInsets.bottom;
               return ListView.separated(
                 separatorBuilder: (context, index) =>
                     SizedBox(height: sizer.h(10)),
                 controller: controller.scrollController,
-                padding: EdgeInsets.only(bottom: 0, top: sizer.h(10)),
+                padding: EdgeInsets.only(bottom: sizer.h(20), top: sizer.h(10)),
                 reverse: false,
                 itemCount: controller.messages.length,
                 itemBuilder: (context, index) {
-                  print("msg: ${controller.messages[index]}");
                   final ChatMessageModel msg = controller.messages[index];
                   return ChatBubble(
                     message: msg.message ?? '',
@@ -107,7 +131,6 @@ class _ChatInputBar extends StatelessWidget {
             SizedBox(width: sizer.w(12)),
             GestureDetector(
               onTap: () {
-                
                 controller.sendMessage();
               },
               child: CircleAvatar(
