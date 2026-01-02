@@ -129,9 +129,6 @@ class ChatDetailScreen extends StatelessWidget {
                     message: msg.text,
                     isSender: msg.isMe,
                     time: DateFormat('EEEE HH:mm').format(msg.time),
-                    profileImage: msg.isMe
-                        ? 'https://static.vecteezy.com/system/resources/thumbnails/057/936/076/small/confident-businessman-smiling-with-arms-crossed-conveying-professionalism-and-success-photo.jpg'
-                        : "https://img.freepik.com/premium-photo/handsome-man-suit-working-desk_274222-7320.jpg?semt=ais_hybrid&w=740&q=80",
                   );
                 },
               ),
@@ -164,7 +161,7 @@ class _ChatInputBar extends StatelessWidget {
           color: AppColors.white,
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.1),
+              color: Colors.black.withValues(alpha: 0.1),
               blurRadius: 6,
               offset: const Offset(0, -1),
             ),

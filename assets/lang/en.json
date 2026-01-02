@@ -333,5 +333,10 @@
   "youCanSelectAMaximumOf3Images": "You can select a maximum of 3 images.",
   "identityVerificationTitle": "Identity Verification",
   "notificationsAreDisabledEnableNotificationPermissionToReceiveAlerts": "Notifications are currently disabled. Enable them to receive updates and alerts.",
-  "enableNotifications": "Enable Notifications"
+  "enableNotifications": "Enable Notifications",
+  "logoutUnavailable": "Logout Unavailable",
+  "logoutBlockedDueToActiveAlert": "You can’t log out while an alert is active.\nPlease end the alert first to continue.",
+  "gotIt": "Got it",
+  "deleteAccountUnavailable": "Delete Account Unavailable",
+  "deleteAccountBlockedDueToActiveAlert": "You can’t delete your account while an alert is active.\nPlease end the alert first to continue."
 }

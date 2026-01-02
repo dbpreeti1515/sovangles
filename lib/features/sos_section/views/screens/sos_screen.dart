@@ -420,7 +420,7 @@ void sendEmergencyAlert([BuildContext? context]) {
                   imageUrl: AppSvgs.emergencyCallingIcon,
                   title: AppStrings.emergencyContacts(builderContext),
                   value:
-                      "${controller.sosModel.value?.emergencyContactsCount ?? 0} Contacted",
+                      "${controller.sosModel.value?.emergencyContactsCount ?? 0} Contacts",
                   containerColor: AppColors.blueContainer,
                   userContainerColor: AppColors.blueText2,
                   userContainerTextColor: AppColors.blueText,
@@ -575,7 +575,7 @@ void sendEmergencyAlert([BuildContext? context]) {
                     SizedBox(width: as.w(6)),
                     AppText(
                       text:
-                          "${AppStrings.alertSent(builderContext)} ${DateFormater.timeAgo(controller.sosModel.value?.createdAt ?? DateTime.now().toString())} ${AppStrings.secondsAgo(builderContext)}",
+                          "${AppStrings.alertSent(builderContext)} ${DateFormater.timeAgo(controller.sosModel.value?.createdAt ?? DateTime.now().toString())} ",
                       fontSize: as.w(13),
                       fontWeight: FontWeight.w400,
                       color: AppColors.greyText,
