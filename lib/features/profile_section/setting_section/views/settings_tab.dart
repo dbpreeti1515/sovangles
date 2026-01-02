@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:fluttertoast/fluttertoast.dart';
+import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sovangels/features/sos_section/controllers/sos_controller.dart';
+import 'package:sovangels/utils/components/snackbar/app_snackbar.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:sovangels/features/profile_section/common_controller/profile_controller.dart';
 import 'package:sovangels/features/profile_section/setting_section/views/widgets/custom_alert_popup.dart';
@@ -24,6 +28,8 @@ class SettingsTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final SosController sosController = Get.put(SosController());
+
     AppSizer sizer = AppSizer(context);
     return SingleChildScrollView(
       padding: EdgeInsets.all(sizer.w(20)),
@@ -189,47 +195,94 @@ class SettingsTab extends StatelessWidget {
                     },
                   ),
 
-                  _buildSettingItem(
-                    imageUrl: AppSvgs.logout,
-                    title: AppStrings.logOut(context),
-                    context: context,
-                    onTap: () {
-                      CustomAlertPopup.showCustomAlertPopup(
-                        context: context,
-                        icon: Icons.logout,
-                        title: AppStrings.logOut(context),
-                        description: AppStrings.logoutDesc(context),
-                        onTapText: AppStrings.yes(context),
-                        onTap: () async {
-                          controller.logout(context);
-                        },
-                      );
-                    },
-                  ),
+                  Obx(() {
+                    final bool isDisabled =
+                        sosController.isSnackBarActive.value;
+
+                    return _buildSettingItem(
+                      imageUrl: AppSvgs.logout,
+                      title: AppStrings.logOut(context),
+                      context: context,
+                      onTap: isDisabled
+                          ? () {
+                              CustomAlertPopup.showCustomAlertPopup(
+                                context: context,
+                                icon: Icons.warning_amber_rounded,
+                                title: AppStrings.logoutUnavailable(context),
+                                description:
+                                    AppStrings.logoutBlockedDueToActiveAlert(
+                                      context,
+                                    ),
+                                isSingle: true,
+                                onTapText: AppStrings.gotIt(context),
+                                onTap: () {
+                                  context.pop(); // close popup
+                                },
+                              );
+                            }
+                          : () {
+                              CustomAlertPopup.showCustomAlertPopup(
+                                context: context,
+                                icon: Icons.logout,
+                                title: AppStrings.logOut(context),
+                                description: AppStrings.logoutDesc(context),
+                                onTapText: AppStrings.yes(context),
+                                onTap: () async {
+                                  controller.logout(context);
+                                },
+                              );
+                            },
+                    );
+                  }),
 
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      GestureDetector(
-                        onTap: () {
-                          CustomAlertPopup.showCustomAlertPopup(
-                            context: context,
-                            icon: Icons.delete,
-                            title: AppStrings.deleteAccount(context),
-                            description: AppStrings.deleteAccountDesc(context),
-                            onTapText: AppStrings.yes(context),
-                            onTap: () async {
-                              controller.deleteAccount(context);
-                            },
-                          );
-                        },
-                        child: AppText(
-                          text: AppStrings.deleteAccount(context),
-                          fontSize: sizer.w(14),
-                          fontWeight: FontWeight.w600,
-                          color: AppColors.red,
-                        ),
-                      ),
+                      Obx(() {
+                        final bool isDisabled =
+                            sosController.isSnackBarActive.value;
+                        return GestureDetector(
+                          onTap: isDisabled
+                              ? () {
+                                  CustomAlertPopup.showCustomAlertPopup(
+                                    context: context,
+                                    icon: Icons.warning_amber_rounded,
+                                    title: AppStrings.deleteAccountUnavailable(
+                                      context,
+                                    ),
+                                    description:
+                                        AppStrings.deleteAccountBlockedDueToActiveAlert(
+                                          context,
+                                        ),
+                                    isSingle: true,
+                                    onTapText: AppStrings.gotIt(context),
+                                    onTap: () {
+                                      context.pop();
+                                    },
+                                  );
+                                }
+                              : () {
+                                  CustomAlertPopup.showCustomAlertPopup(
+                                    context: context,
+                                    icon: Icons.delete,
+                                    title: AppStrings.deleteAccount(context),
+                                    description: AppStrings.deleteAccountDesc(
+                                      context,
+                                    ),
+                                    onTapText: AppStrings.yes(context),
+                                    onTap: () async {
+                                      controller.deleteAccount(context);
+                                    },
+                                  );
+                                },
+                          child: AppText(
+                            text: AppStrings.deleteAccount(context),
+                            fontSize: sizer.w(14),
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.red,
+                          ),
+                        );
+                      }),
                     ],
                   ),
                 ],

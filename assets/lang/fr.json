@@ -332,5 +332,10 @@
     "youCanSelectAMaximumOf3Images": "Vous pouvez sélectionner un maximum de 3 images.",
     "identityVerificationTitle": "Vérification d'identité",
     "notificationsAreDisabledEnableNotificationPermissionToReceiveAlerts": "Les notifications sont actuellement désactivées. Activez-les pour recevoir des mises à jour et des alertes.",
-    "enableNotifications": "Activer les notifications"
+    "enableNotifications": "Activer les notifications",
+    "logoutUnavailable": "Déconnexion indisponible",
+    "logoutBlockedDueToActiveAlert": "Vous ne pouvez pas vous déconnecter lorsqu’une alerte est active.\nVeuillez d’abord mettre fin à l’alerte pour continuer.",
+    "gotIt": "j'ai compris",
+    "deleteAccountUnavailable": "Suppression du compte indisponible",
+    "deleteAccountBlockedDueToActiveAlert": "Vous ne pouvez pas supprimer votre compte lorsqu’une alerte est active.\nVeuillez d’abord mettre fin à l’alerte pour continuer."
 }

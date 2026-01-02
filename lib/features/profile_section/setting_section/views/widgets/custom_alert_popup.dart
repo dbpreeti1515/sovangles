@@ -14,6 +14,7 @@ class CustomAlertPopup {
     String? description,
     String? onTapText,
     VoidCallback? onTap,
+    bool isSingle = false,
   }) {
     final sizer = AppSizer(context);
 
@@ -67,6 +68,7 @@ class CustomAlertPopup {
                   color: AppColors.grey1,
                   fontSize: sizer.w(14),
                   textAlign: TextAlign.center,
+                  maxLines: 5,
                 ),
 
                 SizedBox(height: sizer.h(24)),
@@ -74,23 +76,25 @@ class CustomAlertPopup {
                 // Buttons
                 Row(
                   children: [
-                    Expanded(
-                      child: ReusableButton(
-                        text: AppStrings.cancel(context),
-                        buttonColor: AppColors.grey1.withAlpha(
-                          (0.1 * 255).round(),
-                        ),
-                        textColor: AppColors.grey1,
-                        fontSize: sizer.w(14),
-                        fontWeight: FontWeight.w600,
-                        borderRadius: sizer.w(8),
-                        borderColor: AppColors.grey1.withAlpha(
-                          (0.3 * 255).round(),
-                        ),
-                        height: sizer.h(44),
-                        onTap: () => context.pop(),
-                      ),
-                    ),
+                    isSingle
+                        ? SizedBox.shrink()
+                        : Expanded(
+                            child: ReusableButton(
+                              text: AppStrings.cancel(context),
+                              buttonColor: AppColors.grey1.withAlpha(
+                                (0.1 * 255).round(),
+                              ),
+                              textColor: AppColors.grey1,
+                              fontSize: sizer.w(14),
+                              fontWeight: FontWeight.w600,
+                              borderRadius: sizer.w(8),
+                              borderColor: AppColors.grey1.withAlpha(
+                                (0.3 * 255).round(),
+                              ),
+                              height: sizer.h(44),
+                              onTap: () => context.pop(),
+                            ),
+                          ),
                     SizedBox(width: sizer.w(12)),
                     Expanded(
                       child: ReusableButton(

@@ -130,6 +130,7 @@ class ChatDetailScreen extends StatelessWidget {
                     time: DateFormat(
                       'EEEE HH:mm',
                     ).format(msg.time ?? DateTime.now()),
+
                   );
                 },
               ),
@@ -151,8 +152,7 @@ class _ChatInputBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final sizer = AppSizer(context);
-
-    return Container(
+   return Container(
       padding: EdgeInsets.symmetric(
         horizontal: sizer.w(10),
         vertical: sizer.h(12),
