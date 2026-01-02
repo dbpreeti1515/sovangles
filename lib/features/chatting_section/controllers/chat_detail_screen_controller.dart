@@ -15,7 +15,7 @@ import '../chat_request/chat_request.dart';
 class ChatDetailScreenController extends GetxController {
   final String chatId;
 
-  ChatDetailScreenController(this.chatId);
+  ChatDetailScreenController({required this.chatId});
   final ChatRequestRepo _repo = ChatRequestRepo();
 
   final TextEditingController messageController = TextEditingController();
@@ -126,11 +126,11 @@ class ChatDetailScreenController extends GetxController {
         }).toList();
 
         messages.assignAll(updatedMessages);
-        scrollController.jumpTo(scrollController.position.maxScrollExtent);
       } else {
         messages.clear();
       }
 
+      // Scroll to bottom after messages are loaded
       _scrollToBottom();
     } catch (e) {
       log("ℹ️ No messages found for chatId=$chatId, error: $e");
@@ -155,7 +155,7 @@ class ChatDetailScreenController extends GetxController {
     };
 
     // Listen for incoming messages
-    socket.onMessageReceived = (message, fromUserId ) {
+    socket.onMessageReceived = (message, fromUserId) {
       log("🔵 ChatDetailScreen: Message received: $message from $fromUserId");
       messages.add(
         ChatMessageModel.fromSocketMessage(
