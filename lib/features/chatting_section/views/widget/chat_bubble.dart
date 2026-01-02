@@ -89,31 +89,7 @@ class ChatBubble extends StatelessWidget {
               ],
             ),
 
-
-            // ---------------- Sender Profile Image (COMMENTED) ----------------
-            // CircleAvatar(
-            //   radius: sizer.w(22),
-            //   backgroundColor: Colors.transparent,
-            //   child: ClipOval(
-            //     child: Image.network(
-            //       profileImage ?? '',
-            //       fit: BoxFit.cover,
-            //       width: double.infinity,
-            //       height: double.infinity,
-            //       errorBuilder: (context, error, stackTrace) {
-            //         return Container(
-            //           color: AppColors.greyBorder,
-            //           alignment: Alignment.center,
-            //           child: Icon(
-            //             Icons.person,
-            //             size: sizer.w(22),
-            //             color: AppColors.black,
-            //           ),
-            //         );
-            //       },
-            //     ),
-            //   ),
-            // ),
+         
           ],
         ),
       );
@@ -135,82 +111,84 @@ class ChatBubble extends StatelessWidget {
                     color: AppColors.greyText2,
                   ),
                 ),
-            // ---------------- Receiver Profile Image (COMMENTED) ----------------
-            // CircleAvatar(
-            //   radius: sizer.w(22),
-            //   backgroundColor: Colors.transparent,
-            //   child: ClipOval(
-            //     child: Image.network(
-            //       profileImage ?? '',
-            //       fit: BoxFit.cover,
-            //       width: double.infinity,
-            //       height: double.infinity,
-            //       errorBuilder: (context, error, stackTrace) {
-            //         return Container(
-            //           color: AppColors.greyBorder,
-            //           alignment: Alignment.center,
-            //           child: Icon(
-            //             Icons.person,
-            //             size: sizer.w(22),
-            //             color: AppColors.black,
-            //           ),
-            //         );
-            //       },
-            //     ),
-            //   ),
-            // ),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // ---------------- Receiver Name (COMMENTED) ----------------
-                // Padding(
-                //   padding: EdgeInsets.only(left: sizer.w(8)),
-                //   child: AppText(
-                //     text: senderName ?? 'Unknown User',
-                //     fontSize: sizer.w(14),
-                //     fontWeight: FontWeight.w500,
-                //     color: AppColors.greyText2,
+                // ---------------- Receiver Profile Image (COMMENTED) ----------------
+                // CircleAvatar(
+                //   radius: sizer.w(22),
+                //   backgroundColor: Colors.transparent,
+                //   child: ClipOval(
+                //     child: Image.network(
+                //       profileImage ?? '',
+                //       fit: BoxFit.cover,
+                //       width: double.infinity,
+                //       height: double.infinity,
+                //       errorBuilder: (context, error, stackTrace) {
+                //         return Container(
+                //           color: AppColors.greyBorder,
+                //           alignment: Alignment.center,
+                //           child: Icon(
+                //             Icons.person,
+                //             size: sizer.w(22),
+                //             color: AppColors.black,
+                //           ),
+                //         );
+                //       },
+                //     ),
                 //   ),
                 // ),
-                SizedBox(height: sizer.h(4)),
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: Container(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: sizer.w(12),
-                      vertical: sizer.h(8),
-                    ),
-                    margin: EdgeInsets.symmetric(horizontal: sizer.w(8)),
-                    constraints: BoxConstraints(maxWidth: sizer.w(300)),
-                    decoration: BoxDecoration(
-                      color: AppColors.greyChatBubble,
-                      borderRadius: const BorderRadius.only(
-                        bottomLeft: Radius.circular(12),
-                        bottomRight: Radius.circular(12),
-                        topRight: Radius.circular(12),
-                      ),
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      children: [
-                        Text(
-                          message,
-                          style: GoogleFonts.outfit(
-                            fontSize: sizer.w(16),
-                            fontWeight: FontWeight.w400,
-                            color: AppColors.blackChatBubble,
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // ---------------- Receiver Name (COMMENTED) ----------------
+                    // Padding(
+                    //   padding: EdgeInsets.only(left: sizer.w(8)),
+                    //   child: AppText(
+                    //     text: senderName ?? 'Unknown User',
+                    //     fontSize: sizer.w(14),
+                    //     fontWeight: FontWeight.w500,
+                    //     color: AppColors.greyText2,
+                    //   ),
+                    // ),
+                    SizedBox(height: sizer.h(4)),
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: Container(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: sizer.w(12),
+                          vertical: sizer.h(8),
+                        ),
+                        margin: EdgeInsets.symmetric(horizontal: sizer.w(8)),
+                        constraints: BoxConstraints(maxWidth: sizer.w(300)),
+                        decoration: BoxDecoration(
+                          color: AppColors.greyChatBubble,
+                          borderRadius: const BorderRadius.only(
+                            bottomLeft: Radius.circular(12),
+                            bottomRight: Radius.circular(12),
+                            topRight: Radius.circular(12),
                           ),
                         ),
-                        SizedBox(height: sizer.h(10)),
-                        AppText(
-                          text: time,
-                          fontSize: sizer.w(12),
-                          fontWeight: FontWeight.w500,
-                          color: AppColors.grey1,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: [
+                            Text(
+                              message,
+                              style: GoogleFonts.outfit(
+                                fontSize: sizer.w(16),
+                                fontWeight: FontWeight.w400,
+                                color: AppColors.blackChatBubble,
+                              ),
+                            ),
+                            SizedBox(height: sizer.h(10)),
+                            AppText(
+                              text: time,
+                              fontSize: sizer.w(12),
+                              fontWeight: FontWeight.w500,
+                              color: AppColors.grey1,
+                            ),
+                          ],
                         ),
-                      ],
+                      ),
                     ),
-                  ),
+                  ],
                 ),
               ],
             ),

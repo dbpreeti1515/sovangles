@@ -20,6 +20,7 @@ class ChatDetailScreenController extends GetxController {
 
   final TextEditingController messageController = TextEditingController();
   final ScrollController scrollController = ScrollController();
+  final FocusNode messageFocusNode = FocusNode();
   final ChatService socket = ChatService.instance;
 
   RxList<ChatMessageModel> messages = <ChatMessageModel>[].obs;
@@ -34,6 +35,14 @@ class ChatDetailScreenController extends GetxController {
     super.onInit();
     messageController.addListener(() {
       _updateCanSend();
+    });
+    messageFocusNode.addListener(() {
+      if (messageFocusNode.hasFocus) {
+        // Scroll to bottom when keyboard appears
+        Future.delayed(const Duration(milliseconds: 300), () {
+          _scrollToBottom();
+        });
+      }
     });
     _initialize();
     _bindSocket();
@@ -87,7 +96,8 @@ class ChatDetailScreenController extends GetxController {
               // Give server a moment to process the join
               await Future.delayed(const Duration(milliseconds: 300));
               log(
-                "🔵 ChatDetailScreen: After join, chatRoomId=${socket.chatRoomId}", );
+                "🔵 ChatDetailScreen: After join, chatRoomId=${socket.chatRoomId}",
+              );
               // Update canSend after joining room
               _updateCanSend();
             }
@@ -114,7 +124,9 @@ class ChatDetailScreenController extends GetxController {
           msg.isMe = msg.sender?.sId == myUserId;
           return msg;
         }).toList();
+        
         messages.assignAll(updatedMessages);
+        scrollController.jumpTo(scrollController.position.maxScrollExtent);
       } else {
         messages.clear();
       }
@@ -166,26 +178,21 @@ class ChatDetailScreenController extends GetxController {
     );
   }
 
-  /// 🔹 Send Message (UI only for now)
-  void sendMessage() async {
+  /// 🔹 Send Message
+  Future<void> sendMessage() async {
     final text = messageController.text.trim();
 
-    // 1️⃣ Empty check
+    // Validate input
     if (text.isEmpty) return;
 
     log("🔵 ChatDetailScreen: Attempting to send message: $text");
-    log("🔵 ChatDetailScreen: Socket connected: ${socket.isSocketConnected()}");
-    log("🔵 ChatDetailScreen: Chat room ID: ${socket.chatRoomId}");
-    log("🔵 ChatDetailScreen: Expected chatId: $chatId");
 
-    // 2️⃣ Socket connected?
+    // Ensure socket is connected
     if (!socket.isSocketConnected()) {
-      log("⚠️ ChatDetailScreen: Socket not connected, trying to reconnect...");
-      // Try to initialize socket if not connected
+      log("⚠️ Socket not connected, trying to reconnect...");
       if (myUserId.isNotEmpty) {
         socket.initializeSocket(myUserId);
         await socket.waitUntilConnected();
-        // Try joining room again
         if (chatId.isNotEmpty) {
           socket.joinChatRoom(chatId);
         }
@@ -194,18 +201,13 @@ class ChatDetailScreenController extends GetxController {
       return;
     }
 
-    // 3️⃣ Chat room ready?
+    // Ensure we're in the correct chat room
     if (socket.chatRoomId == null || socket.chatRoomId != chatId) {
-      log(
-        "⚠️ ChatDetailScreen: Chat room not set correctly. Current: ${socket.chatRoomId}, Expected: $chatId",
-      );
-      // Try to join the room again
+      log("⚠️ Chat room not set correctly. Joining room: $chatId");
       if (chatId.isNotEmpty) {
-        log("🔵 ChatDetailScreen: Attempting to join room again: $chatId");
         socket.joinChatRoom(chatId);
-        // Wait a bit for the join to complete
         await Future.delayed(const Duration(milliseconds: 500));
-        if (socket.chatRoomId == null) {
+        if (socket.chatRoomId == null || socket.chatRoomId != chatId) {
           Fluttertoast.showToast(msg: "Chat not ready yet. Please wait...");
           return;
         }
@@ -215,18 +217,29 @@ class ChatDetailScreenController extends GetxController {
       }
     }
 
-    // 4️⃣ Clear input immediately (UX)
+    // Clear input immediately for better UX
     messageController.clear();
+    _updateCanSend();
 
-    // 5️⃣ Send message
-    log("🔵 ChatDetailScreen: Sending message to room: ${socket.chatRoomId}");
+    // Optimistically add message to UI (will be confirmed by socket response)
+    final optimisticMessage = ChatMessageModel.fromSocketMessage(
+      text: text,
+      isMe: true,
+      time: DateTime.now(),
+    );
+    messages.add(optimisticMessage);
+    _scrollToBottom();
+
+    // Send message via socket service
     final sent = socket.sendMessage(text);
 
     if (!sent) {
-      log("⚠️ ChatDetailScreen: Message send failed, queued");
+      // Remove optimistic message if send failed
+      messages.remove(optimisticMessage);
       Fluttertoast.showToast(msg: "Message queued, will send shortly");
+      log("⚠️ Message queued for later");
     } else {
-      log("✅ ChatDetailScreen: Message sent successfully");
+      log("✅ Message sent successfully");
     }
   }
 
@@ -246,6 +259,7 @@ class ChatDetailScreenController extends GetxController {
   void onClose() {
     messageController.dispose();
     scrollController.dispose();
+    messageFocusNode.dispose();
     final sos = Get.find<SosController>();
     sos.suppressSnackBar.value = false;
 

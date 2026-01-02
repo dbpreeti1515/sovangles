@@ -11,6 +11,7 @@ class AppTextfield extends StatelessWidget {
     this.prefixIcon,
     this.suffixIcon,
     this.controller,
+    this.focusNode,
     this.keyboardType,
     this.readOnly = false,
     this.height,
@@ -26,6 +27,7 @@ class AppTextfield extends StatelessWidget {
   final Widget? prefixIcon;
   final Widget? suffixIcon;
   final TextEditingController? controller;
+  final FocusNode? focusNode;
   final TextInputType? keyboardType;
   final bool readOnly;
   final double? height;
@@ -44,6 +46,7 @@ class AppTextfield extends StatelessWidget {
         autovalidateMode: AutovalidateMode.onUserInteraction,
         readOnly: readOnly,
         controller: controller,
+        focusNode: focusNode,
         validator: validator,
         keyboardType: keyboardType,
         obscureText: obscureText,
