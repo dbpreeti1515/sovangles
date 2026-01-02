@@ -9,6 +9,9 @@ import 'package:sovangels/utils/helper/debouncing.dart';
 
 final AppDebouncer _toastDebouncer = AppDebouncer(milliseconds: 1000);
 
+final GlobalKey<ScaffoldMessengerState> rootScaffoldMessengerKey =
+GlobalKey<ScaffoldMessengerState>();
+
 class AppSnackBar {
   // ------------------------------- Success Snack Bar -------------------------------
   static void showSnackbar({

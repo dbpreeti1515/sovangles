@@ -268,7 +268,7 @@ class _ChatListScreenState extends State<ChatListScreen> {
                 }),
                 // Accepted Chat Tab (Page 1)
                 Obx(() {
-                  return controller.isLoaded.value
+                  return controller.isLoaded.value && controller.chatListModel.value?.data?.isNotEmpty == true
                       ? ListView.separated(
                           padding: EdgeInsets.symmetric(
                             horizontal: sizer.w(10),
@@ -278,6 +278,7 @@ class _ChatListScreenState extends State<ChatListScreen> {
                               SizedBox(height: sizer.h(5)),
                           itemCount: 1,
                           itemBuilder: (context, index) {
+
                             final loggedInUserId = UserPreferences()
                                 .getUserId();
                             final ChatDataModel? acceptedChatIndex = controller.

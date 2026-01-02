@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:lottie/lottie.dart';
@@ -10,6 +12,8 @@ import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/constants/enums.dart';
 import 'package:sovangels/utils/helper/context_helper.dart';
 
+import '../../../../utils/components/snackbar/app_snackbar.dart';
+
 void emergencySnackBar({
   BuildContext? context,
   required String title,
@@ -18,6 +22,26 @@ void emergencySnackBar({
 }) {
   // Get safe context - will try multiple sources
   final safeContext = ContextHelper.getSafeContext(context);
+  final controller = Get.find<SosController>();
+
+  if (Get.find<SosController>().suppressSnackBar.value) {
+    log('🚫 Snackbar blocked globally');
+    return;
+  }
+
+  // ?.showSnackBar(
+  // SnackBar(
+  // content: Text(title),
+  // behavior: SnackBarBehavior.floating,
+  // duration: const Duration(days: 1),
+  // ),
+  // );  rootScaffoldMessengerKey.currentState
+
+  // if (isOnChatDetailScreen(safeContext)) {
+  //   log('🚫 Snackbar blocked on ChatDetailScreen');
+  //   return;
+  // }
+
 
   if (safeContext == null) {
     // If no context available, try to get controller and save status
@@ -32,17 +56,18 @@ void emergencySnackBar({
   }
 
   final width = MediaQuery.sizeOf(safeContext).width;
-  SosController controller;
-
-  try {
-    controller = Get.find<SosController>();
-  } catch (e) {
-    // If controller not found, return early
-    return;
-  }
+  // SosController controller;
+  //
+  // try {
+  //   controller = Get.find<SosController>();
+  // } catch (e) {
+  //   // If controller not found, return early
+  //   return;
+  // }
 
   // Create snackbar with captured context for tap handler
   final snackBar = SnackBar(
+
     dismissDirection: DismissDirection.none,
     content: Center(
       child: Container(

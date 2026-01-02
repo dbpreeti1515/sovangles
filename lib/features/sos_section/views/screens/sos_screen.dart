@@ -50,8 +50,9 @@ Future<void> showEmergencyAlertDialog(BuildContext context) async {
       });
 
       return Padding(
-          padding: EdgeInsets.only(
-            bottom: MediaQuery.of(context).viewInsets.bottom + 100,),
+        padding: EdgeInsets.only(
+          bottom: MediaQuery.of(context).viewInsets.bottom + 100,
+        ),
         child: Dialog(
           insetPadding: EdgeInsets.symmetric(horizontal: as.w(16)),
           backgroundColor: AppColors.white,
@@ -117,7 +118,8 @@ Future<void> showEmergencyAlertDialog(BuildContext context) async {
                             ).animate(animation);
                             return ClipRect(
                               child: SlideTransition(
-                                position: child.key == ValueKey(secondsLeft.value)
+                                position:
+                                    child.key == ValueKey(secondsLeft.value)
                                     ? inAnimation
                                     : outAnimation,
                                 child: child,
@@ -182,7 +184,9 @@ Future<void> showEmergencyAlertDialog(BuildContext context) async {
                       onTap: () {
                         timer.cancel();
                         // Use safe context
-                        final safeContext = ContextHelper.getSafeContext(context);
+                        final safeContext = ContextHelper.getSafeContext(
+                          context,
+                        );
                         if (safeContext != null) {
                           sosController.sendEmergencyAlert(safeContext);
                         }
@@ -302,6 +306,12 @@ void sendEmergencyAlert([BuildContext? context]) {
 
   // If no valid context, return early
   if (effectiveContext == null) {
+    return;
+  }
+
+  // Check if we're on the chat detail screen - if so, don't show the dialog
+  if (_isOnChatDetailScreen(effectiveContext)) {
+    // Don't show dialog on chat screen, just return
     return;
   }
 

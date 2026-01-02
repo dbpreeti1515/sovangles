@@ -15,6 +15,8 @@ import 'package:sovangels/utils/helper/context_helper.dart';
 import 'package:sovangels/features/sos_section/views/screens/sos_screen.dart'
     as sos_screen;
 
+
+
 class SosController extends GetxController {
   BuildContext? context;
   SosController({this.context});
@@ -24,7 +26,8 @@ class SosController extends GetxController {
 
   var sendSosData = Rxn<SendSosData>();
   var sosModel = Rxn<SosData>();
-  final RxBool isSosActive = false.obs;
+  final RxBool suppressSnackBar = false.obs;
+
 
 
   final Rx<Position?> _userPosition = Rx<Position?>(null);
@@ -32,12 +35,23 @@ class SosController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    // getEmergencyAlertStatus().then((value) {
-    //   if (value) {
-    //     isSnackBarActive.value = true;
-    //   }
-    // });
+    getEmergencyAlertStatus().then((value) {
+      if (value) {
+        isSnackBarActive.value = true;
+      }
+    });
   }
+  Future<void> sendEmergencyAlert([BuildContext? context]) async {
+    final safeContext = ContextHelper.getSafeContext(context ?? this.context);
+
+    // if (isOnChatDetailScreen(safeContext)) {
+    //   log('🚫 SOS UI suppressed on ChatDetailScreen');
+    //   return;
+    // }
+
+    // rest of your code stays SAME
+  }
+
 
   // ------------------- Dependency Injection -----------------
   final HomeRepo homeRepo = HomeRepo();
@@ -45,6 +59,10 @@ class SosController extends GetxController {
   // Restore emergency snackbar if it was active
   Future<void> restoreEmergencySnackBar([BuildContext? context]) async {
     try {
+      if (suppressSnackBar.value) {
+        log('🚫 Restore blocked (chat screen active)');
+        return;
+      }
       final isActive = await getEmergencyAlertStatus();
       if (isActive) {
         // Update the context if provided
@@ -189,105 +207,105 @@ class SosController extends GetxController {
   }
 
   // ------------------- Send Emergency Alert -----------------
-  Future<void> sendEmergencyAlert([BuildContext? context]) async {
-    // Get safe context from multiple sources
-    final safeContext = ContextHelper.getSafeContext(context ?? this.context);
-
-    try {
-      isLoading.value = true;
-      final response = await homeRepo.sendEmergencyAlert();
-      final sendSosModel = SendSosModel.fromJson(response);
-      if (sendSosModel.status == true) {
-        log('response: ${sendSosModel.message}');
-        sendSosData.value = sendSosModel.data;
-        // Get context BEFORE closing dialog to ensure we have valid context
-        final snackbarContext = ContextHelper.getSafeContext(safeContext);
-
-        if (snackbarContext != null) {
-          final alertTitle = AppStrings.alertSentSuccessfully(snackbarContext);
-
-          // Show snackbar IMMEDIATELY after API success (before closing dialog)
-          emergencySnackBar(context: snackbarContext, title: alertTitle);
-
-          // Close dialog after snackbar is shown
-          Future.delayed(const Duration(milliseconds: 300), () {
-            if (safeContext != null && safeContext.mounted) {
-              try {
-                safeContext.pop();
-              } catch (e) {
-                // Dialog might already be closed
-              }
-            }
-
-            // Automatically show the dialog (pop) after snackbar is shown
-            Future.delayed(const Duration(milliseconds: 500), () {
-              final dialogContext = ContextHelper.getSafeContext(
-                snackbarContext,
-              );
-              if (dialogContext != null) {
-                // Call the dialog function from sos_screen.dart
-                // This will show the alert details dialog
-                sos_screen.sendEmergencyAlert(dialogContext);
-              }
-            });
-          });
-        } else {
-          // If context not available immediately, close dialog and retry
-          if (safeContext != null && safeContext.mounted) {
-            try {
-              safeContext.pop();
-            } catch (e) {
-              // Dialog might already be closed
-            }
-          }
-
-          // Retry after a short delay
-          Future.delayed(const Duration(milliseconds: 200), () {
-            final retryContext = ContextHelper.getSafeContext();
-            if (retryContext != null) {
-              final alertTitle = AppStrings.alertSentSuccessfully(retryContext);
-              emergencySnackBar(context: retryContext, title: alertTitle);
-
-              // Show dialog after snackbar
-              Future.delayed(const Duration(milliseconds: 800), () {
-                final dialogContext = ContextHelper.getSafeContext(
-                  retryContext,
-                );
-                if (dialogContext != null) {
-                  sos_screen.sendEmergencyAlert(dialogContext);
-                }
-              });
-            }
-          });
-        }
-
-        // Share location
-        await shareCurrentLocationToWhatsApp(safeContext);
-        // Fluttertoast.showToast(msg: response['message'] ?? '');
-      }
-    } catch (e, stackTrace) {
-      log('error: $e');
-      log('stackTrace: $stackTrace');
-
-      final errorContext = ContextHelper.getSafeContext(safeContext);
-      if (errorContext != null) {
-        Fluttertoast.showToast(
-          msg: e.toString().replaceAll("Error during communication", ''),
-        );
-      }
-
-      // Try to close dialog if context is available
-      if (safeContext != null && safeContext.mounted) {
-        try {
-          safeContext.pop();
-        } catch (e) {
-          // Dialog might already be closed
-        }
-      }
-    } finally {
-      isLoading.value = false;
-    }
-  }
+  // Future<void> sendEmergencyAlert([BuildContext? context]) async {
+  //   // Get safe context from multiple sources
+  //   final safeContext = ContextHelper.getSafeContext(context ?? this.context);
+  //
+  //   try {
+  //     isLoading.value = true;
+  //     final response = await homeRepo.sendEmergencyAlert();
+  //     final sendSosModel = SendSosModel.fromJson(response);
+  //     if (sendSosModel.status == true) {
+  //       log('response: ${sendSosModel.message}');
+  //       sendSosData.value = sendSosModel.data;
+  //       // Get context BEFORE closing dialog to ensure we have valid context
+  //       final snackbarContext = ContextHelper.getSafeContext(safeContext);
+  //
+  //       if (snackbarContext != null) {
+  //         final alertTitle = AppStrings.alertSentSuccessfully(snackbarContext);
+  //
+  //         // Show snackbar IMMEDIATELY after API success (before closing dialog)
+  //         emergencySnackBar(context: snackbarContext, title: alertTitle);
+  //
+  //         // Close dialog after snackbar is shown
+  //         Future.delayed(const Duration(milliseconds: 300), () {
+  //           if (safeContext != null && safeContext.mounted) {
+  //             try {
+  //               safeContext.pop();
+  //             } catch (e) {
+  //               // Dialog might already be closed
+  //             }
+  //           }
+  //
+  //           // Automatically show the dialog (pop) after snackbar is shown
+  //           Future.delayed(const Duration(milliseconds: 500), () {
+  //             final dialogContext = ContextHelper.getSafeContext(
+  //               snackbarContext,
+  //             );
+  //             if (dialogContext != null) {
+  //               // Call the dialog function from sos_screen.dart
+  //               // This will show the alert details dialog
+  //               sos_screen.sendEmergencyAlert(dialogContext);
+  //             }
+  //           });
+  //         });
+  //       } else {
+  //         // If context not available immediately, close dialog and retry
+  //         if (safeContext != null && safeContext.mounted) {
+  //           try {
+  //             safeContext.pop();
+  //           } catch (e) {
+  //             // Dialog might already be closed
+  //           }
+  //         }
+  //
+  //         // Retry after a short delay
+  //         Future.delayed(const Duration(milliseconds: 200), () {
+  //           final retryContext = ContextHelper.getSafeContext();
+  //           if (retryContext != null) {
+  //             final alertTitle = AppStrings.alertSentSuccessfully(retryContext);
+  //             emergencySnackBar(context: retryContext, title: alertTitle);
+  //
+  //             // Show dialog after snackbar
+  //             Future.delayed(const Duration(milliseconds: 800), () {
+  //               final dialogContext = ContextHelper.getSafeContext(
+  //                 retryContext,
+  //               );
+  //               if (dialogContext != null) {
+  //                 sos_screen.sendEmergencyAlert(dialogContext);
+  //               }
+  //             });
+  //           }
+  //         });
+  //       }
+  //
+  //       // Share location
+  //       await shareCurrentLocationToWhatsApp(safeContext);
+  //       // Fluttertoast.showToast(msg: response['message'] ?? '');
+  //     }
+  //   } catch (e, stackTrace) {
+  //     log('error: $e');
+  //     log('stackTrace: $stackTrace');
+  //
+  //     final errorContext = ContextHelper.getSafeContext(safeContext);
+  //     if (errorContext != null) {
+  //       Fluttertoast.showToast(
+  //         msg: e.toString().replaceAll("Error during communication", ''),
+  //       );
+  //     }
+  //
+  //     // Try to close dialog if context is available
+  //     if (safeContext != null && safeContext.mounted) {
+  //       try {
+  //         safeContext.pop();
+  //       } catch (e) {
+  //         // Dialog might already be closed
+  //       }
+  //     }
+  //   } finally {
+  //     isLoading.value = false;
+  //   }
+  // }
 
   // ------------------- Cancel Emergency Alert -----------------
   Future<void> cancelEmergencyAlert([BuildContext? context]) async {
