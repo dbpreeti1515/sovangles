@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:app_links/app_links.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -5,6 +8,8 @@ import 'package:go_router/go_router.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:sovangels/utils/components/appbar/simple_app_bar.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
+
+import '../../../../utils/routes/app_constants.dart';
 
 class VeriffWebViewScreen extends StatefulWidget {
   final String sessionUrl;
@@ -17,11 +22,30 @@ class VeriffWebViewScreen extends StatefulWidget {
 
 class _VeriffWebViewScreenState extends State<VeriffWebViewScreen> {
   bool _isLoading = true;
-
+  StreamSubscription? _subscription;
   @override
   void initState() {
     super.initState();
     _requestPermissions();
+    _subscription = AppLinks().uriLinkStream.listen((uri) {
+      _handleDeepLink(uri);
+    });
+  }
+
+  @override
+  void dispose() {
+    _subscription?.cancel();
+    super.dispose();
+  }
+
+  void _handleDeepLink(Uri uri) {
+    if (uri.host == 'sovangels.com' && uri.path == '/verify-identity') {
+      final status = uri.queryParameters['status'];
+      debugPrint('✅ VERIFF DEEPLINK STATUS: $status');
+      if (context.mounted) {
+        context.pop(false);
+      }
+    }
   }
 
   Future<void> _requestPermissions() async {
@@ -94,7 +118,9 @@ QUERY  : ${url?.query}
           title: AppStrings.identityVerificationTitle(context),
           showBackButton: true,
           leadingTap: () {
-            Fluttertoast.showToast(msg: AppStrings.identityVerificationNotCompleted(context));
+            Fluttertoast.showToast(
+              msg: AppStrings.identityVerificationNotCompleted(context),
+            );
             context.pop(false);
           },
         ),
@@ -125,15 +151,16 @@ QUERY  : ${url?.query}
 
                 _logUrl('onLoadStop', url);
 
-                _detectCallback(url);
+                // _detectCallback(url);
               },
               shouldOverrideUrlLoading: (controller, navigationAction) async {
                 final uri = navigationAction.request.url;
                 _logUrl('shouldOverrideUrlLoading', uri);
 
-                return _detectCallback(uri)
-                    ? NavigationActionPolicy.CANCEL
-                    : NavigationActionPolicy.ALLOW;
+                //    return _detectCallback(uri)
+                //        ? NavigationActionPolicy.CANCEL
+                //        : NavigationActionPolicy.ALLOW;
+                return NavigationActionPolicy.ALLOW;
               },
             ),
 
