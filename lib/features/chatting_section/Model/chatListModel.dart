@@ -11,15 +11,15 @@ class ChatListModel {
     if (json['data'] != null) {
       data = <ChatDataModel>[];
       json['data'].forEach((v) {
-        data!.add(new ChatDataModel.fromJson(v));
+        data!.add(ChatDataModel.fromJson(v));
       });
     }
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['status'] = this.status;
-    data['message'] = this.message;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['status'] = status;
+    data['message'] = message;
     if (this.data != null) {
       data['data'] = this.data!.map((v) => v.toJson()).toList();
     }
@@ -56,7 +56,7 @@ class ChatDataModel {
     if (json['participants'] != null) {
       participants = <Participants>[];
       json['participants'].forEach((v) {
-        participants!.add(new Participants.fromJson(v));
+        participants!.add(Participants.fromJson(v));
       });
     }
     sosId = json['sosId'];
@@ -70,19 +70,19 @@ class ChatDataModel {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['_id'] = this.sId;
-    if (this.participants != null) {
-      data['participants'] = this.participants!.map((v) => v.toJson()).toList();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['_id'] = sId;
+    if (participants != null) {
+      data['participants'] = participants!.map((v) => v.toJson()).toList();
     }
-    data['sosId'] = this.sosId;
-    data['chatRoomId'] = this.chatRoomId;
-    data['status'] = this.status;
-    data['lastMessage'] = this.lastMessage;
-    data['lastMessageAt'] = this.lastMessageAt;
-    data['createdAt'] = this.createdAt;
-    data['updatedAt'] = this.updatedAt;
-    data['__v'] = this.iV;
+    data['sosId'] = sosId;
+    data['chatRoomId'] = chatRoomId;
+    data['status'] = status;
+    data['lastMessage'] = lastMessage;
+    data['lastMessageAt'] = lastMessageAt;
+    data['createdAt'] = createdAt;
+    data['updatedAt'] = updatedAt;
+    data['__v'] = iV;
     return data;
   }
 }
@@ -100,17 +100,17 @@ class Participants {
     fullName = json['fullName'];
     email = json['email'];
     profilePicture = json['profilePicture'] != null
-        ? new ProfilePicture.fromJson(json['profilePicture'])
+        ? ProfilePicture.fromJson(json['profilePicture'])
         : null;
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['_id'] = this.sId;
-    data['fullName'] = this.fullName;
-    data['email'] = this.email;
-    if (this.profilePicture != null) {
-      data['profilePicture'] = this.profilePicture!.toJson();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['_id'] = sId;
+    data['fullName'] = fullName;
+    data['email'] = email;
+    if (profilePicture != null) {
+      data['profilePicture'] = profilePicture!.toJson();
     }
     return data;
   }
@@ -135,12 +135,12 @@ class ProfilePicture {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['url'] = this.url;
-    data['key'] = this.key;
-    data['fileName'] = this.fileName;
-    data['mimeType'] = this.mimeType;
-    data['sizeBytes'] = this.sizeBytes;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['url'] = url;
+    data['key'] = key;
+    data['fileName'] = fileName;
+    data['mimeType'] = mimeType;
+    data['sizeBytes'] = sizeBytes;
     return data;
   }
 }

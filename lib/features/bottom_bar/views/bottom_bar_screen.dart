@@ -65,7 +65,7 @@ class _BottomBarScreenState extends State<BottomBarScreen> {
     // Removed SosScreen from the list
     final List<Widget> screens = [
       HomeScreen(),
-      const ChatListScreen(),
+      ChatListScreen(),
       const ReportsScreen(),
       const ProfileScreen(),
     ];

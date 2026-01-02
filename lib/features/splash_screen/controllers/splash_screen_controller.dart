@@ -24,9 +24,16 @@ class SplashScreenController extends GetxController {
           final hasLocationPermission = await _checkLocationPermission();
           if (hasLocationPermission) {
             final user = await prefs.getUserId();
+            // final chatService = ChatService();
+            // if (user != null) {
+            //   chatService.initializeSocket(user);
+            // }
+            // await chatService.waitUntilConnected();
+            final chatService = ChatService.instance;
             if (user != null) {
-              ChatService().initializeSocket(user);
+              chatService.initializeSocket(user);
             }
+            await chatService.waitUntilConnected();
             context.go(AppConstants.bottomBarRoute);
           } else {
             context.go(AppConstants.locationAccesRoute);

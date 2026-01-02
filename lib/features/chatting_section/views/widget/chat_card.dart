@@ -63,7 +63,7 @@ class ChatTile extends StatelessWidget {
                 fontWeight: FontWeight.w400,
                 color: AppColors.green,
               ),
-              trailing: Container(
+              trailing: isRequestList!?Container(
                 width: sizer.w(95),
                 alignment: Alignment.center,
                 height: sizer.h(35),
@@ -74,14 +74,14 @@ class ChatTile extends StatelessWidget {
                 ),
                 child: Center(
                   child: AppText(
-                    text: isRequestList!?AppStrings.acceptChat(context):AppStrings.startChat(context),
+                    text: AppStrings.acceptChat(context),
                     fontSize: sizer.w(12),
                     fontWeight: FontWeight.w400,
                     color: AppColors.white,
                     textAlign: TextAlign.center,
                   ),
                 ),
-              ),
+              ):null,
             ),
           ],
         ),

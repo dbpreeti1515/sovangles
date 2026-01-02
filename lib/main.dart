@@ -23,6 +23,8 @@ import 'package:timeago/timeago.dart' as timeago;
 import 'package:sovangels/data/data%20sources/local/storage_utility.dart';
 import 'package:sovangels/data/notificationSection/notification_service.dart';
 
+import 'features/chatting_section/controllers/chat_socket_controller.dart';
+
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
 Future<void> main() async {
@@ -113,6 +115,8 @@ class _MyAppState extends State<MyApp> {
 
   @override
   Widget build(BuildContext context) {
+    Get.put(ChatSocketController(), permanent: true);
+
     SystemChrome.setPreferredOrientations([
       DeviceOrientation.portraitUp,
       DeviceOrientation.portraitDown,
