@@ -176,13 +176,14 @@ class ChatService {
   }
 
   // Send a message to the chat room
-  bool sendMessage(String message) {
-    if (isConnected && _chatRoomId != null && userId != null) {
+  bool sendMessage(String message, String chatRoomId) {
+    if (isConnected && chatRoomId != null && userId != null) {
       socket.emit('send-message', {
-        'chatRoomId': _chatRoomId,
+        'chatRoomId': chatRoomId,
         'message': message,
         'fromUserId': userId,
       });
+      _chatRoomId = chatRoomId;
       log("📤 Sent: $message to room $_chatRoomId");
       return true; // Return true when the message is sent successfully
     } else {

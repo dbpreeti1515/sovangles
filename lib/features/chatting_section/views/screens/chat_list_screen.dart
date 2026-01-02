@@ -24,11 +24,23 @@ class ChatListScreen extends StatefulWidget {
 
 class _ChatListScreenState extends State<ChatListScreen> {
   final ChatScreenController controller = Get.put(ChatScreenController());
+  String loggedInUserId = '';
+
   @override
   void initState() {
     super.initState();
+    _loadUserId();
     controller.getChatRequest('pending');
     // controller.getChatRequest('active');
+  }
+
+  Future<void> _loadUserId() async {
+    final userId = await UserPreferences().getUserId();
+    if (mounted) {
+      setState(() {
+        loggedInUserId = userId ?? '';
+      });
+    }
   }
 
   @override
@@ -205,16 +217,30 @@ class _ChatListScreenState extends State<ChatListScreen> {
                           itemCount:
                               controller.chatListModel.value?.data?.length ?? 0,
                           itemBuilder: (context, index) {
-                            final loggedInUserId = UserPreferences()
-                                .getUserId();
-                            final appointedUser = controller
+                            final participants = controller
                                 .chatListModel
                                 .value
                                 ?.data?[index]
-                                .participants
-                                ?.firstWhere(
-                                  (user) => user.userId != loggedInUserId,
-                                );
+                                .participants;
+
+                            Participants? appointedUser;
+                            if (participants != null &&
+                                participants.isNotEmpty) {
+                              try {
+                                appointedUser = participants.firstWhere((user) {
+                                  final userId =
+                                      user.userId?.toString().trim() ?? '';
+                                  final loggedId = loggedInUserId
+                                      .toString()
+                                      .trim();
+                                  return userId.isNotEmpty &&
+                                      userId != loggedId;
+                                });
+                              } catch (e) {
+                                // If no matching user found, use first participant
+                                appointedUser = participants.first;
+                              }
+                            }
 
                             final ChatDataModel? chatIndex =
                                 controller.chatListModel.value?.data?[index];
@@ -231,14 +257,17 @@ class _ChatListScreenState extends State<ChatListScreen> {
                                       .lastMessage ??
                                   '',
                               onTap: () {
-                                chatService.acceptChat(
-                                  appointedUser!.userId ?? '',
-                                  chatIndex!.chatRoomId ?? '',
-                                );
-                                // context.push(
-                                //   AppConstants.chatScreenRoute,
-                                //   extra: {'chatId': chatIndex.chatRoomId!},
-                                // );
+                                if (appointedUser?.userId != null &&
+                                    chatIndex?.chatRoomId != null) {
+                                  chatService.acceptChat(
+                                    appointedUser!.userId!,
+                                    chatIndex!.chatRoomId!,
+                                  );
+                                  // context.push(
+                                  //   AppConstants.chatScreenRoute,
+                                  //   extra: {'chatId': chatIndex.chatRoomId!},
+                                  // );
+                                }
                               },
                             );
                           },
@@ -277,8 +306,6 @@ class _ChatListScreenState extends State<ChatListScreen> {
                               SizedBox(height: sizer.h(5)),
                           itemCount: 1,
                           itemBuilder: (context, index) {
-                            final loggedInUserId = UserPreferences()
-                                .getUserId();
                             final ChatDataModel? acceptedChatIndex =
                                 controller.chatListModel.value?.data?[index];
                             final participants = controller
@@ -286,31 +313,40 @@ class _ChatListScreenState extends State<ChatListScreen> {
                                 .value
                                 ?.data?[index]
                                 .participants;
+
                             Participants? appointedUser;
                             if (participants != null &&
                                 participants.isNotEmpty) {
                               try {
-                                appointedUser = participants.firstWhere(
-                                  (user) => user.userId == loggedInUserId,
-                                );
+                                appointedUser = participants.firstWhere((user) {
+                                  final userId =
+                                      user.userId?.toString().trim() ?? '';
+                                  final loggedId = loggedInUserId
+                                      .toString()
+                                      .trim();
+                                  return userId.isNotEmpty &&
+                                      userId != loggedId;
+                                });
                               } catch (e) {
-                                // If logged-in user not found, use first participant
+                                // If no matching user found, use first participant
                                 appointedUser = participants.first;
                               }
                             }
+
                             return ChatTile(
                               imageUrl:
                                   appointedUser?.profilePicture?.url ?? '',
                               name: appointedUser?.fullName ?? '',
-                              message: acceptedChatIndex!.lastMessage ?? '',
+                              message: acceptedChatIndex?.lastMessage ?? '',
                               onTap: () {
-                                // ChatDetailScreen(chatId: acceptedChatIndex.chatRoomId!);
-                                context.push(
-                                  AppConstants.chatScreenRoute,
-                                  extra: {
-                                    'chatId': acceptedChatIndex.chatRoomId ?? '',
-                                  },
-                                );
+                                if (acceptedChatIndex?.chatRoomId != null) {
+                                  context.push(
+                                    AppConstants.chatScreenRoute,
+                                    extra: {
+                                      'chatId': acceptedChatIndex!.chatRoomId!,
+                                    },
+                                  );
+                                }
                               },
                               isRequestList: false,
                             );
