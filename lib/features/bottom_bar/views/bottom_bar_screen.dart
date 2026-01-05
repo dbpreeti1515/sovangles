@@ -15,7 +15,6 @@ import 'package:sovangels/features/profile_section/common_screen/views/profile_s
 import 'package:sovangels/features/sos_section/views/screens/sos_screen.dart';
 import 'package:sovangels/utils/helper/mobile_status_bar.dart';
 import 'package:sovangels/features/sos_section/controllers/sos_controller.dart';
-import 'package:sovangels/utils/helper/context_helper.dart';
 import 'dart:developer' as developer;
 
 class BottomBarScreen extends StatefulWidget {
@@ -31,11 +30,11 @@ class _BottomBarScreenState extends State<BottomBarScreen> {
     super.initState();
     // Update context and restore snackbar when screen is mounted
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      _updateContextAndRestoreSnackbar();
+      _updateContextAndRestoreSnackbar(context);
     });
   }
 
-  void _updateContextAndRestoreSnackbar() {
+  void _updateContextAndRestoreSnackbar(BuildContext context) {
     if (!mounted) return;
 
     try {
@@ -43,16 +42,10 @@ class _BottomBarScreenState extends State<BottomBarScreen> {
       if (Get.isRegistered<SosController>()) {
         sosController = Get.find<SosController>();
       } else {
-        sosController = Get.put(SosController(context: context));
+        sosController = Get.put(SosController());
       }
 
-      // Update context with current screen's context
-      final safeContext = ContextHelper.getSafeContext(context);
-      if (safeContext != null) {
-        sosController.context = safeContext;
-        // Restore snackbar if it was active
-        sosController.restoreEmergencySnackBar(safeContext);
-      }
+      sosController.restoreEmergencySnackBar(context);
     } catch (e) {
       developer.log('Error updating context in BottomBarScreen: $e');
     }
@@ -83,7 +76,7 @@ class _BottomBarScreenState extends State<BottomBarScreen> {
           WidgetsBinding.instance.addPostFrameCallback((_) {
             Future.delayed(const Duration(milliseconds: 100), () {
               if (mounted) {
-                _updateContextAndRestoreSnackbar();
+                _updateContextAndRestoreSnackbar(context);
               }
             });
           });

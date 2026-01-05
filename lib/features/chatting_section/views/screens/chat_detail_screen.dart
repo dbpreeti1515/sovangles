@@ -8,6 +8,7 @@ import 'package:sovangels/utils/components/appbar/simple_app_bar.dart';
 import 'package:sovangels/utils/components/textfields/app_textfield.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
+import 'package:sovangels/utils/constants/app_strings.dart';
 import 'package:sovangels/utils/constants/app_svgs.dart';
 
 import '../../Model/chatListModel.dart';
@@ -120,7 +121,7 @@ class _ChatInputBar extends StatelessWidget {
         color: AppColors.white,
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.1),
+            color: Colors.black.withValues(alpha: .1),
             blurRadius: 6,
             offset: const Offset(0, -1),
           ),
@@ -133,7 +134,7 @@ class _ChatInputBar extends StatelessWidget {
               child: AppTextfield(
                 controller: controller.messageController,
                 focusNode: controller.messageFocusNode,
-                hintText: 'Write your message here...',
+                hintText: AppStrings.writeYourMessageHere(context),
               ),
             ),
             SizedBox(width: sizer.w(12)),
@@ -152,73 +153,3 @@ class _ChatInputBar extends StatelessWidget {
     );
   }
 }
-
-
-  // actions: [
-        //   PopupMenuButton<ChatMenuAction>(
-        //     padding: EdgeInsets.only(right: sizer.w(15)),
-        //     color: AppColors.white,
-        //     icon: Icon(Icons.more_vert),
-        //     onSelected: (ChatMenuAction action) {
-        //       switch (action) {
-        //         case ChatMenuAction.report:
-        //           ReportBottomSheet.showReportBottomSheet(
-        //             context,
-        //             title: AppStrings.report(context),
-        //             onReportTap: (reason) {},
-        //           );
-        //           break;
-        //         case ChatMenuAction.block:
-        //           CustomAlertPopup.showCustomAlertPopup(
-        //             context: context,
-        //             icon: Icons.block,
-        //             title: AppStrings.blockUser(context),
-        //             description: AppStrings.areYouSureYouWantToBlockThisUser(
-        //               context,
-        //             ),
-        //             onTapText: AppStrings.yes(context),
-        //             onTap: () {
-        //               Fluttertoast.showToast(
-        //                 msg: AppStrings.userBlockedSuccessfully(context),
-        //               );
-        //               context.pop();
-        //             },
-        //           );
-        //           break;
-        //       }
-        //     },
-        //     itemBuilder: (BuildContext context) =>
-        //         <PopupMenuEntry<ChatMenuAction>>[
-        //           PopupMenuItem<ChatMenuAction>(
-        //             value: ChatMenuAction.report,
-        //             child: Row(
-        //               children: [
-        //                 Icon(Icons.report_gmailerrorred, size: 20),
-        //                 SizedBox(width: sizer.w(5)),
-        //                 AppText(
-        //                   text: AppStrings.report(context),
-        //                   fontSize: sizer.w(12),
-        //                   fontWeight: FontWeight.w400,
-        //                   color: AppColors.black,
-        //                 ),
-        //               ],
-        //             ),
-        //           ),
-        //           PopupMenuItem<ChatMenuAction>(
-        //             value: ChatMenuAction.block,
-        //             child: Row(
-        //               children: [
-        //                 Icon(Icons.block, size: 20),
-        //                 SizedBox(width: sizer.w(5)),
-        //                 AppText(
-        //                   text: AppStrings.block(context),
-        //                   fontSize: sizer.w(12),
-        //                   fontWeight: FontWeight.w400,
-        //                   color: AppColors.black,
-        //                 ),
-        //               ],
-        //             ),
-        //           ),
-        //         ],
-        //   ),
-        // ],
