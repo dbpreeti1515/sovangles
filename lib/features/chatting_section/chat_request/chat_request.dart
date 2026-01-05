@@ -1,3 +1,5 @@
+import 'package:flutter/material.dart';
+
 import '../../../data/data sources/local/user_prefrence.dart';
 import '../../../data/data sources/remote/network_api_service.dart';
 import '../../../utils/constants/app_urls.dart';
@@ -14,21 +16,26 @@ class ChatRequestRepo {
       throw Exception('User ID not found');
     }
 
-    return await services.sendHttpRequest(
-      url: AppUrls.sendChatRequest.replaceFirst(':', userId),
+    String url = AppUrls.sendChatRequest.replaceFirst(':', userId);
+    url = url + '?status=${status.toLowerCase()}';
+
+    final response = await services.sendHttpRequest(
+      url: url,
       method: DioMethod.get,
-      queryParams: {'status': status.toLowerCase()},
     );
+    debugPrint('Chat request response: $response');
+    return response;
   }
 
   /// ✅ Fetch chat messages
   Future<ChatMessagesModel> getChatMessages(String chatId) async {
-   
+    final userId = await UserPreferences().getUserId();
+
     final response = await services.sendHttpRequest(
       url: AppUrls.chatMessages.replaceFirst('id', chatId),
       method: DioMethod.get,
     );
 
-    return ChatMessagesModel.fromJson(response);
+    return ChatMessagesModel.fromJson(response, userId);
   }
 }

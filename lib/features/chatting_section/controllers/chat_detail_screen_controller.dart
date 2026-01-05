@@ -119,13 +119,8 @@ class ChatDetailScreenController extends GetxController {
       final response = await _repo.getChatMessages(chatId);
 
       if (response.status == true && response.data != null) {
-        // Update isMe for each message based on current user
-        final updatedMessages = response.data!.map((msg) {
-          msg.isMe = msg.sender?.sId == myUserId;
-          return msg;
-        }).toList();
-
-        messages.assignAll(updatedMessages);
+        // isMe is already set during parsing in ChatMessageModel.fromJson
+        messages.assignAll(response.data!);
       } else {
         messages.clear();
       }

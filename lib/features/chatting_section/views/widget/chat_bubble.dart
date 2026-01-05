@@ -36,16 +36,6 @@ class ChatBubble extends StatelessWidget {
             Column(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
-                // ---------------- Sender Name (COMMENTED) ----------------
-                // Padding(
-                //   padding: EdgeInsets.only(right: sizer.w(8)),
-                //   child: AppText(
-                //     text: 'You',
-                //     fontSize: sizer.w(14),
-                //     fontWeight: FontWeight.w500,
-                //     color: AppColors.greyText2,
-                //   ),
-                // ),
                 SizedBox(height: sizer.h(4)),
                 Align(
                   alignment: Alignment.centerRight,
@@ -100,52 +90,9 @@ class ChatBubble extends StatelessWidget {
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Padding(
-                //   padding: EdgeInsets.only(left: sizer.w(8)),
-                //   child: AppText(
-                //     text: senderName ?? 'Unknown User',
-                //     fontSize: sizer.w(14),
-                //     fontWeight: FontWeight.w500,
-                //     color: AppColors.greyText2,
-                //   ),
-                // ),
-                // ---------------- Receiver Profile Image (COMMENTED) ----------------
-                // CircleAvatar(
-                //   radius: sizer.w(22),
-                //   backgroundColor: Colors.transparent,
-                //   child: ClipOval(
-                //     child: Image.network(
-                //       profileImage ?? '',
-                //       fit: BoxFit.cover,
-                //       width: double.infinity,
-                //       height: double.infinity,
-                //       errorBuilder: (context, error, stackTrace) {
-                //         return Container(
-                //           color: AppColors.greyBorder,
-                //           alignment: Alignment.center,
-                //           child: Icon(
-                //             Icons.person,
-                //             size: sizer.w(22),
-                //             color: AppColors.black,
-                //           ),
-                //         );
-                //       },
-                //     ),
-                //   ),
-                // ),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // ---------------- Receiver Name (COMMENTED) ----------------
-                    // Padding(
-                    //   padding: EdgeInsets.only(left: sizer.w(8)),
-                    //   child: AppText(
-                    //     text: senderName ?? 'Unknown User',
-                    //     fontSize: sizer.w(14),
-                    //     fontWeight: FontWeight.w500,
-                    //     color: AppColors.greyText2,
-                    //   ),
-                    // ),
                     SizedBox(height: sizer.h(4)),
                     Align(
                       alignment: Alignment.centerLeft,
@@ -165,7 +112,7 @@ class ChatBubble extends StatelessWidget {
                           ),
                         ),
                         child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.end,
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
                               message,
