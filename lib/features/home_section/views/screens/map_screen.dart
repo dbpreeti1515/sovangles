@@ -539,14 +539,23 @@ class _MapScreenState extends State<MapScreen> {
         selectedHit.point.longitude.toDouble(),
       ),
       onReportSubmitted: () {
+        print(
+          "*************************${reportsController.selectedIncidentTypes}",
+        );
         reportsController.createMapIncidentReport(
           context: context,
+          category: 'general',
           lat: selectedHit.point.latitude.toString(),
           lng: selectedHit.point.longitude.toString(),
           selectedHit: selectedHit,
         );
+
+        print(
+          "*************************${reportsController.selectedIncidentTypes}",
+        );
       },
     );
+  
   }
 
   // Reverse geocode to get address from coordinates

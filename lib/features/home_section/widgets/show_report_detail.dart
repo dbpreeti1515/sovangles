@@ -60,7 +60,6 @@ void showReportDetailsBottomSheet(
               alignment: Alignment.topRight,
               child: GestureDetector(
                 onTap: () {
-                  Get.delete<IncidentSheetController>();
                   context.pop();
                 },
                 child: Icon(
@@ -82,10 +81,12 @@ void showReportDetailsBottomSheet(
                               latitude: reports.first.lat ?? 0.0,
                               longitude: reports.first.lng ?? 0.0,
                             )
-                          : Future.value(AddressResult(
-                              address: 'Unknown location',
-                              subAddress: '',
-                            )),
+                          : Future.value(
+                              AddressResult(
+                                address: 'Unknown location',
+                                subAddress: '',
+                              ),
+                            ),
                       builder: (context, snapshot) {
                         if (!snapshot.hasData) {
                           return const Text('Fetching location...');

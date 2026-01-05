@@ -47,12 +47,14 @@ class SosController extends GetxController {
       }
       final isActive = await getEmergencyAlertStatus();
       if (isActive) {
+        // Set snackbar as active to disable SOS button
+        isSnackBarActive.value = true;
         if (context != null) {
           // Restore the snackbar
           final alertTitle = AppStrings.alertSentSuccessfully(context);
           Future.delayed(const Duration(milliseconds: 500), () {
             final navigator = Navigator.of(context, rootNavigator: true);
-
+            //direct disable a sos button
             GlobalDraggableSnackBar.show(
               navigator: navigator,
               child: emergencySnackBarUI(title: alertTitle),
@@ -181,6 +183,8 @@ class SosController extends GetxController {
       if (sendSosModel.status == true) {
         log('response: ${sendSosModel.message}');
         sendSosData.value = sendSosModel.data;
+        // Set snackbar as active to disable SOS button
+        isSnackBarActive.value = true;
         // Get context BEFORE closing dialog to ensure we have valid context
         // final snackbarContext = ContextHelper.getSafeContext(safeContext);
 

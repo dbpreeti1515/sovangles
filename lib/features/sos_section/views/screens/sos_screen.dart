@@ -181,13 +181,7 @@ Future<void> showEmergencyAlertDialog(BuildContext context) async {
                       text: AppStrings.sendAlertNow(context),
                       onTap: () {
                         timer.cancel();
-                        // Use safe context
-                        // final safeContext = ContextHelper.getSafeContext(
-                        //   context,
-                        // );
-                        // if (safeContext != null) {
                         sosController.sendEmergencyAlert(context);
-                        // }
                       },
                       buttonColor: AppColors.red,
                       textColor: AppColors.white,
