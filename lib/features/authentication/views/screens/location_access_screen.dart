@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:go_router/go_router.dart';
+import 'package:get/get.dart';
 import 'package:sovangels/utils/constants/app_image_png.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
 import 'package:sovangels/utils/helper/mobile_status_bar.dart';
-import 'package:sovangels/utils/routes/app_constants.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/components/buttons/app_button.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
+import 'package:sovangels/features/authentication/controllers/location_access_controller.dart';
 
 class LocationAccessScreen extends StatelessWidget {
   const LocationAccessScreen({super.key});
@@ -16,6 +16,8 @@ class LocationAccessScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final appSizer = AppSizer(context);
+    final controller = Get.put(LocationAccessController());
+    
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: MobileStatusBar.darkBackgroundStyle,
       child: Scaffold(
@@ -61,16 +63,20 @@ class LocationAccessScreen extends StatelessWidget {
               horizontal: appSizer.w(20),
               vertical: appSizer.h(30),
             ),
-            child: AppButton(
-              borderRadius: appSizer.w(10),
-              color: AppColors.goldenAmber2,
-              textColor: AppColors.white,
-              fontWeight: FontWeight.w700,
-              height: appSizer.h(50),
-              onPressed: () {
-                context.go(AppConstants.bottomBarRoute);
-              },
-              text: AppStrings.continueText(context),
+            child: Obx(
+              () => AppButton(
+                borderRadius: appSizer.w(10),
+                color: AppColors.goldenAmber2,
+                textColor: AppColors.white,
+                fontWeight: FontWeight.w700,
+                height: appSizer.h(50),
+                onPressed: controller.isLoading.value
+                    ? null
+                    : () {
+                        controller.requestLocationPermission(context);
+                      },
+                text: AppStrings.continueText(context),
+              ),
             ),
           ),
         ),

@@ -169,7 +169,6 @@ class ReportsController extends GetxController {
     try {
       context.loaderOverlay.show();
 
-      /// ✅ BODY (MATCH BACKEND EXACTLY)
       final Map<String, String> body = {
         'category': 'general',
         'lng': locationLng.value.toString(),
@@ -177,36 +176,98 @@ class ReportsController extends GetxController {
         'description': descriptionController.text,
       };
 
-      /// ✅ incidentType ARRAY
-      for (int i = 0; i < selectedIncidentTypes.length; i++) {
-        body['incidentType[$i]'] = selectedIncidentTypes[i];
-        log('incidentType[$i] => ${selectedIncidentTypes[i]}');
+      // ✅ Snapshot incident types
+      final incidentTypes = List<String>.from(selectedIncidentTypes);
+      for (int i = 0; i < incidentTypes.length; i++) {
+        body['incidentType[$i]'] = incidentTypes[i];
       }
 
-      /// ✅ FILES (MULTIPLE FILES UNDER ONE KEY)
-      final Map<String, List<XFile>> files = {
-        'photoEvidence': selectedAreaImages,
-      };
+      // ✅ Snapshot images
+      final files = {'photoEvidence': List<XFile>.from(selectedAreaImages)};
 
       log('BODY => $body');
-      log('FILES => ${selectedAreaImages.map((e) => e.path).toList()}');
+      log('FILES => ${files['photoEvidence']?.map((e) => e.path).toList()}');
 
       final response = await reportRepo.addReport(body, files);
-
       final model = CreateReportModel.fromJson(response);
+
       if (model.status == true) {
-        // Fluttertoast.showToast(msg: model.message ?? '');
         AppBottomSheet.showCustomBottomSheet(
           context,
           imageUrl: AppSvgs.tickIcon,
           title: AppStrings.thankYouForReporting(context),
           message: AppStrings.yourInputMakesSovangelsStrongerStaySafe(context),
           isButtons: false,
+
+          // ✅ Cleanup AFTER sheet closes
+          onAutoDismissed: () {
+            bottomBarController.changeTab(0);
+            clearControllers();
+          },
         );
-        Future.delayed(const Duration(seconds: 1), () {
-          bottomBarController.changeTab(0);
-          clearControllers();
-        });
+      } else {
+        Fluttertoast.showToast(msg: model.message ?? '');
+      }
+    } catch (e, st) {
+      log("❌ Error creating incident report: $e");
+      log("❌ Stack trace: $st");
+      Fluttertoast.showToast(
+        msg: e.toString().replaceAll('Error during communication', '').trim(),
+      );
+    } finally {
+      if (context.mounted) {
+        context.loaderOverlay.hide();
+      }
+    }
+  }
+
+  // create incident report for map screen
+  Future<void> createMapIncidentReport({
+    required BuildContext context,
+    String? lat,
+    String? lng,
+    required String category,
+    required RoutePointHit selectedHit,
+  }) async {
+    try {
+      context.loaderOverlay.show();
+
+      final Map<String, String> body = {
+        'category': category,
+        'lng': lat ?? locationLng.value.toString(),
+        'lat': lng ?? locationLat.value.toString(),
+        'description': descriptionController.text,
+      };
+
+      // ✅ Snapshot incident types
+      final incidentTypes = List<String>.from(selectedIncidentTypes);
+      for (int i = 0; i < incidentTypes.length; i++) {
+        body['incidentType[$i]'] = incidentTypes[i];
+      }
+
+      // ✅ Snapshot images
+      final files = {'photoEvidence': List<XFile>.from(selectedAreaImages)};
+
+      final response = await reportRepo.addReport(body, files);
+      final model = CreateReportModel.fromJson(response);
+
+      if (model.status == true) {
+        // Map updates are safe immediately
+        mapController.markRouteIncident(selectedHit);
+        mapController.addMarker(selectedHit.point);
+
+        AppBottomSheet.showCustomBottomSheet(
+          context,
+          imageUrl: AppSvgs.tickIcon,
+          title: AppStrings.thankYouForReporting(context),
+          message: AppStrings.yourInputMakesSovangelsStrongerStaySafe(context),
+          isButtons: false,
+
+          // ✅ Cleanup only after sheet closes
+          onAutoDismissed: () {
+            clearControllers();
+          },
+        );
       } else {
         Fluttertoast.showToast(msg: model.message ?? '');
       }
@@ -270,90 +331,38 @@ class ReportsController extends GetxController {
         'description': descriptionController.text,
       };
 
-      /// ✅ incidentType ARRAY
-      for (int i = 0; i < selectedIncidentTypes.length; i++) {
-        body['incidentType[$i]'] = selectedIncidentTypes[i];
+      /// ✅ Snapshot incident types
+      final incidentTypes = List<String>.from(selectedIncidentTypes);
+
+      for (int i = 0; i < incidentTypes.length; i++) {
+        body['incidentType[$i]'] = incidentTypes[i];
       }
 
-      /// ✅ FILES (MULTIPLE FILES UNDER ONE KEY)
+      /// ✅ Snapshot files
       final Map<String, List<XFile>> files = {
-        'photoEvidence': selectedAreaImages,
+        'photoEvidence': List<XFile>.from(selectedAreaImages),
       };
 
       log('BODY => $body');
-      log('FILES => ${selectedAreaImages.map((e) => e.path).toList()}');
+      log('FILES => ${files['photoEvidence']?.map((e) => e.path).toList()}');
 
       final response = await reportRepo.addReport(body, files);
       final model = CreateReportModel.fromJson(response);
+
       if (model.status == true) {
-        // Fluttertoast.showToast(msg: model.message ?? '');
-        Future.delayed(const Duration(seconds: 1), () {
-          bottomBarController.changeTab(0);
-          AppBottomSheet.showCustomBottomSheet(
-            context,
-            imageUrl: AppSvgs.tickIcon,
-            title: AppStrings.thankYouForReporting(context),
-            message: AppStrings.yourInputMakesSovangelsStrongerStaySafe(
-              context,
-            ),
-            isButtons: false,
-          );
-          clearControllers();
-        });
-      } else {
-        Fluttertoast.showToast(msg: model.message ?? '');
-      }
-    } catch (e, st) {
-      log("❌ Error creating incident report: $e");
-      log("❌ Stack trace: $st");
-      Fluttertoast.showToast(
-        msg: e.toString().replaceAll('Error during communication', '').trim(),
-      );
-    } finally {
-      if (context.mounted) {
-        context.loaderOverlay.hide();
-      }
-    }
-  }
-
-  // create incident report for map screen
-  Future<void> createMapIncidentReport({
-    required BuildContext context,
-    String? lat,
-    String? lng,
-    required RoutePointHit selectedHit,
-  }) async {
-    try {
-      context.loaderOverlay.show();
-
-      final Map<String, String> body = {
-        'category': 'general',
-        'lng': lat ?? locationLng.value.toString(),
-        'lat': lng ?? locationLat.value.toString(),
-        'description': descriptionController.text,
-      };
-
-      for (int i = 0; i < selectedIncidentTypes.length; i++) {
-        body['incidentType[$i]'] = selectedIncidentTypes[i];
-      }
-
-      final Map<String, List<XFile>> files = {
-        'photoEvidence': selectedAreaImages,
-      };
-
-      final response = await reportRepo.addReport(body, files);
-      final model = CreateReportModel.fromJson(response);
-      if (model.status == true) {
-        mapController.markRouteIncident(selectedHit);
-        mapController.addMarker(selectedHit.point);
         AppBottomSheet.showCustomBottomSheet(
           context,
           imageUrl: AppSvgs.tickIcon,
           title: AppStrings.thankYouForReporting(context),
           message: AppStrings.yourInputMakesSovangelsStrongerStaySafe(context),
           isButtons: false,
+
+          /// ✅ Navigate ONLY after sheet is closed
+          onAutoDismissed: () {
+            bottomBarController.changeTab(0);
+            clearControllers();
+          },
         );
-        clearControllers();
       } else {
         Fluttertoast.showToast(msg: model.message ?? '');
       }

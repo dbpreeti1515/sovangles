@@ -217,7 +217,6 @@ class CreateIncidentReport {
     ).whenComplete(() {
       if (Get.isRegistered<ReportsController>()) {
         Get.find<ReportsController>().clearControllers();
-        Get.delete<ReportsController>();
       }
     });
   }

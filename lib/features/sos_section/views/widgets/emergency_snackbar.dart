@@ -61,38 +61,3 @@ Widget emergencySnackBarUI({required String title}) {
     },
   );
 }
-
-// void _showSnackbarWithContext(
-//   SnackBar snackBar,
-//   SosController controller,
-//   BuildContext originalContext,
-// ) {
-//   // Always get fresh context - this will work on any screen
-//   // BuildContext? contextToUse = ContextHelper.getSafeContext();
-
-//   // If no context found, try with the original context
-//   // contextToUse ??= ContextHelper.getSafeContext(originalContext);
-
-//   // If still no context, try one more time after a delay
-//   // if (contextToUse == null) {
-//   //   Future.delayed(const Duration(milliseconds: 200), () {
-//   //     // final delayedContext = ContextHelper.getSafeContext();
-//   //     if (delayedContext != null) {
-//   //       // controller.context = delayedContext;
-//   //       ContextHelper.showSnackBar(snackBar, delayedContext);
-//   //       controller.isSnackBarActive.value = true;
-//   //     } else {
-//   //       // Save status even if we can't show snackbar now
-//   //       controller.isSnackBarActive.value = true;
-//   //     }
-//   //   });
-//   //   return;
-//   // }
-
-//   // Context found - show snackbar and update controller
-//   // controller.context = contextToUse;
-//   // Store the context where snackbar is shown for later hiding
-//   final scaffoldMessenger = ScaffoldMessenger.of(originalContext);
-//   scaffoldMessenger.showSnackBar(snackBar);
-//   controller.isSnackBarActive.value = true;
-// }

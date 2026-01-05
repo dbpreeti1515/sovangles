@@ -141,7 +141,6 @@ class InsidentBottomSheet {
                             ),
                             GestureDetector(
                               onTap: () {
-                                Get.delete<IncidentSheetController>();
                                 context.pop();
                               },
                               child: Icon(
@@ -332,4 +331,5 @@ class InsidentBottomSheet {
       },
     );
   }
+
 }
