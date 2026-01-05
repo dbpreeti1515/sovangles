@@ -46,7 +46,8 @@ class ChatMessageModel {
   DateTime? get time {
     if (createdAt != null) {
       try {
-        return DateTime.parse(createdAt!);
+        // Parse UTC time and convert to local time
+        return DateTime.parse(createdAt!).toLocal();
       } catch (e) {
         return null;
       }

@@ -340,5 +340,6 @@
     "logoutBlockedDueToActiveAlert": "No puedes cerrar sesión mientras una alerta esté activa.\nFinaliza la alerta primero para continuar.",
     "gotIt": "entiendo",
     "deleteAccountUnavailable": "Eliminación de cuenta no disponible",
-    "deleteAccountBlockedDueToActiveAlert": "No puedes eliminar tu cuenta mientras una alerta esté activa.\nFinaliza la alerta primero para continuar."
+    "deleteAccountBlockedDueToActiveAlert": "No puedes eliminar tu cuenta mientras una alerta esté activa.\nFinaliza la alerta primero para continuar.",
+    "writeYourMessageHere": "Escribe tu mensaje aquí"
 }

@@ -125,8 +125,9 @@ class ChatDetailScreenController extends GetxController {
         messages.clear();
       }
 
-      // Scroll to bottom after messages are loaded
-      _scrollToBottom();
+      if (scrollController.hasClients) {
+        scrollController.jumpTo(scrollController.position.maxScrollExtent);
+      }
     } catch (e) {
       log("ℹ️ No messages found for chatId=$chatId, error: $e");
       messages.clear();
@@ -217,20 +218,20 @@ class ChatDetailScreenController extends GetxController {
     _updateCanSend();
 
     // Optimistically add message to UI (will be confirmed by socket response)
-    final optimisticMessage = ChatMessageModel.fromSocketMessage(
-      text: text,
-      isMe: true,
-      time: DateTime.now(),
-    );
-    messages.add(optimisticMessage);
-    _scrollToBottom();
+    // final optimisticMessage = ChatMessageModel.fromSocketMessage(
+    //   text: text,
+    //   isMe: true,
+    //   time: DateTime.now(),
+    // );
+    // messages.add(optimisticMessage);
+    //  _scrollToBottom();
 
     // Send message via socket service
     final sent = socket.sendMessage(text, chatId);
 
     if (!sent) {
       // Remove optimistic message if send failed
-      messages.remove(optimisticMessage);
+      //  messages.remove(optimisticMessage);
       Fluttertoast.showToast(msg: "Message queued, will send shortly");
       log("⚠️ Message queued for later");
     } else {
@@ -258,9 +259,9 @@ class ChatDetailScreenController extends GetxController {
     final sos = Get.find<SosController>();
     sos.suppressSnackBar.value = false;
 
-    if (sos.isSnackBarActive.value) {
-      emergencySnackBar(title: 'Alert Sent Successfully');
-    }
+    // if (sos.isSnackBarActive.value) {
+    //   // emergencySnackBar(title: 'Alert Sent Successfully');
+    // }
 
     super.onClose();
   }

@@ -32,13 +32,18 @@ class CacheImage extends StatelessWidget {
   final Color? color;
   @override
   Widget build(BuildContext context) {
+    // Handle empty or invalid URLs
+    final bool isValidUrl = image.isNotEmpty && 
+        image.trim().isNotEmpty && 
+        (image.startsWith('http://') || image.startsWith('https://'));
+    
     return GestureDetector(
       onDoubleTap: onDoubleTap ?? () {},
       child: Container(
         width: width,
         height: height,
         decoration: BoxDecoration(borderRadius: BorderRadius.circular(12)),
-        child: isNetworkImage
+        child: (isNetworkImage && isValidUrl)
             ? CachedNetworkImage(
                 height: height,
                 fit: fit,

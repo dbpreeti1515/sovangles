@@ -741,9 +741,11 @@ class AppStrings {
   static String gotIt(BuildContext context) => _translate(context, 'gotIt');
 
   static String deleteAccountUnavailable(BuildContext context) =>
-    _translate(context, 'deleteAccountUnavailable');
+      _translate(context, 'deleteAccountUnavailable');
 
-static String deleteAccountBlockedDueToActiveAlert(BuildContext context) =>
-    _translate(context, 'deleteAccountBlockedDueToActiveAlert');
+  static String deleteAccountBlockedDueToActiveAlert(BuildContext context) =>
+      _translate(context, 'deleteAccountBlockedDueToActiveAlert');
 
+  static String writeYourMessageHere(BuildContext context) =>
+      _translate(context, 'writeYourMessageHere');
 }
