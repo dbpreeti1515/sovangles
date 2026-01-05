@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sovangels/utils/components/image/cache_image.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
+import 'package:sovangels/utils/constants/app_image_png.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/constants/app_svgs.dart';
 
@@ -52,13 +54,65 @@ class SimpleAppBar extends StatelessWidget implements PreferredSizeWidget {
         scrolledUnderElevation: 0.0,
         titleSpacing: 0,
         backgroundColor: Colors.transparent,
-        title: AppText(
-          text: title,
-          fontSize: sizer.w(16),
-          fontWeight: FontWeight.w700,
-          color: AppColors.primary,
-          maxLines: 1,
-        ),
+        title: imageUrl != null && imageUrl!.isNotEmpty
+            ? Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    width: sizer.w(32),
+                    height: sizer.w(32),
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                        color: AppColors.primary,
+                        width: sizer.w(1),
+                      ),
+                    ),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(sizer.w(100)),
+                      child:
+                          (imageUrl != null &&
+                              imageUrl!.isNotEmpty &&
+                              imageUrl!.trim().isNotEmpty)
+                          ? CacheImage(
+                              image: imageUrl!,
+                              width: sizer.w(32),
+                              height: sizer.w(32),
+                              fit: BoxFit.cover,
+                              errorWidget: Center(
+                                child: Image.asset(
+                                  AppImagesPng.profileUser,
+                                  fit: BoxFit.contain,
+                                ),
+                              ),
+                            )
+                          : Image.asset(
+                              AppImagesPng.profileUser,
+                              width: sizer.w(32),
+                              height: sizer.w(32),
+                              fit: BoxFit.cover,
+                            ),
+                    ),
+                  ),
+                  SizedBox(width: sizer.w(8)),
+                  Flexible(
+                    child: AppText(
+                      text: title,
+                      fontSize: sizer.w(16),
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.primary,
+                      maxLines: 1,
+                    ),
+                  ),
+                ],
+              )
+            : AppText(
+                text: title,
+                fontSize: sizer.w(16),
+                fontWeight: FontWeight.w700,
+                color: AppColors.primary,
+                maxLines: 1,
+              ),
         leading: showBackButton
             ? GestureDetector(
                 onTap: leadingTap ?? () => context.pop(),

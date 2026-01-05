@@ -1,3 +1,5 @@
+import 'package:sovangels/features/chatting_section/Model/chatListModel.dart';
+
 class ChatMessagesModel {
   bool? status;
   String? message;
@@ -5,13 +7,13 @@ class ChatMessagesModel {
 
   ChatMessagesModel({this.status, this.message, this.data});
 
-  ChatMessagesModel.fromJson(Map<String, dynamic> json) {
+  ChatMessagesModel.fromJson(Map<String, dynamic> json, [String? myUserId]) {
     status = json['status'];
     message = json['message'];
     if (json['data'] != null) {
       data = <ChatMessageModel>[];
       json['data'].forEach((v) {
-        data!.add(ChatMessageModel.fromJson(v));
+        data!.add(ChatMessageModel.fromJson(v, myUserId));
       });
     }
   }
@@ -44,7 +46,8 @@ class ChatMessageModel {
   DateTime? get time {
     if (createdAt != null) {
       try {
-        return DateTime.parse(createdAt!);
+        // Parse UTC time and convert to local time
+        return DateTime.parse(createdAt!).toLocal();
       } catch (e) {
         return null;
       }
@@ -117,21 +120,27 @@ class ChatMessageModel {
 class MessageSender {
   String? sId;
   String? fullName;
-  String? profilePicture;
+  ProfilePicture? profilePicture;
 
   MessageSender({this.sId, this.fullName, this.profilePicture});
 
   MessageSender.fromJson(Map<String, dynamic> json) {
     sId = json['_id'];
     fullName = json['fullName'];
-    profilePicture = json['profilePicture'];
+    profilePicture = json['profilePicture'] != null
+        ? ProfilePicture.fromJson(
+            json['profilePicture'] as Map<String, dynamic>,
+          )
+        : null;
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['_id'] = sId;
     data['fullName'] = fullName;
-    data['profilePicture'] = profilePicture;
+    if (profilePicture != null) {
+      data['profilePicture'] = profilePicture!.toJson();
+    }
     return data;
   }
 }

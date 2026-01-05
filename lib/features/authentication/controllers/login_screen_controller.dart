@@ -53,14 +53,14 @@ class LoginScreenController extends GetxController {
         if (apnsToken == null) {
           log("[DEBUG] APNS token not available yet, waiting...");
           // Wait a bit and retry up to 5 times
-          for (int i = 0; i < 5; i++) {
+         // for (int i = 0; i < 5; i++) {
             await Future.delayed(const Duration(seconds: 1));
             apnsToken = await FirebaseMessaging.instance.getAPNSToken();
             if (apnsToken != null) {
-              log("[DEBUG] APNS token received after ${i + 1} attempt(s)");
-              break;
+            //  log("[DEBUG] APNS token received after ${i + 1} attempt(s)");
+             // break;
             }
-          }
+         // }
         } else {
           log("[DEBUG] APNS Token retrieved: $apnsToken");
         }

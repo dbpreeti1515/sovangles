@@ -119,19 +119,15 @@ class ChatDetailScreenController extends GetxController {
       final response = await _repo.getChatMessages(chatId);
 
       if (response.status == true && response.data != null) {
-        // Update isMe for each message based on current user
-        final updatedMessages = response.data!.map((msg) {
-          msg.isMe = msg.sender?.sId == myUserId;
-          return msg;
-        }).toList();
-
-        messages.assignAll(updatedMessages);
+        // isMe is already set during parsing in ChatMessageModel.fromJson
+        messages.assignAll(response.data!);
       } else {
         messages.clear();
       }
 
-      // Scroll to bottom after messages are loaded
-      _scrollToBottom();
+      if (scrollController.hasClients) {
+        scrollController.jumpTo(scrollController.position.maxScrollExtent);
+      }
     } catch (e) {
       log("ℹ️ No messages found for chatId=$chatId, error: $e");
       messages.clear();
@@ -222,20 +218,20 @@ class ChatDetailScreenController extends GetxController {
     _updateCanSend();
 
     // Optimistically add message to UI (will be confirmed by socket response)
-    final optimisticMessage = ChatMessageModel.fromSocketMessage(
-      text: text,
-      isMe: true,
-      time: DateTime.now(),
-    );
-    messages.add(optimisticMessage);
-    _scrollToBottom();
+    // final optimisticMessage = ChatMessageModel.fromSocketMessage(
+    //   text: text,
+    //   isMe: true,
+    //   time: DateTime.now(),
+    // );
+    // messages.add(optimisticMessage);
+    //  _scrollToBottom();
 
     // Send message via socket service
     final sent = socket.sendMessage(text, chatId);
 
     if (!sent) {
       // Remove optimistic message if send failed
-      messages.remove(optimisticMessage);
+      //  messages.remove(optimisticMessage);
       Fluttertoast.showToast(msg: "Message queued, will send shortly");
       log("⚠️ Message queued for later");
     } else {

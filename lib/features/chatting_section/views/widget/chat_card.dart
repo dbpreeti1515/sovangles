@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get_utils/src/extensions/string_extensions.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
@@ -52,7 +53,9 @@ class ChatTile extends StatelessWidget {
                 ),
               ),
               title: AppText(
-                text: name ?? '',
+                text: name != null && name!.isNotEmpty
+                    ? name![0].toUpperCase() + name!.substring(1)
+                    : '',
                 fontSize: sizer.w(14),
                 fontWeight: FontWeight.w600,
                 maxLines: 1,
@@ -63,25 +66,27 @@ class ChatTile extends StatelessWidget {
                 fontWeight: FontWeight.w400,
                 color: AppColors.green,
               ),
-              trailing: isRequestList!?Container(
-                width: sizer.w(95),
-                alignment: Alignment.center,
-                height: sizer.h(35),
-                padding: EdgeInsets.symmetric(horizontal: sizer.w(5)),
-                decoration: BoxDecoration(
-                  color: AppColors.goldenAmber2,
-                  borderRadius: BorderRadius.circular(sizer.w(5)),
-                ),
-                child: Center(
-                  child: AppText(
-                    text: AppStrings.acceptChat(context),
-                    fontSize: sizer.w(12),
-                    fontWeight: FontWeight.w400,
-                    color: AppColors.white,
-                    textAlign: TextAlign.center,
-                  ),
-                ),
-              ):null,
+              trailing: isRequestList!
+                  ? Container(
+                      width: sizer.w(95),
+                      alignment: Alignment.center,
+                      height: sizer.h(35),
+                      padding: EdgeInsets.symmetric(horizontal: sizer.w(5)),
+                      decoration: BoxDecoration(
+                        color: AppColors.goldenAmber2,
+                        borderRadius: BorderRadius.circular(sizer.w(5)),
+                      ),
+                      child: Center(
+                        child: AppText(
+                          text: AppStrings.acceptChat(context),
+                          fontSize: sizer.w(12),
+                          fontWeight: FontWeight.w400,
+                          color: AppColors.white,
+                          textAlign: TextAlign.center,
+                        ),
+                      ),
+                    )
+                  : null,
             ),
           ],
         ),
