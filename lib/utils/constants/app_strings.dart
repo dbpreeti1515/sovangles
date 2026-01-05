@@ -599,6 +599,10 @@ class AppStrings {
   // --- Alert Bottomsheet ---
   static String acceptChat(BuildContext context) =>
       _translate(context, 'acceptChat');
+  static String requestSent(BuildContext context) =>
+      _translate(context, 'requestSent');
+  static String openChat(BuildContext context) =>
+      _translate(context, 'openChat');
   static String startChat(BuildContext context) =>
       _translate(context, 'startChat');
   static String noRequestsFound(BuildContext context) =>

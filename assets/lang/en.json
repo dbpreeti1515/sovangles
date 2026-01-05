@@ -275,6 +275,8 @@
   "chatWithTheUserWhomYouTrust": "Chat with the user whom you trust",
   "requestChat": "Request Chat",
   "acceptedChat": "Accepted Chat",
+  "requestSent": "Request Sent",
+  "openChat": "Open Chat",
   "startChat": "Start Chat",
   "noRequestsFound": "No requests found",
   "sosChat": "SOS chat",

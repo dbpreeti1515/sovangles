@@ -186,7 +186,7 @@ class AlertBottomSheet {
               chatService.sendChatRequest(alert.id, alert.sosId);
               // chatService.sendChatRequest(alert.id, alert.sosId);
             },
-            text: "Start Chat",
+            text: AppStrings.startChat(context),
             buttonColor: AppColors.white,
             textColor: AppColors.black,
             borderColor: AppColors.black,
@@ -200,7 +200,7 @@ class AlertBottomSheet {
         case ChatRequestStatus.pending:
           return ReusableButton(
             onTap: null,
-            text: "Request Sent",
+            text: AppStrings.requestSent(context),
             buttonColor: AppColors.grey2,
             textColor: AppColors.grey1,
             borderColor: AppColors.grey2,
@@ -230,7 +230,7 @@ class AlertBottomSheet {
                 },
               );
             },
-            text: "Open Chat",
+            text: AppStrings.openChat(context),
             buttonColor: AppColors.green,
             textColor: AppColors.white,
             borderColor: AppColors.green,
