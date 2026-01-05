@@ -263,9 +263,9 @@ class ChatDetailScreenController extends GetxController {
     final sos = Get.find<SosController>();
     sos.suppressSnackBar.value = false;
 
-    if (sos.isSnackBarActive.value) {
-      emergencySnackBar(title: 'Alert Sent Successfully');
-    }
+    // if (sos.isSnackBarActive.value) {
+    //   // emergencySnackBar(title: 'Alert Sent Successfully');
+    // }
 
     super.onClose();
   }

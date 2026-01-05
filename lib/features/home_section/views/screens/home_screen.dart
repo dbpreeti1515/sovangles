@@ -52,10 +52,10 @@ class _HomeScreenState extends State<HomeScreen> {
           if (Get.isRegistered<SosController>()) {
             sosController = Get.find<SosController>();
           } else {
-            sosController = Get.put(SosController(context: context));
+            sosController = Get.put(SosController());
           }
           // Update context and restore snackbar
-          sosController.context = context;
+          // sosController.context = context;
           await sosController.restoreEmergencySnackBar(context);
         } catch (e) {
           log('Error restoring emergency snackbar: $e');
@@ -70,9 +70,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final SosController sosController = Get.put(
-      SosController(context: context),
-    );
+    final SosController sosController = Get.put(SosController());
     final LanguageController languageController =
         Get.find<LanguageController>();
 

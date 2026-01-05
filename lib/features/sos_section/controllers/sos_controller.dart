@@ -9,26 +9,19 @@ import 'package:share_plus/share_plus.dart';
 import 'package:sovangels/features/home_section/repository/home_repo.dart';
 import 'package:sovangels/features/sos_section/models/send_sos_model.dart';
 import 'package:sovangels/features/sos_section/models/sos_model.dart';
+import 'package:sovangels/features/sos_section/snackbar_helper/global_draggable_snackbar.dart';
 import 'package:sovangels/features/sos_section/views/widgets/emergency_snackbar.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
-import 'package:sovangels/utils/helper/context_helper.dart';
 import 'package:sovangels/features/sos_section/views/screens/sos_screen.dart'
     as sos_screen;
 
-
-
 class SosController extends GetxController {
-  BuildContext? context;
-  SosController({this.context});
-  // Observable variable for SOS button state
   final isSnackBarActive = false.obs;
   final isLoading = false.obs;
 
   var sendSosData = Rxn<SendSosData>();
   var sosModel = Rxn<SosData>();
   final RxBool suppressSnackBar = false.obs;
-
-
 
   final Rx<Position?> _userPosition = Rx<Position?>(null);
 
@@ -42,8 +35,6 @@ class SosController extends GetxController {
     });
   }
 
-
-
   // ------------------- Dependency Injection -----------------
   final HomeRepo homeRepo = HomeRepo();
 
@@ -56,32 +47,16 @@ class SosController extends GetxController {
       }
       final isActive = await getEmergencyAlertStatus();
       if (isActive) {
-        // Update the context if provided
-        if (context != null && context.mounted) {
-          this.context = context;
-        }
-
-        // Get safe context from multiple sources
-        final safeContext = ContextHelper.getSafeContext(
-          context ?? this.context,
-        );
-
-        if (safeContext != null) {
+        if (context != null) {
           // Restore the snackbar
-          final alertTitle = AppStrings.alertSentSuccessfully(safeContext);
+          final alertTitle = AppStrings.alertSentSuccessfully(context);
           Future.delayed(const Duration(milliseconds: 500), () {
-            // Get fresh context after delay
-            final delayedContext = ContextHelper.getSafeContext(safeContext);
-            if (delayedContext != null) {
-              // Show the snackbar - this will also set isSnackBarActive to true
-              emergencySnackBar(context: delayedContext, title: alertTitle);
-            } else {
-              // If context is not available, keep status but don't show snackbar
-              // It will be restored when context becomes available
-              log(
-                'Context not available for restoring snackbar, will retry later',
-              );
-            }
+            final navigator = Navigator.of(context, rootNavigator: true);
+
+            GlobalDraggableSnackBar.show(
+              navigator: navigator,
+              child: emergencySnackBarUI(title: alertTitle),
+            );
           });
         } else {
           // Context not available now, but keep status active
@@ -100,8 +75,8 @@ class SosController extends GetxController {
   }
 
   Future<bool> requestLocationPermission([BuildContext? context]) async {
-    final safeContext = ContextHelper.getSafeContext(context ?? this.context);
-    if (safeContext == null) {
+    // final safeContext = ContextHelper.getSafeContext(context ?? this.context);
+    if (context == null) {
       log('No context available for location permission request');
       return false;
     }
@@ -109,7 +84,7 @@ class SosController extends GetxController {
     final serviceEnabled = await Geolocator.isLocationServiceEnabled();
     if (!serviceEnabled) {
       Fluttertoast.showToast(
-        msg: AppStrings.pleaseEnableLocationServicesToContinue(safeContext),
+        msg: AppStrings.pleaseEnableLocationServicesToContinue(context),
         toastLength: Toast.LENGTH_SHORT,
         gravity: ToastGravity.BOTTOM,
       );
@@ -123,7 +98,7 @@ class SosController extends GetxController {
 
     if (permission == LocationPermission.denied) {
       Fluttertoast.showToast(
-        msg: AppStrings.locationPermissionRequired(safeContext),
+        msg: AppStrings.locationPermissionRequired(context),
         toastLength: Toast.LENGTH_SHORT,
         gravity: ToastGravity.BOTTOM,
       );
@@ -132,7 +107,7 @@ class SosController extends GetxController {
 
     if (permission == LocationPermission.deniedForever) {
       Fluttertoast.showToast(
-        msg: AppStrings.pleaseEnableLocationPermissionFromSettings(safeContext),
+        msg: AppStrings.pleaseEnableLocationPermissionFromSettings(context),
         toastLength: Toast.LENGTH_SHORT,
         gravity: ToastGravity.BOTTOM,
       );
@@ -142,9 +117,8 @@ class SosController extends GetxController {
     return true;
   }
 
-  Future<Position?> _getCurrentLocation() async {
-    final safeContext = ContextHelper.getSafeContext(context);
-    final hasPermission = await requestLocationPermission(safeContext);
+  Future<Position?> _getCurrentLocation(BuildContext context) async {
+    final hasPermission = await requestLocationPermission(context);
     if (!hasPermission) return null;
 
     final position = await Geolocator.getCurrentPosition(
@@ -155,8 +129,8 @@ class SosController extends GetxController {
   }
 
   Future<void> shareCurrentLocationToWhatsApp([BuildContext? context]) async {
-    final safeContext = ContextHelper.getSafeContext(context ?? this.context);
-    if (safeContext == null) {
+    // final safeContext = ContextHelper.getSafeContext(context ?? this.context);
+    if (context == null) {
       log('No context available for sharing location');
       isLoading.value = false;
       return;
@@ -165,10 +139,10 @@ class SosController extends GetxController {
     try {
       isLoading.value = true;
 
-      final location = await _getCurrentLocation();
+      final location = await _getCurrentLocation(context);
       if (location == null) {
         Fluttertoast.showToast(
-          msg: AppStrings.unableToFetchCurrentLocation(safeContext),
+          msg: AppStrings.unableToFetchCurrentLocation(context),
           toastLength: Toast.LENGTH_SHORT,
           gravity: ToastGravity.BOTTOM,
         );
@@ -178,20 +152,18 @@ class SosController extends GetxController {
       final mapsUrl =
           'https://sovangels.com//map_screen?/q=${location.latitude},${location.longitude}';
 
-      final message = '${AppStrings.myCurrentLocation(safeContext)}: $mapsUrl';
+      final message = '${AppStrings.myCurrentLocation(context)}: $mapsUrl';
       await Share.share(
         message,
-        subject: AppStrings.myCurrentLocation(safeContext),
+        subject: AppStrings.myCurrentLocation(context),
       );
     } catch (e) {
-      final errorContext = ContextHelper.getSafeContext(safeContext);
-      if (errorContext != null) {
-        Fluttertoast.showToast(
-          msg: AppStrings.somethingWentWrong(errorContext),
-          toastLength: Toast.LENGTH_SHORT,
-          gravity: ToastGravity.BOTTOM,
-        );
-      }
+      // final errorContext = ContextHelper.getSafeContext(context);
+      Fluttertoast.showToast(
+        msg: AppStrings.somethingWentWrong(context),
+        toastLength: Toast.LENGTH_SHORT,
+        gravity: ToastGravity.BOTTOM,
+      );
     } finally {
       isLoading.value = false;
     }
@@ -200,7 +172,7 @@ class SosController extends GetxController {
   // ------------------- Send Emergency Alert -----------------
   Future<void> sendEmergencyAlert([BuildContext? context]) async {
     // Get safe context from multiple sources
-    final safeContext = ContextHelper.getSafeContext(context ?? this.context);
+    // final safeContext = ContextHelper.getSafeContext(context ?? this.context);
 
     try {
       isLoading.value = true;
@@ -210,19 +182,24 @@ class SosController extends GetxController {
         log('response: ${sendSosModel.message}');
         sendSosData.value = sendSosModel.data;
         // Get context BEFORE closing dialog to ensure we have valid context
-        final snackbarContext = ContextHelper.getSafeContext(safeContext);
+        // final snackbarContext = ContextHelper.getSafeContext(safeContext);
 
-        if (snackbarContext != null) {
-          final alertTitle = AppStrings.alertSentSuccessfully(snackbarContext);
+        if (context != null) {
+          final alertTitle = AppStrings.alertSentSuccessfully(context);
 
           // Show snackbar IMMEDIATELY after API success (before closing dialog)
-          emergencySnackBar(context: snackbarContext, title: alertTitle);
+          // emergencySnackBar(context: context, title: alertTitle);
+          final navigator = Navigator.of(context, rootNavigator: true);
+          GlobalDraggableSnackBar.show(
+            navigator: navigator,
+            child: emergencySnackBarUI(title: alertTitle),
+          );
 
           // Close dialog after snackbar is shown
           Future.delayed(const Duration(milliseconds: 300), () {
-            if (safeContext != null && safeContext.mounted) {
+            if (context.mounted) {
               try {
-                safeContext.pop();
+                context.pop();
               } catch (e) {
                 // Dialog might already be closed
               }
@@ -230,21 +207,19 @@ class SosController extends GetxController {
 
             // Automatically show the dialog (pop) after snackbar is shown
             Future.delayed(const Duration(milliseconds: 500), () {
-              final dialogContext = ContextHelper.getSafeContext(
-                snackbarContext,
-              );
-              if (dialogContext != null) {
-                // Call the dialog function from sos_screen.dart
-                // This will show the alert details dialog
-                sos_screen.sendEmergencyAlert(dialogContext);
+              // final context = ContextHelper.getSafeContext(context);
+              // Call the dialog function from sos_screen.dart
+              // This will show the alert details dialog
+              if (context.mounted) {
+                sos_screen.sendEmergencyAlert(context);
               }
             });
           });
         } else {
           // If context not available immediately, close dialog and retry
-          if (safeContext != null && safeContext.mounted) {
+          if (context != null && context.mounted) {
             try {
-              safeContext.pop();
+              context.pop();
             } catch (e) {
               // Dialog might already be closed
             }
@@ -252,43 +227,47 @@ class SosController extends GetxController {
 
           // Retry after a short delay
           Future.delayed(const Duration(milliseconds: 200), () {
-            final retryContext = ContextHelper.getSafeContext();
-            if (retryContext != null) {
-              final alertTitle = AppStrings.alertSentSuccessfully(retryContext);
-              emergencySnackBar(context: retryContext, title: alertTitle);
+            // final retryContext = ContextHelper.getSafeContext();
+            if (context != null) {
+              final alertTitle = AppStrings.alertSentSuccessfully(context);
+              // emergencySnackBar(context: context, title: alertTitle);
+              final navigator = Navigator.of(context, rootNavigator: true);
+
+              GlobalDraggableSnackBar.show(
+                navigator: navigator,
+                child: emergencySnackBarUI(title: alertTitle),
+              );
 
               // Show dialog after snackbar
               Future.delayed(const Duration(milliseconds: 800), () {
-                final dialogContext = ContextHelper.getSafeContext(
-                  retryContext,
-                );
-                if (dialogContext != null) {
-                  sos_screen.sendEmergencyAlert(dialogContext);
-                }
+                // final context = ContextHelper.getSafeContext(
+                //   retryContext,
+                // );
+                sos_screen.sendEmergencyAlert(context);
               });
             }
           });
         }
 
         // Share location
-        await shareCurrentLocationToWhatsApp(safeContext);
+        await shareCurrentLocationToWhatsApp(context);
         // Fluttertoast.showToast(msg: response['message'] ?? '');
       }
     } catch (e, stackTrace) {
       log('error: $e');
       log('stackTrace: $stackTrace');
 
-      final errorContext = ContextHelper.getSafeContext(safeContext);
-      if (errorContext != null) {
+      // final errorContext = ContextHelper.getSafeContext(context);
+      if (context != null) {
         Fluttertoast.showToast(
           msg: e.toString().replaceAll("Error during communication", ''),
         );
       }
 
       // Try to close dialog if context is available
-      if (safeContext != null && safeContext.mounted) {
+      if (context != null && context.mounted) {
         try {
-          safeContext.pop();
+          context.pop();
         } catch (e) {
           // Dialog might already be closed
         }
@@ -299,8 +278,8 @@ class SosController extends GetxController {
   }
 
   // ------------------- Cancel Emergency Alert -----------------
-  Future<void> cancelEmergencyAlert([BuildContext? context]) async {
-    final safeContext = ContextHelper.getSafeContext(context ?? this.context);
+  Future<void> cancelEmergencyAlert({required BuildContext context}) async {
+    // final safeContext = ContextHelper.getSafeContext(context ?? this.context);
 
     try {
       isLoading.value = true;
@@ -308,107 +287,32 @@ class SosController extends GetxController {
       if (response['status'] == true) {
         log('response: ${response['message']}');
 
-        // Hide snackbar IMMEDIATELY after API success (first priority)
-        // Use the controller's stored context (where snackbar was shown) as primary method
-        bool snackbarHidden = false;
-
-        // Method 1: Use controller's stored context (most reliable - this is where snackbar was shown)
-        if (this.context != null && this.context!.mounted) {
+        if (context.mounted) {
           try {
-            final messenger = ScaffoldMessenger.of(this.context!);
-            messenger.hideCurrentSnackBar();
-            messenger.clearSnackBars();
-            snackbarHidden = true;
-            log('Snackbar hidden using controller context');
+            GlobalDraggableSnackBar.dismiss();
           } catch (e) {
             log('Failed to hide snackbar with controller context: $e');
           }
         }
 
-        // Method 2: If not hidden, try with safeContext
-        if (!snackbarHidden && safeContext != null && safeContext.mounted) {
-          try {
-            final messenger = ScaffoldMessenger.of(safeContext);
-            messenger.hideCurrentSnackBar();
-            messenger.clearSnackBars();
-            snackbarHidden = true;
-            log('Snackbar hidden using safeContext');
-          } catch (e) {
-            log('Failed to hide snackbar with safeContext: $e');
-          }
-        }
-
-        // Method 3: Try with fresh context from navigatorKey
-        if (!snackbarHidden) {
-          try {
-            final freshContext = ContextHelper.getSafeContext();
-            if (freshContext != null) {
-              final messenger = ScaffoldMessenger.of(freshContext);
-              messenger.hideCurrentSnackBar();
-              messenger.clearSnackBars();
-              snackbarHidden = true;
-              log('Snackbar hidden using fresh context');
-            }
-          } catch (e) {
-            log('Failed to hide snackbar with fresh context: $e');
-          }
-        }
-
-        // Method 4: Last resort - try all contexts with root navigator
-        if (!snackbarHidden) {
-          final contextsToTry = [
-            this.context,
-            safeContext,
-            ContextHelper.getSafeContext(),
-          ].where((ctx) => ctx != null && ctx.mounted).toList();
-
-          for (final ctx in contextsToTry) {
-            try {
-              final rootNavigator = Navigator.of(ctx!, rootNavigator: true);
-              final rootContext = rootNavigator.context;
-              final messenger = ScaffoldMessenger.of(rootContext);
-              messenger.hideCurrentSnackBar();
-              messenger.clearSnackBars();
-              snackbarHidden = true;
-              log('Snackbar hidden using root navigator');
-              break;
-            } catch (e) {
-              // Continue to next context
-            }
-          }
-        }
-
-        if (!snackbarHidden) {
-          log('WARNING: Could not hide snackbar - all methods failed');
-        }
-
-        // Update status immediately
         isSnackBarActive.value = false;
 
-        // Show toast message
-        if (safeContext != null) {
-          Fluttertoast.showToast(msg: response['message'] ?? '');
-        }
+        Fluttertoast.showToast(msg: response['message'] ?? '');
 
-        // Close all dialogs (bottom sheet and main dialog from sendEmergencyAlert)
-        // Use root navigator to ensure we close the dialog shown with useRootNavigator: true
-        if (safeContext != null && safeContext.mounted) {
+        if (context.mounted) {
           try {
             // First, close the bottom sheet (if still open)
-            safeContext.pop();
+            context.pop();
 
             // Then close the main dialog from sendEmergencyAlert
             // Use root navigator since the dialog was shown with useRootNavigator: true
             Future.delayed(const Duration(milliseconds: 150), () {
-              final dialogContext = ContextHelper.getSafeContext(safeContext);
-              if (dialogContext != null && dialogContext.mounted) {
+              if (context.mounted) {
                 try {
-                  // Close the main dialog using root navigator
-                  Navigator.of(dialogContext, rootNavigator: true).pop();
+                  Navigator.of(context, rootNavigator: true).pop();
                 } catch (e) {
-                  // Dialog might already be closed, try regular pop
                   try {
-                    dialogContext.pop();
+                    context.pop();
                   } catch (e2) {
                     // Both methods failed, dialog already closed
                   }
@@ -418,8 +322,8 @@ class SosController extends GetxController {
           } catch (e) {
             // Dialog might already be closed, try with root navigator
             try {
-              if (safeContext.mounted) {
-                Navigator.of(safeContext, rootNavigator: true).pop();
+              if (context.mounted) {
+                Navigator.of(context, rootNavigator: true).pop();
               }
             } catch (e2) {
               // All methods failed
@@ -431,11 +335,10 @@ class SosController extends GetxController {
       log('error: $e');
       log('stackTrace: $stackTrace');
 
-      // Try to close dialog if context is available
-      if (safeContext != null && safeContext.mounted) {
+      if (context.mounted) {
         try {
-          safeContext.pop();
-          safeContext.pop();
+          context.pop();
+          context.pop();
         } catch (e) {
           // Dialog might already be closed
         }

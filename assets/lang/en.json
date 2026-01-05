@@ -338,5 +338,6 @@
   "logoutBlockedDueToActiveAlert": "You can’t log out while an alert is active.\nPlease end the alert first to continue.",
   "gotIt": "Got it",
   "deleteAccountUnavailable": "Delete Account Unavailable",
-  "deleteAccountBlockedDueToActiveAlert": "You can’t delete your account while an alert is active.\nPlease end the alert first to continue."
+  "deleteAccountBlockedDueToActiveAlert": "You can’t delete your account while an alert is active.\nPlease end the alert first to continue.",
+  "writeYourMessageHere": "Write your message here"
 }
