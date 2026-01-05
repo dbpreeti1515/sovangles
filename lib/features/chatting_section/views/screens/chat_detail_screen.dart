@@ -88,7 +88,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
                     message: msg.message ?? '',
                     isSender: msg.isMe ?? false,
                     time: DateFormat(
-                      'EEEE HH:mm',
+                      'EE HH:mm',
                     ).format(msg.time ?? DateTime.now()),
                   );
                 },
