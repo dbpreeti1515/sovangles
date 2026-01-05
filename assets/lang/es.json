@@ -274,6 +274,8 @@
     "chatWithTheUserWhomYouTrust": "Chatea con el usuario al que confías",
     "requestChat": "Solicitar chat",
     "acceptedChat": "Chat aceptado",
+    "requestSent": "Solicitud enviada",
+    "openChat": "Abrir chat",
     "startChat": "Iniciar chat",
     "acceptChat": "Aceptar Chat",
     "noRequestsFound": "No se encontraron solicitudes",
