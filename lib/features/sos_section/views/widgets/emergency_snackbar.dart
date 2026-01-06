@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:lottie/lottie.dart';
+import 'package:sovangels/features/sos_section/controllers/sos_controller.dart';
 import 'package:sovangels/features/sos_section/snackbar_helper/global_draggable_snackbar.dart';
-import 'package:sovangels/features/sos_section/views/screens/sos_screen.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_json_image.dart';
@@ -51,8 +52,14 @@ Widget emergencySnackBarUI({required String title}) {
             IconButton(
               icon: const Icon(Icons.keyboard_arrow_up),
               onPressed: () {
+                // Dismiss the snackbar and open the alert details dialog
+                // via the controller to ensure singleton dialog behavior.
                 GlobalDraggableSnackBar.dismiss();
-                sendEmergencyAlert(context);
+                final SosController controller =
+                    Get.isRegistered<SosController>()
+                        ? Get.find<SosController>()
+                        : Get.put(SosController());
+                controller.openAlertDetailsDialog(context);
               },
             ),
           ],

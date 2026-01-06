@@ -19,8 +19,14 @@ class SosController extends GetxController {
   final isSnackBarActive = false.obs;
   final isLoading = false.obs;
 
+  /// Tracks whether the SOS "alert details" dialog is currently open.
+  final isAlertDialogOpen = false.obs;
+
   var sendSosData = Rxn<SendSosData>();
   var sosModel = Rxn<SosData>();
+
+  /// When true, auto-restoration of the emergency snackbar is suppressed.
+  /// Used for cases like chat screen or when the alert dialog is open.
   final RxBool suppressSnackBar = false.obs;
 
   final Rx<Position?> _userPosition = Rx<Position?>(null);
@@ -41,8 +47,9 @@ class SosController extends GetxController {
   // Restore emergency snackbar if it was active
   Future<void> restoreEmergencySnackBar([BuildContext? context]) async {
     try {
-      if (suppressSnackBar.value) {
-        log('🚫 Restore blocked (chat screen active)');
+      // Don't restore while snackbar/dialog should be visually suppressed
+      if (suppressSnackBar.value || isAlertDialogOpen.value) {
+        print('*********************************************************');
         return;
       }
       final isActive = await getEmergencyAlertStatus();
@@ -215,7 +222,7 @@ class SosController extends GetxController {
               // Call the dialog function from sos_screen.dart
               // This will show the alert details dialog
               if (context.mounted) {
-                sos_screen.sendEmergencyAlert(context);
+                openAlertDetailsDialog(context);
               }
             });
           });
@@ -247,11 +254,16 @@ class SosController extends GetxController {
                 // final context = ContextHelper.getSafeContext(
                 //   retryContext,
                 // );
-                sos_screen.sendEmergencyAlert(context);
+                openAlertDetailsDialog(context);
               });
             }
           });
         }
+
+        // Refresh the latest SOS meta (including createdAt) so UI like
+        // the "alert sent" dialog shows the up‑to‑date time without
+        // requiring an app restart.
+        await getEmergencyAlertStatus();
 
         // Share location
         await shareCurrentLocationToWhatsApp(context);
@@ -369,6 +381,31 @@ class SosController extends GetxController {
       return false;
     } finally {
       isLoading.value = false;
+    }
+  }
+
+  /// Opens the SOS "alert details" dialog in a safe, singleton way.
+  ///
+  /// - Ensures only one dialog instance is open at any time.
+  /// - Temporarily suppresses snackbar restoration while the dialog is visible
+  ///   so the snackbar never appears above the dialog.
+  Future<void> openAlertDetailsDialog(BuildContext context) async {
+    // If it's already open, do nothing to avoid stacked dialogs.
+    if (isAlertDialogOpen.value) return;
+
+    isAlertDialogOpen.value = true;
+    suppressSnackBar.value = true;
+
+    try {
+      // This Future completes when the dialog is closed.
+      await sos_screen.sendEmergencyAlert(context);
+    } catch (e, stackTrace) {
+      log('Error while showing alert details dialog: $e');
+      log('stackTrace: $stackTrace');
+    } finally {
+      // Dialog is no longer visible.
+      isAlertDialogOpen.value = false;
+      suppressSnackBar.value = false;
     }
   }
 }

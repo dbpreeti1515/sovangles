@@ -78,26 +78,29 @@ class _MapScreenState extends State<MapScreen> {
               );
             }
 
-            return GoogleMap(
-              onMapCreated: (controller) {
-                mapController.setMapController(controller);
-              },
+            return SafeArea(
+              top: false,
+              child: GoogleMap(
+                onMapCreated: (controller) {
+                  mapController.setMapController(controller);
+                },
 
-              onCameraMove: mapController.onCameraMove,
-              onTap: (position) =>
-                  _handleMapTap(context, mapController, position),
-              initialCameraPosition: CameraPosition(
-                target: mapController.userLocation.value ?? LatLng(0, 0),
-                zoom: mapController.zoom.value,
+                onCameraMove: mapController.onCameraMove,
+                onTap: (position) =>
+                    _handleMapTap(context, mapController, position),
+                initialCameraPosition: CameraPosition(
+                  target: mapController.userLocation.value ?? LatLng(0, 0),
+                  zoom: mapController.zoom.value,
+                ),
+                webCameraControlPosition: WebCameraControlPosition.bottomLeft,
+                myLocationEnabled: true,
+                myLocationButtonEnabled: false,
+                zoomControlsEnabled: true,
+                polylines: mapController.polylines.toSet(),
+                markers: mapController.locationMarkers.toSet(),
+                // circles: mapController.incidentCircles.toSet(),
+                // mapType: MapType.satellite,
               ),
-              webCameraControlPosition: WebCameraControlPosition.bottomLeft,
-              myLocationEnabled: true,
-              myLocationButtonEnabled: false,
-              zoomControlsEnabled: true,
-              polylines: mapController.polylines.toSet(),
-              markers: mapController.locationMarkers.toSet(),
-              // circles: mapController.incidentCircles.toSet(),
-              // mapType: MapType.satellite,
             );
           }),
           Obx(() {
@@ -555,7 +558,6 @@ class _MapScreenState extends State<MapScreen> {
         );
       },
     );
-  
   }
 
   // Reverse geocode to get address from coordinates

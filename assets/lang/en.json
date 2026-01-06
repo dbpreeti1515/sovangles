@@ -284,7 +284,7 @@
   "block": "Block",
   "userBlockedSuccessfully": "User blocked successfully",
   "whereTo": "Where to?",
-  "iAmSafeDescription": "Are you sure you want to cancel this SOS Alert.",
+  "iAmSafeDescription": "Are you sure you want to cancel this SOS Alert ?",
   "areYouSureYouWantToBlockThisUser": "Are you sure you want to block this user?",
   "reasonForReport": "Reason for Report",
   "writeYourReasonHere": "Write your reason here ...",
@@ -341,5 +341,6 @@
   "gotIt": "Got it",
   "deleteAccountUnavailable": "Delete Account Unavailable",
   "deleteAccountBlockedDueToActiveAlert": "You can’t delete your account while an alert is active.\nPlease end the alert first to continue.",
-  "writeYourMessageHere": "Write your message here"
+  "writeYourMessageHere": "Write your message here",
+  "maxImageLimitReached": "You can upload a maximum of 3 images."
 }
