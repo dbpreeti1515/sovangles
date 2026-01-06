@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sovangels/features/sos_section/controllers/sos_controller.dart';
-import 'package:sovangels/utils/components/snackbar/app_snackbar.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:sovangels/features/profile_section/common_controller/profile_controller.dart';
 import 'package:sovangels/features/profile_section/setting_section/views/widgets/custom_alert_popup.dart';

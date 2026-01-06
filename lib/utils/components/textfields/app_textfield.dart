@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
@@ -20,6 +21,7 @@ class AppTextfield extends StatelessWidget {
     this.borderColor,
     this.hintFontSize,
     this.fillColor = AppColors.white,
+    this.inputFormatters,
   });
 
   final String hintText;
@@ -36,6 +38,7 @@ class AppTextfield extends StatelessWidget {
   final Color? borderColor;
   final double? hintFontSize;
   final Color fillColor;
+  final List<TextInputFormatter>? inputFormatters;
   @override
   Widget build(BuildContext context) {
     final w = MediaQuery.of(context).size.width;
@@ -50,6 +53,7 @@ class AppTextfield extends StatelessWidget {
         validator: validator,
         keyboardType: keyboardType,
         obscureText: obscureText,
+        inputFormatters: inputFormatters,
         style: TextStyle(
           fontFamily: GoogleFonts.montserrat().fontFamily,
           fontSize: w * 0.0348,

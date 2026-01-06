@@ -34,6 +34,7 @@ class PhoneInputField extends StatelessWidget {
               errorText: AppStrings.pleaseEnterValidPhoneNumber(context),
             ),
           ]),
+      countrySelectorNavigator: CountrySelectorNavigator.draggableBottomSheet(),
       countryButtonStyle: CountryButtonStyle(
         flagSize: sizer.w(22),
         padding: EdgeInsets.only(left: sizer.w(20)),

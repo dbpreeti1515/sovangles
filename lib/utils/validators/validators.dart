@@ -11,14 +11,32 @@ class Validator {
     if (value == null || value.trim().isEmpty) {
       return AppStrings.pleaseEnterYourEmailAddress(context);
     }
-
-    final emailRegex = RegExp(
-      r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$',
+    final email = value.trim().toLowerCase();
+    // Basic structure check
+    final basicRegex = RegExp(
+      r'^[a-zA-Z0-9](?:[a-zA-Z0-9._%+-]{0,62}[a-zA-Z0-9])?@'
+      r'(?:[a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}$',
     );
-
-    return emailRegex.hasMatch(value.trim())
-        ? null
-        : AppStrings.enterAValidEmailAddress(context);
+    if (!basicRegex.hasMatch(email)) {
+      return AppStrings.enterAValidEmailAddress(context);
+    }
+    // :white_tick: Allowed TLDs (extend as needed)
+    const allowedTlds = [
+      'com',
+      'in',
+      'org',
+      'net',
+      'edu',
+      'gov',
+      'co',
+      'co.in',
+    ];
+    final domain = email.split('@').last;
+    final isValidTld = allowedTlds.any((tld) => domain.endsWith('.$tld'));
+    if (!isValidTld) {
+      return AppStrings.enterAValidEmailAddress(context);
+    }
+    return null;
   }
 
   // VALIDATE PASSWORD
