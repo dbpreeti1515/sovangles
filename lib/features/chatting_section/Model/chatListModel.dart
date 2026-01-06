@@ -1,35 +1,36 @@
 class ChatListModel {
   bool? status;
   String? message;
-  List<ChatDataModel>? data;
+  List<ChatDataModel> data;
 
-  ChatListModel({this.status, this.message, this.data});
+  ChatListModel({
+    this.status,
+    this.message,
+    this.data = const [],
+  });
 
-  ChatListModel.fromJson(Map<String, dynamic> json) {
-    status = json['status'];
-    message = json['message'];
-    if (json['data'] != null) {
-      data = <ChatDataModel>[];
-      json['data'].forEach((v) {
-        data!.add(ChatDataModel.fromJson(v));
-      });
-    }
+  factory ChatListModel.fromJson(Map<String, dynamic> json) {
+    return ChatListModel(
+      status: json['status'],
+      message: json['message'],
+      data: (json['data'] as List<dynamic>?)
+          ?.map((e) => ChatDataModel.fromJson(e))
+          .toList() ??
+          [],
+    );
   }
 
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['status'] = status;
-    data['message'] = message;
-    if (this.data != null) {
-      data['data'] = this.data!.map((v) => v.toJson()).toList();
-    }
-    return data;
-  }
+  Map<String, dynamic> toJson() => {
+    'status': status,
+    'message': message,
+    'data': data.map((e) => e.toJson()).toList(),
+  };
 }
 
+
 class ChatDataModel {
-  String? sId;
-  List<Participants>? participants;
+  String? id;
+  List<Participants> participants;
   String? sosId;
   String? chatRoomId;
   String? status;
@@ -37,54 +38,51 @@ class ChatDataModel {
   String? lastMessageAt;
   String? createdAt;
   String? updatedAt;
-  int? iV;
+  int? version;
 
-  ChatDataModel(
-      {this.sId,
-      this.participants,
-      this.sosId,
-      this.chatRoomId,
-      this.status,
-      this.lastMessage,
-      this.lastMessageAt,
-      this.createdAt,
-      this.updatedAt,
-      this.iV});
+  ChatDataModel({
+    this.id,
+    this.participants = const [],
+    this.sosId,
+    this.chatRoomId,
+    this.status,
+    this.lastMessage,
+    this.lastMessageAt,
+    this.createdAt,
+    this.updatedAt,
+    this.version,
+  });
 
-  ChatDataModel.fromJson(Map<String, dynamic> json) {
-    sId = json['_id'];
-    if (json['participants'] != null) {
-      participants = <Participants>[];
-      json['participants'].forEach((v) {
-        participants!.add(Participants.fromJson(v));
-      });
-    }
-    sosId = json['sosId'];
-    chatRoomId = json['chatRoomId'];
-    status = json['status'];
-    lastMessage = json['lastMessage'];
-    lastMessageAt = json['lastMessageAt'];
-    createdAt = json['createdAt'];
-    updatedAt = json['updatedAt'];
-    iV = json['__v'];
+  factory ChatDataModel.fromJson(Map<String, dynamic> json) {
+    return ChatDataModel(
+      id: json['_id'],
+      participants: (json['participants'] as List<dynamic>?)
+          ?.map((e) => Participants.fromJson(e))
+          .toList() ??
+          [],
+      sosId: json['sosId'],
+      chatRoomId: json['chatRoomId'],
+      status: json['status'],
+      lastMessage: json['lastMessage'],
+      lastMessageAt: json['lastMessageAt'],
+      createdAt: json['createdAt'],
+      updatedAt: json['updatedAt'],
+      version: json['__v'],
+    );
   }
 
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['_id'] = sId;
-    if (participants != null) {
-      data['participants'] = participants!.map((v) => v.toJson()).toList();
-    }
-    data['sosId'] = sosId;
-    data['chatRoomId'] = chatRoomId;
-    data['status'] = status;
-    data['lastMessage'] = lastMessage;
-    data['lastMessageAt'] = lastMessageAt;
-    data['createdAt'] = createdAt;
-    data['updatedAt'] = updatedAt;
-    data['__v'] = iV;
-    return data;
-  }
+  Map<String, dynamic> toJson() => {
+    '_id': id,
+    'participants': participants.map((e) => e.toJson()).toList(),
+    'sosId': sosId,
+    'chatRoomId': chatRoomId,
+    'status': status,
+    'lastMessage': lastMessage,
+    'lastMessageAt': lastMessageAt,
+    'createdAt': createdAt,
+    'updatedAt': updatedAt,
+    '__v': version,
+  };
 }
 
 class Participants {
@@ -92,28 +90,40 @@ class Participants {
   String? fullName;
   String? email;
   ProfilePicture? profilePicture;
+  int? score;
+  int? trustScorePercent;
 
-  Participants({this.userId, this.fullName, this.email, this.profilePicture});
+  Participants({
+    this.userId,
+    this.fullName,
+    this.email,
+    this.profilePicture,
+    this.score,
+    this.trustScorePercent,
+  });
 
-  Participants.fromJson(Map<String, dynamic> json) {
-    userId = json['_id'];
-    fullName = json['fullName'];
-    email = json['email'];
-    profilePicture = json['profilePicture'] != null
-        ? ProfilePicture.fromJson(json['profilePicture'])
-        : null;
+  factory Participants.fromJson(Map<String, dynamic> json) {
+    return Participants(
+      userId: json['_id'],
+      fullName: json['fullName'],
+      email: json['email'],
+      score: json['score'],
+      trustScorePercent: json['trustScorePercent'],
+      profilePicture: json['profilePicture'] != null
+          ? ProfilePicture.fromJson(json['profilePicture'])
+          : null,
+    );
   }
 
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['_id'] = userId;
-    data['fullName'] = fullName;
-    data['email'] = email;
-    if (profilePicture != null) {
-      data['profilePicture'] = profilePicture!.toJson();
-    }
-    return data;
-  }
+  Map<String, dynamic> toJson() => {
+    '_id': userId,
+    'fullName': fullName,
+    'email': email,
+    'score': score,
+    'trustScorePercent': trustScorePercent,
+    if (profilePicture != null)
+      'profilePicture': profilePicture!.toJson(),
+  };
 }
 
 class ProfilePicture {
@@ -123,25 +133,32 @@ class ProfilePicture {
   String? mimeType;
   int? sizeBytes;
 
-  ProfilePicture(
-      {this.url, this.key, this.fileName, this.mimeType, this.sizeBytes});
+  ProfilePicture({
+    this.url,
+    this.key,
+    this.fileName,
+    this.mimeType,
+    this.sizeBytes,
+  });
 
-  ProfilePicture.fromJson(Map<String, dynamic> json) {
-    url = json['url'];
-    key = json['key'];
-    fileName = json['fileName'];
-    mimeType = json['mimeType'];
-    sizeBytes = json['sizeBytes'];
+  factory ProfilePicture.fromJson(Map<String, dynamic> json) {
+    return ProfilePicture(
+      url: json['url'],
+      key: json['key'],
+      fileName: json['fileName'],
+      mimeType: json['mimeType'],
+      sizeBytes: json['sizeBytes'],
+    );
   }
 
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['url'] = url;
-    data['key'] = key;
-    data['fileName'] = fileName;
-    data['mimeType'] = mimeType;
-    data['sizeBytes'] = sizeBytes;
-    return data;
-  }
+  Map<String, dynamic> toJson() => {
+    'url': url,
+    'key': key,
+    'fileName': fileName,
+    'mimeType': mimeType,
+    'sizeBytes': sizeBytes,
+  };
 }
+
+
 

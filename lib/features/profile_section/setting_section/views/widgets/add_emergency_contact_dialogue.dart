@@ -137,25 +137,6 @@ void showAddEmergencyContactDialogue(
                             Validator.nullValidator(value, context),
                       ),
                       SizedBox(height: sizer.h(12)),
-
-                      // Cancel Button
-                      AppButton(
-                        text: AppStrings.cancel(context),
-                        onPressed: () {
-                          controller.clearForm();
-                          context.pop();
-                        },
-                        height: sizer.h(44),
-                        width: sizer.w(358),
-                        textColor: AppColors.black,
-                        fontSize: sizer.w(14),
-                        fontWeight: FontWeight.w500,
-                        borderRadius: sizer.w(10),
-                        borderColor: AppColors.greyBorder,
-                        color: AppColors.white,
-                      ),
-                      SizedBox(height: sizer.h(12)),
-
                       // Save/Add Button (Text changes based on state)
                       AppButton(
                         text: controller.contactToEditIndex.value != null
@@ -179,6 +160,27 @@ void showAddEmergencyContactDialogue(
                         borderRadius: sizer.w(10),
                         color: AppColors.goldenAmber,
                       ),
+
+
+                      SizedBox(height: sizer.h(12)),
+                      // Cancel Button
+                      AppButton(
+                        text: AppStrings.cancel(context),
+                        onPressed: () {
+                          controller.clearForm();
+                          context.pop();
+                        },
+                        height: sizer.h(44),
+                        width: sizer.w(358),
+                        textColor: AppColors.black,
+                        fontSize: sizer.w(14),
+                        fontWeight: FontWeight.w500,
+                        borderRadius: sizer.w(10),
+                        borderColor: AppColors.greyBorder,
+                        color: AppColors.white,
+                      ),
+
+
                     ],
                   ),
                 ),

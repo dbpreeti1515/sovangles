@@ -748,4 +748,7 @@ class AppStrings {
 
   static String writeYourMessageHere(BuildContext context) =>
       _translate(context, 'writeYourMessageHere');
+
+  static String maxImageLimitReached(BuildContext context) =>
+      _translate(context, 'maxImageLimitReached');
 }

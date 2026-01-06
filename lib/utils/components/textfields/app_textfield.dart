@@ -39,28 +39,37 @@ class AppTextfield extends StatelessWidget {
   final double? hintFontSize;
   final Color fillColor;
   final List<TextInputFormatter>? inputFormatters;
+
+
   @override
   Widget build(BuildContext context) {
     final w = MediaQuery.of(context).size.width;
     final sizer = AppSizer(context);
+
     return SizedBox(
       height: height,
       child: TextFormField(
-        autovalidateMode: AutovalidateMode.onUserInteraction,
-        readOnly: readOnly,
         controller: controller,
         focusNode: focusNode,
+        readOnly: readOnly,
         validator: validator,
         keyboardType: keyboardType,
         obscureText: obscureText,
         inputFormatters: inputFormatters,
+        maxLines: maxLines,
+
+        textInputAction: TextInputAction.done,
+        onFieldSubmitted: (_) {
+          FocusScope.of(context).unfocus(); // hides keyboard
+        },
+
         style: TextStyle(
           fontFamily: GoogleFonts.montserrat().fontFamily,
           fontSize: w * 0.0348,
           fontWeight: FontWeight.w600,
           color: AppColors.black,
         ),
-        maxLines: maxLines,
+
         decoration: InputDecoration(
           filled: true,
           fillColor: fillColor,

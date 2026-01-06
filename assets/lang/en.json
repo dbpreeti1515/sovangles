@@ -168,7 +168,7 @@
   "alertSentSuccessfully": "Alert Sent Successfully",
   "alertSentSuccessfullyDescription": "Help is on the way. Stay safe and Visible",
   "nearbyUsersNotified": "Nearby Users Notified",
-  "emergencyContacts": "Emergency Contact's",
+  "emergencyContacts": "Emergency Contacts",
   "alertActive": "Alert Active",
   "alertActiveDescription": "Your location is being shared with responders. The alert will remain active until you're safe.",
   "whileYouWait": "While you wait :",
@@ -182,9 +182,9 @@
   "receiveYourRealTimeLocation": "• Receive Your Real-time Location.",
   "noEmergencyContactsAdded": "No Emergency Contacts added",
   "addUpTo3TrustedContactsForEmergencies": "Add up to 3 Trusted contacts for emergencies",
-  "addContacts": "Add Contact's",
+  "addContacts": "Add Contact",
   "addContact": "Add Contact",
-  "addEmergencyContact": "Add Emergency Contact's",
+  "addEmergencyContact": "Add Emergency Contact",
   "addTrustedContact": "Add a trusted contact who will be notified in emergencies",
   "relationship": "Relationship",
   "addContactsMaximumReach": "Add contact’s Maximum Reach",
@@ -284,7 +284,7 @@
   "block": "Block",
   "userBlockedSuccessfully": "User blocked successfully",
   "whereTo": "Where to?",
-  "iAmSafeDescription": "Are you sure you want to cancel this SOS Alert.",
+  "iAmSafeDescription": "Are you sure you want to cancel this SOS Alert ?",
   "areYouSureYouWantToBlockThisUser": "Are you sure you want to block this user?",
   "reasonForReport": "Reason for Report",
   "writeYourReasonHere": "Write your reason here ...",
@@ -341,5 +341,6 @@
   "gotIt": "Got it",
   "deleteAccountUnavailable": "Delete Account Unavailable",
   "deleteAccountBlockedDueToActiveAlert": "You can’t delete your account while an alert is active.\nPlease end the alert first to continue.",
-  "writeYourMessageHere": "Write your message here"
+  "writeYourMessageHere": "Write your message here",
+  "maxImageLimitReached": "You can upload a maximum of 3 images."
 }

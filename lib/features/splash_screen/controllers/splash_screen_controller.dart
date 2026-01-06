@@ -11,7 +11,7 @@ import '../../../data/services/chat_service.dart';
 
 class SplashScreenController extends GetxController {
   void startSplashTimer(BuildContext context, {Duration? duration}) {
-    Timer(duration ?? Duration(milliseconds: 2300), () async {
+    Timer(duration ?? Duration(milliseconds: 1450), () async {
       await precacheImage(AssetImage(AppImagesPng.logo), context);
       // Future.microtask(() {
       //   context.go(AppConstants.signupRoute, extra: {'fromSplash': true});

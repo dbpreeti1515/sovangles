@@ -94,12 +94,22 @@ class AppBottomSheet {
                             text: yesText ?? AppStrings.remove(context),
                             onPressed: submitTap,
                             color: AppColors.redButton,
+                            textColor: AppColors.white,
+                            borderRadius: sizer.w(8),
+                            width: sizer.w(175),
+                            height: sizer.h(48),
                           ),
                         ),
                         SizedBox(width: sizer.w(12)),
                         Expanded(
                           child: AppButton(
                             text: noText ?? AppStrings.no(context),
+                            color: AppColors.white,
+                            textColor: AppColors.shelterGrey,
+                            borderColor: AppColors.shelterGrey,
+                            borderRadius: sizer.w(8),
+                            width: sizer.w(175),
+                            height: sizer.h(48),
                             onPressed: () {
                               if (Navigator.of(sheetContext).canPop()) {
                                 Navigator.of(sheetContext).pop();

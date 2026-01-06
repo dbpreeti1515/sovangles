@@ -31,99 +31,108 @@ class ReportsScreen extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: AppColors.white,
-      body: Column(
-        children: [
-          ReportsHeader(controller: controller, sizer: sizer),
-          // PageView for swipeable tabs
-          Expanded(
-            child: PageView(
-              controller: controller.pageController,
-              onPageChanged: controller.onPageChanged,
-              children: [
-                // General Area Tab (Page 0)
-                SingleChildScrollView(
-                  child: Column(
-                    children: [
-                      Padding(
-                        padding: EdgeInsets.all(sizer.w(20)),
-                        child: Container(
-                          width: double.infinity,
-                          decoration: BoxDecoration(
-                            color: AppColors.white,
-                            borderRadius: BorderRadius.circular(sizer.w(10)),
-                            border: Border.all(
-                              color: AppColors.white2,
-                              width: 1,
-                            ),
-                            boxShadow: [
-                              BoxShadow(
-                                color: AppColors.black.withAlpha(
-                                  (0.1 * 255).round(),
-                                ),
-                                blurRadius: 10,
-                                offset: const Offset(0, 1),
+      resizeToAvoidBottomInset: true,
+      body: GestureDetector(
+        behavior: HitTestBehavior.deferToChild,
+        onTap: () {
+          FocusManager.instance.primaryFocus?.unfocus();
+        },
+        child: Column(
+          children: [
+            ReportsHeader(controller: controller, sizer: sizer),
+            // PageView for swipeable tabs
+            Expanded(
+              child: PageView(
+                controller: controller.pageController,
+                onPageChanged: controller.onPageChanged,
+                children: [
+                  // General Area Tab (Page 0)
+                  SingleChildScrollView(
+                    child: Column(
+                      children: [
+                        Padding(
+                          padding: EdgeInsets.all(sizer.w(20)),
+                          child: Container(
+                            width: double.infinity,
+                            decoration: BoxDecoration(
+                              color: AppColors.white,
+                              borderRadius: BorderRadius.circular(sizer.w(10)),
+                              border: Border.all(
+                                color: AppColors.white2,
+                                width: 1,
                               ),
-                            ],
-                          ),
-                          child: Padding(
-                            padding: EdgeInsets.all(sizer.w(8)),
-                            child: GeneralAreaIncidentForm(
-                              controller: controller,
-                              sizer: sizer,
+                              boxShadow: [
+                                BoxShadow(
+                                  color: AppColors.black.withAlpha(
+                                    (0.1 * 255).round(),
+                                  ),
+                                  blurRadius: 10,
+                                  offset: const Offset(0, 1),
+                                ),
+                              ],
+                            ),
+                            child: Padding(
+                              padding: EdgeInsets.all(sizer.w(8)),
+                              child: GeneralAreaIncidentForm(
+                                controller: controller,
+                                sizer: sizer,
+                              ),
                             ),
                           ),
                         ),
-                      ),
-                      Padding(
-                        padding: EdgeInsets.symmetric(horizontal: sizer.w(20)),
-                        child: AnonymousInfoBox(sizer: sizer),
-                      ),
-                      SizedBox(height: sizer.h(20)),
-                    ],
-                  ),
-                ),
-                // Metro Station Tab (Page 1)
-                SingleChildScrollView(
-                  child: Column(
-                    children: [
-                      Padding(
-                        padding: EdgeInsets.all(sizer.w(20)),
-                        child: Container(
-                          width: double.infinity,
-                          decoration: BoxDecoration(
-                            color: AppColors.white,
-                            borderRadius: BorderRadius.circular(sizer.w(10)),
-                            border: Border.all(
-                              color: AppColors.white2,
-                              width: 1,
-                            ),
-                            boxShadow: [
-                              BoxShadow(
-                                color: AppColors.black.withAlpha(
-                                  (0.1 * 255).round(),
-                                ),
-                                blurRadius: 10,
-                                offset: const Offset(0, 1),
-                              ),
-                            ],
+                        Padding(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: sizer.w(20),
                           ),
-                          child: Padding(
-                            padding: EdgeInsets.all(sizer.w(8)),
-                            child: MetroStationIncidentForm(
-                              controller: controller,
-                              sizer: sizer,
+                          child: AnonymousInfoBox(sizer: sizer),
+                        ),
+                        SizedBox(height: sizer.h(20)),
+                      ],
+                    ),
+                  ),
+                  // Metro Station Tab (Page 1)
+                  SingleChildScrollView(
+                    child: Column(
+                      children: [
+                        Padding(
+                          padding: EdgeInsets.all(sizer.w(20)),
+                          child: Container(
+                            width: double.infinity,
+                            decoration: BoxDecoration(
+                              color: AppColors.white,
+                              borderRadius: BorderRadius.circular(sizer.w(10)),
+                              border: Border.all(
+                                color: AppColors.white2,
+                                width: 1,
+                              ),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: AppColors.black.withAlpha(
+                                    (0.1 * 255).round(),
+                                  ),
+                                  blurRadius: 10,
+                                  offset: const Offset(0, 1),
+                                ),
+                              ],
+                            ),
+                            child: Padding(
+                              padding: EdgeInsets.all(sizer.w(8)),
+                              child: MetroStationIncidentForm(
+                                controller: controller,
+                                sizer: sizer,
+                              ),
                             ),
                           ),
                         ),
-                      ),
-                      SizedBox(height: sizer.h(20)),
-                    ],
+                        SizedBox(height: sizer.h(20)),
+                      ],
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
