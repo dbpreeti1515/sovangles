@@ -5,21 +5,23 @@ import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
 
+import '../../Model/chatListModel.dart';
+
 class ChatTile extends StatelessWidget {
-  final String? name;
-  final String? message;
-  final String? imageUrl;
+
   final double? padding;
   final bool? isRequestList;
+  final Participants? participant;
+  final String? message;
+
   final void Function()? onTap;
   const ChatTile({
     super.key,
-    this.name,
     this.message,
-    this.imageUrl,
     this.onTap,
     this.padding,
     this.isRequestList,
+    this.participant,
   });
 
   @override
@@ -44,7 +46,7 @@ class ChatTile extends StatelessWidget {
                   decoration: BoxDecoration(shape: BoxShape.circle),
                   clipBehavior: Clip.antiAlias,
                   child: Image.network(
-                    imageUrl ?? '',
+                    participant?.profilePicture?.url?? '',
                     fit: BoxFit.cover,
                     errorBuilder: (context, error, stackTrace) {
                       return Icon(Icons.person, size: sizer.w(15));
@@ -53,15 +55,17 @@ class ChatTile extends StatelessWidget {
                 ),
               ),
               title: AppText(
-                text: name != null && name!.isNotEmpty
-                    ? name![0].toUpperCase() + name!.substring(1)
-                    : '',
+                text: participant?.fullName != null && participant!.fullName!.isNotEmpty
+                    ? participant!.fullName![0].toUpperCase() + participant!.fullName!.substring(1)
+                    : 'User',
                 fontSize: sizer.w(14),
                 fontWeight: FontWeight.w600,
                 maxLines: 1,
               ),
-              subtitle: AppText(
-                text: message ?? 'Trust 0%',
+              subtitle:  AppText(
+                text: (message != null && message!.trim().isNotEmpty)
+                    ? message!
+                    : 'Trust ${participant?.trustScorePercent ?? 0}%',
                 fontSize: sizer.w(12),
                 fontWeight: FontWeight.w400,
                 color: AppColors.green,
