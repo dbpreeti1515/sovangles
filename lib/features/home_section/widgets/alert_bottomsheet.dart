@@ -311,7 +311,7 @@ class AlertBottomSheet {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     AppText(
-                      text: alert.fullName,
+                      text: alert.fullName.toString().capitalize??'',
                       fontSize: sizer.w(14),
                       fontWeight: FontWeight.w500,
                       color: AppColors.black,

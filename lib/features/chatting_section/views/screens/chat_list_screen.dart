@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
@@ -265,8 +267,9 @@ class _ChatListScreenState extends State<ChatListScreen> {
                             final loggedId = loggedInUserId.toString().trim();
                             return userId.isNotEmpty && userId != loggedId;
                           });
-                        } catch (e) {
+                        } catch (e,stackTrace) {
                           // If no matching user found, use first participant
+                          log('error $e and $stackTrace }');
                           appointedUser = participants.first;
                         }
                       }
@@ -274,8 +277,7 @@ class _ChatListScreenState extends State<ChatListScreen> {
                       final ChatDataModel? chatIndex =
                           controller.pendingChatListModel.value?.data?[index];
                       return ChatTile(
-                        imageUrl: appointedUser?.profilePicture?.url ?? '',
-                        name: appointedUser?.fullName ?? '',
+                        participant: appointedUser,
                         isRequestList: true,
                         message:
                             controller
@@ -291,10 +293,14 @@ class _ChatListScreenState extends State<ChatListScreen> {
                               appointedUser!.userId!,
                               chatIndex!.chatRoomId!,
                             );
-                            // context.push(
-                            //   AppConstants.chatScreenRoute,
-                            //   extra: {'chatId': chatIndex.chatRoomId!},
-                            // );
+                            context.push(
+                              AppConstants.chatScreenRoute,
+                              extra: {'chatId': chatIndex.chatRoomId!,
+                                'appointedUser': appointedUser
+
+                                ,
+                              },
+                            );
                           }
                         },
                       );
@@ -372,8 +378,7 @@ class _ChatListScreenState extends State<ChatListScreen> {
                       }
 
                       return ChatTile(
-                        imageUrl: appointedUser?.profilePicture?.url ?? '',
-                        name: appointedUser?.fullName ?? '',
+                        participant: appointedUser,
                         message: acceptedChatIndex?.lastMessage ?? '',
                         onTap: () {
                           if (acceptedChatIndex?.chatRoomId != null) {
