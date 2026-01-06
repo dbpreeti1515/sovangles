@@ -59,7 +59,7 @@ class EditProfileController extends GetxController {
 
       final body = {
         "phoneNo": newPhoneNumber,
-        "fullName": nameController.text.trim(),
+        "fullName": nameController.text.trim().capitalize.toString(),
         "email": emailController.text.trim(),
       };
 

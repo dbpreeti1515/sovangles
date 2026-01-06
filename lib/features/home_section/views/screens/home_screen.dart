@@ -36,8 +36,6 @@ class _HomeScreenState extends State<HomeScreen> {
   void initState() {
     super.initState();
     Future.microtask(() async {
-      // Notification service is already initialized in main.dart
-      // Just request permission if not already granted
       await notificationService.requestPermission();
       await mapController.requestLocationPermission(context);
     });

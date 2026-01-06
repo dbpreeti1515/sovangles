@@ -29,6 +29,7 @@ class CreateIncidentReport {
 
     showModalBottomSheet(
       isScrollControlled: true,
+
       context: context,
       builder: (context) => SafeArea(
         child: SafeArea(
@@ -217,7 +218,6 @@ class CreateIncidentReport {
     ).whenComplete(() {
       if (Get.isRegistered<ReportsController>()) {
         Get.find<ReportsController>().clearControllers();
-        Get.delete<ReportsController>();
       }
     });
   }

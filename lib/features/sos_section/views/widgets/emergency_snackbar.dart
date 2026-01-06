@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:lottie/lottie.dart';
+import 'package:sovangels/features/sos_section/controllers/sos_controller.dart';
 import 'package:sovangels/features/sos_section/snackbar_helper/global_draggable_snackbar.dart';
-import 'package:sovangels/features/sos_section/views/screens/sos_screen.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_json_image.dart';
@@ -51,8 +52,14 @@ Widget emergencySnackBarUI({required String title}) {
             IconButton(
               icon: const Icon(Icons.keyboard_arrow_up),
               onPressed: () {
+                // Dismiss the snackbar and open the alert details dialog
+                // via the controller to ensure singleton dialog behavior.
                 GlobalDraggableSnackBar.dismiss();
-                sendEmergencyAlert(context);
+                final SosController controller =
+                    Get.isRegistered<SosController>()
+                        ? Get.find<SosController>()
+                        : Get.put(SosController());
+                controller.openAlertDetailsDialog(context);
               },
             ),
           ],
@@ -61,38 +68,3 @@ Widget emergencySnackBarUI({required String title}) {
     },
   );
 }
-
-// void _showSnackbarWithContext(
-//   SnackBar snackBar,
-//   SosController controller,
-//   BuildContext originalContext,
-// ) {
-//   // Always get fresh context - this will work on any screen
-//   // BuildContext? contextToUse = ContextHelper.getSafeContext();
-
-//   // If no context found, try with the original context
-//   // contextToUse ??= ContextHelper.getSafeContext(originalContext);
-
-//   // If still no context, try one more time after a delay
-//   // if (contextToUse == null) {
-//   //   Future.delayed(const Duration(milliseconds: 200), () {
-//   //     // final delayedContext = ContextHelper.getSafeContext();
-//   //     if (delayedContext != null) {
-//   //       // controller.context = delayedContext;
-//   //       ContextHelper.showSnackBar(snackBar, delayedContext);
-//   //       controller.isSnackBarActive.value = true;
-//   //     } else {
-//   //       // Save status even if we can't show snackbar now
-//   //       controller.isSnackBarActive.value = true;
-//   //     }
-//   //   });
-//   //   return;
-//   // }
-
-//   // Context found - show snackbar and update controller
-//   // controller.context = contextToUse;
-//   // Store the context where snackbar is shown for later hiding
-//   final scaffoldMessenger = ScaffoldMessenger.of(originalContext);
-//   scaffoldMessenger.showSnackBar(snackBar);
-//   controller.isSnackBarActive.value = true;
-// }
