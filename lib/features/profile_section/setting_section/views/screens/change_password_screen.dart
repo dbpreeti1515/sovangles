@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:sovangels/utils/components/appbar/simple_app_bar.dart';
 import 'package:sovangels/utils/components/textfields/app_password_field.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
@@ -23,9 +24,7 @@ class ChangePasswordScreen extends StatelessWidget {
       child: PopScope(
         onPopInvokedWithResult: (didPop, result) {
           if (didPop) {
-            controller.currentPasswordController.clear();
-            controller.newPasswordController.clear();
-            controller.confirmPasswordController.clear();
+            controller.clearAllControllers();
           }
         },
         child: Scaffold(
@@ -33,6 +32,10 @@ class ChangePasswordScreen extends StatelessWidget {
           appBar: SimpleAppBar(
             title: AppStrings.changePassword(context),
             showBackButton: true,
+            leadingTap: () {
+              context.pop();
+              controller.clearAllControllers();
+            },
           ),
           body: SafeArea(
             child: SingleChildScrollView(

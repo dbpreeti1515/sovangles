@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:math';
 
 import 'package:app_links/app_links.dart';
 import 'package:flutter/material.dart';
@@ -9,8 +8,6 @@ import 'package:go_router/go_router.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:sovangels/utils/components/appbar/simple_app_bar.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
-
-import '../../../../utils/routes/app_constants.dart';
 
 class VeriffWebViewScreen extends StatefulWidget {
   final String sessionUrl;
@@ -66,7 +63,6 @@ class _VeriffWebViewScreenState extends State<VeriffWebViewScreen> {
   }
 
   void _logUrl(String source, Uri? url) {
-
     debugPrint('''
 ================ VERIFF WEBVIEW ================
 SOURCE : $source
@@ -128,43 +124,9 @@ QUERY  : ${url?.query}
         ),
         body: Stack(
           children: [
-            SafeArea(
-              child: InAppWebView(
-                initialUrlRequest: URLRequest(
-                  url: WebUri.uri(Uri.parse(widget.sessionUrl)),
-                ),
-                initialSettings: InAppWebViewSettings(
-                  javaScriptEnabled: true,
-                  mediaPlaybackRequiresUserGesture: false,
-                  allowsInlineMediaPlayback: true,
-                  useHybridComposition: true,
-                ),
-                onPermissionRequest: (controller, request) async {
-                  return PermissionResponse(
-                    resources: request.resources,
-                    action: PermissionResponseAction.GRANT,
-                  );
-                },
-                onLoadStart: (controller, url) {
-                  setState(() => _isLoading = true);
-                  _logUrl('onLoadStart', url);
-                },
-                onLoadStop: (controller, url) {
-                  setState(() => _isLoading = false);
-
-                  _logUrl('onLoadStop', url);
-
-                  // _detectCallback(url);
-                },
-                shouldOverrideUrlLoading: (controller, navigationAction) async {
-                  final uri = navigationAction.request.url;
-                  _logUrl('shouldOverrideUrlLoading', uri);
-
-                  //    return _detectCallback(uri)
-                  //        ? NavigationActionPolicy.CANCEL
-                  //        : NavigationActionPolicy.ALLOW;
-                  return NavigationActionPolicy.ALLOW;
-                },
+            InAppWebView(
+              initialUrlRequest: URLRequest(
+                url: WebUri.uri(Uri.parse(widget.sessionUrl)),
               ),
               initialSettings: InAppWebViewSettings(
                 javaScriptEnabled: true,
@@ -177,11 +139,6 @@ QUERY  : ${url?.query}
                   resources: request.resources,
                   action: PermissionResponseAction.GRANT,
                 );
-              },
-              onReceivedHttpError: (controller, url, error) {
-                setState(() => _isLoading = false);
-                _logUrl('onReceivedHttpError', url.url);
-
               },
               onLoadStart: (controller, url) {
                 setState(() => _isLoading = true);

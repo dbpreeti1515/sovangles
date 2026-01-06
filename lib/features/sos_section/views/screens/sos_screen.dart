@@ -525,7 +525,6 @@ Future<void> sendEmergencyAlert(BuildContext context) {
                     SizedBox(width: as.w(6)),
                     Obx(() {
                       final createdAt = controller.sosModel.value?.createdAt;
-
                       if (createdAt == null) {
                         return const SizedBox.shrink();
                       }
