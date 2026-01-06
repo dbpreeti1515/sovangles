@@ -8,11 +8,12 @@ import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:sovangels/features/profile_section/setting_section/controllers/notification_controller.dart';
 
 class NotificationScreen extends StatelessWidget {
-  const NotificationScreen({super.key});
+  NotificationScreen({super.key});
+
+  final controller = Get.put(NotificationController());
 
   @override
   Widget build(BuildContext context) {
-    final controller = Get.put(NotificationController());
     final sizer = AppSizer(context);
 
     return Scaffold(

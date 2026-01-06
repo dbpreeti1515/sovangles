@@ -143,7 +143,7 @@ class ProfileController extends GetxController {
     prefs.removeUserData();
     await prefs.setIsFirstTime(true);
     Get.deleteAll();
-    context.go(AppConstants.signupRoute);
+    context.go(AppConstants.loginRoute);
     context.loaderOverlay.hide();
   }
 
@@ -166,7 +166,7 @@ class ProfileController extends GetxController {
           gravity: ToastGravity.BOTTOM,
         );
         if (context.mounted) {
-          context.go(AppConstants.signupRoute);
+          context.go(AppConstants.loginRoute);
         }
       }
     } catch (e) {

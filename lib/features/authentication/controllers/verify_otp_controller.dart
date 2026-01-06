@@ -110,7 +110,7 @@ class VerifyOtpController extends GetxController {
       final model = VerifyOtpModel.fromJson(response);
       if (model.status == true) {
         Fluttertoast.showToast(msg: model.message);
-        context.push(AppConstants.createPasswordRoute);
+        context.go(AppConstants.createPasswordRoute);
         otpController.clear();
       } else {
         AppSnackBar.showToast(message: model.message);

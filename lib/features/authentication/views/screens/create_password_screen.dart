@@ -24,7 +24,10 @@ class CreatePasswordScreen extends StatelessWidget {
       key: formKey,
       child: Scaffold(
         backgroundColor: AppColors.white1,
-        appBar: SimpleAppBar(title: ''),
+        appBar: SimpleAppBar(
+          title: AppStrings.createPassword(context),
+          showBackButton: false,
+        ),
         body: SafeArea(
           child: SingleChildScrollView(
             child: Padding(
@@ -32,7 +35,7 @@ class CreatePasswordScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  SizedBox(height: appSizer.h(25)),
+                  SizedBox(height: appSizer.h(10)),
                   AppText(
                     text: AppStrings.createPassword(context),
                     fontWeight: FontWeight.w700,
