@@ -89,6 +89,8 @@ class LocationSelector extends StatelessWidget {
                 ),
                 GestureDetector(
                   onTap: () async {
+                    FocusManager.instance.primaryFocus?.unfocus();
+
                     final previousLocation = controller.location.value;
                     final previousLat = controller.locationLat.value;
                     final previousLng = controller.locationLng.value;

@@ -284,7 +284,7 @@
     "block": "Bloquear",
     "userBlockedSuccessfully": "Usuario bloqueado con éxito",
     "whereTo": "A dónde?",
-    "iAmSafeDescription": "Estás seguro de querer cancelar esta alerta de SOS?",
+    "iAmSafeDescription": "Estás seguro de querer cancelar esta alerta de SOS ?",
     "areYouSureYouWantToBlockThisUser": "Seguro que deseas bloquear este usuario?",
     "reasonForReport": "Razón para reportar",
     "writeYourReasonHere": "Escribe tu razón aquí ...",
@@ -341,5 +341,6 @@
     "gotIt": "entiendo",
     "deleteAccountUnavailable": "Eliminación de cuenta no disponible",
     "deleteAccountBlockedDueToActiveAlert": "No puedes eliminar tu cuenta mientras una alerta esté activa.\nFinaliza la alerta primero para continuar.",
-    "writeYourMessageHere": "Escribe tu mensaje aquí"
+    "writeYourMessageHere": "Escribe tu mensaje aquí",
+    "maxImageLimitReached": "Puedes subir un máximo de 3 imágenes."
 }

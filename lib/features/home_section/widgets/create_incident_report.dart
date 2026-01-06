@@ -29,6 +29,7 @@ class CreateIncidentReport {
 
     showModalBottomSheet(
       isScrollControlled: true,
+
       context: context,
       builder: (context) => SafeArea(
         child: SafeArea(

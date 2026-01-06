@@ -112,14 +112,20 @@ class ReportsController extends GetxController {
   }
 
   // ---------------------------- Image Picker ------------------------------
-  Future<void> pickImages(ImageSource source) async {
+  Future<void> pickImages(ImageSource source, BuildContext context) async {
     try {
-      RxList<XFile> targetList;
-      RxString targetPath;
-      targetList = selectedAreaImages;
-      targetPath = selectedAreaImagePath;
+      RxList<XFile> targetList = selectedAreaImages;
+      RxString targetPath = selectedAreaImagePath;
 
-      if (targetList.length >= 3) {
+      const int maxImages = 3;
+
+      // 🚫 Already reached limit
+      if (targetList.length >= maxImages) {
+        Fluttertoast.showToast(
+          msg: AppStrings.maxImageLimitReached(context),
+          toastLength: Toast.LENGTH_SHORT,
+          gravity: ToastGravity.BOTTOM,
+        );
         return;
       }
 
@@ -127,29 +133,39 @@ class ReportsController extends GetxController {
         final XFile? image = await imagePicker.pickImage(
           source: ImageSource.camera,
         );
+
         if (image != null) {
           targetList.add(image);
           targetPath.value = image.path;
         }
       } else {
-        int remainingSlots = 3 - targetList.length;
+        int remainingSlots = maxImages - targetList.length;
 
         final List<XFile> images = await imagePicker.pickMultiImage();
 
-        if (images.isNotEmpty) {
-          if (images.length > remainingSlots) {
-            targetList.addAll(images.take(remainingSlots));
-            log("Limit exceeded: Only added first $remainingSlots images.");
-          } else {
-            targetList.addAll(images);
-          }
+        if (images.isEmpty) return;
 
-          // Update the path to the most recently added image
-          targetPath.value = images.first.path;
+        if (images.length > remainingSlots) {
+          targetList.addAll(images.take(remainingSlots));
+          Fluttertoast.showToast(
+            msg: AppStrings.maxImageLimitReached(context),
+            toastLength: Toast.LENGTH_SHORT,
+            gravity: ToastGravity.BOTTOM,
+          );
+        } else {
+          targetList.addAll(images);
         }
+
+        // ✅ Update path to last added image
+        targetPath.value = targetList.isNotEmpty ? targetList.last.path : '';
       }
     } catch (e) {
       log("Image pick error: $e");
+      Fluttertoast.showToast(
+        msg: "Failed to pick image. Please try again.",
+        toastLength: Toast.LENGTH_SHORT,
+        gravity: ToastGravity.BOTTOM,
+      );
     }
   }
 

@@ -292,10 +292,12 @@ Widget _buildAlertPoint({
   );
 }
 
-void sendEmergencyAlert(BuildContext context) {
-  final SosController controller = Get.put(SosController());
+Future<void> sendEmergencyAlert(BuildContext context) {
+  final SosController controller = Get.isRegistered<SosController>()
+      ? Get.find<SosController>()
+      : Get.put(SosController());
 
-  showDialog(
+  return showDialog(
     context: context,
     barrierDismissible: false,
     useRootNavigator: true,
@@ -454,20 +456,6 @@ void sendEmergencyAlert(BuildContext context) {
                   text: AppStrings.call911IfInImmediateDanger(builderContext),
                 ),
 
-                // Align(
-                //   alignment: Alignment.centerLeft,
-                //   child: AppText(
-                //     text:
-                //         "• Stay in a well-lit, public area if possible\n"
-                //         "• Keep your phone visible and charged\n"
-                //         "• Look for approaching help\n"
-                //         "• Call 911 if in immediate danger",
-                //     fontSize: as.w(14),
-                //     fontWeight: FontWeight.w400,
-                //     color: AppColors.black1,
-                //     maxLines: 4,
-                //   ),
-                // ),
                 SizedBox(height: as.h(15)),
 
                 ReusableButton(
@@ -535,13 +523,21 @@ void sendEmergencyAlert(BuildContext context) {
                       color: AppColors.greyText,
                     ),
                     SizedBox(width: as.w(6)),
-                    AppText(
-                      text:
-                          "${AppStrings.alertSent(builderContext)} ${DateFormater.timeAgo(controller.sosModel.value?.createdAt ?? DateTime.now().toString())} ",
-                      fontSize: as.w(13),
-                      fontWeight: FontWeight.w400,
-                      color: AppColors.greyText,
-                    ),
+                    Obx(() {
+                      final createdAt = controller.sosModel.value?.createdAt;
+
+                      if (createdAt == null) {
+                        return const SizedBox.shrink();
+                      }
+
+                      return AppText(
+                        text:
+                            "${AppStrings.alertSent(builderContext)} ${DateFormater.timeAgo(createdAt)}",
+                        fontSize: as.w(13),
+                        fontWeight: FontWeight.w400,
+                        color: AppColors.greyText,
+                      );
+                    }),
                   ],
                 ),
               ],

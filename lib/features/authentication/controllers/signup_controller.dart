@@ -23,7 +23,8 @@ class SignUpController extends GetxController {
   );
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
-  final TextEditingController confirmPasswordController = TextEditingController();
+  final TextEditingController confirmPasswordController =
+      TextEditingController();
 
   // ------------------------------- Form Keys -------------------------------
   final formKey = GlobalKey<FormState>();
@@ -98,7 +99,7 @@ class SignUpController extends GetxController {
     try {
       context.loaderOverlay.show();
       final body = {
-        "fullName": nameController.text,
+        "fullName": nameController.text.trim().capitalize.toString(),
         "email": emailController.text,
         "phoneNo":
             "+${phoneController.value.countryCode}${phoneController.value.nsn}",
