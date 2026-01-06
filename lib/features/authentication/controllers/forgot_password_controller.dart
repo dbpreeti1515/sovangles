@@ -61,6 +61,7 @@ class ForgotPasswordController extends GetxController {
             'origin': "ForgotPassword",
           },
         );
+        phoneController.value = const PhoneNumber(isoCode: IsoCode.ES, nsn: '');
       } else {
         Fluttertoast.showToast(msg: response['message']);
       }
