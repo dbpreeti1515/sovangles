@@ -1,14 +1,20 @@
+import 'package:sovangels/features/home_section/models/user_overview_model.dart';
+
 class LoginModel {
   bool? status;
   String? message;
   String? token;
   LoginData? data;
 
-  LoginModel.fromJson(Map<String, dynamic> json) {
-    status = json['status'];
-    message = json['message'];
-    token = json['token'];
-    data = json['data'] != null ? LoginData.fromJson(json['data']) : null;
+  LoginModel({this.status, this.message, this.token, this.data});
+
+  factory LoginModel.fromJson(Map<String, dynamic> json) {
+    return LoginModel(
+      status: json['status'] as bool?,
+      message: json['message'] as String?,
+      token: json['token'] as String?,
+      data: json['data'] != null ? LoginData.fromJson(json['data']) : null,
+    );
   }
 }
 
@@ -18,8 +24,8 @@ class LoginData {
   String? email;
   String? phoneNo;
   bool? isVerified;
-  List<String>? deviceToken;
-  bool? identityVerified;
+  List<String> deviceToken;
+  IdentityVerification? identityVerification;
 
   LoginData({
     this.id,
@@ -27,23 +33,31 @@ class LoginData {
     this.email,
     this.phoneNo,
     this.isVerified,
-    this.deviceToken,
-    this.identityVerified,
+    this.deviceToken = const [],
+    this.identityVerification,
   });
 
-  LoginData.fromJson(Map<String, dynamic> json) {
-    id = json['id']?.toString();
-    fullName = json['fullName'];
-    email = json['email'];
-    phoneNo = json['phoneNo'];
-    isVerified = json['isVerified'];
+  factory LoginData.fromJson(Map<String, dynamic> json) {
+    return LoginData(
+      id: json['id']?.toString(),
+      fullName: json['fullName'] as String?,
+      email: json['email'] as String?,
+      phoneNo: json['phoneNo'] as String?,
+      isVerified: json['isVerified'] as bool?,
 
-    /// ✅ SAFE parsing
-    deviceToken = json['deviceToken'] != null
-        ? List<String>.from(json['deviceToken'])
-        : [];
+      /// ✅ SAFE + CLEAN parsing (filters junk values)
+      deviceToken:
+          (json['deviceToken'] as List?)
+              ?.whereType<String>()
+              .map((e) => e.trim())
+              .where((e) => e.isNotEmpty)
+              .toList() ??
+          [],
 
-    identityVerified = json['identityVerified'];
+      identityVerification: json['identityVerification'] != null
+          ? IdentityVerification.fromJson(json['identityVerification'])
+          : null,
+    );
   }
 
   Map<String, dynamic> toJson() {
@@ -54,7 +68,7 @@ class LoginData {
       'phoneNo': phoneNo,
       'isVerified': isVerified,
       'deviceToken': deviceToken,
-      'identityVerified': identityVerified,
+      'identityVerification': identityVerification?.toJson(),
     };
   }
 }

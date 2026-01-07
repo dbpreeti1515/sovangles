@@ -52,14 +52,14 @@ class LoginScreenController extends GetxController {
         if (apnsToken == null) {
           log("[DEBUG] APNS token not available yet, waiting...");
           // Wait a bit and retry up to 5 times
-         // for (int i = 0; i < 5; i++) {
-            await Future.delayed(const Duration(seconds: 1));
-            apnsToken = await FirebaseMessaging.instance.getAPNSToken();
-            if (apnsToken != null) {
+          // for (int i = 0; i < 5; i++) {
+          await Future.delayed(const Duration(seconds: 1));
+          apnsToken = await FirebaseMessaging.instance.getAPNSToken();
+          if (apnsToken != null) {
             //  log("[DEBUG] APNS token received after ${i + 1} attempt(s)");
-             // break;
-            }
-         // }
+            // break;
+          }
+          // }
         } else {
           log("[DEBUG] APNS Token retrieved: $apnsToken");
         }
@@ -102,7 +102,7 @@ class LoginScreenController extends GetxController {
             context: context,
             message: model.message ?? '',
           );
-          if (model.data?.identityVerified == true) {
+          if (model.data?.identityVerification?.status == 'approved') {
             context.go(AppConstants.locationAccesRoute);
           } else {
             context.go(AppConstants.verifyIdScreen, extra: "Auth_FLow");

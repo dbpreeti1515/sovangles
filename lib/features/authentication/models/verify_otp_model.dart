@@ -1,3 +1,5 @@
+  import 'package:sovangels/features/home_section/models/user_overview_model.dart';
+
 class VerifyOtpModel {
   final bool status;
   final String message;
@@ -37,7 +39,7 @@ class VerifyOtpData {
   final String phoneNo;
   final bool isVerified;
   List<String>? deviceToken;
-  bool? identityVerified;
+  IdentityVerification? identityVerification;
 
   VerifyOtpData({
     required this.id,
@@ -46,7 +48,7 @@ class VerifyOtpData {
     required this.phoneNo,
     required this.isVerified,
     this.deviceToken,
-    this.identityVerified,
+    this.identityVerification,
   });
 
   factory VerifyOtpData.fromJson(Map<String, dynamic> json) {
@@ -59,7 +61,9 @@ class VerifyOtpData {
       deviceToken: json['deviceToken'] != null
           ? List<String>.from(json['deviceToken'])
           : null,
-      identityVerified: json['identityVerified'] ?? false,
+      identityVerification: json['identityVerification'] != null
+          ? IdentityVerification.fromJson(json['identityVerification'])
+          : null,
     );
   }
 
@@ -71,7 +75,7 @@ class VerifyOtpData {
       'phoneNo': phoneNo,
       'isVerified': isVerified,
       'deviceToken': deviceToken,
-      'identityVerified': identityVerified,
+      'identityVerification': identityVerification?.toJson(),
     };
   }
 }

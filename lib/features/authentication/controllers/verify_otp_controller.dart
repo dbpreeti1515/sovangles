@@ -75,7 +75,7 @@ class VerifyOtpController extends GetxController {
         await prefs.setToken(model.token);
         await prefs.setUserId(model.data.id);
         Fluttertoast.showToast(msg: model.message);
-        if (model.data.identityVerified == true) {
+        if (model.data.identityVerification?.status == 'approved') {
           context.go(AppConstants.locationAccesRoute);
         } else {
           context.push(AppConstants.verifyIdScreen, extra: "Auth_FLow");

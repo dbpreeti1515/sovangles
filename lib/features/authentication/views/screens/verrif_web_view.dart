@@ -125,42 +125,44 @@ QUERY  : ${url?.query}
         ),
         body: Stack(
           children: [
-            InAppWebView(
-              initialUrlRequest: URLRequest(
-                url: WebUri.uri(Uri.parse(widget.sessionUrl)),
+            SafeArea(
+              child: InAppWebView(
+                initialUrlRequest: URLRequest(
+                  url: WebUri.uri(Uri.parse(widget.sessionUrl)),
+                ),
+                initialSettings: InAppWebViewSettings(
+                  javaScriptEnabled: true,
+                  mediaPlaybackRequiresUserGesture: false,
+                  allowsInlineMediaPlayback: true,
+                  useHybridComposition: true,
+                ),
+                onPermissionRequest: (controller, request) async {
+                  return PermissionResponse(
+                    resources: request.resources,
+                    action: PermissionResponseAction.GRANT,
+                  );
+                },
+                onLoadStart: (controller, url) {
+                  setState(() => _isLoading = true);
+                  _logUrl('onLoadStart', url);
+                },
+                onLoadStop: (controller, url) {
+                  setState(() => _isLoading = false);
+
+                  _logUrl('onLoadStop', url);
+
+                  // _detectCallback(url);
+                },
+                shouldOverrideUrlLoading: (controller, navigationAction) async {
+                  final uri = navigationAction.request.url;
+                  _logUrl('shouldOverrideUrlLoading', uri);
+
+                  //    return _detectCallback(uri)
+                  //        ? NavigationActionPolicy.CANCEL
+                  //        : NavigationActionPolicy.ALLOW;
+                  return NavigationActionPolicy.ALLOW;
+                },
               ),
-              initialSettings: InAppWebViewSettings(
-                javaScriptEnabled: true,
-                mediaPlaybackRequiresUserGesture: false,
-                allowsInlineMediaPlayback: true,
-                useHybridComposition: true,
-              ),
-              onPermissionRequest: (controller, request) async {
-                return PermissionResponse(
-                  resources: request.resources,
-                  action: PermissionResponseAction.GRANT,
-                );
-              },
-              onLoadStart: (controller, url) {
-                setState(() => _isLoading = true);
-                _logUrl('onLoadStart', url);
-              },
-              onLoadStop: (controller, url) {
-                setState(() => _isLoading = false);
-
-                _logUrl('onLoadStop', url);
-
-                // _detectCallback(url);
-              },
-              shouldOverrideUrlLoading: (controller, navigationAction) async {
-                final uri = navigationAction.request.url;
-                _logUrl('shouldOverrideUrlLoading', uri);
-
-                //    return _detectCallback(uri)
-                //        ? NavigationActionPolicy.CANCEL
-                //        : NavigationActionPolicy.ALLOW;
-                return NavigationActionPolicy.ALLOW;
-              },
             ),
 
             /// 🔄 Loader overlay

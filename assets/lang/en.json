@@ -345,6 +345,6 @@
   "maxImageLimitReached": "You can upload a maximum of 3 images.",
   "pullDownToRefresh": "Pull down to refresh",
   "cannotAddYourOwnPhoneNumber": "You can't add your own number.",
-  "phoneNumberAlreadyExistsInEmergencyContacts": "This number is already added."
+  "phoneNumberAlreadyExistsInEmergencyContacts": "This number is already added.",
   "search": "Search"
 }
