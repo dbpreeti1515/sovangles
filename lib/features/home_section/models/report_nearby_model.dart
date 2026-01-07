@@ -31,37 +31,52 @@ class ReportNearbyModel {
 }
 
 class ReportNearbyData {
-  final String id;
-  final int gridCount;
+  final String id; // Derived from gridId since API doesn't provide _id
+  final int reportCount; // Changed from gridCount to reportCount
   final double lng;
   final double lat;
   final String gridColor;
+  final List<String> reportIds;
+  final int gridId;
 
   ReportNearbyData({
     required this.id,
-    required this.gridCount,
+    required this.reportCount,
     required this.lng,
     required this.lat,
     required this.gridColor,
+    required this.reportIds,
+    required this.gridId,
   });
 
   factory ReportNearbyData.fromJson(Map<String, dynamic> json) {
+    // Use gridId as id since API doesn't provide _id
+    final gridIdValue = json["gridId"] ?? 0;
     return ReportNearbyData(
-      id: json["_id"] ?? "",
-      gridCount: json["gridCount"] ?? 0,
+      id:
+          json["_id"] ??
+          gridIdValue
+              .toString(), // Use gridId.toString() as fallback if _id not present
+      reportCount: json["reportCount"] ?? 0, // Changed from gridCount
       lng: _toDouble(json["lng"]),
       lat: _toDouble(json["lat"]),
       gridColor: json["gridColor"] ?? "",
+      reportIds: json["reports"] != null
+          ? List<String>.from(json["reports"].map((x) => x.toString()))
+          : [],
+      gridId: gridIdValue,
     );
   }
 
   Map<String, dynamic> toJson() {
     return {
       "_id": id,
-      "gridCount": gridCount,
+      "reportCount": reportCount, // Changed from gridCount
       "lng": lng,
       "lat": lat,
       "gridColor": gridColor,
+      "reports": reportIds, // Changed from reportIds to reports to match API
+      "gridId": gridId,
     };
   }
 
