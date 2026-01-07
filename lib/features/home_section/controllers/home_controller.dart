@@ -148,7 +148,7 @@ class HomeScreenController extends GetxController {
   // ------------------- Get current location -----------------
   Future<void> _getCurrentLocation(BuildContext context) async {
     try {
-      isLoading.value = true;
+      isLoading.value = false;
       final position = await Geolocator.getCurrentPosition(
         desiredAccuracy: LocationAccuracy.high,
       );
