@@ -342,5 +342,6 @@
     "deleteAccountUnavailable": "Eliminación de cuenta no disponible",
     "deleteAccountBlockedDueToActiveAlert": "No puedes eliminar tu cuenta mientras una alerta esté activa.\nFinaliza la alerta primero para continuar.",
     "writeYourMessageHere": "Escribe tu mensaje aquí",
-    "maxImageLimitReached": "Puedes subir un máximo de 3 imágenes."
+    "maxImageLimitReached": "Puedes subir un máximo de 3 imágenes.",
+    "search": "Buscar"
 }
