@@ -751,4 +751,7 @@ class AppStrings {
 
   static String maxImageLimitReached(BuildContext context) =>
       _translate(context, 'maxImageLimitReached');
+
+  static String search(BuildContext context) =>
+      _translate(context, 'search');
 }

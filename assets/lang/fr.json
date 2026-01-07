@@ -341,5 +341,6 @@
     "deleteAccountUnavailable": "Suppression du compte indisponible",
     "deleteAccountBlockedDueToActiveAlert": "Vous ne pouvez pas supprimer votre compte lorsqu’une alerte est active.\nVeuillez d’abord mettre fin à l’alerte pour continuer.",
     "writeYourMessageHere": "Écrivez votre message ici",
-    "maxImageLimitReached": "Vous pouvez télécharger un maximum de 3 images."
+    "maxImageLimitReached": "Vous pouvez télécharger un maximum de 3 images.",
+    "search": "Rechercher"
 }
