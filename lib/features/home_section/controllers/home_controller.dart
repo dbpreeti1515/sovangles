@@ -27,6 +27,9 @@ class HomeScreenController extends GetxController {
 
   // final RxList<LatLng> listOfLatLng = <LatLng>[].obs;
   final RxList<HeatmapPoint> heatmapPoints = <HeatmapPoint>[].obs;
+  final Rx<ReportNearbyModel?> reportNearbyModel = Rx<ReportNearbyModel?>(
+    null,
+  ); // Store full model data
 
   //---------------------------- Rx Variables ----------------------------------
   final RxSet<Marker> markers = <Marker>{}.obs; // markers for the map
@@ -246,13 +249,17 @@ class HomeScreenController extends GetxController {
           icon: icon,
           onTap: () {
             log(
-              "🟢 Marker tapped → reportId=${point.id} "
+              "🟢 Marker tapped → gridId=${point.id} "
               "(${latLng.latitude}, ${latLng.longitude}) "
               "gridColor=${point.gridColor}",
             );
 
+            // Get all report IDs for this grid
+            final reportIds = point.reportIds;
+            log("📋 Report IDs for grid ${point.id}: $reportIds");
+
             if (context.mounted) {
-              getReportDetails(point.id, context);
+              getReportDetails(point.reportIds, context);
             }
           },
         );
@@ -353,17 +360,19 @@ class HomeScreenController extends GetxController {
     try {
       final response = await userRepo.getReportNearby();
       if (response['status'] == true && response['data'].isNotEmpty) {
-        final reportNearbyModel = ReportNearbyModel.fromJson(response);
+        final nearbyModel = ReportNearbyModel.fromJson(response);
+        reportNearbyModel.value = nearbyModel; // Store full model
 
         heatmapPoints.clear();
-        if (reportNearbyModel.data.isNotEmpty) {
-          for (var report in reportNearbyModel.data) {
+        if (nearbyModel.data.isNotEmpty) {
+          for (var report in nearbyModel.data) {
             if (report.lat != 0.0 && report.lng != 0.0) {
               heatmapPoints.add(
                 HeatmapPoint(
                   id: report.id, // ✅ API ID
                   position: LatLng(report.lat, report.lng),
                   gridColor: report.gridColor,
+                  reportIds: report.reportIds,
                 ),
               );
             }
@@ -377,6 +386,45 @@ class HomeScreenController extends GetxController {
     } catch (e) {
       log('❌ Error fetching report nearby: $e');
     }
+  }
+
+  // ------------------- Get all reporting IDs -----------------
+  /// Returns a list of all report IDs from all nearby grids
+  List<String> getAllReportingIds() {
+    if (reportNearbyModel.value == null) {
+      return [];
+    }
+
+    final List<String> allReportIds = [];
+    for (var gridData in reportNearbyModel.value!.data) {
+      allReportIds.addAll(gridData.reportIds);
+    }
+
+    // Remove duplicates and return
+    return allReportIds.toSet().toList();
+  }
+
+  // ------------------- Get reporting IDs for a specific grid -----------------
+  /// Returns report IDs for a specific grid ID
+  List<String> getReportingIdsForGrid(String gridId) {
+    if (reportNearbyModel.value == null) {
+      return [];
+    }
+
+    final gridData = reportNearbyModel.value!.data.firstWhere(
+      (data) => data.id == gridId,
+      orElse: () => ReportNearbyData(
+        id: '',
+        gridCount: 0,
+        lng: 0.0,
+        lat: 0.0,
+        gridColor: '',
+        reportIds: [],
+        gridId: 0,
+      ),
+    );
+
+    return gridData.reportIds;
   }
 
   // ------------------- Update user location on server -----------------
@@ -405,10 +453,10 @@ class HomeScreenController extends GetxController {
   }
 
   // ------------------- Get report details -----------------
-  Future<void> getReportDetails(String id, BuildContext context) async {
+  Future<void> getReportDetails(List<String> ids, BuildContext context) async {
     try {
       context.loaderOverlay.show();
-      final response = await userRepo.getReportDetails(id);
+      final response = await userRepo.getReportDetails(ids);
       final model = GetReportDetailModel.fromJson(response);
       if (model.status == true &&
           model.data != null &&
@@ -431,10 +479,11 @@ class HeatmapPoint {
   final String id;
   final LatLng position;
   final String gridColor;
-
+  final List<String> reportIds;
   HeatmapPoint({
     required this.id,
     required this.position,
     required this.gridColor,
+    required this.reportIds,
   });
 }
