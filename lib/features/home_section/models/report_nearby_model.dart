@@ -36,6 +36,8 @@ class ReportNearbyData {
   final double lng;
   final double lat;
   final String gridColor;
+  final List<String> reportIds;
+  final int gridId;
 
   ReportNearbyData({
     required this.id,
@@ -43,6 +45,8 @@ class ReportNearbyData {
     required this.lng,
     required this.lat,
     required this.gridColor,
+    required this.reportIds,
+    required this.gridId,
   });
 
   factory ReportNearbyData.fromJson(Map<String, dynamic> json) {
@@ -52,6 +56,10 @@ class ReportNearbyData {
       lng: _toDouble(json["lng"]),
       lat: _toDouble(json["lat"]),
       gridColor: json["gridColor"] ?? "",
+      reportIds: json["reports"] != null
+          ? List<String>.from(json["reports"].map((x) => x.toString()))
+          : [],
+      gridId: json["gridId"] ?? 0,
     );
   }
 
@@ -62,6 +70,8 @@ class ReportNearbyData {
       "lng": lng,
       "lat": lat,
       "gridColor": gridColor,
+      "reportIds": reportIds,
+      "gridId": gridId,
     };
   }
 

@@ -68,13 +68,13 @@ class HomeRepo {
     }
   }
 
-  Future<MapSD> getReportDetails(String id) async {
+  Future<MapSD> getReportDetails(List<String> ids) async {
     try {
-      return await services.sendHttpRequest(
+      return await services.sendHttpRequest0(
         url: AppUrls.getReportDetails,
-        id: id,
-        method: DioMethod.get,
-        includeHeaders: true,
+        body: {'reports': ids}, // Send as array
+        method: DioMethod.post,
+        useToken: true,
       );
     } catch (e) {
       rethrow;
