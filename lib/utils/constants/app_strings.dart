@@ -751,7 +751,6 @@ class AppStrings {
 
   static String maxImageLimitReached(BuildContext context) =>
       _translate(context, 'maxImageLimitReached');
-
   static String pullDownToRefresh(BuildContext context) =>
       _translate(context, 'pullDownToRefresh');
 
@@ -760,4 +759,7 @@ class AppStrings {
 
   static String phoneNumberAlreadyExistsInEmergencyContacts(BuildContext context) =>
       _translate(context, 'phoneNumberAlreadyExistsInEmergencyContacts');
+
+  static String search(BuildContext context) =>
+      _translate(context, 'search');
 }
