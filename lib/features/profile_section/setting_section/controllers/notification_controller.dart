@@ -11,6 +11,9 @@ class NotificationController extends GetxController
   final RxBool nearbyIncidents = false.obs;
   final RxBool trustScoreChanges = false.obs;
 
+  final RxBool isUpdatingNearby = false.obs;
+  final RxBool isUpdatingTrustScore = false.obs;
+
   final RxBool isNotificationPermissionGranted = false.obs;
   final RxString permissionMessage = ''.obs;
 
@@ -30,18 +33,32 @@ class NotificationController extends GetxController
 
   Future<void> toggleNearbyIncidents(bool value) async {
     if (!isNotificationPermissionGranted.value) return;
+    if (isUpdatingNearby.value) return;
 
-    nearbyIncidents.value = value;
-    await markUserManagedNotifications(); // ✅ IMPORTANT
-    await updateNotificationSettings();
+    isUpdatingNearby.value = true;
+
+    try {
+      nearbyIncidents.value = value;
+      await markUserManagedNotifications();
+      await updateNotificationSettings();
+    } finally {
+      isUpdatingNearby.value = false;
+    }
   }
 
   Future<void> toggleTrustScoreChanges(bool value) async {
     if (!isNotificationPermissionGranted.value) return;
+    if (isUpdatingTrustScore.value) return; // 🔒 lock
 
-    trustScoreChanges.value = value;
-    await markUserManagedNotifications(); // ✅ IMPORTANT
-    await updateNotificationSettings();
+    isUpdatingTrustScore.value = true;
+
+    try {
+      trustScoreChanges.value = value;
+      await markUserManagedNotifications();
+      await updateNotificationSettings();
+    } finally {
+      isUpdatingTrustScore.value = false;
+    }
   }
 
   // ---------------- Permission ----------------

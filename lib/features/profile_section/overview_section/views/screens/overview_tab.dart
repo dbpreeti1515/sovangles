@@ -13,10 +13,88 @@ import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:sovangels/utils/components/dashed_border/dashed_border.dart';
 import 'package:sovangels/features/profile_section/overview_section/views/widgets/reports_container.dart';
+import 'package:sovangels/utils/components/snackbar/app_snackbar.dart';
 
 class OverviewTab extends StatelessWidget {
   final AppSizer sizer;
   const OverviewTab({super.key, required this.sizer});
+
+  // Helper method to get verification status color
+  Color _getVerificationStatusColor(String? status) {
+    if (status == null || status.isEmpty) {
+      return AppColors.goldenAmber2; // Yellow for not_started/default
+    }
+
+    switch (status.toLowerCase()) {
+      case 'not_started':
+        return AppColors.goldenAmber2;
+      case 'pending':
+        return AppColors.goldenAmber;
+      case 'approved':
+        return AppColors.green;
+      case 'declined':
+      case 'resubmission_required':
+      case 'expired':
+      case 'cancelled':
+        return AppColors.red;
+      default:
+        return AppColors.red;
+    }
+  }
+
+  Color _getVerificationStatusBgColor(String? status) {
+    if (status == null || status.isEmpty) {
+      return AppColors.verifYellow.withAlpha(150); // Yellow background
+    }
+
+    switch (status.toLowerCase()) {
+      case 'not_started':
+        return AppColors.verifYellow.withAlpha(150);
+      case 'pending':
+        return AppColors.goldenAmber.withAlpha(
+          (.1 * 255).round(),
+        ); // Golden background
+      case 'approved':
+        return AppColors.green.withAlpha(
+          (.1 * 255).round(),
+        ); // Green background
+      case 'declined':
+      case 'resubmission_required':
+      case 'expired':
+      case 'cancelled':
+        return AppColors.red.withAlpha((.1 * 255).round()); // Red background
+      default:
+        return AppColors.red.withAlpha((.1 * 255).round()); // Red background
+    }
+  }
+
+  // Helper method to get verification status border color
+  Color _getVerificationStatusBorderColor(String? status) {
+    if (status == null || status.isEmpty) {
+      return AppColors.goldenAmber.withAlpha(50); // Yellow border
+    }
+
+    switch (status.toLowerCase()) {
+      case 'not_started':
+        return AppColors.goldenAmber.withAlpha(50); // Yellow border
+      case 'pending':
+        return AppColors.goldenAmber.withAlpha(50); // Golden border
+      case 'approved':
+        return AppColors.green; // Green border
+      case 'declined':
+      case 'resubmission_required':
+      case 'expired':
+      case 'cancelled':
+        return AppColors.red.withAlpha(50); // Red border
+      default:
+        return AppColors.red.withAlpha(50); // Red border
+    }
+  }
+
+  // Helper method to check if status should show verified icon
+  bool _shouldShowVerifiedIcon(String? status) {
+    return status?.toLowerCase() == 'approved';
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -146,73 +224,78 @@ class OverviewTab extends StatelessWidget {
                                       maxLines: 2,
                                     ),
                                   ),
-                                  Container(
-                                    height: sizer.h(21),
-                                    padding: EdgeInsets.symmetric(
-                                      horizontal: sizer.w(8),
-                                    ),
-                                    decoration: BoxDecoration(
-                                      color:
-                                          userOverview?.identityVerified ??
-                                              false
-                                          ? AppColors.green.withAlpha(
-                                              (.1 * 255).round(),
-                                            )
-                                          : AppColors.verifYellow.withAlpha(
-                                              150,
-                                            ),
-                                      borderRadius: BorderRadius.circular(
-                                        sizer.w(15),
-                                      ),
-                                      border: Border.all(
-                                        color:
-                                            userOverview?.identityVerified ??
-                                                false
-                                            ? AppColors.green
-                                            : AppColors.goldenAmber.withAlpha(
-                                                50,
-                                              ),
-                                        width: 1,
-                                      ),
-                                    ),
-                                    child: Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.center,
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.center,
-                                      spacing: sizer.w(4),
-                                      children: [
-                                        userOverview?.identityVerified ?? false
-                                            ? Image.asset(
-                                                AppImagesPng.verified,
-                                                width: sizer.w(14),
-                                                height: sizer.h(14),
-                                                color: AppColors.green,
-                                                fit: BoxFit.contain,
-                                              )
-                                            : Image.asset(
-                                                AppImagesPng.notVerified,
-                                                width: sizer.w(14),
-                                                height: sizer.h(14),
-                                                fit: BoxFit.contain,
-                                                colorBlendMode: BlendMode.srcIn,
-                                              ),
-                                        AppText(
-                                          text:
-                                              userOverview?.identityVerified ??
-                                                  false
-                                              ? AppStrings.verified(context)
-                                              : AppStrings.notVerified(context),
-                                          fontSize: sizer.w(12),
-                                          fontWeight: FontWeight.w400,
-                                          color:
-                                              userOverview?.identityVerified ??
-                                                  false
-                                              ? AppColors.green
-                                              : AppColors.goldenAmber2,
+                                  Builder(
+                                    builder: (context) {
+                                      final verificationStatus = userOverview
+                                          ?.identityVerification
+                                          ?.status;
+                                      final statusText = currentUserController
+                                          .getIdentityVerificationStatusText();
+                                      final statusColor =
+                                          _getVerificationStatusColor(
+                                            verificationStatus,
+                                          );
+                                      final bgColor =
+                                          _getVerificationStatusBgColor(
+                                            verificationStatus,
+                                          );
+                                      final borderColor =
+                                          _getVerificationStatusBorderColor(
+                                            verificationStatus,
+                                          );
+                                      final showVerifiedIcon =
+                                          _shouldShowVerifiedIcon(
+                                            verificationStatus,
+                                          );
+
+                                      return Container(
+                                        height: sizer.h(21),
+                                        padding: EdgeInsets.symmetric(
+                                          horizontal: sizer.w(8),
                                         ),
-                                      ],
-                                    ),
+                                        decoration: BoxDecoration(
+                                          color: bgColor,
+                                          borderRadius: BorderRadius.circular(
+                                            sizer.w(15),
+                                          ),
+                                          border: Border.all(
+                                            color: borderColor,
+                                            width: 1,
+                                          ),
+                                        ),
+                                        child: Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.center,
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.center,
+                                          spacing: sizer.w(4),
+                                          children: [
+                                            showVerifiedIcon
+                                                ? Image.asset(
+                                                    AppImagesPng.verified,
+                                                    width: sizer.w(14),
+                                                    height: sizer.h(14),
+                                                    color: statusColor,
+                                                    fit: BoxFit.contain,
+                                                  )
+                                                : Image.asset(
+                                                    AppImagesPng.notVerified,
+                                                    width: sizer.w(14),
+                                                    height: sizer.h(14),
+                                                    fit: BoxFit.contain,
+                                                    colorBlendMode:
+                                                        BlendMode.srcIn,
+                                                  ),
+                                            AppText(
+                                              text: statusText,
+                                              fontSize: sizer.w(12),
+                                              fontWeight: FontWeight.w400,
+                                              color: statusColor,
+                                            ),
+                                          ],
+                                        ),
+                                      );
+                                    },
                                   ),
                                 ],
                               ),
@@ -241,7 +324,6 @@ class OverviewTab extends StatelessWidget {
                         Spacer(),
                         AppText(
                           text:
-                              // '${(userOverview?.totalScore ?? 0) > (userOverview?.maxPoints ?? 100) ? userOverview?.maxPoints ?? 100 : userOverview?.totalScore ?? 0}/${userOverview?.maxPoints ?? 100}',
                               '${userOverview?.totalScore ?? 0}/${userOverview?.maxPoints ?? 100}',
                           fontSize: mq.width * 0.032,
                           fontWeight: FontWeight.w400,
@@ -308,16 +390,32 @@ class OverviewTab extends StatelessWidget {
 
             // Trust Score Section
             SizedBox(height: mq.height * 0.02),
-            userOverview?.identityVerified ?? false
+            currentUserController.identityVerified
                 ? SizedBox.shrink()
                 : Padding(
                     padding: EdgeInsets.symmetric(horizontal: mq.width * 0.02),
                     child: GestureDetector(
                       onTap: () {
-                        context.push(
-                          AppConstants.verifyIdScreen,
-                          extra: "Profile_Flow",
-                        );
+                        final verificationStatus = userOverview
+                            ?.identityVerification
+                            ?.status
+                            ?.toLowerCase();
+
+                        if (verificationStatus == 'pending') {
+                          final reason =
+                              userOverview?.identityVerification?.reason;
+                          final message = reason != null && reason.isNotEmpty
+                              ? reason
+                              : AppStrings.yourIdIsNotVerifiedPleaseVerifyYourId(
+                                  context,
+                                );
+                          AppSnackBar.showToast(message: message);
+                        } else {
+                          context.push(
+                            AppConstants.verifyIdScreen,
+                            extra: "Profile_Flow",
+                          );
+                        }
                       },
                       child: Container(
                         height: mq.height * 0.05,
@@ -365,14 +463,16 @@ class OverviewTab extends StatelessWidget {
                     ),
                   ),
             SizedBox(height: mq.height * 0.01),
-            userOverview?.identityVerified ?? false
+            currentUserController.identityVerified
                 ? SizedBox.shrink()
                 : Padding(
                     padding: EdgeInsets.symmetric(horizontal: mq.width * 0.02),
                     child: AppText(
-                      text: AppStrings.yourIdIsNotVerifiedPleaseVerifyYourId(
-                        context,
-                      ),
+                      text:
+                          userOverview?.identityVerification?.reason ??
+                          AppStrings.yourIdIsNotVerifiedPleaseVerifyYourId(
+                            context,
+                          ),
                       fontSize: mq.width * 0.032,
                       fontWeight: FontWeight.w500,
                       color: AppColors.greyText,

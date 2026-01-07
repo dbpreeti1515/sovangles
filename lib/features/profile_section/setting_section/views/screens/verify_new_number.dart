@@ -125,12 +125,12 @@ class VerifyNewNumberScreen extends StatelessWidget {
             ),
           ),
         ),
-        bottomNavigationBar: SafeArea(
-          child: Padding(
-            padding: EdgeInsets.symmetric(
-              horizontal: sizer.w(20),
-              vertical: sizer.h(25),
-            ),
+        bottomNavigationBar: Padding(
+          padding: EdgeInsets.symmetric(
+            horizontal: sizer.w(20),
+            vertical: sizer.h(25),
+          ),
+          child: SafeArea(
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [

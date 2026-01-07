@@ -343,5 +343,8 @@
     "deleteAccountBlockedDueToActiveAlert": "No puedes eliminar tu cuenta mientras una alerta esté activa.\nFinaliza la alerta primero para continuar.",
     "writeYourMessageHere": "Escribe tu mensaje aquí",
     "maxImageLimitReached": "Puedes subir un máximo de 3 imágenes.",
+    "pullDownToRefresh": "Tira hacia abajo para actualizar",
+    "cannotAddYourOwnPhoneNumber": "No puedes agregar tu propio número.",
+    "phoneNumberAlreadyExistsInEmergencyContacts": "Este número ya está agregado."
     "search": "Buscar"
 }

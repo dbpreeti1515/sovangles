@@ -85,7 +85,7 @@ class InsidentBottomSheet {
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(sizer.w(20))), 
+        borderRadius: BorderRadius.vertical(top: Radius.circular(sizer.w(20))),
       ),
       builder: (context) {
         return ConstrainedBox(
@@ -302,8 +302,9 @@ class InsidentBottomSheet {
                                 profileController
                                         .userOverviewModel
                                         .value
-                                        ?.identityVerified ??
-                                    false
+                                        ?.identityVerification
+                                        ?.status ==
+                                    'approved'
                                 ? AppStrings.idVerified(context)
                                 : AppStrings.idNotVerifiedPleaseVerifyFirst(
                                     context,
@@ -314,8 +315,9 @@ class InsidentBottomSheet {
                                 profileController
                                         .userOverviewModel
                                         .value
-                                        ?.identityVerified ??
-                                    true
+                                        ?.identityVerification
+                                        ?.status ==
+                                    'approved'
                                 ? AppColors.green
                                 : AppColors.goldenAmber3,
                           ),
@@ -331,5 +333,4 @@ class InsidentBottomSheet {
       },
     );
   }
-
 }

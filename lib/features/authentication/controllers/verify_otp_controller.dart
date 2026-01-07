@@ -87,8 +87,8 @@ class VerifyOtpController extends GetxController {
     } catch (e, stackTrace) {
       log("Error: $e");
       log("StackTrace: $stackTrace");
-      AppSnackBar.showToast(
-        message: e.toString().replaceAll("Error during communication", ""),
+      Fluttertoast.showToast(
+        msg: e.toString().replaceAll("Error during communication", ""),
       );
     } finally {
       if (context.mounted) {
@@ -109,8 +109,8 @@ class VerifyOtpController extends GetxController {
       final response = await authRepo.verifyForgotPasswordOtp(body);
       final model = VerifyOtpModel.fromJson(response);
       if (model.status == true) {
-        Fluttertoast.showToast(msg: model.message);
         context.go(AppConstants.createPasswordRoute);
+        Fluttertoast.showToast(msg: model.message);
         otpController.clear();
       } else {
         AppSnackBar.showToast(message: model.message);
@@ -118,8 +118,8 @@ class VerifyOtpController extends GetxController {
     } catch (e, stackTrace) {
       log("Error: $e");
       log("StackTrace: $stackTrace");
-      AppSnackBar.showToast(
-        message: e.toString().replaceAll("Error during communication", ""),
+      Fluttertoast.showToast(
+        msg: e.toString().replaceAll("Error during communication", ""),
       );
     } finally {
       if (context.mounted) {
@@ -148,8 +148,8 @@ class VerifyOtpController extends GetxController {
     } catch (e, stackTrace) {
       log("Error: $e");
       log("StackTrace: $stackTrace");
-      AppSnackBar.showToast(
-        message: e.toString().replaceAll("Error during communication", ""),
+      Fluttertoast.showToast(
+        msg: e.toString().replaceAll("Error during communication", ""),
       );
     } finally {
       if (context.mounted) {
@@ -184,8 +184,8 @@ class VerifyOtpController extends GetxController {
     } catch (e, stackTrace) {
       log("Error: $e");
       log("StackTrace: $stackTrace");
-      AppSnackBar.showToast(
-        message: e.toString().replaceAll("Error during communication", ""),
+      Fluttertoast.showToast(
+        msg: e.toString().replaceAll("Error during communication", ""),
       );
     } finally {
       if (context.mounted) {

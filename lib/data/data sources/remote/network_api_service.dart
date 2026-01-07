@@ -203,9 +203,9 @@ class DioNetworkApiServices {
         errorMessage = "An error occurred. Status code: $statusCode";
       }
 
-      if (showToastOnError) {
-        Fluttertoast.showToast(msg: errorMessage);
-      }
+      // if (showToastOnError) {
+      //   Fluttertoast.showToast(msg: errorMessage);
+      // }
       throw ApiException(errorMessage);
     } else if (e.type == DioExceptionType.connectionError) {
       Fluttertoast.showToast(msg: "No Internet Connection");

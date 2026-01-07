@@ -49,7 +49,6 @@ class LoginScreenController extends GetxController {
       if (Platform.isIOS) {
         String? apnsToken = await FirebaseMessaging.instance.getAPNSToken();
 
-        // If APNS token is not available, wait and retry
         if (apnsToken == null) {
           log("[DEBUG] APNS token not available yet, waiting...");
           // Wait a bit and retry up to 5 times

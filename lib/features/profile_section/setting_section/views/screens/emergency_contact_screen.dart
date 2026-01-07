@@ -26,10 +26,7 @@ class EmergencyContactScreen extends StatelessWidget {
     final sizer = AppSizer(context);
     return Scaffold(
       backgroundColor: AppColors.white1,
-      appBar: SimpleAppBar(
-        title: AppStrings.emergencyContacts(context),
-        leadingTap: () => context.pop(),
-      ),
+      appBar: SimpleAppBar(title: AppStrings.emergencyContacts(context)),
       body: SingleChildScrollView(
         child: Padding(
           padding: EdgeInsets.all(sizer.w(15)),
@@ -239,24 +236,23 @@ class EmergencyContactScreen extends StatelessWidget {
         ),
       ),
       // Save Changes Button
-      bottomNavigationBar: SafeArea(
-        child: Container(
-          height: sizer.h(98),
-          width: sizer.w(402),
-          decoration: BoxDecoration(
-            color: AppColors.white,
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withAlpha((.2 * 255).round()),
-                blurRadius: 5,
-                offset: const Offset(0, 1),
-              ),
-            ],
-          ),
-          padding: EdgeInsets.symmetric(
-            horizontal: sizer.w(22),
-            vertical: sizer.h(22),
-          ),
+      bottomNavigationBar: Container(
+        width: sizer.w(402),
+        decoration: BoxDecoration(
+          color: AppColors.white,
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withAlpha((.2 * 255).round()),
+              blurRadius: 5,
+              offset: const Offset(0, 1),
+            ),
+          ],
+        ),
+        padding: EdgeInsets.symmetric(
+          horizontal: sizer.w(22),
+          vertical: sizer.h(22),
+        ),
+        child: SafeArea(
           child: AppButton(
             text: AppStrings.saveChanges(context),
             onPressed: () {

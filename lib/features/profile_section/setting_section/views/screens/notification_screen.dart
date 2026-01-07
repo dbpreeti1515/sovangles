@@ -77,16 +77,18 @@ class NotificationScreen extends StatelessWidget {
                 context,
               ),
               value: controller.nearbyIncidents.value,
-              onChanged: controller.isNotificationPermissionGranted.value
+              onChanged:
+                  controller.isNotificationPermissionGranted.value &&
+                      !controller.isUpdatingNearby.value
                   ? controller.toggleNearbyIncidents
                   : null,
+              isLoading: controller.isUpdatingNearby.value,
               sizer: sizer,
             ),
           ),
 
           SizedBox(height: sizer.h(16)),
 
-          /// Trust Score Changes
           Obx(
             () => _NotificationTile(
               title: AppStrings.trustScoreChanges(context),
@@ -94,7 +96,9 @@ class NotificationScreen extends StatelessWidget {
                 context,
               ),
               value: controller.trustScoreChanges.value,
-              onChanged: controller.isNotificationPermissionGranted.value
+              onChanged:
+                  controller.isNotificationPermissionGranted.value &&
+                      !controller.isUpdatingTrustScore.value
                   ? controller.toggleTrustScoreChanges
                   : null,
               sizer: sizer,
@@ -111,6 +115,7 @@ class _NotificationTile extends StatelessWidget {
   final String subtitle;
   final void Function(bool)? onChanged;
   final bool value;
+  final bool? isLoading;
   final AppSizer sizer;
 
   const _NotificationTile({
@@ -119,6 +124,7 @@ class _NotificationTile extends StatelessWidget {
     required this.onChanged,
     required this.sizer,
     required this.value,
+    this.isLoading,
   });
 
   @override
@@ -146,9 +152,10 @@ class _NotificationTile extends StatelessWidget {
             ],
           ),
         ),
+
         Switch(
           value: value,
-          onChanged: onChanged, // 🔥 disabled if null
+          onChanged: onChanged,
           activeThumbColor: AppColors.goldenAmber2,
         ),
       ],

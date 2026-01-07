@@ -12,7 +12,6 @@ import '../../../../utils/constants/app_colors.dart';
 import '../../../../utils/constants/app_strings.dart';
 import '../../../../utils/components/text/app_text.dart';
 
-
 class VerifyIdScreen extends StatelessWidget {
   final String origin;
   VerifyIdScreen({super.key, required this.origin});
@@ -24,7 +23,10 @@ class VerifyIdScreen extends StatelessWidget {
     final appSizer = AppSizer(context);
     return Scaffold(
       backgroundColor: AppColors.white1,
-      appBar: SimpleAppBar(title: AppStrings.verifyId(context)),
+      appBar: SimpleAppBar(
+        title: AppStrings.verifyId(context),
+        showBackButton: origin == "Auth_FLow" ? false : true,
+      ),
       body: SingleChildScrollView(
         child: Padding(
           padding: EdgeInsets.all(appSizer.w(20)),
@@ -60,27 +62,27 @@ class VerifyIdScreen extends StatelessWidget {
           ),
         ),
       ),
-      bottomNavigationBar: SafeArea(
-        child: Container(
-          decoration: BoxDecoration(
-            color: AppColors.white,
-            borderRadius: BorderRadius.only(
-              topLeft: Radius.circular(appSizer.w(20)),
-              topRight: Radius.circular(appSizer.w(20)),
-            ),
-            boxShadow: [
-              BoxShadow(
-                color: AppColors.black.withAlpha((0.1 * 255).round()),
-                blurRadius: 10,
-                offset: Offset(0, 1),
-              ),
-            ],
+      bottomNavigationBar: Container(
+        decoration: BoxDecoration(
+          color: AppColors.white,
+          borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(appSizer.w(20)),
+            topRight: Radius.circular(appSizer.w(20)),
           ),
-          child: Padding(
-            padding: EdgeInsets.symmetric(
-              horizontal: appSizer.w(25),
-              vertical: appSizer.w(15),
+          boxShadow: [
+            BoxShadow(
+              color: AppColors.black.withAlpha((0.1 * 255).round()),
+              blurRadius: 10,
+              offset: Offset(0, 1),
             ),
+          ],
+        ),
+        child: Padding(
+          padding: EdgeInsets.symmetric(
+            horizontal: appSizer.w(25),
+            vertical: appSizer.w(15),
+          ),
+          child: SafeArea(
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [

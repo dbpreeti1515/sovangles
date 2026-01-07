@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart'; // Ensure this is imported
 import 'package:get/get.dart';
 import 'package:phone_form_field/phone_form_field.dart';
+import 'package:sovangels/features/home_section/controllers/current_user_controller.dart';
 import 'package:sovangels/features/profile_section/profile_repo/profile_repo.dart';
 import 'package:sovangels/features/profile_section/setting_section/models/add_emergency_contact_model.dart';
 import 'package:sovangels/features/profile_section/setting_section/models/get_emargency_contact_model.dart';
@@ -36,7 +37,7 @@ class EmerancyContactController extends GetxController {
   bool get canAddContact => contacts.length < maxContacts;
 
   Map<String, dynamic> _contactBody() => {
-    "name": fullNameController.text,
+    "name": fullNameController.text.capitalizeFirst,
     "phoneNo":
         "+${phoneNumberController.value.countryCode}${phoneNumberController.value.nsn}",
     "relationship": relationshipController.valueSelected.value,
@@ -53,6 +54,8 @@ class EmerancyContactController extends GetxController {
 
   // ------------------------------ Repositories ------------------------------
   final ProfileRepo profileRepo = ProfileRepo();
+  final CurrentUserController currentUserController =
+      Get.find<CurrentUserController>();
 
   @override
   void onInit() {
@@ -183,5 +186,101 @@ class EmerancyContactController extends GetxController {
     if (relationshipController.isOpen.value) {
       relationshipController.closeDropdown();
     }
+  }
+
+  // ------------------------------ Validation Methods ------------------------------
+
+  /// Normalizes phone number to format: +{countryCode}{nsn}
+  String _normalizePhoneNumber(String phoneNumber) {
+    // Remove any spaces, dashes, or other formatting
+    String normalized = phoneNumber.replaceAll(RegExp(r'[\s\-\(\)]'), '');
+    // Ensure it starts with +
+    if (!normalized.startsWith('+')) {
+      normalized = '+$normalized';
+    }
+    return normalized;
+  }
+
+  /// Gets the formatted phone number from PhoneNumber object
+  String _getFormattedPhoneNumber(PhoneNumber? phoneNumber) {
+    if (phoneNumber == null) return '';
+    return '+${phoneNumber.countryCode}${phoneNumber.nsn}';
+  }
+
+  /// Validates if the phone number is the user's own phone number
+  String? validateOwnPhoneNumber(
+    PhoneNumber? phoneNumber,
+    BuildContext context,
+  ) {
+    if (phoneNumber == null) return null;
+
+    final userPhoneNo = currentUserController.userModel.value?.data?.phoneNo;
+    if (userPhoneNo == null || userPhoneNo.isEmpty) return null;
+
+    final enteredPhone = _getFormattedPhoneNumber(phoneNumber);
+    final normalizedUserPhone = _normalizePhoneNumber(userPhoneNo);
+    final normalizedEnteredPhone = _normalizePhoneNumber(enteredPhone);
+
+    if (normalizedEnteredPhone == normalizedUserPhone) {
+      return AppStrings.cannotAddYourOwnPhoneNumber(context);
+    }
+
+    return null;
+  }
+
+  /// Validates if the phone number already exists in emergency contacts
+  String? validateDuplicatePhoneNumber(
+    PhoneNumber? phoneNumber,
+    BuildContext context,
+  ) {
+    if (phoneNumber == null) return null;
+
+    final enteredPhone = _getFormattedPhoneNumber(phoneNumber);
+    final normalizedEnteredPhone = _normalizePhoneNumber(enteredPhone);
+
+    // Check if phone number already exists in contacts
+    // Exclude the current contact being edited (if any)
+    String? currentEditingContactId;
+    if (contactToEditIndex.value != null &&
+        contactToEditIndex.value! >= 0 &&
+        contactToEditIndex.value! < contacts.length) {
+      currentEditingContactId = contacts[contactToEditIndex.value!].sId;
+    }
+
+    for (var contact in contacts) {
+      // Skip the contact being edited (by sId for robustness)
+      if (currentEditingContactId != null &&
+          contact.sId == currentEditingContactId) {
+        continue;
+      }
+
+      final contactPhone = contact.phoneNo ?? '';
+      if (contactPhone.isNotEmpty) {
+        final normalizedContactPhone = _normalizePhoneNumber(contactPhone);
+        if (normalizedEnteredPhone == normalizedContactPhone) {
+          return AppStrings.phoneNumberAlreadyExistsInEmergencyContacts(
+            context,
+          );
+        }
+      }
+    }
+
+    return null;
+  }
+
+  /// Combined validator for phone number
+  String? validateEmergencyContactPhoneNumber(
+    PhoneNumber? phoneNumber,
+    BuildContext context,
+  ) {
+    // First check if it's the user's own phone number
+    final ownPhoneError = validateOwnPhoneNumber(phoneNumber, context);
+    if (ownPhoneError != null) return ownPhoneError;
+
+    // Then check for duplicates
+    final duplicateError = validateDuplicatePhoneNumber(phoneNumber, context);
+    if (duplicateError != null) return duplicateError;
+
+    return null;
   }
 }
