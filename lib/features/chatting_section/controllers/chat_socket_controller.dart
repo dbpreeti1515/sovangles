@@ -20,7 +20,8 @@ class ChatSocketController extends GetxController {
 
   void _onChatStarted(String chatRoomId) {
     // 1️⃣ Refresh chat lists
-    Get.find<ChatScreenController>().refreshChats();
+    Get.put(ChatScreenController()).refreshChats();
+   // Get.find<ChatScreenController>().refreshChats();
 
     // 2️⃣ Navigate to chat detail
     Get.context!.push(

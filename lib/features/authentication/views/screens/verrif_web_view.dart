@@ -73,6 +73,7 @@ PATH   : ${url?.path}
 QUERY  : ${url?.query}
 ===============================================
 ''');
+    _detectCallback(url);
   }
 
   bool _detectCallback(Uri? uri) {
@@ -80,8 +81,8 @@ QUERY  : ${url?.query}
 
     /// ✅ CASE 1: Website callback
     if (uri.scheme == 'https' &&
-        uri.host == 'yourdomain.com' &&
-        uri.path.contains('veriff-callback')) {
+        uri.host == 'sovangels-7zaau.ondigitalocean.app' &&
+        uri.path.contains('/api/v1/veriff/callback')) {
       final status = uri.queryParameters['status'];
       debugPrint('✅ VERIFF CALLBACK STATUS: $status');
 
