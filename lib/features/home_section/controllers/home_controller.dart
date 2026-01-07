@@ -415,7 +415,7 @@ class HomeScreenController extends GetxController {
       (data) => data.id == gridId,
       orElse: () => ReportNearbyData(
         id: '',
-        gridCount: 0,
+        reportCount: 0,
         lng: 0.0,
         lat: 0.0,
         gridColor: '',
