@@ -166,7 +166,7 @@ class ProfileController extends GetxController {
           gravity: ToastGravity.BOTTOM,
         );
         if (context.mounted) {
-          context.go(AppConstants.loginRoute);
+          context.go(AppConstants.signupRoute);
         }
       }
     } catch (e) {

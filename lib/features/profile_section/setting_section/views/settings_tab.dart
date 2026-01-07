@@ -214,7 +214,7 @@ class SettingsTab extends StatelessWidget {
                                 isSingle: true,
                                 onTapText: AppStrings.gotIt(context),
                                 onTap: () {
-                                  context.pop(); // close popup
+                                  context.pop();
                                 },
                               );
                             }

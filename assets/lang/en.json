@@ -342,5 +342,8 @@
   "deleteAccountUnavailable": "Delete Account Unavailable",
   "deleteAccountBlockedDueToActiveAlert": "You can’t delete your account while an alert is active.\nPlease end the alert first to continue.",
   "writeYourMessageHere": "Write your message here",
-  "maxImageLimitReached": "You can upload a maximum of 3 images."
+  "maxImageLimitReached": "You can upload a maximum of 3 images.",
+  "pullDownToRefresh": "Pull down to refresh",
+  "cannotAddYourOwnPhoneNumber": "You can't add your own number.",
+  "phoneNumberAlreadyExistsInEmergencyContacts": "This number is already added."
 }
