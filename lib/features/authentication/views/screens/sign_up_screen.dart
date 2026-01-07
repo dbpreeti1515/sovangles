@@ -106,6 +106,7 @@ class SignUpScreen extends StatelessWidget {
                                     Validator.validateName(value, context),
                                 keyboardType: TextInputType.name,
                                 controller: signUpController.nameController,
+                                textCapitalization: TextCapitalization.words,
                                 hintText: AppStrings.enterFullName(context),
                                 prefixIcon: Padding(
                                   padding: EdgeInsets.only(
