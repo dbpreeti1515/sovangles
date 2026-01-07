@@ -52,6 +52,43 @@ class CurrentUserController extends GetxController {
     }
   }
 
+  // ------------------- Identity Verification Helpers -------------------
+  bool get identityVerified {
+    final status = userOverviewModel.value?.identityVerification?.status;
+    return status == 'approved';
+  }
+
+  String getIdentityVerificationStatusText() {
+    final status = userOverviewModel.value?.identityVerification?.status;
+    if (status == null || status.isEmpty) {
+      return 'Not Verified';
+    }
+    
+    switch (status.toLowerCase()) {
+      case 'not_started':
+        return 'Not Verified';
+      case 'pending':
+        return 'Pending';
+      case 'approved':
+        return 'Verified';
+      case 'declined':
+      case 'resubmission_required':
+      case 'expired':
+      case 'cancelled':
+        // Capitalize first letter of each word
+        return status.split('_').map((word) {
+          if (word.isEmpty) return '';
+          return word[0].toUpperCase() + (word.length > 1 ? word.substring(1).toLowerCase() : '');
+        }).join(' ');
+      default:
+        // Capitalize first letter of each word for unknown statuses
+        return status.split('_').map((word) {
+          if (word.isEmpty) return '';
+          return word[0].toUpperCase() + (word.length > 1 ? word.substring(1).toLowerCase() : '');
+        }).join(' ');
+    }
+  }
+
   // ------------------- Initialize -------------------
   @override
   void onInit() {

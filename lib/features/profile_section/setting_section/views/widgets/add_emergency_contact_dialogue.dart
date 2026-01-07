@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:phone_form_field/phone_form_field.dart';
 import 'package:sovangels/features/profile_section/setting_section/controllers/emergancy_contact_controller.dart';
 import 'package:sovangels/features/profile_section/setting_section/models/get_emargency_contact_model.dart';
 import 'package:sovangels/utils/components/buttons/app_button.dart';
@@ -97,17 +97,8 @@ void showAddEmergencyContactDialogue(
                         ),
                         validator: (value) =>
                             Validator.validateName(value, context),
-                        inputFormatters: [
-                          TextInputFormatter.withFunction(
-                            (oldValue, newValue) => TextEditingValue(
-                              text: newValue.text.toUpperCase(),
-                              selection: newValue.selection,
-                            ),
-                          ),
-                        ],
                       ),
                       SizedBox(height: sizer.h(12)),
-
                       // Phone Number Field
                       Align(
                         alignment: Alignment.centerLeft,
@@ -124,6 +115,27 @@ void showAddEmergencyContactDialogue(
                       PhoneInputField(
                         controller: controller.phoneNumberController,
                         hintText: AppStrings.enterPhoneNum(context),
+                        validator: PhoneValidator.compose([
+                          PhoneValidator.required(
+                            context,
+                            errorText: AppStrings.pleaseEnterValidPhoneNumber(
+                              context,
+                            ),
+                          ),
+                          PhoneValidator.validMobile(
+                            context,
+                            errorText: AppStrings.pleaseEnterValidPhoneNumber(
+                              context,
+                            ),
+                          ),
+                          (phoneNumber) {
+                            return controller
+                                .validateEmergencyContactPhoneNumber(
+                                  phoneNumber,
+                                  context,
+                                );
+                          },
+                        ]),
                       ),
                       SizedBox(height: sizer.h(12)),
                       // Relationship Dropdown
@@ -161,7 +173,6 @@ void showAddEmergencyContactDialogue(
                         color: AppColors.goldenAmber,
                       ),
 
-
                       SizedBox(height: sizer.h(12)),
                       // Cancel Button
                       AppButton(
@@ -179,8 +190,6 @@ void showAddEmergencyContactDialogue(
                         borderColor: AppColors.greyBorder,
                         color: AppColors.white,
                       ),
-
-
                     ],
                   ),
                 ),
@@ -188,7 +197,7 @@ void showAddEmergencyContactDialogue(
             ),
           ),
         );
-      }); // End of Obx
+      }); 
     },
   ).then((_) {
     controller.clearForm();

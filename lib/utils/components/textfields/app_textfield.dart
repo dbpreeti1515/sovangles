@@ -22,6 +22,7 @@ class AppTextfield extends StatelessWidget {
     this.hintFontSize,
     this.fillColor = AppColors.white,
     this.inputFormatters,
+    this.textCapitalization = TextCapitalization.none,
   });
 
   final String hintText;
@@ -39,6 +40,7 @@ class AppTextfield extends StatelessWidget {
   final double? hintFontSize;
   final Color fillColor;
   final List<TextInputFormatter>? inputFormatters;
+  final TextCapitalization textCapitalization;
 
 
   @override
@@ -57,6 +59,7 @@ class AppTextfield extends StatelessWidget {
         obscureText: obscureText,
         inputFormatters: inputFormatters,
         maxLines: maxLines,
+        textCapitalization: textCapitalization,
 
         textInputAction: TextInputAction.done,
         onFieldSubmitted: (_) {

@@ -87,12 +87,12 @@ class CreatePasswordScreen extends StatelessWidget {
             ),
           ),
         ),
-        bottomNavigationBar: SafeArea(
-          child: Padding(
-            padding: EdgeInsets.symmetric(
-              horizontal: appSizer.w(20),
-              vertical: appSizer.h(30),
-            ),
+        bottomNavigationBar: Padding(
+          padding: EdgeInsets.symmetric(
+            horizontal: appSizer.w(20),
+            vertical: appSizer.h(30),
+          ),
+          child: SafeArea(
             child: AppButton(
               borderRadius: appSizer.w(10),
               color: AppColors.goldenAmber2,

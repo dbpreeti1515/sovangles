@@ -5,22 +5,18 @@ class UserOverviewModel {
 
   UserOverviewModel({this.status, this.message, this.data});
 
-  UserOverviewModel.fromJson(Map<String, dynamic> json) {
-    status = json['status'];
-    message = json['message'];
-    data = json['data'] != null
-        ? UserOverviewData.fromJson(json['data'])
-        : null;
+  factory UserOverviewModel.fromJson(Map<String, dynamic> json) {
+    return UserOverviewModel(
+      status: json['status'] as bool?,
+      message: json['message'] as String?,
+      data: json['data'] != null
+          ? UserOverviewData.fromJson(json['data'])
+          : null,
+    );
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['status'] = status;
-    data['message'] = message;
-    if (this.data != null) {
-      data['data'] = this.data!.toJson();
-    }
-    return data;
+    return {'status': status, 'message': message, 'data': data?.toJson()};
   }
 }
 
@@ -31,7 +27,7 @@ class UserOverviewData {
   String? trust;
   int? totalVotes;
   int? totalScore;
-  bool? identityVerified;
+  IdentityVerification? identityVerification;
   String? joiningDate;
   String? profileImage;
   Location? location;
@@ -44,45 +40,83 @@ class UserOverviewData {
     this.trust,
     this.totalVotes,
     this.totalScore,
-    this.identityVerified,
+    this.identityVerification,
     this.joiningDate,
     this.profileImage,
     this.location,
     this.maxPoints,
   });
 
-  UserOverviewData.fromJson(Map<String, dynamic> json) {
-    id = json['id'];
-    fullName = json['fullName'];
-    totalReports = json['totalReports'];
-    trust = json['trust'];
-    totalVotes = json['totalVotes'];
-    totalScore = json['totalScore'];
-    identityVerified = json['identityVerified'];
-    joiningDate = json['joiningDate'];
-    profileImage = json['profileImage'];
-    location = json['location'] != null
-        ? Location.fromJson(json['location'])
-        : null;
-    maxPoints = json['maxPoints'];
+  factory UserOverviewData.fromJson(Map<String, dynamic> json) {
+    return UserOverviewData(
+      id: json['id'] as String?,
+      fullName: json['fullName'] as String?,
+      totalReports: json['totalReports'] as int?,
+      trust: json['trust'] as String?,
+      totalVotes: json['totalVotes'] as int?,
+      totalScore: json['totalScore'] as int?,
+      identityVerification: json['identityVerification'] != null
+          ? IdentityVerification.fromJson(json['identityVerification'])
+          : null,
+      joiningDate: json['joiningDate'] as String?,
+      profileImage: json['profileImage'] as String?,
+      location: json['location'] != null
+          ? Location.fromJson(json['location'])
+          : null,
+      maxPoints: json['maxPoints'] as int?,
+    );
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['id'] = id;
-    data['fullName'] = fullName;
-    data['totalReports'] = totalReports;
-    data['trust'] = trust;
-    data['totalVotes'] = totalVotes;
-    data['totalScore'] = totalScore;
-    data['identityVerified'] = identityVerified;
-    data['joiningDate'] = joiningDate;
-    data['profileImage'] = profileImage;
-    if (location != null) {
-      data['location'] = location!.toJson();
-    }
-    data['maxPoints'] = maxPoints;
-    return data;
+    return {
+      'id': id,
+      'fullName': fullName,
+      'totalReports': totalReports,
+      'trust': trust,
+      'totalVotes': totalVotes,
+      'totalScore': totalScore,
+      'identityVerification': identityVerification?.toJson(),
+      'joiningDate': joiningDate,
+      'profileImage': profileImage,
+      'location': location?.toJson(),
+      'maxPoints': maxPoints,
+    };
+  }
+}
+
+class IdentityVerification {
+  String? status;
+  String? sessionId;
+  String? reason;
+  String? submittedAt;
+  String? reviewedAt;
+
+  IdentityVerification({
+    this.status,
+    this.sessionId,
+    this.reason,
+    this.submittedAt,
+    this.reviewedAt,
+  });
+
+  factory IdentityVerification.fromJson(Map<String, dynamic> json) {
+    return IdentityVerification(
+      status: json['status']?.toString(),
+      sessionId: json['sessionId']?.toString(),
+      reason: json['reason']?.toString(),
+      submittedAt: json['submittedAt']?.toString(),
+      reviewedAt: json['reviewedAt']?.toString(),
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'status': status,
+      'sessionId': sessionId,
+      'reason': reason,
+      'submittedAt': submittedAt,
+      'reviewedAt': reviewedAt,
+    };
   }
 }
 
@@ -92,15 +126,14 @@ class Location {
 
   Location({this.lng, this.lat});
 
-  Location.fromJson(Map<String, dynamic> json) {
-    lng = json['lng'];
-    lat = json['lat'];
+  factory Location.fromJson(Map<String, dynamic> json) {
+    return Location(
+      lng: (json['lng'] as num?)?.toDouble(),
+      lat: (json['lat'] as num?)?.toDouble(),
+    );
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['lng'] = lng;
-    data['lat'] = lat;
-    return data;
+    return {'lng': lng, 'lat': lat};
   }
 }

@@ -202,6 +202,7 @@ class EditProfileScreen extends StatelessWidget {
                         validator: (value) =>
                             Validator.validateName(value, context),
                         hintText: AppStrings.enterFullName(context),
+                        textCapitalization: TextCapitalization.words,
                         prefixIcon: Padding(
                           padding: EdgeInsets.symmetric(
                             horizontal: appSizer.w(12),

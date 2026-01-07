@@ -17,7 +17,7 @@ class LocationAccessScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final appSizer = AppSizer(context);
     final controller = Get.put(LocationAccessController());
-    
+
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: MobileStatusBar.darkBackgroundStyle,
       child: Scaffold(
@@ -57,12 +57,12 @@ class LocationAccessScreen extends StatelessWidget {
             ],
           ),
         ),
-        bottomNavigationBar: SafeArea(
-          child: Padding(
-            padding: EdgeInsets.symmetric(
-              horizontal: appSizer.w(20),
-              vertical: appSizer.h(30),
-            ),
+        bottomNavigationBar: Padding(
+          padding: EdgeInsets.symmetric(
+            horizontal: appSizer.w(20),
+            vertical: appSizer.h(30),
+          ),
+          child: SafeArea(
             child: Obx(
               () => AppButton(
                 borderRadius: appSizer.w(10),
