@@ -284,12 +284,16 @@ class MapController extends GetxController {
   /// Clears the pickup text field along with its map artifacts.
   void clearPickupSelection() {
     pickupController.clear();
+    locationMarkers.clear();
+    locationMarkers.refresh();
     _handlePickupCleared();
   }
 
   /// Clears the destination text field along with its map artifacts.
   void clearDestinationSelection() {
     destinationController.clear();
+    locationMarkers.clear();
+    locationMarkers.refresh();
     _handleDestinationCleared();
   }
 

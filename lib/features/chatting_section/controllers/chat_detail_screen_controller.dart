@@ -9,7 +9,6 @@ import '../../../data/data sources/local/user_prefrence.dart';
 import '../../../data/services/chat_service.dart';
 import '../../../utils/components/snackbar/app_snackbar.dart';
 import '../../sos_section/controllers/sos_controller.dart';
-import '../../sos_section/views/widgets/emergency_snackbar.dart';
 import '../chat_request/chat_request.dart';
 
 class ChatDetailScreenController extends GetxController {
@@ -26,6 +25,9 @@ class ChatDetailScreenController extends GetxController {
   RxList<ChatMessageModel> messages = <ChatMessageModel>[].obs;
   RxBool isLoading = false.obs;
   RxBool canSend = false.obs;
+  RxBool isChatEnded = false.obs;
+  RxBool isSosCancelled = false.obs;
+  RxString chatEndedMessage = ''.obs;
 
   late String myUserId;
   late String token;
@@ -153,6 +155,24 @@ class ChatDetailScreenController extends GetxController {
     // Listen for incoming messages
     socket.onMessageReceived = (message, fromUserId) {
       log("🔵 ChatDetailScreen: Message received: $message from $fromUserId");
+
+      // Check if this is our own message that we already added optimistically
+      if (fromUserId == myUserId) {
+        // Check if we already have this message (prevent duplicates)
+        final now = DateTime.now();
+        final hasDuplicate = messages.any((msg) {
+          if (msg.message != message || msg.isMe != true) return false;
+          final msgTime = msg.time ?? now;
+          final timeDiff = now.difference(msgTime).inSeconds;
+          return timeDiff < 5; // Within 5 seconds
+        });
+
+        if (hasDuplicate) {
+          log("🔵 ChatDetailScreen: Duplicate message detected, skipping");
+          return;
+        }
+      }
+
       messages.add(
         ChatMessageModel.fromSocketMessage(
           text: message,
@@ -162,15 +182,110 @@ class ChatDetailScreenController extends GetxController {
       );
       _scrollToBottom();
     };
+
+    // Listen for SOS cancelled event
+    socket.onSosCancelled = (eventPayload) {
+      try {
+        final eventChatRoomId = eventPayload['chatRoomId'] as String?;
+        final reason = eventPayload['reason'] as String?;
+        final message = eventPayload['message'] as String?;
+
+        // Only handle if this chat room matches and screen is open
+        if (eventChatRoomId == chatId &&
+            Get.isRegistered<ChatDetailScreenController>(tag: chatId)) {
+          log("🚫 ChatDetailScreen: SOS cancelled for chatId=$chatId");
+
+          isSosCancelled.value = true;
+          isChatEnded.value = true;
+
+          // Add system message to chat
+          final systemMessage =
+              message ??
+              (reason != null && reason.isNotEmpty
+                  ? "SOS cancelled. Reason: $reason"
+                  : "SOS has been cancelled");
+
+          chatEndedMessage.value = systemMessage;
+
+          messages.add(
+            ChatMessageModel.fromSocketMessage(
+              text: systemMessage,
+              isMe: false,
+              time: DateTime.now(),
+            ),
+          );
+
+          _updateCanSend();
+          _scrollToBottom();
+
+          // Show toast notification
+          Fluttertoast.showToast(
+            msg: systemMessage,
+            toastLength: Toast.LENGTH_LONG,
+            gravity: ToastGravity.CENTER,
+          );
+        }
+      } catch (err) {
+        log("❌ Error handling sos-cancelled event: $err");
+      }
+    };
+
+    // Listen for chat ended event
+    socket.onChatEnded = (eventPayload) {
+      try {
+        final eventChatRoomId = eventPayload['chatRoomId'] as String?;
+        final reason = eventPayload['reason'] as String?;
+        final message = eventPayload['message'] as String?;
+
+        // Only handle if this chat room matches and screen is open
+        if (eventChatRoomId == chatId &&
+            Get.isRegistered<ChatDetailScreenController>(tag: chatId)) {
+          log("🔚 ChatDetailScreen: Chat ended for chatId=$chatId");
+
+          isChatEnded.value = true;
+
+          // Add system message to chat
+          final systemMessage =
+              message ??
+              (reason != null && reason.isNotEmpty
+                  ? "Chat ended. Reason: $reason"
+                  : "Chat has ended");
+
+          chatEndedMessage.value = systemMessage;
+
+          messages.add(
+            ChatMessageModel.fromSocketMessage(
+              text: systemMessage,
+              isMe: false,
+              time: DateTime.now(),
+            ),
+          );
+
+          _updateCanSend();
+          _scrollToBottom();
+
+          // Show toast notification
+          Fluttertoast.showToast(
+            msg: systemMessage,
+            toastLength: Toast.LENGTH_LONG,
+            gravity: ToastGravity.CENTER,
+          );
+        }
+      } catch (err) {
+        log("❌ Error handling chat-ended event: $err");
+      }
+    };
   }
 
   void _updateCanSend() {
     canSend.value =
         messageController.text.trim().isNotEmpty &&
         socket.isSocketConnected() &&
-        socket.chatRoomId != null;
+        socket.chatRoomId != null &&
+        !isChatEnded.value &&
+        !isSosCancelled.value;
     log(
-      "🔵 ChatDetailScreen: Updated canSend=${canSend.value}, textNotEmpty=${messageController.text.trim().isNotEmpty}, connected=${socket.isSocketConnected()}, roomId=${socket.chatRoomId}",
+      "🔵 ChatDetailScreen: Updated canSend=${canSend.value}, textNotEmpty=${messageController.text.trim().isNotEmpty}, connected=${socket.isSocketConnected()}, roomId=${socket.chatRoomId}, chatEnded=${isChatEnded.value}, sosCancelled=${isSosCancelled.value}",
     );
   }
 
@@ -180,6 +295,17 @@ class ChatDetailScreenController extends GetxController {
 
     // Validate input
     if (text.isEmpty) return;
+
+    // Check if chat is ended or SOS is cancelled
+    if (isChatEnded.value || isSosCancelled.value) {
+      Fluttertoast.showToast(
+        msg: chatEndedMessage.value.isNotEmpty
+            ? chatEndedMessage.value
+            : "Chat has ended. You can no longer send messages.",
+        toastLength: Toast.LENGTH_SHORT,
+      );
+      return;
+    }
 
     log("🔵 ChatDetailScreen: Attempting to send message: $text");
 
@@ -218,20 +344,20 @@ class ChatDetailScreenController extends GetxController {
     _updateCanSend();
 
     // Optimistically add message to UI (will be confirmed by socket response)
-    // final optimisticMessage = ChatMessageModel.fromSocketMessage(
-    //   text: text,
-    //   isMe: true,
-    //   time: DateTime.now(),
-    // );
-    // messages.add(optimisticMessage);
-    //  _scrollToBottom();
+    final optimisticMessage = ChatMessageModel.fromSocketMessage(
+      text: text,
+      isMe: true,
+      time: DateTime.now(),
+    );
+    messages.add(optimisticMessage);
+    _scrollToBottom();
 
     // Send message via socket service
     final sent = socket.sendMessage(text, chatId);
 
     if (!sent) {
       // Remove optimistic message if send failed
-      //  messages.remove(optimisticMessage);
+      messages.remove(optimisticMessage);
       Fluttertoast.showToast(msg: "Message queued, will send shortly");
       log("⚠️ Message queued for later");
     } else {
@@ -253,6 +379,12 @@ class ChatDetailScreenController extends GetxController {
 
   @override
   void onClose() {
+    // Clean up socket callbacks to prevent memory leaks
+    socket.onSosCancelled = null;
+    socket.onChatEnded = null;
+    socket.onMessageReceived = null;
+    socket.onChatStarted = null;
+
     messageController.dispose();
     scrollController.dispose();
     messageFocusNode.dispose();

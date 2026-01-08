@@ -73,6 +73,53 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
       backgroundColor: AppColors.white1,
       body: Column(
         children: [
+          // Chat ended banner
+          Obx(() {
+            if (controller.isChatEnded.value ||
+                controller.isSosCancelled.value) {
+              return Container(
+                width: double.infinity,
+                padding: EdgeInsets.symmetric(
+                  horizontal: sizer.w(16),
+                  vertical: sizer.h(12),
+                ),
+                color: controller.isSosCancelled.value
+                    ? Colors.red.shade50
+                    : Colors.orange.shade50,
+                child: Row(
+                  children: [
+                    Icon(
+                      controller.isSosCancelled.value
+                          ? Icons.cancel_outlined
+                          : Icons.info_outline,
+                      color: controller.isSosCancelled.value
+                          ? Colors.red
+                          : Colors.orange,
+                      size: sizer.w(20),
+                    ),
+                    SizedBox(width: sizer.w(10)),
+                    Expanded(
+                      child: Text(
+                        controller.chatEndedMessage.value.isNotEmpty
+                            ? controller.chatEndedMessage.value
+                            : (controller.isSosCancelled.value
+                                  ? "SOS has been cancelled"
+                                  : "Chat has ended"),
+                        style: TextStyle(
+                          color: controller.isSosCancelled.value
+                              ? Colors.red.shade700
+                              : Colors.orange.shade700,
+                          fontSize: sizer.w(14),
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              );
+            }
+            return const SizedBox.shrink();
+          }),
           // CHAT LIST
           Expanded(
             child: Obx(() {
@@ -128,27 +175,43 @@ class _ChatInputBar extends StatelessWidget {
         ],
       ),
       child: SafeArea(
-        child: Row(
-          children: [
-            Expanded(
-              child: AppTextfield(
-                controller: controller.messageController,
-                focusNode: controller.messageFocusNode,
-                hintText: AppStrings.writeYourMessageHere(context),
+        child: Obx(() {
+          final isDisabled =
+              controller.isChatEnded.value || controller.isSosCancelled.value;
+
+          return Row(
+            children: [
+              Expanded(
+                child: AppTextfield(
+                  controller: controller.messageController,
+                  focusNode: controller.messageFocusNode,
+                  hintText: isDisabled
+                      ? "Chat has ended"
+                      : AppStrings.writeYourMessageHere(context),
+                  readOnly: isDisabled,
+                ),
               ),
-            ),
-            SizedBox(width: sizer.w(12)),
-            GestureDetector(
-              onTap: () {
-                controller.sendMessage();
-              },
-              child: CircleAvatar(
-                backgroundColor: AppColors.black,
-                child: SvgPicture.asset(AppSvgs.sendIcon),
+              SizedBox(width: sizer.w(12)),
+              GestureDetector(
+                onTap: isDisabled
+                    ? null
+                    : () {
+                        controller.sendMessage();
+                      },
+                child: CircleAvatar(
+                  backgroundColor: isDisabled ? Colors.grey : AppColors.black,
+                  child: SvgPicture.asset(
+                    AppSvgs.sendIcon,
+                    colorFilter: ColorFilter.mode(
+                      isDisabled ? Colors.white70 : Colors.white,
+                      BlendMode.srcIn,
+                    ),
+                  ),
+                ),
               ),
-            ),
-          ],
-        ),
+            ],
+          );
+        }),
       ),
     );
   }

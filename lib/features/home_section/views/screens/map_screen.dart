@@ -145,6 +145,7 @@ class _MapScreenState extends State<MapScreen> {
     log(
       "------------------------------------------------------${languageController.appLocale.value.languageCode}",
     );
+
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: sizer.w(18)),
       child: Container(
@@ -317,6 +318,7 @@ class _MapScreenState extends State<MapScreen> {
                                     // mapController.pickupController.clear();
                                     mapController.requestLocationPermission();
                                     mapController.animateToUserLocation();
+                             
                                   },
                                   icon: Icon(Icons.my_location),
                                   tooltip: AppStrings.myLocation(context),
