@@ -245,66 +245,72 @@ class _ChatListScreenState extends State<ChatListScreen> {
                     );
                   }
 
-                  return ListView.separated(
-                    padding: EdgeInsets.symmetric(horizontal: sizer.w(10)),
-                    separatorBuilder: (context, index) =>
-                        SizedBox(height: sizer.h(5)),
-                    itemCount:
-                        controller.pendingChatListModel.value?.data?.length ??
-                        0,
-                    itemBuilder: (context, index) {
-                      final participants = controller
-                          .pendingChatListModel
-                          .value
-                          ?.data?[index]
-                          .participants;
-
-                      Participants? appointedUser;
-                      if (participants != null && participants.isNotEmpty) {
-                        try {
-                          appointedUser = participants.firstWhere((user) {
-                            final userId = user.userId?.toString().trim() ?? '';
-                            final loggedId = loggedInUserId.toString().trim();
-                            return userId.isNotEmpty && userId != loggedId;
-                          });
-                        } catch (e,stackTrace) {
-                          // If no matching user found, use first participant
-                          log('error $e and $stackTrace }');
-                          appointedUser = participants.first;
-                        }
-                      }
-
-                      final ChatDataModel? chatIndex =
-                          controller.pendingChatListModel.value?.data?[index];
-                      return ChatTile(
-                        participant: appointedUser,
-                        isRequestList: true,
-                        message:
-                            controller
-                                .pendingChatListModel
-                                .value
-                                ?.data?[index]
-                                .lastMessage ??
-                            '',
-                        onTap: () {
-                          if (appointedUser?.userId != null &&
-                              chatIndex?.chatRoomId != null) {
-                            chatService.acceptChat(
-                              appointedUser!.userId!,
-                              chatIndex!.chatRoomId!,
-                            );
-                            context.push(
-                              AppConstants.chatScreenRoute,
-                              extra: {'chatId': chatIndex.chatRoomId!,
-                                'appointedUser': appointedUser
-
-                                ,
-                              },
-                            );
-                          }
-                        },
-                      );
+                  return RefreshIndicator(
+                    onRefresh: () async {
+                      await controller.getChatRequest('pending');
                     },
+                    color: AppColors.goldenAmber,
+                    child: ListView.separated(
+                      padding: EdgeInsets.symmetric(horizontal: sizer.w(10)),
+                      separatorBuilder: (context, index) =>
+                          SizedBox(height: sizer.h(5)),
+                      itemCount:
+                          controller.pendingChatListModel.value?.data?.length ??
+                          0,
+                      itemBuilder: (context, index) {
+                        final participants = controller
+                            .pendingChatListModel
+                            .value
+                            ?.data?[index]
+                            .participants;
+
+                        Participants? appointedUser;
+                        if (participants != null && participants.isNotEmpty) {
+                          try {
+                            appointedUser = participants.firstWhere((user) {
+                              final userId =
+                                  user.userId?.toString().trim() ?? '';
+                              final loggedId = loggedInUserId.toString().trim();
+                              return userId.isNotEmpty && userId != loggedId;
+                            });
+                          } catch (e, stackTrace) {
+                            // If no matching user found, use first participant
+                            log('error $e and $stackTrace }');
+                            appointedUser = participants.first;
+                          }
+                        }
+
+                        final ChatDataModel? chatIndex =
+                            controller.pendingChatListModel.value?.data?[index];
+                        return ChatTile(
+                          participant: appointedUser,
+                          isRequestList: true,
+                          message:
+                              controller
+                                  .pendingChatListModel
+                                  .value
+                                  ?.data?[index]
+                                  .lastMessage ??
+                              '',
+                          onTap: () {
+                            if (appointedUser?.userId != null &&
+                                chatIndex?.chatRoomId != null) {
+                              chatService.acceptChat(
+                                appointedUser!.userId!,
+                                chatIndex!.chatRoomId!,
+                              );
+                              context.push(
+                                AppConstants.chatScreenRoute,
+                                extra: {
+                                  'chatId': chatIndex.chatRoomId!,
+                                  'appointedUser': appointedUser,
+                                },
+                              );
+                            }
+                          },
+                        );
+                      },
+                    ),
                   );
                 }),
                 // Accepted Chat Tab (Page 1)
@@ -345,62 +351,70 @@ class _ChatListScreenState extends State<ChatListScreen> {
                     );
                   }
 
-                  return ListView.separated(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: sizer.w(10),
-                      vertical: sizer.h(8),
-                    ),
-                    separatorBuilder: (context, index) =>
-                        SizedBox(height: sizer.h(5)),
-                    itemCount:
-                        controller.activeChatListModel.value?.data?.length ?? 0,
-                    itemBuilder: (context, index) {
-                      final ChatDataModel? acceptedChatIndex =
-                          controller.activeChatListModel.value?.data?[index];
-                      final participants = controller
-                          .activeChatListModel
-                          .value
-                          ?.data?[index]
-                          .participants;
-
-                      Participants? appointedUser;
-                      if (participants != null && participants.isNotEmpty) {
-                        try {
-                          appointedUser = participants.firstWhere((user) {
-                            final userId = user.userId?.toString().trim() ?? '';
-                            final loggedId = loggedInUserId.toString().trim();
-                            return userId.isNotEmpty && userId != loggedId;
-                          });
-                        } catch (e) {
-                          // If no matching user found, use first participant
-                          appointedUser = participants.first;
-                        }
-                      }
-
-                      return ChatTile(
-                        participant: appointedUser,
-                        message: acceptedChatIndex?.lastMessage ?? '',
-                        onTap: () {
-                          if (acceptedChatIndex?.chatRoomId != null) {
-                            context
-                                .push(
-                                  AppConstants.chatScreenRoute,
-                                  extra: {
-                                    'chatId': acceptedChatIndex!.chatRoomId!,
-                                    'appointedUser': appointedUser,
-                                  },
-                                )
-                                .then((_) {
-                                  // Refresh the current tab when navigating back
-                                  if (mounted) {
-                                    controller.refreshCurrentTab();
-                                  }
-                                });
-                          }
-                        },
-                        isRequestList: false,
-                      );
+                  return RefreshIndicator(
+                    onRefresh: () async {
+                      await controller.getChatRequest('active');
                     },
+                    color: AppColors.goldenAmber,
+                    child: ListView.separated(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: sizer.w(10),
+                        vertical: sizer.h(8),
+                      ),
+                      separatorBuilder: (context, index) =>
+                          SizedBox(height: sizer.h(5)),
+                      itemCount:
+                          controller.activeChatListModel.value?.data?.length ??
+                          0,
+                      itemBuilder: (context, index) {
+                        final ChatDataModel? acceptedChatIndex =
+                            controller.activeChatListModel.value?.data?[index];
+                        final participants = controller
+                            .activeChatListModel
+                            .value
+                            ?.data?[index]
+                            .participants;
+
+                        Participants? appointedUser;
+                        if (participants != null && participants.isNotEmpty) {
+                          try {
+                            appointedUser = participants.firstWhere((user) {
+                              final userId =
+                                  user.userId?.toString().trim() ?? '';
+                              final loggedId = loggedInUserId.toString().trim();
+                              return userId.isNotEmpty && userId != loggedId;
+                            });
+                          } catch (e) {
+                            // If no matching user found, use first participant
+                            appointedUser = participants.first;
+                          }
+                        }
+
+                        return ChatTile(
+                          participant: appointedUser,
+                          message: acceptedChatIndex?.lastMessage ?? '',
+                          onTap: () {
+                            if (acceptedChatIndex?.chatRoomId != null) {
+                              context
+                                  .push(
+                                    AppConstants.chatScreenRoute,
+                                    extra: {
+                                      'chatId': acceptedChatIndex!.chatRoomId!,
+                                      'appointedUser': appointedUser,
+                                    },
+                                  )
+                                  .then((_) {
+                                    // Refresh the current tab when navigating back
+                                    if (mounted) {
+                                      controller.refreshCurrentTab();
+                                    }
+                                  });
+                            }
+                          },
+                          isRequestList: false,
+                        );
+                      },
+                    ),
                   );
                 }),
               ],

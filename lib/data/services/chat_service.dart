@@ -18,6 +18,8 @@ class ChatService {
   Function(String fromUserId)? onChatRequestReceived;
   Function(String chatRoomId)? onChatStarted;
   Function(String message, String fromUserId)? onMessageReceived;
+  Function(Map<String, dynamic>)? onSosCancelled;
+  Function(Map<String, dynamic>)? onChatEnded;
 
   final List<Map<String, dynamic>> _pendingMessages =
       []; // Store messages when not connected
@@ -91,6 +93,44 @@ class ChatService {
       if (message != null && fromUserId != null) {
         log("📩 New message received from $fromUserId: $message");
         _handleNewMessage(message, fromUserId);
+      }
+    });
+
+    // Listen for SOS cancelled event
+    socket.on('sos-cancelled', (data) {
+      try {
+        final eventPayload = data as Map<String, dynamic>?;
+        if (eventPayload != null) {
+          final sosId = eventPayload['sosId'] as String?;
+          final cancelledBy = eventPayload['cancelledBy'] as String?;
+          final reason = eventPayload['reason'] as String?;
+
+          log(
+            "🚫 SOS with ID $sosId was cancelled by $cancelledBy. Reason: $reason",
+          );
+          onSosCancelled?.call(eventPayload);
+        }
+      } catch (err) {
+        log("❌ Error handling sos-cancelled event: $err");
+      }
+    });
+
+    // Listen for chat ended event
+    socket.on('chat-ended', (data) {
+      try {
+        final eventPayload = data as Map<String, dynamic>?;
+        if (eventPayload != null) {
+          final sosId = eventPayload['sosId'] as String?;
+          final chatRoomId = eventPayload['chatRoomId'] as String?;
+          final status = eventPayload['status'] as String?;
+
+          log(
+            "🔚 Chat ended for SOS $sosId in room $chatRoomId. Status: $status",
+          );
+          onChatEnded?.call(eventPayload);
+        }
+      } catch (err) {
+        log("❌ Error handling chat-ended event: $err");
       }
     });
 
@@ -177,7 +217,7 @@ class ChatService {
 
   // Send a message to the chat room
   bool sendMessage(String message, String chatRoomId) {
-    if (isConnected && chatRoomId != null && userId != null) {
+    if (isConnected && userId != null) {
       socket.emit('send-message', {
         'chatRoomId': chatRoomId,
         'message': message,
