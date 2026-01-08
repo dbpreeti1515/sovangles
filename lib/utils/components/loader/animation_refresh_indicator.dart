@@ -43,6 +43,7 @@ class _LottiePullToRefreshState extends State<LottiePullToRefresh>
   }
 
   Future<void> _startRefresh() async {
+    if (!mounted) return;
     setState(() {
       hasTriggeredRefresh = true;
       isRefreshing = true;
@@ -50,10 +51,13 @@ class _LottiePullToRefreshState extends State<LottiePullToRefresh>
 
     await widget.onRefresh();
 
-    await Future.delayed(const Duration(milliseconds: 300));
+    if (!mounted) return;
+    // Removed artificial delay for faster UX
+    // await Future.delayed(const Duration(milliseconds: 300));
 
     _resetPull();
 
+    if (!mounted) return;
     setState(() {
       isRefreshing = false;
       hasTriggeredRefresh = false;
@@ -61,17 +65,22 @@ class _LottiePullToRefreshState extends State<LottiePullToRefresh>
   }
 
   void _resetPull() {
+    if (!mounted) return;
     final animation = Tween<double>(begin: pullExtent, end: 0).animate(
       CurvedAnimation(parent: _collapseController, curve: Curves.easeOut),
     );
 
     animation.addListener(() {
-      setState(() {
-        pullExtent = animation.value;
-      });
+      if (mounted) {
+        setState(() {
+          pullExtent = animation.value;
+        });
+      }
     });
 
-    _collapseController.forward(from: 0);
+    if (mounted) {
+      _collapseController.forward(from: 0);
+    }
   }
 
   @override
