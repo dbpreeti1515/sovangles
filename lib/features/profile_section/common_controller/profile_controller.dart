@@ -10,6 +10,7 @@ import 'package:sovangels/features/authentication/models/start_verrif_session.da
 
 import 'package:sovangels/features/profile_section/profile_repo/profile_repo.dart';
 import 'package:sovangels/features/profile_section/setting_section/controllers/notification_controller.dart';
+import 'package:sovangels/utils/constants/app_strings.dart';
 import 'package:sovangels/utils/routes/app_constants.dart';
 
 class ProfileController extends GetxController {
@@ -124,7 +125,7 @@ class ProfileController extends GetxController {
       }
     } catch (e) {
       Fluttertoast.showToast(
-        msg: "Session expired. Logging out...",
+        msg: AppStrings.sessionExpired(context),
         toastLength: Toast.LENGTH_SHORT,
         gravity: ToastGravity.BOTTOM,
       );
@@ -132,7 +133,7 @@ class ProfileController extends GetxController {
     }
     if (!logoutSuccessToastShown) {
       Fluttertoast.showToast(
-        msg: "Logout successfully!",
+        msg: AppStrings.logoutSuccess(context),
         toastLength: Toast.LENGTH_SHORT,
         gravity: ToastGravity.BOTTOM,
       );

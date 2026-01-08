@@ -68,7 +68,7 @@ class SelectLocationScreen extends StatelessWidget {
                         ),
                         decoration: InputDecoration(
                           border: InputBorder.none,
-                          hintText: AppStrings.chooseYourLocation(context),
+                          hintText: metroOnly ? AppStrings.chooseMetroLocation(context) : AppStrings.chooseYourLocation(context),
                         ),
                         style: GoogleFonts.montserrat(
                           fontSize: sizer.w(18),
@@ -92,25 +92,27 @@ class SelectLocationScreen extends StatelessWidget {
         child: SingleChildScrollView(
           child: Column(
             children: [
-              Obx(
-                () => ListTile(
-                  onTap: () async {
-                    final selected = await controller
-                        .requestLocationPermission();
-                    if (selected != null) {
-                      if (context.canPop()) context.pop(selected);
-                    }
-                  },
-                  leading: SvgPicture.asset(AppSvgs.currentLocation),
-                  title: controller.isLoading.value
-                      ? LoadingDots()
-                      : AppText(
-                          text: AppStrings.chooseCurrentLocation(context),
-                          fontSize: sizer.w(16),
-                          fontWeight: FontWeight.w500,
-                        ),
-                ),
-              ),
+              metroOnly
+                  ? SizedBox.shrink()
+                  : Obx(
+                      () => ListTile(
+                        onTap: () async {
+                          final selected = await controller
+                              .requestLocationPermission();
+                          if (selected != null) {
+                            if (context.canPop()) context.pop(selected);
+                          }
+                        },
+                        leading: SvgPicture.asset(AppSvgs.currentLocation),
+                        title: controller.isLoading.value
+                            ? LoadingDots()
+                            : AppText(
+                                text: AppStrings.chooseCurrentLocation(context),
+                                fontSize: sizer.w(16),
+                                fontWeight: FontWeight.w500,
+                              ),
+                      ),
+                    ),
 
               // CHOOSE ON MAP
               metroOnly

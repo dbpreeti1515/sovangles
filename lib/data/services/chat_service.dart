@@ -200,11 +200,30 @@ class ChatService {
 
   Completer<void>? _connectCompleter;
 
-  Future<void> waitUntilConnected() {
+  Future<void> waitUntilConnected({
+    Duration timeout = const Duration(seconds: 5),
+  }) async {
     if (isConnected) return Future.value();
 
     _connectCompleter ??= Completer<void>();
-    return _connectCompleter!.future;
+
+    // Add timeout to prevent indefinite waiting when offline
+    try {
+      await _connectCompleter!.future.timeout(
+        timeout,
+        onTimeout: () {
+          log(
+            "⏱ Socket connection timeout after ${timeout.inSeconds}s. Proceeding anyway.",
+          );
+          _connectCompleter = null; // Reset completer for next attempt
+          // Don't throw error, just return - app should continue
+        },
+      );
+    } catch (e) {
+      log("⚠️ Error waiting for socket connection: $e");
+      _connectCompleter = null;
+      // Don't rethrow - allow app to continue
+    }
   }
 
   // Function to handle receiving new messages

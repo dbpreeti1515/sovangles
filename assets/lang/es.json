@@ -346,5 +346,8 @@
     "pullDownToRefresh": "Tira hacia abajo para actualizar",
     "cannotAddYourOwnPhoneNumber": "No puedes agregar tu propio número.",
     "phoneNumberAlreadyExistsInEmergencyContacts": "Este número ya está agregado.",
-    "search": "Buscar"
+    "search": "Buscar",
+    "chooseMetroLocation": "Seleccionar ubicación de metro",
+    "sessionExpired": "Sesión expirada. Cerrando sesión...",
+    "logoutSuccess": "Cierre de sesión exitoso!"
 }

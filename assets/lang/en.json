@@ -346,5 +346,8 @@
   "pullDownToRefresh": "Pull down to refresh",
   "cannotAddYourOwnPhoneNumber": "You can't add your own number.",
   "phoneNumberAlreadyExistsInEmergencyContacts": "This number is already added.",
-  "search": "Search"
+  "search": "Search",
+  "chooseMetroLocation": "Choose Metro Location",
+  "sessionExpired": "Session expired. Logging out...",
+  "logoutSuccess": "Logout successfully!"
 }

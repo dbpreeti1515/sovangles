@@ -99,7 +99,8 @@ class _HomeScreenState extends State<HomeScreen> {
               initialCameraPosition: CameraPosition(
                 target:
                     mapController.userLocation.value ??
-                    HomeScreenController.defaultLocation,
+                    mapController.defaultLocation.value ??
+                    LatLng(22.7196, 75.8577),
                 zoom: mapController.zoom.value,
               ),
               webCameraControlPosition: WebCameraControlPosition.bottomLeft,

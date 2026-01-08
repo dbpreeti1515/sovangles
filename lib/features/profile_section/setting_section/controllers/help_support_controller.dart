@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:sovangels/features/bottom_bar/controllers/bottom_bar_controller.dart';
 import 'package:sovangels/features/profile_section/profile_repo/profile_repo.dart';
 import 'package:sovangels/utils/components/dialogue/app_dialogue.dart';
+import 'package:sovangels/utils/constants/app_strings.dart';
 import 'package:sovangels/utils/routes/app_constants.dart';
 
 class HelpSupportController extends GetxController {
@@ -28,6 +29,11 @@ class HelpSupportController extends GetxController {
         if (context.mounted) {
           AppDialogue.helpAndSupportDialog(
             context,
+            title: AppStrings.thankYouForReachingOut(context),
+            description:
+                AppStrings.weHaveReceivedYourMessageAndWillGetBackToYouSoonYourFeedbackIsImportantToUs(
+                  context,
+                ),
             onTap: () {
               final BottomBarController bottomController = Get.find();
               bottomController.changeTab(0);

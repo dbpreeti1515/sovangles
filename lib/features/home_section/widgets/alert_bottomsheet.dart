@@ -6,7 +6,6 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:sovangels/features/bottom_bar/controllers/bottom_bar_controller.dart';
 import 'package:sovangels/features/home_section/controllers/alert_controller.dart';
 import 'package:sovangels/features/home_section/controllers/map_controller.dart';
 import 'package:sovangels/features/home_section/models/nearby_alerts_model.dart';
@@ -19,7 +18,6 @@ import 'package:sovangels/utils/constants/app_svgs.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:sovangels/utils/routes/app_constants.dart';
 
-import '../../../data/data sources/local/user_prefrence.dart';
 import '../../../data/services/chat_service.dart';
 import '../../../utils/constants/enums.dart';
 import '../../chatting_section/Model/chatListModel.dart';
@@ -165,9 +163,9 @@ class AlertBottomSheet {
         AppColors.red; // {isActive ? AppColors.red : AppColors.lightGreen;}
     final Color distanceColor =
         AppColors.red; // {isActive ? AppColors.red : AppColors.lightGreen;}
-    final bottomBarController = Get.put(BottomBarController());
+    // final bottomBarController = Get.put(BottomBarController());
     final distance = controller.calculateDistance(alert);
-    final chatService = ChatService.instance;
+    // final chatService = ChatService.instance;
     Widget buildChatActionButton({
       required NearbyAlertUser alert,
       required BuildContext context,
@@ -311,7 +309,7 @@ class AlertBottomSheet {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     AppText(
-                      text: alert.fullName.toString().capitalize??'',
+                      text: alert.fullName.toString().capitalize ?? '',
                       fontSize: sizer.w(14),
                       fontWeight: FontWeight.w500,
                       color: AppColors.black,

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sovangels/features/home_section/controllers/current_user_controller.dart';
@@ -13,7 +14,6 @@ import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:sovangels/utils/components/dashed_border/dashed_border.dart';
 import 'package:sovangels/features/profile_section/overview_section/views/widgets/reports_container.dart';
-import 'package:sovangels/utils/components/snackbar/app_snackbar.dart';
 
 class OverviewTab extends StatelessWidget {
   final AppSizer sizer;
@@ -409,7 +409,11 @@ class OverviewTab extends StatelessWidget {
                               : AppStrings.yourIdIsNotVerifiedPleaseVerifyYourId(
                                   context,
                                 );
-                          AppSnackBar.showToast(message: message);
+                          Fluttertoast.showToast(
+                            msg: message,
+                            toastLength: Toast.LENGTH_SHORT,
+                            gravity: ToastGravity.BOTTOM,
+                          );
                         } else {
                           context.push(
                             AppConstants.verifyIdScreen,

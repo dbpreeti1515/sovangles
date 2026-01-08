@@ -109,7 +109,7 @@ class IncidentSheetController extends GetxController {
       }
     } catch (_) {
       supportStatusById[reportId] = previous;
-      Fluttertoast.showToast(msg: 'Failed to like report. Please try again.');
+      // Fluttertoast.showToast(msg: 'Failed to like report. Please try again.');
     } finally {
       liking.remove(reportId);
     }
@@ -137,9 +137,9 @@ class IncidentSheetController extends GetxController {
       }
     } catch (_) {
       supportStatusById[reportId] = previous;
-      Fluttertoast.showToast(
-        msg: 'Failed to dislike report. Please try again.',
-      );
+      // Fluttertoast.showToast(
+      //   msg: 'Failed to dislike report. Please try again.',
+      // );
     } finally {
       disliking.remove(reportId);
     }
