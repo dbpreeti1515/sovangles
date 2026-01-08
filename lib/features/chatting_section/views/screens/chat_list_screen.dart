@@ -15,6 +15,7 @@ import 'package:sovangels/utils/routes/app_constants.dart';
 
 import '../../../../data/data sources/local/user_prefrence.dart';
 import '../../../../data/services/chat_service.dart';
+import '../../../../utils/components/loader/animation_refresh_indicator.dart';
 import '../../Model/chatListModel.dart';
 
 class ChatListScreen extends StatefulWidget {
@@ -245,11 +246,11 @@ class _ChatListScreenState extends State<ChatListScreen> {
                     );
                   }
 
-                  return RefreshIndicator(
+                  return LottiePullToRefresh(
                     onRefresh: () async {
                       await controller.getChatRequest('pending');
                     },
-                    color: AppColors.goldenAmber,
+                  //  color: AppColors.goldenAmber,
                     child: ListView.separated(
                       padding: EdgeInsets.symmetric(horizontal: sizer.w(10)),
                       separatorBuilder: (context, index) =>
@@ -351,11 +352,11 @@ class _ChatListScreenState extends State<ChatListScreen> {
                     );
                   }
 
-                  return RefreshIndicator(
+                  return LottiePullToRefresh(
                     onRefresh: () async {
                       await controller.getChatRequest('active');
                     },
-                    color: AppColors.goldenAmber,
+
                     child: ListView.separated(
                       padding: EdgeInsets.symmetric(
                         horizontal: sizer.w(10),
