@@ -757,9 +757,18 @@ class AppStrings {
   static String cannotAddYourOwnPhoneNumber(BuildContext context) =>
       _translate(context, 'cannotAddYourOwnPhoneNumber');
 
-  static String phoneNumberAlreadyExistsInEmergencyContacts(BuildContext context) =>
-      _translate(context, 'phoneNumberAlreadyExistsInEmergencyContacts');
+  static String phoneNumberAlreadyExistsInEmergencyContacts(
+    BuildContext context,
+  ) => _translate(context, 'phoneNumberAlreadyExistsInEmergencyContacts');
 
-  static String search(BuildContext context) =>
-      _translate(context, 'search');
+  static String search(BuildContext context) => _translate(context, 'search');
+
+  static String chooseMetroLocation(BuildContext context) =>
+      _translate(context, 'chooseMetroLocation');
+
+  // --- Profile Controller ---
+  static String sessionExpired(BuildContext context) =>
+      _translate(context, 'sessionExpired');
+  static String logoutSuccess(BuildContext context) =>
+      _translate(context, 'logoutSuccess');
 }

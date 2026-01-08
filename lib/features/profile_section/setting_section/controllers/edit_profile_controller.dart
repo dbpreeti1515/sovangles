@@ -20,7 +20,6 @@ class EditProfileController extends GetxController {
   final ImagePicker imagePicker = ImagePicker();
 
   // ---------------------------- Form Key ----------------------------
-  // final formKey = GlobalKey<FormState>();
 
   // ---------------------------- Text Editing Controllers ----------------------------
   final TextEditingController nameController = TextEditingController();

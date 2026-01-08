@@ -124,9 +124,9 @@ class LoginScreenController extends GetxController {
       }
     } catch (e, stackTrace) {
       log("Error: $stackTrace");
-      Fluttertoast.showToast(
-        msg: e.toString().replaceAll("Error during communication", ""),
-      );
+      // Fluttertoast.showToast(
+      //   msg: e.toString().replaceAll("Error during communication", ""),
+      // );
     } finally {
       context.loaderOverlay.hide();
     }

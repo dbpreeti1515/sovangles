@@ -35,7 +35,9 @@ class HelpSupportScreen extends StatelessWidget {
         body: Obx(
           () => controller.isSubmitting.value
               ? Center(
-                  child: CircularProgressIndicator(color: AppColors.primary),
+                  child: CircularProgressIndicator(
+                    color: AppColors.goldenAmber,
+                  ),
                 )
               : SafeArea(
                   child: SingleChildScrollView(

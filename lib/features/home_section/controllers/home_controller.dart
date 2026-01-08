@@ -34,17 +34,12 @@ class HomeScreenController extends GetxController {
   //---------------------------- Rx Variables ----------------------------------
   final RxSet<Marker> markers = <Marker>{}.obs; // markers for the map
   final RxBool isLoading = false.obs; // for manage a loading state
-  final Rx<LatLng?> userLocation = Rx<LatLng?>(
-    LatLng(22.7196, 75.8577),
-  ); // user location (also used for initial map position)
+  final Rx<LatLng?> userLocation = Rx<LatLng?>(null);
   final RxBool isSearchLocation = false.obs; // is search location
   final RxDouble zoom = 14.0.obs; // zoom
 
   // Default fallback location (used when user location is not available)
-  static const LatLng defaultLocation = LatLng(
-    22.7196,
-    75.8577,
-  ); // Indore, India
+  final Rx<LatLng?> defaultLocation = Rx<LatLng?>(LatLng(22.7196, 75.8577));
 
   // Rx variables to hold the custom icons for different colors
   Rx<BitmapDescriptor?> customIconRed = Rx<BitmapDescriptor?>(
@@ -87,7 +82,6 @@ class HomeScreenController extends GetxController {
       log("Custom marker icons loaded successfully (Red, Orange, Yellow).");
       // If markers are added before this, we need to refresh them
       if (userLocation.value != null) {
-        // addUserLocationMarker();
         if (context.mounted) {
           addHeatmapMarkers(context);
         }
@@ -149,27 +143,30 @@ class HomeScreenController extends GetxController {
   Future<void> _getCurrentLocation(BuildContext context) async {
     try {
       isLoading.value = false;
+
       final position = await Geolocator.getCurrentPosition(
         desiredAccuracy: LocationAccuracy.high,
       );
+
       final latLng = LatLng(position.latitude, position.longitude);
       userLocation.value = latLng;
-      await updateUserCurrentLocation();
 
-      // addUserLocationMarker();
+      // 🔥 MOVE CAMERA TO USER LOCATION
+      if (googleMapController.value != null) {
+        await googleMapController.value!.animateCamera(
+          CameraUpdate.newCameraPosition(
+            CameraPosition(target: latLng, zoom: zoom.value),
+          ),
+        );
+      }
+
+      // 🔁 Continue your existing logic
+      await updateUserCurrentLocation();
       await getReportNearby();
 
       if (context.mounted) {
         addHeatmapMarkers(context);
       }
-      print(
-        "*************************heatmapPoints: ${heatmapPoints.length} ${heatmapPoints.toString()}",
-      );
-      // await animateToUserLocation();
-
-      // Update user location on server after successfully getting location
-
-      // Fetch nearby reports
     } catch (e, stackTrace) {
       log("Error: $e");
       log("StackTrace: $stackTrace");
