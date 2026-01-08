@@ -4,7 +4,11 @@ import 'package:get_storage/get_storage.dart';
 import 'package:sovangels/utils/validators/validators.dart';
 
 class LanguageController extends GetxController {
-  final GetStorage storage = GetStorage();
+  late final GetStorage storage;
+
+  LanguageController({GetStorage? storage}) {
+    this.storage = storage ?? GetStorage();
+  }
   var selectedLanguageIndex = 0.obs;
   var selectedLanguage = ''.obs;
   var isLoading = false.obs;

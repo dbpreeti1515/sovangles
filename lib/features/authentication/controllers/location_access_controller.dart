@@ -10,61 +10,76 @@ import 'package:sovangels/utils/constants/app_strings.dart';
 class LocationAccessController extends GetxController {
   final RxBool isLoading = false.obs;
 
+  @visibleForTesting
+  Future<bool> isLocationServiceEnabled() {
+    return Geolocator.isLocationServiceEnabled();
+  }
+
+  @visibleForTesting
+  Future<PermissionStatus> requestPermission() {
+    return Permission.location.request();
+  }
+
+  @visibleForTesting
+  void showToast(String msg) {
+    Fluttertoast.showToast(
+      msg: msg,
+      toastLength: Toast.LENGTH_SHORT,
+      gravity: ToastGravity.BOTTOM,
+    );
+  }
+
+  @visibleForTesting
+  void goRoute(BuildContext context, String route) {
+    context.go(route);
+  }
+
+  @visibleForTesting
+  Future<bool> openSettings() {
+    return openAppSettings();
+  }
+
   /// Requests location permission and handles navigation
   Future<void> requestLocationPermission(BuildContext context) async {
     try {
       isLoading.value = true;
 
       // Check if location services are enabled
-      final serviceEnabled = await Geolocator.isLocationServiceEnabled();
+      final serviceEnabled = await isLocationServiceEnabled();
       if (!serviceEnabled) {
         if (context.mounted) {
-          Fluttertoast.showToast(
-            msg: AppStrings.pleaseEnableLocationServicesToContinue(context),
-            toastLength: Toast.LENGTH_SHORT,
-            gravity: ToastGravity.BOTTOM,
-          );
+          showToast(AppStrings.pleaseEnableLocationServicesToContinue(context));
         }
         isLoading.value = false;
         return;
       }
 
       // Request location permission
-      final status = await Permission.location.request();
+      final status = await requestPermission();
 
       if (status.isGranted) {
         // Permission granted, navigate to home screen
         if (context.mounted) {
-          context.go(AppConstants.bottomBarRoute);
+          goRoute(context, AppConstants.bottomBarRoute);
         }
       } else if (status.isPermanentlyDenied) {
         // Permission permanently denied, open settings
         if (context.mounted) {
-          Fluttertoast.showToast(
-            msg: AppStrings.pleaseEnableLocationPermissionFromSettings(context),
-            toastLength: Toast.LENGTH_SHORT,
-            gravity: ToastGravity.BOTTOM,
+          showToast(
+            AppStrings.pleaseEnableLocationPermissionFromSettings(context),
           );
         }
-        await openAppSettings();
+        await openSettings();
       } else {
         // Permission denied (not permanently)
         if (context.mounted) {
-          Fluttertoast.showToast(
-            msg: AppStrings.locationPermissionRequired(context),
-            toastLength: Toast.LENGTH_SHORT,
-            gravity: ToastGravity.BOTTOM,
-          );
+          showToast(AppStrings.locationPermissionRequired(context));
         }
       }
     } catch (e) {
       debugPrint('Error requesting location permission: $e');
       if (context.mounted) {
-        Fluttertoast.showToast(
-          msg: AppStrings.failedToRequestLocationPermission(context),
-          toastLength: Toast.LENGTH_SHORT,
-          gravity: ToastGravity.BOTTOM,
-        );
+        showToast(AppStrings.failedToRequestLocationPermission(context));
       }
     } finally {
       isLoading.value = false;

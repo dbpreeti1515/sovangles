@@ -17,11 +17,16 @@ import 'package:sovangels/features/home_section/models/route_report_model.dart';
 class MapController extends GetxController {
   // -------------------------Context------------------------------
   BuildContext? context;
-  MapController({this.context});
 
   // --------------Instance Variables --------------
-  final Dio dio = Dio();
-  final HomeRepo userRepo = HomeRepo();
+  // --------------Instance Variables --------------
+  late final Dio dio;
+  late final HomeRepo userRepo;
+
+  MapController({this.context, Dio? dio, HomeRepo? userRepo}) {
+    this.dio = dio ?? Dio();
+    this.userRepo = userRepo ?? HomeRepo();
+  }
 
   // --------------------------Controllers --------------------------
 
@@ -59,6 +64,11 @@ class MapController extends GetxController {
 
   final RxList<RouteReportData> routeReportData = <RouteReportData>[].obs;
 
+  final RxString routeDistance = ''.obs; // Distance for selected route
+  final RxString routeDuration = ''.obs; // Duration for selected route
+  final Map<String, Map<String, String>> routeDetails =
+      {}; // Stores {distance, duration} for each routeId
+
   final Map<String, List<LatLng>> routePoints =
       {}; // Map of route IDs to their decoded coordinate points
   final Map<String, Polyline> basePolylines =
@@ -90,29 +100,47 @@ class MapController extends GetxController {
 
   // ******************************** Helper Methods ********************************
 
+  @visibleForTesting
+  void showToast(String msg) {
+    Fluttertoast.showToast(
+      msg: msg,
+      toastLength: Toast.LENGTH_SHORT,
+      gravity: ToastGravity.BOTTOM,
+    );
+  }
+
+  @visibleForTesting
+  Future<Position> getCurrentPosition() async {
+    return await Geolocator.getCurrentPosition(
+      desiredAccuracy: LocationAccuracy.high,
+    );
+  }
+
+  @visibleForTesting
+  Future<List<Placemark>> getPlacemarks(double lat, double lng) async {
+    return await placemarkFromCoordinates(lat, lng);
+  }
+
+  @visibleForTesting
+  Future<PermissionStatus> requestPermission() async {
+    return await Permission.location.request();
+  }
+
   // location permission
   Future<void> requestLocationPermission() async {
     try {
-      final status = await Permission.location.request();
+      final status = await requestPermission();
       if (status.isGranted) {
         await _getCurrentLocation();
       } else {
         if (context != null) {
-          Fluttertoast.showToast(
-            msg: AppStrings.locationPermissionRequired(context!),
-            toastLength: Toast.LENGTH_SHORT,
-            gravity: ToastGravity.BOTTOM,
-          );
+          showToast(AppStrings.locationPermissionRequired(context!));
         }
       }
     } catch (e) {
       debugPrint('Error requesting location permission: $e');
       if (context != null) {
-        Fluttertoast.showToast(
-          msg: AppStrings.failedToRequestLocationPermission(context!),
-          toastLength: Toast.LENGTH_SHORT,
-          gravity: ToastGravity.BOTTOM,
-        );
+        showToast(AppStrings.failedToRequestLocationPermission(context!));
       }
     }
   }
@@ -122,9 +150,7 @@ class MapController extends GetxController {
     try {
       isLoading.value = true;
 
-      final position = await Geolocator.getCurrentPosition(
-        desiredAccuracy: LocationAccuracy.high,
-      );
+      final position = await getCurrentPosition();
 
       final latLng = LatLng(position.latitude, position.longitude);
       userLocation.value = latLng;
@@ -160,11 +186,7 @@ class MapController extends GetxController {
       }
 
       debugPrint('Using default location (Indore) as fallback');
-      Fluttertoast.showToast(
-        msg: 'Using default location (Indore)',
-        toastLength: Toast.LENGTH_SHORT,
-        gravity: ToastGravity.BOTTOM,
-      );
+      showToast('Using default location (Indore)');
     } finally {
       isLoading.value = false;
     }
@@ -173,7 +195,7 @@ class MapController extends GetxController {
   // set current address into textfield
   Future<void> _setCurrentAddress(LatLng position) async {
     try {
-      final placemarks = await placemarkFromCoordinates(
+      final placemarks = await getPlacemarks(
         position.latitude,
         position.longitude,
       );
@@ -350,6 +372,9 @@ class MapController extends GetxController {
     polylines
       ..clear()
       ..refresh();
+    routeDistance.value = '';
+    routeDuration.value = '';
+    routeDetails.clear();
   }
   // -------------------------- Route Management --------------------------
 
@@ -413,10 +438,10 @@ class MapController extends GetxController {
         return;
       }
 
-      // Process routes
       final Map<String, List<LatLng>> newRoutePoints = {};
       final Map<String, Polyline> newBasePolylines = {};
       final Map<String, String> newRouteEncodedPolylines = {};
+      final Map<String, Map<String, String>> newRouteDetails = {};
 
       int colorIndex = 0;
 
@@ -430,6 +455,18 @@ class MapController extends GetxController {
         final id = 'route_$colorIndex';
         newRoutePoints[id] = decodedPoints;
         newRouteEncodedPolylines[id] = polylinePoints;
+
+        // Extract distance and duration
+        final legs = route['legs'] as List?;
+        if (legs != null && legs.isNotEmpty) {
+          final firstLeg = legs[0] as Map?;
+          final distance = firstLeg?['distance']?['text'] ?? '';
+          final duration = firstLeg?['duration']?['text'] ?? '';
+          newRouteDetails[id] = {
+            'distance': distance as String,
+            'duration': duration as String,
+          };
+        }
 
         newBasePolylines[id] = Polyline(
           polylineId: PolylineId(id),
@@ -466,6 +503,17 @@ class MapController extends GetxController {
       routeEncodedPolylines
         ..clear()
         ..addAll(newRouteEncodedPolylines);
+      routeDetails
+        ..clear()
+        ..addAll(newRouteDetails);
+
+      // Set initial distance/duration if a route is selected
+      if (selectedRouteId.value.isNotEmpty &&
+          routeDetails.containsKey(selectedRouteId.value)) {
+        routeDistance.value = routeDetails[selectedRouteId.value]!['distance']!;
+        routeDuration.value = routeDetails[selectedRouteId.value]!['duration']!;
+      }
+
       incidentPolylines.clear();
       incidentCircles.clear();
 
@@ -548,6 +596,12 @@ class MapController extends GetxController {
 
     final previousRouteId = selectedRouteId.value;
     selectedRouteId.value = routeId;
+
+    // Update distance and duration
+    if (routeDetails.containsKey(routeId)) {
+      routeDistance.value = routeDetails[routeId]!['distance']!;
+      routeDuration.value = routeDetails[routeId]!['duration']!;
+    }
 
     // Fetch report routes for the newly selected route
     if (routeEncodedPolylines.containsKey(routeId)) {

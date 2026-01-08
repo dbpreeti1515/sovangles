@@ -6,6 +6,13 @@ import '../Model/chatListModel.dart';
 import '../chat_request/chat_request.dart';
 
 class ChatScreenController extends GetxController {
+  // -----------------------Dependency Injection----------------------
+  late final ChatRequestRepo chatRequestRepo;
+
+  ChatScreenController({ChatRequestRepo? chatRequestRepo}) {
+    this.chatRequestRepo = chatRequestRepo ?? ChatRequestRepo();
+  }
+
   // -----------------------Controllers----------------------
   final AlertController alertController = Get.put(AlertController());
 
@@ -76,7 +83,7 @@ class ChatScreenController extends GetxController {
       activeChatListModel.value = null;
     }
     try {
-      final response = await ChatRequestRepo().getChatRequest(status);
+      final response = await chatRequestRepo.getChatRequest(status);
       isLoaded.value = true;
       if (response['status'] == true) {
         if (status == 'pending') {

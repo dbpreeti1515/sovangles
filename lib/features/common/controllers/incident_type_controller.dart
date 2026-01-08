@@ -10,7 +10,10 @@ class IncidentTypeController extends GetxController {
   final RxBool isLoading = false.obs;
 
   // ******************* Dependency Injection *******************
-  final CommonRepo commonRepo = CommonRepo();
+  final CommonRepo commonRepo;
+
+  IncidentTypeController({CommonRepo? repo})
+    : commonRepo = repo ?? CommonRepo();
 
   // ******************* Api Methods *******************
   Future<void> getIncidentTypes() async {

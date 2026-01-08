@@ -15,8 +15,22 @@ class HelpSupportController extends GetxController {
   // ------------------------------ Rx Variables ------------------------------
   final RxBool isSubmitting = false.obs;
 
-  // ------------------------------ Repositories ------------------------------
-  final ProfileRepo profileRepo = ProfileRepo();
+  // ------------------------------ Dependency Injection ------------------------------
+  late final ProfileRepo profileRepo;
+
+  HelpSupportController({ProfileRepo? profileRepo}) {
+    this.profileRepo = profileRepo ?? ProfileRepo();
+  }
+
+  @visibleForTesting
+  void showToast(String msg) {
+    Fluttertoast.showToast(msg: msg);
+  }
+
+  @visibleForTesting
+  void showSuccessDialog(BuildContext context, VoidCallback onTap) {
+    AppDialogue.helpAndSupportDialog(context, onTap: onTap);
+  }
 
   // ------------------------------ API Calls ------------------------------
   Future<void> submitQuery(BuildContext context) async {
@@ -26,19 +40,16 @@ class HelpSupportController extends GetxController {
       final response = await profileRepo.helpAndSupport(body);
       if (response['status'] == true) {
         if (context.mounted) {
-          AppDialogue.helpAndSupportDialog(
-            context,
-            onTap: () {
-              final BottomBarController bottomController = Get.find();
-              bottomController.changeTab(0);
-              context.go(AppConstants.bottomBarRoute);
-              messegeController.clear();
-            },
-          );
+          showSuccessDialog(context, () {
+            final BottomBarController bottomController = Get.find();
+            bottomController.changeTab(0);
+            context.go(AppConstants.bottomBarRoute);
+            messegeController.clear();
+          });
         }
       } else {
         if (context.mounted) {
-          Fluttertoast.showToast(msg: response['message']);
+          showToast(response['message'] ?? 'Error');
         }
       }
     } catch (e) {

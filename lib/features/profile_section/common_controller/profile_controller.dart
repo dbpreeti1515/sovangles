@@ -35,8 +35,55 @@ class ProfileController extends GetxController {
   }
 
   // ***********************Dependency Injection**************************
-  final UserPreferences prefs = UserPreferences();
-  final ProfileRepo profileRepo = ProfileRepo();
+  late final UserPreferences prefs;
+  late final ProfileRepo profileRepo;
+
+  ProfileController({UserPreferences? prefs, ProfileRepo? profileRepo}) {
+    this.prefs = prefs ?? UserPreferences();
+    this.profileRepo = profileRepo ?? ProfileRepo();
+  }
+
+  @visibleForTesting
+  void showToast(String msg) {
+    Fluttertoast.showToast(
+      msg: msg,
+      toastLength: Toast.LENGTH_SHORT,
+      gravity: ToastGravity.BOTTOM,
+    );
+  }
+
+  @visibleForTesting
+  void showLoader(BuildContext context) {
+    context.loaderOverlay.show();
+  }
+
+  @visibleForTesting
+  void hideLoader(BuildContext context) {
+    context.loaderOverlay.hide();
+  }
+
+  @visibleForTesting
+  Future<dynamic> pushRoute(
+    BuildContext context,
+    String route, {
+    Object? extra,
+  }) {
+    return context.push(route, extra: extra);
+  }
+
+  @visibleForTesting
+  void goRoute(BuildContext context, String route) {
+    context.go(route);
+  }
+
+  @visibleForTesting
+  void animatePage(int index) {
+    pageController.animateToPage(
+      index,
+      duration: const Duration(milliseconds: 250),
+      curve: Curves.easeInOut,
+    );
+  }
 
   // ------------------------- Helper Functions-------------------------------
 
@@ -44,11 +91,7 @@ class ProfileController extends GetxController {
   void changeTab(int index, {bool fromPage = false}) {
     selectedTab.value = index;
     if (!fromPage) {
-      pageController.animateToPage(
-        index,
-        duration: const Duration(milliseconds: 250),
-        curve: Curves.easeInOut,
-      );
+      animatePage(index);
     }
   }
 
@@ -59,7 +102,7 @@ class ProfileController extends GetxController {
   // verrif verification logic
   Future<void> startVerificationFlow(BuildContext context) async {
     try {
-      context.loaderOverlay.show();
+      showLoader(context);
 
       final response = await profileRepo.startVeriffSession();
       final value = CreateSessionModel.fromJson(response);
@@ -69,10 +112,11 @@ class ProfileController extends GetxController {
         log('************************** $sessionUrl');
         log('************************** $response');
 
-        context.loaderOverlay.hide();
+        hideLoader(context);
 
         // Open WebView
-        final result = await context.push(
+        final result = await pushRoute(
+          context,
           AppConstants.veriffWebViewRoute,
           extra: {"sessionUrl": sessionUrl},
         );
@@ -81,104 +125,83 @@ class ProfileController extends GetxController {
           log("✅ WebView closed, start polling...");
           if (isUserVerified.value == true) {
             if (context.mounted) {
-              Fluttertoast.showToast(
-                msg: "Verification completed successfully",
-              );
+              showToast("Verification completed successfully");
               Future.delayed(const Duration(seconds: 2), () {
                 context.pop();
               });
             }
           } else {
-            Fluttertoast.showToast(
-              msg: "Verification Failed/Rejected , Please try again",
-            );
+            showToast("Verification Failed/Rejected , Please try again");
           }
         } else {
           log("❌ Verification WebView cancelled or failed");
         }
       } else {
-        context.loaderOverlay.hide();
+        hideLoader(context);
       }
     } catch (e, s) {
-      context.loaderOverlay.hide();
+      hideLoader(context);
       log("❌ Error: $e $s");
     }
   }
 
   // Logout
   Future<void> logout(BuildContext context) async {
-    context.loaderOverlay.show();
+    showLoader(context);
     bool logoutSuccessToastShown = false;
     String deviceToken = await prefs.getToken() ?? '';
     try {
       final body = {"deviceToken": deviceToken};
 
       final response = await profileRepo.logout(body);
+
       if (response['status'] == true) {
-        Fluttertoast.showToast(
-          msg: response['message'] ?? 'Logout successfully!',
-          toastLength: Toast.LENGTH_SHORT,
-          gravity: ToastGravity.BOTTOM,
-        );
+        showToast(response['message'] ?? 'Logout successfully!');
         logoutSuccessToastShown = true;
       }
     } catch (e) {
-      Fluttertoast.showToast(
-        msg: "Session expired. Logging out...",
-        toastLength: Toast.LENGTH_SHORT,
-        gravity: ToastGravity.BOTTOM,
-      );
+      showToast("Session expired. Logging out...");
       logoutSuccessToastShown = true;
     }
     if (!logoutSuccessToastShown) {
-      Fluttertoast.showToast(
-        msg: "Logout successfully!",
-        toastLength: Toast.LENGTH_SHORT,
-        gravity: ToastGravity.BOTTOM,
-      );
+      showToast("Logout successfully!");
     }
-    await prefs.clearAll();
-    prefs.removeIsLoggedIn();
-    prefs.removeToken();
-    prefs.removeUserData();
-    await prefs.setIsFirstTime(true);
+   await cleardata();
     Get.deleteAll();
-    context.go(AppConstants.loginRoute);
-    context.loaderOverlay.hide();
+    goRoute(context, AppConstants.loginRoute);
+    hideLoader(context);
   }
 
   // Delete account
   Future<void> deleteAccount(BuildContext context) async {
     try {
-      context.loaderOverlay.show();
+      showLoader(context);
       final response = await profileRepo.deleteAccount();
       if (response["status"] == true) {
         Get.deleteAll();
-        await prefs.clearAll();
-        prefs.removeIsLoggedIn();
-        prefs.removeToken();
-        prefs.removeUserData();
-        await prefs.setIsFirstTime(true);
+        await cleardata();
 
-        Fluttertoast.showToast(
-          msg: response["message"] ?? 'Account deleted successfully!.',
-          toastLength: Toast.LENGTH_SHORT,
-          gravity: ToastGravity.BOTTOM,
-        );
+        showToast(response["message"] ?? 'Account deleted successfully!.');
         if (context.mounted) {
-          context.go(AppConstants.signupRoute);
+          goRoute(context, AppConstants.signupRoute);
         }
       }
     } catch (e) {
       // log error
       log(e.toString());
-      Fluttertoast.showToast(
-        msg: e.toString().replaceAll("Error During Communication", "").trim(),
-        toastLength: Toast.LENGTH_SHORT,
-        gravity: ToastGravity.BOTTOM,
+      showToast(
+        e.toString().replaceAll("Error During Communication", "").trim(),
       );
     } finally {
-      context.loaderOverlay.hide();
+      hideLoader(context);
     }
+  }
+
+  Future<void> cleardata() async {
+       await prefs.clearAll();
+    prefs.removeIsLoggedIn();
+    prefs.removeToken();
+    prefs.removeUserData();
+    await prefs.setIsFirstTime(true);
   }
 }

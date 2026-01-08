@@ -8,7 +8,10 @@ import '../Model/chatListModel.dart';
 import '../chat_request/chat_request.dart';
 
 class ActiveChatController extends GetxController {
-  final ChatRequestRepo _repo = ChatRequestRepo();
+  final ChatRequestRepo _repo;
+
+  ActiveChatController({ChatRequestRepo? repo})
+    : _repo = repo ?? ChatRequestRepo();
 
   RxList<ChatDataModel> activeChats = <ChatDataModel>[].obs;
   RxBool isLoading = false.obs;
@@ -31,8 +34,14 @@ class ActiveChatController extends GetxController {
     }
   }
 
+  @visibleForTesting
+  void pushRoute(BuildContext context, String route, {Object? extra}) {
+    context.push(route, extra: extra);
+  }
+
   void openChat(ChatDataModel chat, BuildContext context) {
-    context.push(
+    pushRoute(
+      context,
       AppConstants.chatScreenRoute,
       extra: {'chatId': chat.chatRoomId},
     );

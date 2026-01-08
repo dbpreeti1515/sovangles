@@ -11,7 +11,12 @@ class CurrentUserController extends GetxController {
     IncidentTypeController(),
   );
   // ------------------- Repository -------------------
-  final HomeRepo userRepo = HomeRepo();
+  // ------------------- Repository -------------------
+  late final HomeRepo userRepo;
+
+  CurrentUserController({HomeRepo? userRepo}) {
+    this.userRepo = userRepo ?? HomeRepo();
+  }
   var userModel = Rxn<UserModel>();
   var userOverviewModel = Rxn<UserOverviewData>();
   final RxBool isLoading = false.obs;
@@ -63,7 +68,7 @@ class CurrentUserController extends GetxController {
     if (status == null || status.isEmpty) {
       return 'Not Verified';
     }
-    
+
     switch (status.toLowerCase()) {
       case 'not_started':
         return 'Not Verified';
@@ -76,16 +81,24 @@ class CurrentUserController extends GetxController {
       case 'expired':
       case 'cancelled':
         // Capitalize first letter of each word
-        return status.split('_').map((word) {
-          if (word.isEmpty) return '';
-          return word[0].toUpperCase() + (word.length > 1 ? word.substring(1).toLowerCase() : '');
-        }).join(' ');
+        return status
+            .split('_')
+            .map((word) {
+              if (word.isEmpty) return '';
+              return word[0].toUpperCase() +
+                  (word.length > 1 ? word.substring(1).toLowerCase() : '');
+            })
+            .join(' ');
       default:
         // Capitalize first letter of each word for unknown statuses
-        return status.split('_').map((word) {
-          if (word.isEmpty) return '';
-          return word[0].toUpperCase() + (word.length > 1 ? word.substring(1).toLowerCase() : '');
-        }).join(' ');
+        return status
+            .split('_')
+            .map((word) {
+              if (word.isEmpty) return '';
+              return word[0].toUpperCase() +
+                  (word.length > 1 ? word.substring(1).toLowerCase() : '');
+            })
+            .join(' ');
     }
   }
 

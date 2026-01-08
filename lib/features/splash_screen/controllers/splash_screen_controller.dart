@@ -10,36 +10,54 @@ import 'package:sovangels/utils/routes/app_constants.dart';
 import '../../../data/services/chat_service.dart';
 
 class SplashScreenController extends GetxController {
+  final UserPreferences _prefs;
+  final ChatService _chatService;
+
+  SplashScreenController({UserPreferences? prefs, ChatService? chatService})
+    : _prefs = prefs ?? UserPreferences(),
+      _chatService = chatService ?? ChatService.instance;
+
+  @visibleForTesting
+  Future<void> precacheLogo(BuildContext context) async {
+    await precacheImage(AssetImage(AppImagesPng.logo), context);
+  }
+
+  @visibleForTesting
+  void goRoute(BuildContext context, String route, {Object? extra}) {
+    context.go(route, extra: extra);
+  }
+
+  @visibleForTesting
+  Future<bool> isLocationServiceEnabled() =>
+      Geolocator.isLocationServiceEnabled();
+
+  @visibleForTesting
+  Future<LocationPermission> checkPermission() => Geolocator.checkPermission();
+
   void startSplashTimer(BuildContext context, {Duration? duration}) {
     Timer(duration ?? Duration(milliseconds: 1450), () async {
-      await precacheImage(AssetImage(AppImagesPng.logo), context);
-      // Future.microtask(() {
-      //   context.go(AppConstants.signupRoute, extra: {'fromSplash': true});
-      // });
+      await precacheLogo(context);
       if (context.mounted) {
-        final prefs = UserPreferences();
-        final isLoggedIn = await prefs.getIsLoggedIn();
+        final isLoggedIn = await _prefs.getIsLoggedIn();
         if (isLoggedIn) {
           // Check location permission
           final hasLocationPermission = await _checkLocationPermission();
           if (hasLocationPermission) {
-            final user = await prefs.getUserId();
-            // final chatService = ChatService();
-            // if (user != null) {
-            //   chatService.initializeSocket(user);
-            // }
-            // await chatService.waitUntilConnected();
-            final chatService = ChatService.instance;
+            final user = await _prefs.getUserId();
             if (user != null) {
-              chatService.initializeSocket(user);
+              _chatService.initializeSocket(user);
             }
-            await chatService.waitUntilConnected();
-            context.go(AppConstants.bottomBarRoute);
+            await _chatService.waitUntilConnected();
+            goRoute(context, AppConstants.bottomBarRoute);
           } else {
-            context.go(AppConstants.locationAccesRoute);
+            goRoute(context, AppConstants.locationAccesRoute);
           }
         } else {
-          context.go(AppConstants.signupRoute, extra: {'fromSplash': true});
+          goRoute(
+            context,
+            AppConstants.signupRoute,
+            extra: {'fromSplash': true},
+          );
         }
       }
     });
@@ -48,13 +66,13 @@ class SplashScreenController extends GetxController {
   Future<bool> _checkLocationPermission() async {
     try {
       // Check if location services are enabled
-      final serviceEnabled = await Geolocator.isLocationServiceEnabled();
+      final serviceEnabled = await isLocationServiceEnabled();
       if (!serviceEnabled) {
         return false;
       }
 
       // Check current permission status
-      var permission = await Geolocator.checkPermission();
+      var permission = await checkPermission();
 
       // If permission is granted or whileInUse, return true
       if (permission == LocationPermission.whileInUse ||
