@@ -346,7 +346,7 @@
     "cannotAddYourOwnPhoneNumber": "Vous ne pouvez pas ajouter votre propre numéro.",
     "phoneNumberAlreadyExistsInEmergencyContacts": "Ce numéro est déjà ajouté.",
     "search": "Rechercher",
-    "chooseMetroLocation": "Choisir la localisation du métro",
+    "searchMetroStation": "Rechercher la station de métro",
     "sessionExpired": "Session expirée. Déconnexion en cours...",
     "logoutSuccess": "Déconnexion réussie!"
 }

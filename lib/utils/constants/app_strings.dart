@@ -763,8 +763,8 @@ class AppStrings {
 
   static String search(BuildContext context) => _translate(context, 'search');
 
-  static String chooseMetroLocation(BuildContext context) =>
-      _translate(context, 'chooseMetroLocation');
+  static String searchMetroStation(BuildContext context) =>
+      _translate(context, 'searchMetroStation');
 
   // --- Profile Controller ---
   static String sessionExpired(BuildContext context) =>

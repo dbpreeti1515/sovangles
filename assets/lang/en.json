@@ -347,7 +347,7 @@
   "cannotAddYourOwnPhoneNumber": "You can't add your own number.",
   "phoneNumberAlreadyExistsInEmergencyContacts": "This number is already added.",
   "search": "Search",
-  "chooseMetroLocation": "Choose Metro Location",
+  "searchMetroStation": "Search Metro Station",
   "sessionExpired": "Session expired. Logging out...",
   "logoutSuccess": "Logout successfully!"
 }
