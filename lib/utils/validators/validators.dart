@@ -138,7 +138,7 @@ class Validator {
 
   // VALIDATE NULL VALUE
   static String? nullValidator(String? value, BuildContext context) {
-    if (value == null || value.isEmpty) {
+    if (value == null || value.trim().isEmpty) {
       return AppStrings.fieldCannotBeEmpty(context);
     }
     return null;
