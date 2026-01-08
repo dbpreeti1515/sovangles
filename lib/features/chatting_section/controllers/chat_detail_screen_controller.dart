@@ -193,6 +193,9 @@ class ChatDetailScreenController extends GetxController {
         // Only handle if this chat room matches and screen is open
         if (eventChatRoomId == chatId &&
             Get.isRegistered<ChatDetailScreenController>(tag: chatId)) {
+          // Prevent duplicate handling
+          if (isSosCancelled.value) return;
+
           log("🚫 ChatDetailScreen: SOS cancelled for chatId=$chatId");
 
           isSosCancelled.value = true;
@@ -240,6 +243,9 @@ class ChatDetailScreenController extends GetxController {
         // Only handle if this chat room matches and screen is open
         if (eventChatRoomId == chatId &&
             Get.isRegistered<ChatDetailScreenController>(tag: chatId)) {
+          // Prevent duplicate handling
+          if (isChatEnded.value) return;
+
           log("🔚 ChatDetailScreen: Chat ended for chatId=$chatId");
 
           isChatEnded.value = true;
