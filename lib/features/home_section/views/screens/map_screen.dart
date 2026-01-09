@@ -24,7 +24,8 @@ import 'package:sovangels/utils/constants/app_strings.dart';
 import 'package:sovangels/utils/constants/app_svgs.dart';
 
 class MapScreen extends StatefulWidget {
-  const MapScreen({super.key});
+  final LatLng? initialLocation;
+  const MapScreen({super.key, this.initialLocation});
 
   @override
   State<MapScreen> createState() => _MapScreenState();
@@ -38,7 +39,13 @@ class _MapScreenState extends State<MapScreen> {
   void initState() {
     super.initState();
     mapController.loadCustomMarkerIcon();
-    mapController.requestLocationPermission();
+
+    // Handle deep linked location
+    if (widget.initialLocation != null) {
+      mapController.setCustomLocation(widget.initialLocation!);
+    } else {
+      mapController.requestLocationPermission();
+    }
   }
 
   @override
@@ -318,7 +325,6 @@ class _MapScreenState extends State<MapScreen> {
                                     // mapController.pickupController.clear();
                                     mapController.requestLocationPermission();
                                     mapController.animateToUserLocation();
-                             
                                   },
                                   icon: Icon(Icons.my_location),
                                   tooltip: AppStrings.myLocation(context),
