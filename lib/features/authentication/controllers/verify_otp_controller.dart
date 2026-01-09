@@ -120,7 +120,9 @@ class VerifyOtpController extends GetxController {
     } catch (e, stackTrace) {
       log("Error: $e");
       log("StackTrace: $stackTrace");
-      showToast(e.toString().replaceAll("Error during communication", ""));
+      // Fluttertoast.showToast(
+      //   msg: e.toString().replaceAll("Error during communication", ""),
+      // );
     } finally {
       hideLoader(context);
     }
@@ -147,7 +149,10 @@ class VerifyOtpController extends GetxController {
     } catch (e, stackTrace) {
       log("Error: $e");
       log("StackTrace: $stackTrace");
-      showToast(e.toString().replaceAll("Error during communication", ""));
+      // Fluttertoast.showToast(
+      //   msg: e.toString().replaceAll("Error during communication", ""),
+      // );
+
     } finally {
       hideLoader(context);
     }
@@ -173,7 +178,9 @@ class VerifyOtpController extends GetxController {
     } catch (e, stackTrace) {
       log("Error: $e");
       log("StackTrace: $stackTrace");
-      showToast(e.toString().replaceAll("Error during communication", ""));
+      // Fluttertoast.showToast(
+      //   msg: e.toString().replaceAll("Error during communication", ""),
+      // );
     } finally {
       hideLoader(context);
     }
@@ -205,7 +212,9 @@ class VerifyOtpController extends GetxController {
     } catch (e, stackTrace) {
       log("Error: $e");
       log("StackTrace: $stackTrace");
-      showToast(e.toString().replaceAll("Error during communication", ""));
+      // Fluttertoast.showToast(
+      //   msg: e.toString().replaceAll("Error during communication", ""),
+      // );
     } finally {
       hideLoader(context);
     }

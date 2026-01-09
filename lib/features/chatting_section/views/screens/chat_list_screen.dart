@@ -11,6 +11,7 @@ import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_json_image.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
+import 'package:sovangels/utils/components/loader/animation_refresh_indicator.dart';
 import 'package:sovangels/utils/routes/app_constants.dart';
 
 import '../../../../data/data sources/local/user_prefrence.dart';
@@ -224,33 +225,44 @@ class _ChatListScreenState extends State<ChatListScreen> {
                       true;
 
                   if (!hasData) {
-                    return Center(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Lottie.asset(
-                            AppJsonImage.noMesseges,
-                            width: sizer.w(200),
-                            height: sizer.h(200),
+                    return LottiePullToRefresh(
+                      onRefresh: () async {
+                        await controller.refreshChats();
+                      },
+                      child: SingleChildScrollView(
+                        physics: const AlwaysScrollableScrollPhysics(),
+                        child: SizedBox(
+                          height: sizer.h(600), // Ensure scrollable area
+                          child: Center(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Lottie.asset(
+                                  AppJsonImage.noMesseges,
+                                  width: sizer.w(200),
+                                  height: sizer.h(200),
+                                ),
+                                AppText(
+                                  text: AppStrings.noRequestsFound(context),
+                                  fontSize: sizer.w(16),
+                                  fontWeight: FontWeight.w500,
+                                  color: AppColors.grey1,
+                                ),
+                              ],
+                            ),
                           ),
-                          AppText(
-                            text: AppStrings.noRequestsFound(context),
-                            fontSize: sizer.w(16),
-                            fontWeight: FontWeight.w500,
-                            color: AppColors.grey1,
-                          ),
-                        ],
+                        ),
                       ),
                     );
                   }
 
-                  return RefreshIndicator(
+                  return LottiePullToRefresh(
                     onRefresh: () async {
-                      await controller.getChatRequest('pending');
+                      await controller.refreshChats();
                     },
-                    color: AppColors.goldenAmber,
                     child: ListView.separated(
+                      physics: const AlwaysScrollableScrollPhysics(),
                       padding: EdgeInsets.symmetric(horizontal: sizer.w(10)),
                       separatorBuilder: (context, index) =>
                           SizedBox(height: sizer.h(5)),
@@ -330,33 +342,44 @@ class _ChatListScreenState extends State<ChatListScreen> {
                       true;
 
                   if (!hasData) {
-                    return Center(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Lottie.asset(
-                            AppJsonImage.noMesseges,
-                            width: sizer.w(200),
-                            height: sizer.h(200),
+                    return LottiePullToRefresh(
+                      onRefresh: () async {
+                        await controller.refreshChats();
+                      },
+                      child: SingleChildScrollView(
+                        physics: const AlwaysScrollableScrollPhysics(),
+                        child: SizedBox(
+                          height: sizer.h(600),
+                          child: Center(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Lottie.asset(
+                                  AppJsonImage.noMesseges,
+                                  width: sizer.w(200),
+                                  height: sizer.h(200),
+                                ),
+                                AppText(
+                                  text: AppStrings.noRequestsFound(context),
+                                  fontSize: sizer.w(16),
+                                  fontWeight: FontWeight.w500,
+                                  color: AppColors.grey1,
+                                ),
+                              ],
+                            ),
                           ),
-                          AppText(
-                            text: AppStrings.noRequestsFound(context),
-                            fontSize: sizer.w(16),
-                            fontWeight: FontWeight.w500,
-                            color: AppColors.grey1,
-                          ),
-                        ],
+                        ),
                       ),
                     );
                   }
 
-                  return RefreshIndicator(
+                  return LottiePullToRefresh(
                     onRefresh: () async {
-                      await controller.getChatRequest('active');
+                      await controller.refreshChats();
                     },
-                    color: AppColors.goldenAmber,
                     child: ListView.separated(
+                      physics: const AlwaysScrollableScrollPhysics(),
                       padding: EdgeInsets.symmetric(
                         horizontal: sizer.w(10),
                         vertical: sizer.h(8),

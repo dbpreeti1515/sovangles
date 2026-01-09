@@ -27,7 +27,6 @@ class EditProfileController extends GetxController {
   }
 
   // ---------------------------- Form Key ----------------------------
-  // final formKey = GlobalKey<FormState>();
 
   // ---------------------------- Text Editing Controllers ----------------------------
   final TextEditingController nameController = TextEditingController();

@@ -346,5 +346,9 @@
   "pullDownToRefresh": "Pull down to refresh",
   "cannotAddYourOwnPhoneNumber": "You can't add your own number.",
   "phoneNumberAlreadyExistsInEmergencyContacts": "This number is already added.",
-  "search": "Search"
+  "search": "Search",
+  "searchMetroStation": "Search Metro Station",
+  "sessionExpired": "Session expired. Logging out...",
+  "logoutSuccess": "Logout successfully!",
+  "failedToPickImage": "Failed to pick image. Please try again."
 }

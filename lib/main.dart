@@ -136,12 +136,14 @@ class _MyAppState extends State<MyApp> {
       reverseDuration: Durations.medium4,
       overlayColor: Colors.grey.withAlpha((0.6 * 255).round()),
       overlayWidgetBuilder: (_) {
+
+        rootScaffoldMessengerKey;
         return Center(
           child: CircularProgressIndicator(color: AppColors.goldenAmber),
         );
       },
       child: Obx(
-        () => GetMaterialApp.router(
+        () => MaterialApp.router(
           title: AppStrings.appName(context),
           debugShowCheckedModeBanner: false,
 

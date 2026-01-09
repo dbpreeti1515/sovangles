@@ -6,7 +6,6 @@ import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:sovangels/utils/components/image_view/image_view.dart';
-import 'package:sovangels/utils/components/image/cache_image.dart';
 import 'package:get/get.dart';
 import 'package:timeago/timeago.dart' as timeago;
 
@@ -14,23 +13,23 @@ import '../models/route_report_model.dart';
 import '../models/get_report_detail_model.dart';
 
 // Helper functions to extract data from either type
-String? _getUserName(dynamic incident) {
-  if (incident is RouteReportData) {
-    return incident.user?.fullName;
-  } else if (incident is ReportDetailData) {
-    return incident.user?.fullName;
-  }
-  return null;
-}
+// String? _getUserName(dynamic incident) {
+//   if (incident is RouteReportData) {
+//     return incident.user?.fullName;
+//   } else if (incident is ReportDetailData) {
+//     return incident.user?.fullName;
+//   }
+//   return null;
+// }
 
-String? _getProfilePicture(dynamic incident) {
-  if (incident is RouteReportData) {
-    return incident.user?.profilePicture;
-  } else if (incident is ReportDetailData) {
-    return incident.user?.profilePicture;
-  }
-  return null;
-}
+// String? _getProfilePicture(dynamic incident) {
+//   if (incident is RouteReportData) {
+//     return incident.user?.profilePicture;
+//   } else if (incident is ReportDetailData) {
+//     return incident.user?.profilePicture;
+//   }
+//   return null;
+// }
 
 List<dynamic>? _getIncidentTypes(dynamic incident) {
   if (incident is RouteReportData) {

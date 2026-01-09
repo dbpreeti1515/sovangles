@@ -75,16 +75,21 @@ class ChatScreenController extends GetxController {
     }
   }
 
-  Future<void> getChatRequest(String status) async {
-    isLoaded.value = false;
+  Future<void> getChatRequest(String status, {bool showLoading = true}) async {
+    if (showLoading) {
+      isLoaded.value = false;
+    }
     if (status == 'pending') {
       pendingChatListModel.value = null;
     } else {
       activeChatListModel.value = null;
     }
     try {
-      final response = await chatRequestRepo.getChatRequest(status);
-      isLoaded.value = true;
+
+      final response = await ChatRequestRepo().getChatRequest(status);
+      if (showLoading) {
+        isLoaded.value = true;
+      }
       if (response['status'] == true) {
         if (status == 'pending') {
           pendingChatListModel.value = ChatListModel.fromJson(response);
@@ -103,7 +108,9 @@ class ChatScreenController extends GetxController {
         }
       }
     } catch (e) {
-      isLoaded.value = true;
+      if (showLoading) {
+        isLoaded.value = true;
+      }
       debugPrint('Error fetching chat request: $e');
       // Set chatListModel to null when no chats are found or error occurs
       if (status == 'pending') {
@@ -119,11 +126,12 @@ class ChatScreenController extends GetxController {
   }
 
   Future<void> refreshChats() async {
-    isLoaded.value = false;
     // Refresh both pending and active chats
     // getChatRequest handles its own exceptions, so we can call them in parallel
-    await Future.wait([getChatRequest('pending'), getChatRequest('active')]);
-    isLoaded.value = true;
+    await Future.wait([
+      getChatRequest('pending', showLoading: false),
+      getChatRequest('active', showLoading: false),
+    ]);
   }
 
   /// Refresh the currently selected tab's data

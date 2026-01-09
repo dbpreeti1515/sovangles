@@ -138,7 +138,7 @@ class Validator {
 
   // VALIDATE NULL VALUE
   static String? nullValidator(String? value, BuildContext context) {
-    if (value == null || value.isEmpty) {
+    if (value == null || value.trim().isEmpty) {
       return AppStrings.fieldCannotBeEmpty(context);
     }
     return null;
@@ -155,31 +155,25 @@ class Validator {
     return null;
   }
 
-  // VALIDATE NAME -- No Special Characters Allowed, No Numbers Allowed, Min 2 Characters
-  // static String? validateName(String? value) {
-  //   if (value == null || value.isEmpty) {
-  //     return "Name is required";
-  //   } else if (value.length < 4 || value.length > 20) {
-  //     return "Name must be between 4 and 20 characters long";
-  //   } else if (!RegExp(r'^[a-zA-Z][a-zA-Z ]+$').hasMatch(value)) {
-  //     return "Unvalid Name";
-  //   }
-  //   return null;
-  // }
   static String? validateName(String? value, BuildContext context) {
     if (value == null || value.trim().isEmpty) {
       return AppStrings.pleaseEnterName(context);
     }
-    // ✅ allow only single spaces between words
-    else if (!RegExp(
-      r'^[A-Za-z,.\-]+(?: [A-Za-z,.\-]+)*$',
-    ).hasMatch(value.trim())) {
+
+    final name = value.trim();
+
+    // ✅ Only letters with single spaces between words
+    final nameRegex = RegExp(r'^[A-Za-z]+(?: [A-Za-z]+)*$');
+
+    if (!nameRegex.hasMatch(name)) {
       return AppStrings.pleaseEnterValidName(context);
-    } else if (value.length <= 3) {
-      return AppStrings.nameMustBeAtLeast3CharactersLong(context);
-    } else {
-      return null;
     }
+
+    if (name.length < 3) {
+      return AppStrings.nameMustBeAtLeast3CharactersLong(context);
+    }
+
+    return null;
   }
 
   // VALIDATE ADDRESS
@@ -266,6 +260,4 @@ class Validator {
     }
     return null;
   }
-
-  
 }

@@ -106,7 +106,7 @@ QUERY  : ${url?.query}
   Widget build(BuildContext context) {
     return PopScope(
       onPopInvokedWithResult: (didPop, result) {
-        if (didPop) {
+        if (didPop && result != true) {
           Fluttertoast.showToast(
             msg: AppStrings.identityVerificationNotCompleted(context),
           );
@@ -117,9 +117,6 @@ QUERY  : ${url?.query}
           title: AppStrings.identityVerificationTitle(context),
           showBackButton: true,
           leadingTap: () {
-            Fluttertoast.showToast(
-              msg: AppStrings.identityVerificationNotCompleted(context),
-            );
             context.pop(false);
           },
         ),

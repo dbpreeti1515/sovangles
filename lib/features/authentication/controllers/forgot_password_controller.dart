@@ -7,7 +7,6 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:phone_form_field/phone_form_field.dart';
-import 'package:sovangels/data/data%20sources/local/user_prefrence.dart';
 import 'package:sovangels/features/authentication/auth_repo/auth_repo.dart';
 import 'package:sovangels/utils/components/snackbar/app_snackbar.dart';
 import 'package:sovangels/utils/routes/app_constants.dart';
@@ -109,7 +108,9 @@ class ForgotPasswordController extends GetxController {
         showToast(response['message'] ?? '');
       }
     } catch (e) {
-      showToast(e.toString().replaceAll("Error during communication", ""));
+      // Fluttertoast.showToast(
+      //   msg: e.toString().replaceAll("Error during communication", ""),
+      // );
     } finally {
       hideLoader(context);
     }

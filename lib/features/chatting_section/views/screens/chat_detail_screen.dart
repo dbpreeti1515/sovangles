@@ -10,6 +10,7 @@ import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
 import 'package:sovangels/utils/constants/app_svgs.dart';
+import 'package:sovangels/utils/components/loader/animation_refresh_indicator.dart';
 
 import '../../Model/chatListModel.dart';
 import '../../Model/chatMessagesModel.dart';
@@ -123,23 +124,32 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
           // CHAT LIST
           Expanded(
             child: Obx(() {
-              return ListView.separated(
-                separatorBuilder: (context, index) =>
-                    SizedBox(height: sizer.h(10)),
-                controller: controller.scrollController,
-                padding: EdgeInsets.only(bottom: sizer.h(20), top: sizer.h(10)),
-                reverse: false,
-                itemCount: controller.messages.length,
-                itemBuilder: (context, index) {
-                  final ChatMessageModel msg = controller.messages[index];
-                  return ChatBubble(
-                    message: msg.message ?? '',
-                    isSender: msg.isMe ?? false,
-                    time: DateFormat(
-                      'EE HH:mm',
-                    ).format(msg.time ?? DateTime.now()),
-                  );
+              return LottiePullToRefresh(
+                onRefresh: () async {
+                  await controller.fetchChatMessages();
                 },
+                child: ListView.separated(
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  separatorBuilder: (context, index) =>
+                      SizedBox(height: sizer.h(10)),
+                  controller: controller.scrollController,
+                  padding: EdgeInsets.only(
+                    bottom: sizer.h(20),
+                    top: sizer.h(10),
+                  ),
+                  reverse: false,
+                  itemCount: controller.messages.length,
+                  itemBuilder: (context, index) {
+                    final ChatMessageModel msg = controller.messages[index];
+                    return ChatBubble(
+                      message: msg.message ?? '',
+                      isSender: msg.isMe ?? false,
+                      time: DateFormat(
+                        'EE HH:mm',
+                      ).format(msg.time ?? DateTime.now()),
+                    );
+                  },
+                ),
               );
             }),
           ),

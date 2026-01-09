@@ -51,7 +51,7 @@ class AppDialogue {
                 ),
                 SizedBox(height: sizer.h(10)),
                 AppText(
-                  text: title ?? AppStrings.thankYouForReachingOut(context),
+                  text: title ?? '',
                   fontSize: sizer.w(20),
                   color: AppColors.shelterBlack,
                   fontWeight: FontWeight.w500,
@@ -60,9 +60,7 @@ class AppDialogue {
                 AppText(
                   text:
                       description ??
-                      AppStrings.weHaveReceivedYourMessageAndWillGetBackToYouSoonYourFeedbackIsImportantToUs(
-                        context,
-                      ),
+                '',
                   fontSize: sizer.w(14),
                   color: AppColors.greyText,
                   fontWeight: FontWeight.w500,

@@ -36,19 +36,26 @@ class SplashScreenController extends GetxController {
 
   void startSplashTimer(BuildContext context, {Duration? duration}) {
     Timer(duration ?? Duration(milliseconds: 1450), () async {
-      await precacheLogo(context);
+
+      await precacheImage(AssetImage(AppImagesPng.logo), context);
       if (context.mounted) {
         final isLoggedIn = await _prefs.getIsLoggedIn();
         if (isLoggedIn) {
-          // Check location permission
           final hasLocationPermission = await _checkLocationPermission();
           if (hasLocationPermission) {
             final user = await _prefs.getUserId();
             if (user != null) {
               _chatService.initializeSocket(user);
             }
-            await _chatService.waitUntilConnected();
-            goRoute(context, AppConstants.bottomBarRoute);
+
+            // Wait for socket connection with timeout - don't block app if offline
+            try {
+              await chatService.waitUntilConnected(timeout: Duration(seconds: 3));
+            } catch (e) {
+              debugPrint('Socket connection failed or timed out: $e');
+              // Continue anyway - socket will connect when internet is available
+            }
+            context.go(AppConstants.bottomBarRoute);
           } else {
             goRoute(context, AppConstants.locationAccesRoute);
           }
