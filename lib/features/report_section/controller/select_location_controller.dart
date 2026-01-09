@@ -171,4 +171,44 @@ class SelectLocationController extends GetxController {
     }
     return null;
   }
+
+  Future<void> fetchNearbyMetros() async {
+    try {
+      isLoading.value = true;
+      final apiKey = dotenv.env['GOOGLE_MAPS_API_KEY'];
+      if (apiKey == null || apiKey.isEmpty) return;
+
+      final position = await Geolocator.getCurrentPosition(
+        desiredAccuracy: LocationAccuracy.high,
+      );
+
+      final url =
+          "https://maps.googleapis.com/maps/api/place/nearbysearch/json"
+          "?location=${position.latitude},${position.longitude}"
+          "&radius=5000"
+          "&type=transit_station"
+          "&keyword=metro"
+          "&key=$apiKey";
+
+      final response = await dio.get(url);
+
+      if (response.statusCode == 200) {
+        final results = response.data['results'] as List;
+        predictions.value = results.map((e) {
+          return Prediction(
+            placeId: e['place_id'],
+            description: e['vicinity'],
+            structuredFormatting: StructuredFormatting(
+              mainText: e['name'],
+              secondaryText: e['vicinity'],
+            ),
+          );
+        }).toList();
+      }
+    } catch (e) {
+      log('Error fetching nearby metros: $e');
+    } finally {
+      isLoading.value = false;
+    }
+  }
 }

@@ -80,6 +80,7 @@ class _MapScreenState extends State<MapScreen> {
 
             return SafeArea(
               top: false,
+              bottom: false,
               child: GoogleMap(
                 onMapCreated: (controller) {
                   mapController.setMapController(controller);
@@ -318,7 +319,6 @@ class _MapScreenState extends State<MapScreen> {
                                     // mapController.pickupController.clear();
                                     mapController.requestLocationPermission();
                                     mapController.animateToUserLocation();
-                             
                                   },
                                   icon: Icon(Icons.my_location),
                                   tooltip: AppStrings.myLocation(context),
@@ -444,6 +444,39 @@ class _MapScreenState extends State<MapScreen> {
                         ),
                       ),
                       SizedBox(height: sizer.h(10)),
+                      // Route info display
+                      Obx(() {
+                        if (mapController.routeDistance.value.isEmpty &&
+                            mapController.routeDuration.value.isEmpty) {
+                          return const SizedBox.shrink();
+                        }
+                        return Padding(
+                          padding: EdgeInsets.only(bottom: sizer.h(10)),
+                          child: Row(
+                            children: [
+                              Icon(
+                                Icons.directions_car,
+                                size: sizer.w(16),
+                                color: AppColors.blueText1,
+                              ),
+                              SizedBox(width: sizer.w(6)),
+                              AppText(
+                                text: mapController.routeDuration.value,
+                                fontWeight: FontWeight.w600,
+                                fontSize: sizer.w(14),
+                                color: AppColors.blueText1,
+                              ),
+                              SizedBox(width: sizer.w(12)),
+                              AppText(
+                                text: "(${mapController.routeDistance.value})",
+                                fontWeight: FontWeight.w500,
+                                fontSize: sizer.w(14),
+                                color: AppColors.greyText,
+                              ),
+                            ],
+                          ),
+                        );
+                      }),
                     ],
                   ),
                 ),
@@ -605,7 +638,7 @@ class _MapScreenState extends State<MapScreen> {
         gravity: ToastGravity.BOTTOM,
       );
     } finally {
-      return 'Unknown Location';
+      return '';
     }
   }
 }
