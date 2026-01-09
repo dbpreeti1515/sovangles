@@ -350,5 +350,7 @@
     "searchMetroStation": "Buscar estación de metro",
     "sessionExpired": "Sesión expirada. Cerrando sesión...",
     "logoutSuccess": "Cierre de sesión exitoso!",
-    "failedToPickImage": "Error al seleccionar la imagen. Por favor intenta nuevamente."
+    "failedToPickImage": "Error al seleccionar la imagen. Por favor intenta nuevamente.",
+    "pleaseCheckYourInternetConnectionAndTryAgain": "Por favor verifica tu conexión a internet y vuelve a intentarlo",
+    "noInternetConnection": "No hay conexión a internet"
 }

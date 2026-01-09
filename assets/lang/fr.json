@@ -349,5 +349,7 @@
     "searchMetroStation": "Rechercher la station de métro",
     "sessionExpired": "Session expirée. Déconnexion en cours...",
     "logoutSuccess": "Déconnexion réussie!",
-    "failedToPickImage": "Échec de la sélection d'image. Veuillez réessayer."
+    "failedToPickImage": "Échec de la sélection d'image. Veuillez réessayer.",
+    "pleaseCheckYourInternetConnectionAndTryAgain": "Veuillez vérifier votre connexion internet et réessayer",
+    "noInternetConnection": "Aucune connexion internet"
 }

@@ -763,6 +763,13 @@ class AppStrings {
 
   static String search(BuildContext context) => _translate(context, 'search');
   // --- Internet Connectivity ---
+  static String pleaseCheckYourInternetConnectionAndTryAgain(
+    BuildContext context,
+  ) => _translate(
+    context,
+    'pleaseCheckYourInternetConnectionAndTryAgain',
+    defaultValue: 'Please check your internet connection and try again',
+  );
   static String noInternetConnection(BuildContext context) => _translate(
     context,
     'noInternetConnection',
@@ -778,5 +785,4 @@ class AppStrings {
       _translate(context, 'logoutSuccess');
   static String failedToPickImage(BuildContext context) =>
       _translate(context, 'failedToPickImage');
-
 }

@@ -26,7 +26,8 @@ import 'package:sovangels/utils/constants/app_svgs.dart';
 import 'package:sovangels/utils/components/internet_check/internet_check_wrapper.dart';
 
 class MapScreen extends StatefulWidget {
-  const MapScreen({super.key});
+  final LatLng? initialLocation;
+  const MapScreen({super.key, this.initialLocation});
 
   @override
   State<MapScreen> createState() => _MapScreenState();
@@ -42,20 +43,20 @@ class _MapScreenState extends State<MapScreen> {
     mapController.loadCustomMarkerIcon();
     mapController.requestLocationPermission();
 
-
     // Handle deep linked location - set as destination and search for routes
     if (widget.initialLocation != null) {
       mapController.setDestinationFromDeepLink(widget.initialLocation!);
     } else {
       mapController.requestLocationPermission();
 
-    // Add listener to pickup focus node to move focus to destination when search is pressed
-    mapController.pickupFocusNode.addListener(_handlePickupFocusChange);
+      // Add listener to pickup focus node to move focus to destination when search is pressed
+      mapController.pickupFocusNode.addListener(_handlePickupFocusChange);
 
-    // Add listener to destination focus node to trigger search when done/search is pressed
-    mapController.destinationFocusNode.addListener(
-      _handleDestinationFocusChange,
-    );
+      // Add listener to destination focus node to trigger search when done/search is pressed
+      mapController.destinationFocusNode.addListener(
+        _handleDestinationFocusChange,
+      );
+    }
   }
 
   void _handlePickupFocusChange() {
