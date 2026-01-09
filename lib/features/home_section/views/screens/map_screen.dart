@@ -710,35 +710,75 @@ class _MapScreenState extends State<MapScreen> {
                                                       right: sizer.w(8),
                                                     ),
                                                     child: ChoiceChip(
-                                                      label: Column(
-                                                        mainAxisSize:
-                                                            MainAxisSize.min,
-                                                        children: [
-                                                          AppText(
-                                                            text: label,
-                                                            fontSize: sizer.w(
-                                                              10,
+                                                      labelPadding:
+                                                          EdgeInsets.symmetric(
+                                                            horizontal: sizer.w(
+                                                              6,
                                                             ),
-                                                            fontWeight:
-                                                                FontWeight.bold,
-                                                            color: isSelected
-                                                                ? AppColors
-                                                                      .white
-                                                                : AppColors
-                                                                      .primary,
-                                                          ),
-                                                          AppText(
-                                                            text: duration,
-                                                            fontSize: sizer.w(
-                                                              12,
+                                                            vertical: sizer.h(
+                                                              2,
                                                             ),
-                                                            color: isSelected
-                                                                ? AppColors
-                                                                      .white
-                                                                : AppColors
-                                                                      .black,
                                                           ),
-                                                        ],
+                                                      padding:
+                                                          EdgeInsets.symmetric(
+                                                            horizontal: sizer.w(
+                                                              4,
+                                                            ),
+                                                            vertical: sizer.h(
+                                                              2,
+                                                            ),
+                                                          ),
+                                                      label: IntrinsicWidth(
+                                                        child: Column(
+                                                          mainAxisSize:
+                                                              MainAxisSize.min,
+                                                          mainAxisAlignment:
+                                                              MainAxisAlignment
+                                                                  .center,
+                                                          crossAxisAlignment:
+                                                              CrossAxisAlignment
+                                                                  .center,
+                                                          children: [
+                                                            AppText(
+                                                              text: label,
+                                                              fontSize: sizer.w(
+                                                                9,
+                                                              ),
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .bold,
+                                                              color: isSelected
+                                                                  ? AppColors
+                                                                        .white
+                                                                  : AppColors
+                                                                        .primary,
+                                                              maxLines: 1,
+                                                              textAlign:
+                                                                  TextAlign
+                                                                      .center,
+                                                            ),
+                                                            SizedBox(
+                                                              height: sizer.h(
+                                                                1,
+                                                              ),
+                                                            ),
+                                                            AppText(
+                                                              text: duration,
+                                                              fontSize: sizer.w(
+                                                                10,
+                                                              ),
+                                                              color: isSelected
+                                                                  ? AppColors
+                                                                        .white
+                                                                  : AppColors
+                                                                        .black,
+                                                              maxLines: 1,
+                                                              textAlign:
+                                                                  TextAlign
+                                                                      .center,
+                                                            ),
+                                                          ],
+                                                        ),
                                                       ),
                                                       selected: isSelected,
                                                       onSelected: (_) =>
@@ -748,6 +788,8 @@ class _MapScreenState extends State<MapScreen> {
                                                           AppColors.primary,
                                                       backgroundColor:
                                                           AppColors.grey2,
+                                                      checkmarkColor:
+                                                          AppColors.white,
                                                     ),
                                                   );
                                                 })
