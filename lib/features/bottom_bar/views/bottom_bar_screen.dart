@@ -15,7 +15,6 @@ import 'package:sovangels/features/profile_section/common_screen/views/profile_s
 import 'package:sovangels/features/sos_section/views/screens/sos_screen.dart';
 import 'package:sovangels/utils/helper/mobile_status_bar.dart';
 import 'package:sovangels/features/sos_section/controllers/sos_controller.dart';
-import 'package:sovangels/utils/components/internet_check/internet_check_wrapper.dart';
 import 'dart:developer' as developer;
 
 class BottomBarScreen extends StatefulWidget {
@@ -67,87 +66,82 @@ class _BottomBarScreenState extends State<BottomBarScreen> {
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: MobileStatusBar.lightBackgroundStyle,
-      child: InternetCheckWrapper(
-        child: Scaffold(
-          body: Obx(() {
-            int index = controller.currentIndex > 2
-                ? controller.currentIndex - 1
-                : controller.currentIndex;
+      child: Scaffold(
+        body: Obx(() {
+          int index = controller.currentIndex > 2
+              ? controller.currentIndex - 1
+              : controller.currentIndex;
 
-            // Update context when tab changes - use a small delay to ensure screen is mounted
-            WidgetsBinding.instance.addPostFrameCallback((_) {
-              Future.delayed(const Duration(milliseconds: 100), () {
-                if (mounted) {
-                  _updateContextAndRestoreSnackbar(context);
-                }
-              });
+          // Update context when tab changes - use a small delay to ensure screen is mounted
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            Future.delayed(const Duration(milliseconds: 100), () {
+              if (mounted) {
+                _updateContextAndRestoreSnackbar(context);
+              }
             });
+          });
 
-            return screens[index];
-          }),
-          bottomNavigationBar: Container(
-            decoration: BoxDecoration(
-              color: AppColors.white,
-              borderRadius: BorderRadius.only(
-                topLeft: Radius.circular(sizer.w(20)),
-                topRight: Radius.circular(sizer.w(20)),
-              ),
-              boxShadow: const [
-                BoxShadow(
-                  color: Colors.black12,
-                  offset: Offset(0, -1),
-                  blurRadius: 4,
-                ),
-              ],
+          return screens[index];
+        }),
+        bottomNavigationBar: Container(
+          decoration: BoxDecoration(
+            color: AppColors.white,
+            borderRadius: BorderRadius.only(
+              topLeft: Radius.circular(sizer.w(20)),
+              topRight: Radius.circular(sizer.w(20)),
             ),
-            child: SafeArea(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 8,
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceAround,
-                  children: [
-                    _buildTabItem(
-                      controller: controller,
-                      index: 0,
-                      activeIcon: AppSvgs.activeHomeIcon,
-                      unActiveIcon: AppSvgs.unActiveHomeIcon,
-                      label: AppStrings.home(context),
-                      color: AppColors.goldenAmber,
-                      context: context,
-                    ),
-                    _buildTabItem(
-                      controller: controller,
-                      index: 1,
-                      activeIcon: AppSvgs.selectChatIcon,
-                      unActiveIcon: AppSvgs.unSelectChatIcon,
-                      label: AppStrings.chat(context),
-                      color: AppColors.goldenAmber,
-                      context: context,
-                    ),
-                    _buildSosButton(context, sizer),
-                    _buildTabItem(
-                      controller: controller,
-                      index: 2,
-                      activeIcon: AppSvgs.selectReportIcon,
-                      unActiveIcon: AppSvgs.unSelectReportIcon,
-                      label: AppStrings.reports(context),
-                      color: AppColors.goldenAmber,
-                      context: context,
-                    ),
-                    _buildTabItem(
-                      controller: controller,
-                      index: 3,
-                      activeIcon: AppSvgs.selectProfileIcon,
-                      unActiveIcon: AppSvgs.unSelectProfileIcon,
-                      label: AppStrings.profile(context),
-                      color: AppColors.goldenAmber,
-                      context: context,
-                    ),
-                  ],
-                ),
+            boxShadow: const [
+              BoxShadow(
+                color: Colors.black12,
+                offset: Offset(0, -1),
+                blurRadius: 4,
+              ),
+            ],
+          ),
+          child: SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                children: [
+                  _buildTabItem(
+                    controller: controller,
+                    index: 0,
+                    activeIcon: AppSvgs.activeHomeIcon,
+                    unActiveIcon: AppSvgs.unActiveHomeIcon,
+                    label: AppStrings.home(context),
+                    color: AppColors.goldenAmber,
+                    context: context,
+                  ),
+                  _buildTabItem(
+                    controller: controller,
+                    index: 1,
+                    activeIcon: AppSvgs.selectChatIcon,
+                    unActiveIcon: AppSvgs.unSelectChatIcon,
+                    label: AppStrings.chat(context),
+                    color: AppColors.goldenAmber,
+                    context: context,
+                  ),
+                  _buildSosButton(context, sizer),
+                  _buildTabItem(
+                    controller: controller,
+                    index: 2,
+                    activeIcon: AppSvgs.selectReportIcon,
+                    unActiveIcon: AppSvgs.unSelectReportIcon,
+                    label: AppStrings.reports(context),
+                    color: AppColors.goldenAmber,
+                    context: context,
+                  ),
+                  _buildTabItem(
+                    controller: controller,
+                    index: 3,
+                    activeIcon: AppSvgs.selectProfileIcon,
+                    unActiveIcon: AppSvgs.unSelectProfileIcon,
+                    label: AppStrings.profile(context),
+                    color: AppColors.goldenAmber,
+                    context: context,
+                  ),
+                ],
               ),
             ),
           ),
