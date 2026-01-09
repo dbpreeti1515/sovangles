@@ -49,15 +49,13 @@ class _MapScreenState extends State<MapScreen> {
       mapController.requestLocationPermission();
     }
 
-    // Add listener to pickup focus node to move focus to destination when search is pressedq
+    // Add listener to pickup focus node to move focus to destination when search is pressed
     mapController.pickupFocusNode.addListener(_handlePickupFocusChange);
 
-
-      // Add listener to destination focus node to trigger search when done/search is pressed
-      mapController.destinationFocusNode.addListener(
-        _handleDestinationFocusChange,
-      );
-    }
+    // Add listener to destination focus node to trigger search when done/search is pressed
+    mapController.destinationFocusNode.addListener(
+      _handleDestinationFocusChange,
+    );
   }
 
   void _handlePickupFocusChange() {
