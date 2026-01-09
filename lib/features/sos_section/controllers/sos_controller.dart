@@ -145,7 +145,7 @@ class SosController extends GetxController {
       }
 
       final mapsUrl =
-          'https://sovangels.com//map_screen?/q=${location.latitude},${location.longitude}';
+          'https://sovangels.com/map_screen?q=${location.latitude},${location.longitude}';
 
       final message = '${AppStrings.myCurrentLocation(context)}: $mapsUrl';
       await shareMessage(

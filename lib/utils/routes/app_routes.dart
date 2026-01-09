@@ -25,6 +25,7 @@ import 'package:sovangels/features/profile_section/setting_section/views/screens
 import 'package:sovangels/features/profile_section/setting_section/views/screens/help_support_screen.dart';
 import 'package:sovangels/features/profile_section/setting_section/views/screens/terms_and_conditions_screen.dart';
 import 'package:sovangels/features/profile_section/setting_section/views/screens/privacy_policy_screen.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 import '../../features/chatting_section/Model/chatListModel.dart';
 import 'package:get/get.dart';
 
@@ -205,8 +206,26 @@ class AppRoutes {
 
       GoRoute(
         path: AppConstants.mapRoute,
-        pageBuilder: (context, state) =>
-            _buildTransitionPage(context, state, MapScreen()),
+        pageBuilder: (context, state) {
+          LatLng? initialLocation;
+          // Parse deep link query parameter ?q=lat,lng
+          final q = state.uri.queryParameters['q'];
+          if (q != null) {
+            final parts = q.split(',');
+            if (parts.length >= 2) {
+              final lat = double.tryParse(parts[0].trim());
+              final lng = double.tryParse(parts[1].trim());
+              if (lat != null && lng != null) {
+                initialLocation = LatLng(lat, lng);
+              }
+            }
+          }
+          return _buildTransitionPage(
+            context,
+            state,
+            MapScreen(initialLocation: initialLocation),
+          );
+        },
       ),
 
       GoRoute(
