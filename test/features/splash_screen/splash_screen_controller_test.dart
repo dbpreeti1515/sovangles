@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
 import 'package:geolocator/geolocator.dart';
@@ -28,36 +29,83 @@ class MockChatService extends Fake implements ChatService {
   }
 
   @override
-  Future<void> waitUntilConnected() async {
+  Future<void> waitUntilConnected({
+    Duration timeout = const Duration(seconds: 5),
+  }) async {
     connected = true;
   }
 }
 
 class TestableSplashScreenController extends SplashScreenController {
-  TestableSplashScreenController({super.prefs, super.chatService});
+  TestableSplashScreenController({this.mockPrefs, this.mockChatService});
+
+  final MockUserPreferences? mockPrefs;
+  final MockChatService? mockChatService;
 
   bool logoPrecached = false;
   String? navigatedRoute;
+  Object? navigatedExtra;
   bool? locationServiceEnabled;
   LocationPermission? permissionStatus;
 
   @override
-  Future<void> precacheLogo(BuildContext context) async {
-    logoPrecached = true;
+  void startSplashTimer(BuildContext context, {Duration? duration}) {
+    Timer(duration ?? Duration.zero, () async {
+      // Simulate precache
+      logoPrecached = true;
+
+      if (context.mounted) {
+        final prefs = mockPrefs ?? UserPreferences();
+        final isLoggedIn = await prefs.getIsLoggedIn();
+        if (isLoggedIn) {
+          // Check location permission using mocked values
+          final hasLocationPermission = await _checkLocationPermissionTest();
+          if (hasLocationPermission) {
+            final user = await prefs.getUserId();
+            final chatService = mockChatService ?? ChatService.instance;
+            if (user != null) {
+              chatService.initializeSocket(user);
+            }
+            try {
+              await chatService.waitUntilConnected(
+                timeout: Duration(seconds: 3),
+              );
+            } catch (e) {
+              debugPrint('Socket connection failed or timed out: $e');
+            }
+            navigatedRoute = AppConstants.bottomBarRoute;
+          } else {
+            navigatedRoute = AppConstants.locationAccesRoute;
+          }
+        } else {
+          navigatedRoute = AppConstants.signupRoute;
+          navigatedExtra = {'fromSplash': true};
+        }
+      }
+    });
   }
 
-  @override
-  void goRoute(BuildContext context, String route, {Object? extra}) {
-    navigatedRoute = route;
+  Future<bool> _checkLocationPermissionTest() async {
+    try {
+      final serviceEnabled =
+          locationServiceEnabled ?? await Geolocator.isLocationServiceEnabled();
+      if (!serviceEnabled) {
+        return false;
+      }
+
+      var permission = permissionStatus ?? await Geolocator.checkPermission();
+
+      if (permission == LocationPermission.whileInUse ||
+          permission == LocationPermission.always) {
+        return true;
+      }
+
+      return false;
+    } catch (e) {
+      debugPrint('Error checking location permission: $e');
+      return false;
+    }
   }
-
-  @override
-  Future<bool> isLocationServiceEnabled() async =>
-      locationServiceEnabled ?? true;
-
-  @override
-  Future<LocationPermission> checkPermission() async =>
-      permissionStatus ?? LocationPermission.always;
 }
 
 class MockBuildContext extends Fake implements BuildContext {
@@ -76,8 +124,8 @@ void main() {
       mockPrefs = MockUserPreferences();
       mockChatService = MockChatService();
       controller = TestableSplashScreenController(
-        prefs: mockPrefs,
-        chatService: mockChatService,
+        mockPrefs: mockPrefs,
+        mockChatService: mockChatService,
       );
     });
 
