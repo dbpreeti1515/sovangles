@@ -17,8 +17,16 @@ class NotificationController extends GetxController
   final RxBool isNotificationPermissionGranted = false.obs;
   final RxString permissionMessage = ''.obs;
 
-  final ProfileRepo profileRepo = ProfileRepo();
-  final UserPreferences userPreferences = UserPreferences();
+  late final ProfileRepo profileRepo;
+  late final UserPreferences userPreferences;
+
+  NotificationController({
+    ProfileRepo? profileRepo,
+    UserPreferences? userPreferences,
+  }) {
+    this.profileRepo = profileRepo ?? ProfileRepo();
+    this.userPreferences = userPreferences ?? UserPreferences();
+  }
 
   // ---------------- User Preference Flag ----------------
   Future<bool> hasUserManagedNotifications() async {

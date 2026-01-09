@@ -1,3 +1,4 @@
+// ignore_for_file: use_build_context_synchronously
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
@@ -8,7 +9,6 @@ import 'package:geocoding/geocoding.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:permission_handler/permission_handler.dart';
-import 'package:flutter/widgets.dart';
 import 'package:sovangels/data/notificationSection/notification_service.dart';
 import 'package:sovangels/features/home_section/models/get_report_detail_model.dart';
 import 'package:sovangels/features/home_section/repository/home_repo.dart';
@@ -22,8 +22,16 @@ class HomeScreenController extends GetxController {
   final Rx<GoogleMapController?> googleMapController = Rx<GoogleMapController?>(
     null,
   );
-  final NotificationService notificationService = NotificationService();
-  final HomeRepo userRepo = HomeRepo();
+  late final NotificationService notificationService;
+  late final HomeRepo userRepo;
+
+  HomeScreenController({
+    NotificationService? notificationService,
+    HomeRepo? userRepo,
+  }) {
+    this.notificationService = notificationService ?? NotificationService();
+    this.userRepo = userRepo ?? HomeRepo();
+  }
 
   // final RxList<LatLng> listOfLatLng = <LatLng>[].obs;
   final RxList<HeatmapPoint> heatmapPoints = <HeatmapPoint>[].obs;
@@ -52,30 +60,69 @@ class HomeScreenController extends GetxController {
     null,
   ); // yellow icon (FFD700)
 
+  // ------------------- UI Helpers -------------------
+  @visibleForTesting
+  void showToast(String msg) {
+    Fluttertoast.showToast(msg: msg);
+  }
+
+  @visibleForTesting
+  void showLoader(BuildContext context) {
+    if (context.mounted) context.loaderOverlay.show();
+  }
+
+  @visibleForTesting
+  void hideLoader(BuildContext context) {
+    if (context.mounted) context.loaderOverlay.hide();
+  }
+
+  @visibleForTesting
+  void showBottomSheet(BuildContext context, List<ReportDetailData> data) {
+    showReportDetailsBottomSheet(context, data);
+  }
+
+  @visibleForTesting
+  Future<BitmapDescriptor> getAssetBitmapDescriptor(String assetName) {
+    return BitmapDescriptor.asset(
+      const ImageConfiguration(size: Size(20, 20)),
+      assetName,
+      bitmapScaling: MapBitmapScaling.auto,
+    );
+  }
+
+  @visibleForTesting
+  BitmapDescriptor getDefaultMarkerWithHue(double hue) {
+    return BitmapDescriptor.defaultMarkerWithHue(hue);
+  }
+
+  @visibleForTesting
+  Future<Position> getCurrentPosition() async {
+    return await Geolocator.getCurrentPosition(
+      desiredAccuracy: LocationAccuracy.high,
+    );
+  }
+
+  @visibleForTesting
+  Future<List<Placemark>> getPlacemarks(double lat, double lng) async {
+    return await placemarkFromCoordinates(lat, lng);
+  }
+
   // ------------------- Load Custom Marker Icons -----------------
   Future<void> loadCustomMarkerIcon(BuildContext context) async {
     try {
       // Load red icon (DC2626)
-      final iconRed = await BitmapDescriptor.asset(
-        ImageConfiguration(size: Size(20, 20)),
-        AppImagesPng.dangerRed,
-        bitmapScaling: MapBitmapScaling.auto,
-      );
+      final iconRed = await getAssetBitmapDescriptor(AppImagesPng.dangerRed);
       customIconRed.value = iconRed;
 
       // Load orange icon (FF8C00)
-      final iconOrange = await BitmapDescriptor.asset(
-        ImageConfiguration(size: Size(20, 20)),
+      final iconOrange = await getAssetBitmapDescriptor(
         AppImagesPng.dangerOrange,
-        bitmapScaling: MapBitmapScaling.auto,
       );
       customIconOrange.value = iconOrange;
 
       // Load yellow icon (FFD700)
-      final iconYellow = await BitmapDescriptor.asset(
-        ImageConfiguration(size: Size(20, 20)),
+      final iconYellow = await getAssetBitmapDescriptor(
         AppImagesPng.dangerYellow,
-        bitmapScaling: MapBitmapScaling.auto,
       );
       customIconYellow.value = iconYellow;
 
@@ -89,13 +136,11 @@ class HomeScreenController extends GetxController {
     } catch (e) {
       log("Error loading custom marker icons: $e");
       // Fallback to default markers
-      customIconRed.value = BitmapDescriptor.defaultMarkerWithHue(
-        BitmapDescriptor.hueRed,
-      );
-      customIconOrange.value = BitmapDescriptor.defaultMarkerWithHue(
+      customIconRed.value = getDefaultMarkerWithHue(BitmapDescriptor.hueRed);
+      customIconOrange.value = getDefaultMarkerWithHue(
         BitmapDescriptor.hueOrange,
       );
-      customIconYellow.value = BitmapDescriptor.defaultMarkerWithHue(
+      customIconYellow.value = getDefaultMarkerWithHue(
         BitmapDescriptor.hueYellow,
       );
     }
@@ -110,18 +155,18 @@ class HomeScreenController extends GetxController {
     switch (normalizedColor) {
       case 'DC2626': // Red
         return customIconRed.value ??
-            BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueRed);
+            getDefaultMarkerWithHue(BitmapDescriptor.hueRed);
       case 'FF8C00': // Orange
         return customIconOrange.value ??
-            BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueOrange);
+            getDefaultMarkerWithHue(BitmapDescriptor.hueOrange);
       case 'FFD700': // Yellow
         return customIconYellow.value ??
-            BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueYellow);
+            getDefaultMarkerWithHue(BitmapDescriptor.hueYellow);
       default:
         // Default to red if color doesn't match
         log("Unknown gridColor: $gridColor, defaulting to red icon");
         return customIconRed.value ??
-            BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueRed);
+            getDefaultMarkerWithHue(BitmapDescriptor.hueRed);
     }
   }
 
@@ -133,9 +178,7 @@ class HomeScreenController extends GetxController {
         _getCurrentLocation(context);
       }
     } else {
-      Fluttertoast.showToast(
-        msg: AppStrings.locationPermissionRequired(context),
-      );
+      showToast(AppStrings.locationPermissionRequired(context));
     }
   }
 
@@ -143,11 +186,9 @@ class HomeScreenController extends GetxController {
   Future<void> _getCurrentLocation(BuildContext context) async {
     try {
       isLoading.value = false;
-
       final position = await Geolocator.getCurrentPosition(
         desiredAccuracy: LocationAccuracy.high,
       );
-
       final latLng = LatLng(position.latitude, position.longitude);
       userLocation.value = latLng;
 
@@ -178,7 +219,7 @@ class HomeScreenController extends GetxController {
   // ------------------- Get address from coordinates -----------------
   Future<String> getAddressFromCoordinates(LatLng position) async {
     try {
-      final placemarks = await placemarkFromCoordinates(
+      final placemarks = await getPlacemarks(
         position.latitude,
         position.longitude,
       );
@@ -309,18 +350,14 @@ class HomeScreenController extends GetxController {
     // User denied permission permanently
     else if (status.isPermanentlyDenied) {
       if (context.mounted) {
-        Fluttertoast.showToast(
-          msg: AppStrings.locationPermissionRequired(context),
-        );
+        showToast(AppStrings.locationPermissionRequired(context));
       }
       await openAppSettings();
     }
     // Normal denial
     else {
       if (context.mounted) {
-        Fluttertoast.showToast(
-          msg: AppStrings.locationPermissionRequired(context),
-        );
+        showToast(AppStrings.locationPermissionRequired(context));
       }
     }
   }
@@ -332,7 +369,7 @@ class HomeScreenController extends GetxController {
         'emergency_${position.latitude}_${position.longitude}',
       ),
       position: position,
-      icon: BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueRed),
+      icon: getDefaultMarkerWithHue(BitmapDescriptor.hueRed),
       infoWindow: InfoWindow(title: title),
     );
     markers.add(marker);
@@ -452,22 +489,20 @@ class HomeScreenController extends GetxController {
   // ------------------- Get report details -----------------
   Future<void> getReportDetails(List<String> ids, BuildContext context) async {
     try {
-      context.loaderOverlay.show();
+      showLoader(context);
       final response = await userRepo.getReportDetails(ids);
       final model = GetReportDetailModel.fromJson(response);
       if (model.status == true &&
           model.data != null &&
           model.data!.isNotEmpty) {
         if (context.mounted) {
-          showReportDetailsBottomSheet(context, model.data!);
+          showBottomSheet(context, model.data!);
         }
       }
     } catch (e) {
       log('Error getting report details: $e');
     } finally {
-      if (context.mounted) {
-        context.loaderOverlay.hide();
-      }
+      hideLoader(context);
     }
   }
 }

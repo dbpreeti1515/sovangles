@@ -7,6 +7,13 @@ import 'package:sovangels/features/profile_section/profile_repo/profile_repo.dar
 import 'package:sovangels/utils/components/snackbar/app_snackbar.dart';
 
 class ChangePasswordController extends GetxController {
+  // **************************Dependency Injection**************************
+  late final ProfileRepo profileRepo;
+
+  ChangePasswordController({ProfileRepo? profileRepo}) {
+    this.profileRepo = profileRepo ?? ProfileRepo();
+  }
+
   // **************************Text Editing Controllers**************************
   final TextEditingController currentPasswordController =
       TextEditingController();
@@ -19,8 +26,16 @@ class ChangePasswordController extends GetxController {
   final RxBool isNewPasswordVisible = false.obs;
   final RxBool isConfirmPasswordVisible = false.obs;
 
-  // **************************Profile Repo**************************
-  final ProfileRepo profileRepo = ProfileRepo();
+  // **************************Helper Methods**************************
+  @visibleForTesting
+  void showLoader(BuildContext context) {
+    context.loaderOverlay.show();
+  }
+
+  @visibleForTesting
+  void hideLoader(BuildContext context) {
+    context.loaderOverlay.hide();
+  }
 
   // Toggle password visibility
   void toggleCurrentPasswordVisibility() {
@@ -38,7 +53,7 @@ class ChangePasswordController extends GetxController {
   // ---------------------- Api Calling ----------------------
   Future<void> changePassword(BuildContext context) async {
     try {
-      context.loaderOverlay.show();
+      showLoader(context);
       final body = {
         "currentPassword": currentPasswordController.text,
         "newPassword": newPasswordController.text,
@@ -58,7 +73,7 @@ class ChangePasswordController extends GetxController {
       log(e.toString());
     } finally {
       if (context.mounted) {
-        context.loaderOverlay.hide();
+        hideLoader(context);
       }
     }
   }

@@ -7,7 +7,16 @@ import 'package:sovangels/features/home_section/repository/home_repo.dart';
 
 class IncidentSheetController extends GetxController {
   final formKey = GlobalKey<FormState>();
-  final HomeRepo homeRepo = HomeRepo();
+  late final HomeRepo homeRepo;
+
+  IncidentSheetController({HomeRepo? homeRepo}) {
+    this.homeRepo = homeRepo ?? HomeRepo();
+  }
+
+  @visibleForTesting
+  void showToast(String msg) {
+    Fluttertoast.showToast(msg: msg);
+  }
 
   final RxString timeAgo = "3 day ago".obs;
   final Rx<TextEditingController> descriptionController =
@@ -103,9 +112,7 @@ class IncidentSheetController extends GetxController {
 
       if (response['status'] != true) {
         supportStatusById[reportId] = previous;
-        Fluttertoast.showToast(
-          msg: response['message'] ?? 'Failed to like report',
-        );
+        showToast(response['message'] ?? 'Failed to like report');
       }
     } catch (_) {
       supportStatusById[reportId] = previous;
@@ -131,9 +138,7 @@ class IncidentSheetController extends GetxController {
 
       if (response['status'] != true) {
         supportStatusById[reportId] = previous;
-        Fluttertoast.showToast(
-          msg: response['message'] ?? 'Failed to dislike report',
-        );
+        showToast(response['message'] ?? 'Failed to dislike report');
       }
     } catch (_) {
       supportStatusById[reportId] = previous;

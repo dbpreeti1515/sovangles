@@ -25,8 +25,8 @@ import 'package:sovangels/features/profile_section/setting_section/views/screens
 import 'package:sovangels/features/profile_section/setting_section/views/screens/help_support_screen.dart';
 import 'package:sovangels/features/profile_section/setting_section/views/screens/terms_and_conditions_screen.dart';
 import 'package:sovangels/features/profile_section/setting_section/views/screens/privacy_policy_screen.dart';
-
 import '../../features/chatting_section/Model/chatListModel.dart';
+import 'package:get/get.dart';
 
 class AppRoutes {
   static Page _buildTransitionPage(
@@ -65,6 +65,7 @@ class AppRoutes {
   }
 
   static final router = GoRouter(
+    navigatorKey: Get.key,
     initialLocation: AppConstants.initialRoutes,
     redirect: (BuildContext context, GoRouterState state) async {
       return null; // Default return if no condition is matched
@@ -232,9 +233,7 @@ class AppRoutes {
             return _buildTransitionPage(
               context,
               state,
-              const Scaffold(
-                body: Center(child: Text('Chat room not found')),
-              ),
+              const Scaffold(body: Center(child: Text('Chat room not found'))),
             );
           }
 
@@ -245,7 +244,6 @@ class AppRoutes {
           );
         },
       ),
-
 
       GoRoute(
         path: AppConstants.selectLocationRoute,

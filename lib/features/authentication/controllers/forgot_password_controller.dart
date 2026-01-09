@@ -37,12 +37,63 @@ class ForgotPasswordController extends GetxController {
   }
 
   // ----------------------Repository----------------------
-  final AuthRepo authRepo = AuthRepo();
+  late final AuthRepo authRepo;
+  late final UserPreferences prefs;
+
+  ForgotPasswordController({AuthRepo? authRepo, UserPreferences? prefs}) {
+    this.authRepo = authRepo ?? AuthRepo();
+    this.prefs = prefs ?? UserPreferences();
+  }
+
+  @visibleForTesting
+  void showLoader(BuildContext context) {
+    try {
+      if (context.mounted) context.loaderOverlay.show();
+    } catch (e) {
+      // Ignore
+    }
+  }
+
+  @visibleForTesting
+  void hideLoader(BuildContext context) {
+    try {
+      if (context.mounted) context.loaderOverlay.hide();
+    } catch (e) {
+      // Ignore
+    }
+  }
+
+  @visibleForTesting
+  void showToast(String msg) {
+    Fluttertoast.showToast(msg: msg);
+  }
+
+  @visibleForTesting
+  void showAppSnackbar(BuildContext context, String message) {
+    AppSnackBar.showSnackbar(context: context, message: message);
+  }
+
+  @visibleForTesting
+  void navigateToVerifyOtp(BuildContext context) {
+    context.push(
+      AppConstants.verifyOtpRoute,
+      extra: {
+        'number':
+            "+${phoneController.value.countryCode}${phoneController.value.nsn}",
+        'origin': "ForgotPassword",
+      },
+    );
+  }
+
+  @visibleForTesting
+  void navigateToLogin(BuildContext context) {
+    context.go(AppConstants.loginRoute);
+  }
 
   // ----------------------Api Call----------------------
   Future<void> forgotPassword(BuildContext context) async {
     try {
-      context.loaderOverlay.show();
+      showLoader(context);
       final body = {
         "phoneNo":
             "+${phoneController.value.countryCode}${phoneController.value.nsn}",
@@ -50,32 +101,25 @@ class ForgotPasswordController extends GetxController {
 
       final response = await authRepo.forgotPassword(body);
       if (response['status'] == true) {
-        Fluttertoast.showToast(msg: response['message']);
-        context.push(
-          AppConstants.verifyOtpRoute,
-          extra: {
-            'number':
-                "+${phoneController.value.countryCode}${phoneController.value.nsn}",
-            'origin': "ForgotPassword",
-          },
-        );
+        showToast(response['message'] ?? '');
+        navigateToVerifyOtp(context);
         phoneController.value = const PhoneNumber(isoCode: IsoCode.ES, nsn: '');
       } else {
-        Fluttertoast.showToast(msg: response['message']);
+        showToast(response['message'] ?? '');
       }
     } catch (e) {
       // Fluttertoast.showToast(
       //   msg: e.toString().replaceAll("Error during communication", ""),
       // );
     } finally {
-      context.loaderOverlay.hide();
+      hideLoader(context);
     }
   }
 
   // *********************** Create Password **************************
   Future<void> createPassword(BuildContext context) async {
     try {
-      context.loaderOverlay.show();
+      showLoader(context);
       final body = {
         "phoneNo":
             "+${phoneController.value.countryCode}${phoneController.value.nsn}",
@@ -84,11 +128,8 @@ class ForgotPasswordController extends GetxController {
       final response = await authRepo.createPassword(body);
       if (response['status'] == true) {
         if (context.mounted) {
-          context.go(AppConstants.loginRoute);
-          AppSnackBar.showSnackbar(
-            context: context,
-            message: response["message"] ?? '',
-          );
+          navigateToLogin(context);
+          showAppSnackbar(context, response["message"] ?? '');
           clearControllers();
         }
       }
@@ -96,9 +137,7 @@ class ForgotPasswordController extends GetxController {
       log(e.toString());
       log(st.toString());
     } finally {
-      if (context.mounted) {
-        context.loaderOverlay.hide();
-      }
+      hideLoader(context);
     }
   }
 

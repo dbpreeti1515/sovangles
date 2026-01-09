@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
@@ -9,7 +10,10 @@ import '../../../utils/routes/app_constants.dart';
 import 'chat_screen_controller.dart';
 
 class ChatSocketController extends GetxController {
-  final ChatService socket = ChatService.instance;
+  final ChatService socket;
+
+  ChatSocketController({ChatService? socket})
+    : socket = socket ?? ChatService.instance;
 
   @override
   void onInit() {
@@ -18,15 +22,31 @@ class ChatSocketController extends GetxController {
     socket.onChatStarted = _onChatStarted;
   }
 
+  @visibleForTesting
+  void refreshChatLists() {
+    Get.put(ChatScreenController()).refreshChats();
+  }
+
+  @visibleForTesting
+  void pushRoute(BuildContext context, String route, {Object? extra}) {
+    context.push(route, extra: extra);
+  }
+
+  @visibleForTesting
+  BuildContext? getContext() => Get.context;
+
   void _onChatStarted(String chatRoomId) {
     // 1️⃣ Refresh chat lists
-    Get.put(ChatScreenController()).refreshChats();
-   // Get.find<ChatScreenController>().refreshChats();
+    refreshChatLists();
 
     // 2️⃣ Navigate to chat detail
-    Get.context!.push(
-      AppConstants.chatScreenRoute,
-      extra: {'chatId': chatRoomId},
-    );
+    final context = getContext();
+    if (context != null) {
+      pushRoute(
+        context,
+        AppConstants.chatScreenRoute,
+        extra: {'chatId': chatRoomId},
+      );
+    }
   }
 }

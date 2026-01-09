@@ -10,8 +10,12 @@ import '../Model/chatListModel.dart';
 import '../chat_request/chat_request.dart';
 
 class RequestChatController extends GetxController {
-  final ChatRequestRepo _repo = ChatRequestRepo();
-  final ChatService chatService = ChatService.instance;
+  final ChatRequestRepo _repo;
+  final ChatService chatService;
+
+  RequestChatController({ChatRequestRepo? repo, ChatService? chatService})
+    : _repo = repo ?? ChatRequestRepo(),
+      chatService = chatService ?? ChatService.instance;
 
   RxList<ChatDataModel> pendingChats = <ChatDataModel>[].obs;
   RxBool isLoading = false.obs;
@@ -34,16 +38,25 @@ class RequestChatController extends GetxController {
     }
   }
 
+  @visibleForTesting
+  Future<String?> getUserId() => UserPreferences().getUserId();
+
+  @visibleForTesting
+  void pushRoute(BuildContext context, String route, {Object? extra}) {
+    context.push(route, extra: extra);
+  }
+
   /// ✅ ACCEPT CHAT (socket + navigation)
-  void acceptChat(ChatDataModel chat, BuildContext context) {
-    final otherUser = chat.participants
-        ?.firstWhere((u) => u.userId != UserPreferences().getUserId());
+  Future<void> acceptChat(ChatDataModel chat, BuildContext context) async {
+    final userId = await getUserId();
+    final otherUser = chat.participants?.firstWhere((u) => u.userId != userId);
 
     if (otherUser == null) return;
 
     chatService.acceptChat(otherUser.userId!, chat.chatRoomId!);
 
-    context.push(
+    pushRoute(
+      context,
       AppConstants.chatScreenRoute,
       extra: {'chatId': chat.chatRoomId},
     );
