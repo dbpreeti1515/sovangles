@@ -115,7 +115,7 @@ class DioNetworkApiServices {
     } on DioException catch (e) {
       _handleDioException(e, showToastOnError);
     } on SocketException {
-      Fluttertoast.showToast(msg: "No Internet Connection");
+      // Fluttertoast.showToast(msg: "No Internet Connection");
       throw FetchDataException("No Internet Connection");
     } on TimeoutException {
       Fluttertoast.showToast(msg: "Request timed out. Please try again later.");
@@ -208,7 +208,7 @@ class DioNetworkApiServices {
       }
       throw ApiException(errorMessage);
     } else if (e.type == DioExceptionType.connectionError) {
-      Fluttertoast.showToast(msg: "No Internet Connection");
+      // Fluttertoast.showToast(msg: "No Internet Connection");
       throw FetchDataException("No Internet Connection");
     } else {
       throw FetchDataException("Dio Error: ${e.message}");

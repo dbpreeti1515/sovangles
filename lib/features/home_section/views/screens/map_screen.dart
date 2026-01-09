@@ -41,7 +41,7 @@ class _MapScreenState extends State<MapScreen> {
   void initState() {
     super.initState();
     mapController.loadCustomMarkerIcon();
-
+    mapController.requestLocationPermission();
     // Handle deep linked location - set as destination and search for routes
     if (widget.initialLocation != null) {
       mapController.setDestinationFromDeepLink(widget.initialLocation!);
@@ -52,10 +52,12 @@ class _MapScreenState extends State<MapScreen> {
     // Add listener to pickup focus node to move focus to destination when search is pressedq
     mapController.pickupFocusNode.addListener(_handlePickupFocusChange);
 
-    // Add listener to destination focus node to trigger search when done/search is pressed
-    mapController.destinationFocusNode.addListener(
-      _handleDestinationFocusChange,
-    );
+
+      // Add listener to destination focus node to trigger search when done/search is pressed
+      mapController.destinationFocusNode.addListener(
+        _handleDestinationFocusChange,
+      );
+    }
   }
 
   void _handlePickupFocusChange() {

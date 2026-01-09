@@ -6,15 +6,6 @@ import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
 
-/// A widget wrapper that checks internet connectivity and shows
-/// a full-screen overlay with animation when there's no internet connection.
-///
-/// Usage:
-/// ```dart
-/// InternetCheckWrapper(
-///   child: YourScreen(),
-/// )
-/// ```
 class InternetCheckWrapper extends StatefulWidget {
   final Widget child;
   final bool showOverlay;
@@ -38,6 +29,7 @@ class _InternetCheckWrapperState extends State<InternetCheckWrapper>
   @override
   void initState() {
     super.initState();
+
     _animationController = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 500),
@@ -160,7 +152,9 @@ class _InternetCheckWrapperState extends State<InternetCheckWrapper>
                             // Description
                             AppText(
                               text:
-                                  'Please check your internet connection and try again',
+                                  AppStrings.pleaseCheckYourInternetConnectionAndTryAgain(
+                                    context,
+                                  ),
                               fontSize: sizer.w(16),
                               color: AppColors.greyText,
                               textAlign: TextAlign.center,
