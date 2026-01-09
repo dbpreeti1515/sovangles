@@ -318,6 +318,66 @@ class MapController extends GetxController {
     }
   }
 
+  /// Sets destination from deep link - gets user location first, then sets destination
+  Future<void> setDestinationFromDeepLink(LatLng deepLinkLocation) async {
+    try {
+      isLoading.value = true;
+
+      // First, get user's current location for pickup
+      try {
+        final position = await Geolocator.getCurrentPosition(
+          desiredAccuracy: LocationAccuracy.high,
+        );
+        final userLatLng = LatLng(position.latitude, position.longitude);
+        userLocation.value = userLatLng;
+        await _setCurrentAddress(userLatLng);
+        _ensurePickupDefaults(userLatLng);
+      } catch (e) {
+        debugPrint('Error getting current location for deep link: $e');
+        // If location fails, use default location
+        final defaultLatLng = defaultLocation;
+        userLocation.value = defaultLatLng;
+        await _setCurrentAddress(defaultLatLng);
+        _ensurePickupDefaults(defaultLatLng);
+      }
+
+      // Set destination from deep link
+      await _setDestinationAddress(deepLinkLocation);
+      setDestinationLocation(deepLinkLocation);
+
+      // Automatically search for routes if both locations are set
+      if (pickupLocation.value != null && destinationLocation.value != null) {
+        // Small delay to ensure UI is ready
+        Future.delayed(const Duration(milliseconds: 500), () {
+          getAllRoutes();
+        });
+      }
+    } catch (e) {
+      debugPrint('Error setting destination from deep link: $e');
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
+  /// Sets destination address into text field
+  Future<void> _setDestinationAddress(LatLng position) async {
+    try {
+      final placemarks = await placemarkFromCoordinates(
+        position.latitude,
+        position.longitude,
+      );
+
+      if (placemarks.isNotEmpty) {
+        final place = placemarks.first;
+        final address =
+            "${place.street}, ${place.subLocality}, ${place.locality}";
+        destinationController.text = address;
+      }
+    } catch (e) {
+      debugPrint('Error reverse geocoding destination: $e');
+    }
+  }
+
   /// Sets the start location and adds a marker
   void setPickupLocation(LatLng pos) {
     pickupLocation.value = pos;
