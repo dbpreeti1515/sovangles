@@ -771,4 +771,6 @@ class AppStrings {
       _translate(context, 'sessionExpired');
   static String logoutSuccess(BuildContext context) =>
       _translate(context, 'logoutSuccess');
+  static String failedToPickImage(BuildContext context) =>
+      _translate(context, 'failedToPickImage');
 }
