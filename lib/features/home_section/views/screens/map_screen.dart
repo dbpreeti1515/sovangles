@@ -42,12 +42,12 @@ class _MapScreenState extends State<MapScreen> {
     super.initState();
     mapController.loadCustomMarkerIcon();
     mapController.requestLocationPermission();
-
     // Handle deep linked location - set as destination and search for routes
     if (widget.initialLocation != null) {
       mapController.setDestinationFromDeepLink(widget.initialLocation!);
     } else {
       mapController.requestLocationPermission();
+    }
 
       // Add listener to pickup focus node to move focus to destination when search is pressed
       mapController.pickupFocusNode.addListener(_handlePickupFocusChange);

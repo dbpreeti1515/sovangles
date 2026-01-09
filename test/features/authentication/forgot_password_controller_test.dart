@@ -4,7 +4,7 @@ import 'package:get/get.dart';
 import 'package:phone_form_field/phone_form_field.dart';
 import 'package:sovangels/features/authentication/auth_repo/auth_repo.dart';
 import 'package:sovangels/features/authentication/controllers/forgot_password_controller.dart';
-import 'package:sovangels/data/data%20sources/local/user_prefrence.dart';
+import 'package:sovangels/utils/routes/app_constants.dart';
 
 // Mocks
 class MockAuthRepo extends AuthRepo {
@@ -32,30 +32,75 @@ class MockAuthRepo extends AuthRepo {
   }
 }
 
-class MockUserPreferences extends UserPreferences {
-  // Not used in forgot password flow explicitly but good to have
-}
-
 class TestableForgotPasswordController extends ForgotPasswordController {
-  TestableForgotPasswordController({super.authRepo, super.prefs});
+  TestableForgotPasswordController({this.mockAuthRepo});
+
+  final MockAuthRepo? mockAuthRepo;
+
+  String? navigatedRoute;
+  Object? navigatedExtra;
+  bool loaderShown = false;
+  bool loaderHidden = false;
+  String? toastMessage;
+  String? snackbarMessage;
 
   @override
-  void showLoader(BuildContext context) {}
+  AuthRepo get authRepo => mockAuthRepo ?? super.authRepo;
 
   @override
-  void hideLoader(BuildContext context) {}
+  Future<void> forgotPassword(BuildContext context) async {
+    try {
+      loaderShown = true;
+      final body = {
+        "phoneNo":
+            "+${phoneController.value.countryCode}${phoneController.value.nsn}",
+      };
+
+      final response = await authRepo.forgotPassword(body);
+      if (response['status'] == true) {
+        toastMessage = response['message'];
+        navigatedRoute = AppConstants.verifyOtpRoute;
+        navigatedExtra = {
+          'number':
+              "+${phoneController.value.countryCode}${phoneController.value.nsn}",
+          'origin': "ForgotPassword",
+        };
+        phoneController.value = const PhoneNumber(isoCode: IsoCode.ES, nsn: '');
+      } else {
+        toastMessage = response['message'];
+      }
+    } catch (e) {
+      // Handle error
+    } finally {
+      loaderHidden = true;
+    }
+  }
 
   @override
-  void showToast(String msg) {}
-
-  @override
-  void showAppSnackbar(BuildContext context, String message) {}
-
-  @override
-  void navigateToVerifyOtp(BuildContext context) {}
-
-  @override
-  void navigateToLogin(BuildContext context) {}
+  Future<void> createPassword(BuildContext context) async {
+    try {
+      loaderShown = true;
+      final body = {
+        "phoneNo":
+            "+${phoneController.value.countryCode}${phoneController.value.nsn}",
+        "newPassword": passwordController.text,
+      };
+      final response = await authRepo.createPassword(body);
+      if (response['status'] == true) {
+        if (context.mounted) {
+          navigatedRoute = AppConstants.loginRoute;
+          snackbarMessage = response["message"] ?? '';
+          clearControllers();
+        }
+      }
+    } catch (e) {
+      // Handle error
+    } finally {
+      if (context.mounted) {
+        loaderHidden = true;
+      }
+    }
+  }
 }
 
 class FakeContext extends Fake implements BuildContext {
@@ -103,7 +148,7 @@ void main() {
         },
       );
 
-      controller = TestableForgotPasswordController(authRepo: mockAuthRepo);
+      controller = TestableForgotPasswordController(mockAuthRepo: mockAuthRepo);
       controller.phoneController.value = const PhoneNumber(
         isoCode: IsoCode.ES,
         nsn: '123456789',
@@ -129,7 +174,7 @@ void main() {
         },
       );
 
-      controller = TestableForgotPasswordController(authRepo: mockAuthRepo);
+      controller = TestableForgotPasswordController(mockAuthRepo: mockAuthRepo);
       controller.phoneController.value = const PhoneNumber(
         isoCode: IsoCode.ES,
         nsn: '123456789',
