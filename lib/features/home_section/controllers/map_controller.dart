@@ -106,6 +106,10 @@ class MapController extends GetxController {
   final RxString timeRemaining = ''.obs; // Time remaining for navigation
   final RxString distanceRemaining =
       ''.obs; // Distance remaining for navigation
+
+  // Real-time distance and time from current location to destination
+  final RxString realTimeDistance = ''.obs;
+  final RxString realTimeDuration = ''.obs;
   final Map<String, int> routeIncidentCounts =
       {}; // Incident counts per route ID
 
@@ -461,6 +465,8 @@ class MapController extends GetxController {
     selectedRouteId.value = '';
     routePoints.clear();
     basePolylines.clear();
+    realTimeDistance.value = '';
+    realTimeDuration.value = '';
     routeEncodedPolylines.clear();
     incidentPolylines
       ..clear()
@@ -719,6 +725,11 @@ class MapController extends GetxController {
           startAutomaticTracking();
         });
       }
+
+      // Update real-time distance and time when routes are fetched
+      if (selectedRouteId.value.isNotEmpty && userLocation.value != null) {
+        _updateRealTimeDistanceAndTime(userLocation.value!);
+      }
     } catch (e) {
       debugPrint('Error fetching routes: $e');
       if (context != null) {
@@ -777,6 +788,11 @@ class MapController extends GetxController {
     if (routeDetails.containsKey(routeId)) {
       routeDistance.value = routeDetails[routeId]!['distance']!;
       routeDuration.value = routeDetails[routeId]!['duration']!;
+    }
+
+    // Update real-time distance and time when route is selected
+    if (userLocation.value != null) {
+      _updateRealTimeDistanceAndTime(userLocation.value!);
     }
 
     // Update routeReportData with reports for the newly selected route
@@ -1278,6 +1294,12 @@ class MapController extends GetxController {
             final userLatLng = LatLng(position.latitude, position.longitude);
             userLocation.value = userLatLng;
 
+            // Update real-time distance and time from current location to destination
+            if (destinationLocation.value != null &&
+                selectedRouteId.value.isNotEmpty) {
+              _updateRealTimeDistanceAndTime(userLatLng);
+            }
+
             // If routes are available but tracking not started, start it
             if (!isNavigating.value &&
                 selectedRouteId.value.isNotEmpty &&
@@ -1359,6 +1381,93 @@ class MapController extends GetxController {
 
     // still update polylines occasionally to reflect very small moves
     _rebuildPolylineSet();
+  }
+
+  /// Updates real-time distance and time from current location to destination
+  void _updateRealTimeDistanceAndTime(LatLng currentLocation) {
+    if (destinationLocation.value == null ||
+        selectedRouteId.value.isEmpty ||
+        !routePoints.containsKey(selectedRouteId.value)) {
+      realTimeDistance.value = '';
+      realTimeDuration.value = '';
+      return;
+    }
+
+    final routeId = selectedRouteId.value;
+    final points = routePoints[routeId];
+    if (points == null || points.isEmpty) {
+      realTimeDistance.value = '';
+      realTimeDuration.value = '';
+      return;
+    }
+
+    // Find the nearest point on the route from current location
+    final nearestMatch = _findNearestPointOnRoute(
+      routeId: routeId,
+      points: points,
+      userLoc: currentLocation,
+      seedIndex: null,
+    );
+
+    if (nearestMatch.pointIndex >= points.length - 1) {
+      realTimeDistance.value = '0 m';
+      realTimeDuration.value = 'Arrived';
+      return;
+    }
+
+    // Calculate remaining distance from nearest point to destination
+    double remainingDistMeters = 0;
+    for (int i = nearestMatch.pointIndex; i < points.length - 1; i++) {
+      remainingDistMeters += Geolocator.distanceBetween(
+        points[i].latitude,
+        points[i].longitude,
+        points[i + 1].latitude,
+        points[i + 1].longitude,
+      );
+    }
+
+    // Format distance
+    if (remainingDistMeters < 1000) {
+      realTimeDistance.value = '${remainingDistMeters.round()} m';
+    } else {
+      realTimeDistance.value =
+          '${(remainingDistMeters / 1000).toStringAsFixed(1)} km';
+    }
+
+    // Calculate time based on route details
+    final detail = routeDetails[routeId];
+    if (detail != null) {
+      final totalSec = double.tryParse(detail['durationValue'] ?? '0') ?? 0;
+
+      // Calculate total distance for reference
+      double totalDist = 0;
+      for (int i = 0; i < points.length - 1; i++) {
+        totalDist += Geolocator.distanceBetween(
+          points[i].latitude,
+          points[i].longitude,
+          points[i + 1].latitude,
+          points[i + 1].longitude,
+        );
+      }
+
+      if (totalDist > 0 && totalSec > 0) {
+        final remainingSec = (remainingDistMeters / totalDist) * totalSec;
+        final minutes = (remainingSec / 60).round();
+        if (minutes < 1) {
+          realTimeDuration.value = '< 1 min';
+        } else if (minutes < 60) {
+          realTimeDuration.value = '$minutes mins';
+        } else {
+          final hours = minutes ~/ 60;
+          final mins = minutes % 60;
+          realTimeDuration.value = '$hours hr $mins mins';
+        }
+      } else {
+        realTimeDuration.value = '';
+      }
+    } else {
+      realTimeDuration.value = '';
+    }
   }
 
   /// Calculates remaining time and distance along the polyline

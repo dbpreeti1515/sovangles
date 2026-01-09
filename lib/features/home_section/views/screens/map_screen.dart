@@ -811,49 +811,197 @@ class _MapScreenState extends State<MapScreen> {
                                   ],
                                 ),
                                 SizedBox(height: sizer.h(16)),
-                                // Route Info
+                                // Route Info - Show real-time if available, otherwise show route estimate
                                 Obx(() {
-                                  if (mapController
+                                  final showRealTime =
+                                      mapController
+                                          .realTimeDistance
+                                          .value
+                                          .isNotEmpty &&
+                                      mapController
+                                          .realTimeDuration
+                                          .value
+                                          .isNotEmpty;
+                                  final showRouteInfo =
+                                      mapController
                                           .routeDistance
                                           .value
-                                          .isEmpty &&
+                                          .isNotEmpty &&
                                       mapController
                                           .routeDuration
                                           .value
-                                          .isEmpty) {
+                                          .isNotEmpty;
+
+                                  if (!showRealTime && !showRouteInfo) {
                                     return const SizedBox.shrink();
                                   }
-                                  return Row(
+
+                                  return Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
-                                      Icon(
-                                        Icons.access_time,
-                                        size: sizer.w(20),
-                                        color: AppColors.primary,
-                                      ),
-                                      SizedBox(width: sizer.w(12)),
-                                      Expanded(
-                                        child: Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: [
-                                            AppText(
-                                              text: mapController
-                                                  .routeDuration
-                                                  .value,
-                                              fontSize: sizer.w(16),
-                                              fontWeight: FontWeight.bold,
-                                              color: AppColors.black,
+                                      // Real-time distance and time from current location
+                                      if (showRealTime)
+                                        Container(
+                                          padding: EdgeInsets.all(sizer.w(12)),
+                                          decoration: BoxDecoration(
+                                            color: AppColors.primary
+                                                .withOpacity(0.1),
+                                            borderRadius: BorderRadius.circular(
+                                              sizer.w(10),
                                             ),
-                                            AppText(
-                                              text: mapController
-                                                  .routeDistance
-                                                  .value,
-                                              fontSize: sizer.w(14),
+                                            border: Border.all(
+                                              color: AppColors.primary,
+                                              width: 1,
+                                            ),
+                                          ),
+                                          child: Row(
+                                            children: [
+                                              Icon(
+                                                Icons.my_location,
+                                                size: sizer.w(18),
+                                                color: AppColors.primary,
+                                              ),
+                                              SizedBox(width: sizer.w(10)),
+                                              Expanded(
+                                                child: Column(
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.start,
+                                                  children: [
+                                                    AppText(
+                                                      text:
+                                                          'From your location',
+                                                      fontSize: sizer.w(11),
+                                                      color: AppColors.greyText,
+                                                      fontWeight:
+                                                          FontWeight.w500,
+                                                    ),
+                                                    SizedBox(
+                                                      height: sizer.h(4),
+                                                    ),
+                                                    Row(
+                                                      children: [
+                                                        Icon(
+                                                          Icons.access_time,
+                                                          size: sizer.w(16),
+                                                          color:
+                                                              AppColors.primary,
+                                                        ),
+                                                        SizedBox(
+                                                          width: sizer.w(6),
+                                                        ),
+                                                        AppText(
+                                                          text: mapController
+                                                              .realTimeDuration
+                                                              .value,
+                                                          fontSize: sizer.w(14),
+                                                          fontWeight:
+                                                              FontWeight.bold,
+                                                          color:
+                                                              AppColors.black,
+                                                        ),
+                                                        SizedBox(
+                                                          width: sizer.w(12),
+                                                        ),
+                                                        Icon(
+                                                          Icons.straighten,
+                                                          size: sizer.w(16),
+                                                          color:
+                                                              AppColors.primary,
+                                                        ),
+                                                        SizedBox(
+                                                          width: sizer.w(6),
+                                                        ),
+                                                        AppText(
+                                                          text: mapController
+                                                              .realTimeDistance
+                                                              .value,
+                                                          fontSize: sizer.w(14),
+                                                          fontWeight:
+                                                              FontWeight.bold,
+                                                          color:
+                                                              AppColors.black,
+                                                        ),
+                                                      ],
+                                                    ),
+                                                  ],
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      if (showRealTime && showRouteInfo)
+                                        SizedBox(height: sizer.h(12)),
+                                      // Route estimate
+                                      if (showRouteInfo)
+                                        Row(
+                                          children: [
+                                            Icon(
+                                              Icons.route,
+                                              size: sizer.w(20),
                                               color: AppColors.greyText,
+                                            ),
+                                            SizedBox(width: sizer.w(12)),
+                                            Expanded(
+                                              child: Column(
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.start,
+                                                children: [
+                                                  AppText(
+                                                    text: 'Route estimate',
+                                                    fontSize: sizer.w(11),
+                                                    color: AppColors.greyText,
+                                                    fontWeight: FontWeight.w500,
+                                                  ),
+                                                  SizedBox(height: sizer.h(4)),
+                                                  Row(
+                                                    children: [
+                                                      Icon(
+                                                        Icons.access_time,
+                                                        size: sizer.w(16),
+                                                        color:
+                                                            AppColors.greyText,
+                                                      ),
+                                                      SizedBox(
+                                                        width: sizer.w(6),
+                                                      ),
+                                                      AppText(
+                                                        text: mapController
+                                                            .routeDuration
+                                                            .value,
+                                                        fontSize: sizer.w(14),
+                                                        fontWeight:
+                                                            FontWeight.normal,
+                                                        color:
+                                                            AppColors.greyText,
+                                                      ),
+                                                      SizedBox(
+                                                        width: sizer.w(12),
+                                                      ),
+                                                      Icon(
+                                                        Icons.straighten,
+                                                        size: sizer.w(16),
+                                                        color:
+                                                            AppColors.greyText,
+                                                      ),
+                                                      SizedBox(
+                                                        width: sizer.w(6),
+                                                      ),
+                                                      AppText(
+                                                        text: mapController
+                                                            .routeDistance
+                                                            .value,
+                                                        fontSize: sizer.w(14),
+                                                        color:
+                                                            AppColors.greyText,
+                                                      ),
+                                                    ],
+                                                  ),
+                                                ],
+                                              ),
                                             ),
                                           ],
                                         ),
-                                      ),
                                     ],
                                   );
                                 }),
