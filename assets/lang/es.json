@@ -349,5 +349,6 @@
     "search": "Buscar",
     "searchMetroStation": "Buscar estación de metro",
     "sessionExpired": "Sesión expirada. Cerrando sesión...",
-    "logoutSuccess": "Cierre de sesión exitoso!"
+    "logoutSuccess": "Cierre de sesión exitoso!",
+    "failedToPickImage": "Error al seleccionar la imagen. Por favor intenta nuevamente."
 }

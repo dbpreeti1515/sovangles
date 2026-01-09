@@ -10,7 +10,7 @@ import 'package:sovangels/utils/helper/debouncing.dart';
 final AppDebouncer _toastDebouncer = AppDebouncer(milliseconds: 1000);
 
 final GlobalKey<ScaffoldMessengerState> rootScaffoldMessengerKey =
-GlobalKey<ScaffoldMessengerState>();
+    GlobalKey<ScaffoldMessengerState>();
 
 class AppSnackBar {
   // ------------------------------- Success Snack Bar -------------------------------
@@ -90,11 +90,7 @@ class AppSnackBar {
     _toastDebouncer.run(() {
       Fluttertoast.showToast(
         msg: message,
-        toastLength: Toast.LENGTH_SHORT,
         gravity: ToastGravity.BOTTOM,
-        timeInSecForIosWeb: 1,
-        backgroundColor: Colors.white,
-        textColor: Colors.black,
         fontSize: AppSizer.width * 0.03,
       );
     });
