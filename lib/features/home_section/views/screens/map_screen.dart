@@ -162,7 +162,7 @@ class _MapScreenState extends State<MapScreen> {
               return Stack(children: [buildWaveShimmer()]);
             }),
             _buildFloatingControls(sizer, mapController, context),
-           // _buildNavigationOverlay(sizer, mapController),
+            // _buildNavigationOverlay(sizer, mapController),
             // Route Details Draggable Sheet - shows when routes are available
             // Hide when navigating to avoid overlap with navigation overlay
             Obx(
@@ -170,8 +170,7 @@ class _MapScreenState extends State<MapScreen> {
                   (mapController.selectedRouteId.value.isNotEmpty ||
                           mapController.polylines.isNotEmpty) &&
                       mapController.pickupLocation.value != null &&
-                      mapController.destinationLocation.value != null &&
-                      !mapController.isNavigating.value
+                      mapController.destinationLocation.value != null
                   ? _buildRouteDetailsBottomSheet(context, mapController)
                   : const SizedBox.shrink(),
             ),
@@ -179,86 +178,6 @@ class _MapScreenState extends State<MapScreen> {
         ),
       ),
     );
-  }
-
-  Widget _buildNavigationOverlay(AppSizer sizer, MapController mapController) {
-    return Obx(() {
-      if (!mapController.isNavigating.value) return const SizedBox.shrink();
-
-      return Positioned(
-        bottom: sizer.h(20),
-        left: sizer.w(20),
-        right: sizer.w(20),
-        child: Container(
-          padding: EdgeInsets.all(sizer.w(16)),
-          decoration: BoxDecoration(
-            color: AppColors.white,
-            borderRadius: BorderRadius.circular(sizer.w(12)),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withOpacity(0.15),
-                blurRadius: 10,
-                offset: const Offset(0, 4),
-              ),
-            ],
-          ),
-          child: Row(
-            children: [
-              Container(
-                padding: EdgeInsets.all(sizer.w(8)),
-                decoration: BoxDecoration(
-                  color: AppColors.primary.withOpacity(0.1),
-                  shape: BoxShape.circle,
-                ),
-                child: Icon(
-                  Icons.navigation,
-                  color: AppColors.primary,
-                  size: sizer.w(24),
-                ),
-              ),
-              SizedBox(width: sizer.w(15)),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    AppText(
-                      text: mapController.timeRemaining.value.isNotEmpty
-                          ? mapController.timeRemaining.value
-                          : "Calculating...",
-                      fontSize: sizer.w(18),
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.black,
-                    ),
-                    AppText(
-                      text: mapController.distanceRemaining.value,
-                      fontSize: sizer.w(14),
-                      color: AppColors.greyText,
-                    ),
-                  ],
-                ),
-              ),
-              ElevatedButton(
-                onPressed: () {
-                  mapController.stopNavigation();
-                },
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.red,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(sizer.w(8)),
-                  ),
-                ),
-                child: AppText(
-                  text: "End",
-                  color: AppColors.white,
-                  fontSize: sizer.w(14),
-                ),
-              ),
-            ],
-          ),
-        ),
-      );
-    });
   }
 
   Widget _buildFloatingControls(
@@ -785,6 +704,8 @@ class _MapScreenState extends State<MapScreen> {
                                                     ),
                                                     child: ChoiceChip(
                                                       label: Column(
+                                                        mainAxisSize:
+                                                            MainAxisSize.min,
                                                         children: [
                                                           AppText(
                                                             text: label,
