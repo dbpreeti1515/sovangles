@@ -52,10 +52,23 @@ class EmerancyContactController extends GetxController {
     );
   }
 
-  // ------------------------------ Repositories ------------------------------
-  final ProfileRepo profileRepo = ProfileRepo();
-  final CurrentUserController currentUserController =
-      Get.find<CurrentUserController>();
+  // ------------------------------ Dependency Injection ------------------------------
+  late final ProfileRepo profileRepo;
+  late final CurrentUserController currentUserController;
+
+  EmerancyContactController({
+    ProfileRepo? profileRepo,
+    CurrentUserController? currentUserController,
+  }) {
+    this.profileRepo = profileRepo ?? ProfileRepo();
+    this.currentUserController =
+        currentUserController ?? Get.find<CurrentUserController>();
+  }
+
+  @visibleForTesting
+  void showToast(String msg) {
+    Fluttertoast.showToast(msg: msg);
+  }
 
   @override
   void onInit() {
@@ -84,9 +97,7 @@ class EmerancyContactController extends GetxController {
     try {
       isLoadingContacts.value = true;
       if (!canAddContact) {
-        Fluttertoast.showToast(
-          msg: "Maximum of $maxContacts contacts already added.",
-        );
+        showToast("Maximum of $maxContacts contacts already added.");
         return;
       }
       final body = _contactBody();
@@ -103,7 +114,7 @@ class EmerancyContactController extends GetxController {
             ),
           ),
         );
-        Fluttertoast.showToast(msg: data.message ?? 'Contact added');
+        showToast(data.message ?? 'Contact added');
         clearForm();
       }
     } catch (e) {
@@ -120,7 +131,7 @@ class EmerancyContactController extends GetxController {
       final response = await profileRepo.deleteEmergencyContact(id);
       if (response['status'] == true) {
         contacts.removeWhere((contact) => contact.sId == id);
-        Fluttertoast.showToast(msg: response['message'] ?? '');
+        showToast(response['message'] ?? '');
       }
     } catch (e) {
       log('Error deleting emergency contact: $e');
@@ -155,7 +166,7 @@ class EmerancyContactController extends GetxController {
         }
 
         contactToEditIndex.value = null;
-        Fluttertoast.showToast(msg: data.message ?? 'Contact updated');
+        showToast(data.message ?? 'Contact updated');
         clearForm();
       }
     } catch (e) {

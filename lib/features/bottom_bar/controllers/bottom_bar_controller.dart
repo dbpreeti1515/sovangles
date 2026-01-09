@@ -1,4 +1,5 @@
 import 'dart:developer';
+import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:sovangels/features/report_section/controller/reports_controller.dart';
 
@@ -7,14 +8,20 @@ class BottomBarController extends GetxController {
 
   int get currentIndex => _currentIndex.value;
 
+  @visibleForTesting
+  bool isReportsControllerRegistered() => Get.isRegistered<ReportsController>();
+
+  @visibleForTesting
+  ReportsController findReportsController() => Get.find<ReportsController>();
+
   void changeTab(int index) {
     if (index < 0 || index > 4) return;
 
     // 🔥 If user is leaving Reports tab (actual index = 3)
     if (_currentIndex.value == 3 && index != 3) {
       log('clearing reports controller');
-      if (Get.isRegistered<ReportsController>()) {
-        Get.find<ReportsController>().clearControllers();
+      if (isReportsControllerRegistered()) {
+        findReportsController().clearControllers();
       }
     }
 

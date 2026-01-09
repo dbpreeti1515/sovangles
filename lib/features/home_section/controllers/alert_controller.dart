@@ -12,7 +12,29 @@ import '../../../utils/constants/enums.dart';
 
 class AlertController extends GetxController {
   // ------------------- Repository -------------------
-  final HomeRepo homeRepo = HomeRepo();
+  late final HomeRepo homeRepo;
+
+  AlertController({HomeRepo? homeRepo}) {
+    this.homeRepo = homeRepo ?? HomeRepo();
+  }
+
+  // ------------------- Helper Methods -------------------
+  @visibleForTesting
+  Future<Position> getCurrentPosition() async {
+    return await Geolocator.getCurrentPosition(
+      desiredAccuracy: LocationAccuracy.high,
+    );
+  }
+
+  @visibleForTesting
+  double getDistanceBetween(
+    double startLat,
+    double startLng,
+    double endLat,
+    double endLng,
+  ) {
+    return Geolocator.distanceBetween(startLat, startLng, endLat, endLng);
+  }
 
   // ------------------- Observable States -------------------
   final RxList<NearbyAlertUser> nearbyAlerts = <NearbyAlertUser>[].obs;
@@ -35,12 +57,10 @@ class AlertController extends GetxController {
     required int index,
     required ChatRequestStatus status,
   }) {
-    final updatedUser =
-    nearbyAlerts[index].copyWith(chatRequestStatus: status);
+    final updatedUser = nearbyAlerts[index].copyWith(chatRequestStatus: status);
 
     nearbyAlerts[index] = updatedUser; // 🔥 THIS triggers UI rebuild
   }
-
 
   // ------------------- API Call -------------------
   Future<void> fetchNearbyAlerts() async {
@@ -70,9 +90,7 @@ class AlertController extends GetxController {
   // Get current user location for distance calculation
   Future<void> getCurrentUserLocation() async {
     try {
-      currentUserPosition = await Geolocator.getCurrentPosition(
-        desiredAccuracy: LocationAccuracy.high,
-      );
+      currentUserPosition = await getCurrentPosition();
     } catch (e) {
       log('Error getting current location: $e');
     }
@@ -89,7 +107,7 @@ class AlertController extends GetxController {
       final alertLat = alert.location?.coordinates[1];
       final alertLng = alert.location?.coordinates[0];
 
-      final distanceInMeters = Geolocator.distanceBetween(
+      final distanceInMeters = getDistanceBetween(
         currentUserPosition!.latitude,
         currentUserPosition!.longitude,
         alertLat ?? 0.0,

@@ -762,7 +762,12 @@ class AppStrings {
   ) => _translate(context, 'phoneNumberAlreadyExistsInEmergencyContacts');
 
   static String search(BuildContext context) => _translate(context, 'search');
-
+  // --- Internet Connectivity ---
+  static String noInternetConnection(BuildContext context) => _translate(
+    context,
+    'noInternetConnection',
+    defaultValue: 'No Internet Connection',
+  );
   static String searchMetroStation(BuildContext context) =>
       _translate(context, 'searchMetroStation');
 
@@ -773,4 +778,5 @@ class AppStrings {
       _translate(context, 'logoutSuccess');
   static String failedToPickImage(BuildContext context) =>
       _translate(context, 'failedToPickImage');
+
 }
