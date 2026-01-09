@@ -350,5 +350,7 @@
   "searchMetroStation": "Search Metro Station",
   "sessionExpired": "Session expired. Logging out...",
   "logoutSuccess": "Logout successfully!",
-  "failedToPickImage": "Failed to pick image. Please try again."
+  "failedToPickImage": "Failed to pick image. Please try again.",
+  "pleaseCheckYourInternetConnectionAndTryAgain": "Please check your internet connection and try again",
+  "noInternetConnection": "No Internet Connection"
 }
