@@ -23,6 +23,7 @@ import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
 import 'package:sovangels/utils/constants/app_svgs.dart';
+import 'package:sovangels/utils/components/internet_check/internet_check_wrapper.dart';
 
 class MapScreen extends StatefulWidget {
   const MapScreen({super.key});
@@ -94,86 +95,88 @@ class _MapScreenState extends State<MapScreen> {
   Widget build(BuildContext context) {
     final AppSizer sizer = AppSizer(context);
 
-    return Scaffold(
-      backgroundColor: AppColors.white1,
-      floatingActionButtonLocation: FloatingActionButtonLocation.startTop,
-      floatingActionButton: InkWell(
-        onTap: () {
-          context.pop();
-        },
-        child: Container(
-          padding: EdgeInsets.symmetric(
-            vertical: sizer.h(10),
-            horizontal: sizer.w(12),
-          ),
-          decoration: BoxDecoration(
-            color: AppColors.white,
-            borderRadius: BorderRadius.circular(sizer.w(10)),
-          ),
-          child: SvgPicture.asset(
-            AppSvgs.arrowLeft,
-            width: sizer.w(20),
-            height: sizer.h(20),
-            colorFilter: ColorFilter.mode(AppColors.black, BlendMode.srcIn),
+    return InternetCheckWrapper(
+      child: Scaffold(
+        backgroundColor: AppColors.white1,
+        floatingActionButtonLocation: FloatingActionButtonLocation.startTop,
+        floatingActionButton: InkWell(
+          onTap: () {
+            context.pop();
+          },
+          child: Container(
+            padding: EdgeInsets.symmetric(
+              vertical: sizer.h(10),
+              horizontal: sizer.w(12),
+            ),
+            decoration: BoxDecoration(
+              color: AppColors.white,
+              borderRadius: BorderRadius.circular(sizer.w(10)),
+            ),
+            child: SvgPicture.asset(
+              AppSvgs.arrowLeft,
+              width: sizer.w(20),
+              height: sizer.h(20),
+              colorFilter: ColorFilter.mode(AppColors.black, BlendMode.srcIn),
+            ),
           ),
         ),
-      ),
-      body: Stack(
-        children: [
-          Obx(() {
-            if (mapController.isLoading.value) {
-              return Positioned.fill(
-                child: Stack(children: [buildWaveShimmer()]),
-              );
-            }
+        body: Stack(
+          children: [
+            Obx(() {
+              if (mapController.isLoading.value) {
+                return Positioned.fill(
+                  child: Stack(children: [buildWaveShimmer()]),
+                );
+              }
 
-            return SafeArea(
-              top: false,
-              bottom: false,
-              child: GoogleMap(
-                onMapCreated: (controller) {
-                  mapController.setMapController(controller);
-                },
+              return SafeArea(
+                top: false,
+                bottom: false,
+                child: GoogleMap(
+                  onMapCreated: (controller) {
+                    mapController.setMapController(controller);
+                  },
 
-                onCameraMove: mapController.onCameraMove,
-                onTap: (position) =>
-                    _handleMapTap(context, mapController, position),
-                initialCameraPosition: CameraPosition(
-                  target: mapController.userLocation.value ?? LatLng(0, 0),
-                  zoom: mapController.zoom.value,
+                  onCameraMove: mapController.onCameraMove,
+                  onTap: (position) =>
+                      _handleMapTap(context, mapController, position),
+                  initialCameraPosition: CameraPosition(
+                    target: mapController.userLocation.value ?? LatLng(0, 0),
+                    zoom: mapController.zoom.value,
+                  ),
+                  webCameraControlPosition: WebCameraControlPosition.bottomLeft,
+                  myLocationEnabled: true,
+                  myLocationButtonEnabled: false,
+                  zoomControlsEnabled: true,
+                  polylines: mapController.polylines.toSet(),
+                  markers: mapController.locationMarkers.toSet(),
+                  // circles: mapController.incidentCircles.toSet(),
+                  // mapType: MapType.satellite,
                 ),
-                webCameraControlPosition: WebCameraControlPosition.bottomLeft,
-                myLocationEnabled: true,
-                myLocationButtonEnabled: false,
-                zoomControlsEnabled: true,
-                polylines: mapController.polylines.toSet(),
-                markers: mapController.locationMarkers.toSet(),
-                // circles: mapController.incidentCircles.toSet(),
-                // mapType: MapType.satellite,
-              ),
-            );
-          }),
-          Obx(() {
-            if (!mapController.isRouteLoading.value) {
-              return const SizedBox.shrink();
-            }
-            return Stack(children: [buildWaveShimmer()]);
-          }),
-          _buildFloatingControls(sizer, mapController, context),
-          _buildNavigationOverlay(sizer, mapController),
-          // Route Details Draggable Sheet - shows when routes are available
-          // Hide when navigating to avoid overlap with navigation overlay
-          Obx(
-            () =>
-                (mapController.selectedRouteId.value.isNotEmpty ||
-                        mapController.polylines.isNotEmpty) &&
-                    mapController.pickupLocation.value != null &&
-                    mapController.destinationLocation.value != null &&
-                    !mapController.isNavigating.value
-                ? _buildRouteDetailsBottomSheet(context, mapController)
-                : const SizedBox.shrink(),
-          ),
-        ],
+              );
+            }),
+            Obx(() {
+              if (!mapController.isRouteLoading.value) {
+                return const SizedBox.shrink();
+              }
+              return Stack(children: [buildWaveShimmer()]);
+            }),
+            _buildFloatingControls(sizer, mapController, context),
+           // _buildNavigationOverlay(sizer, mapController),
+            // Route Details Draggable Sheet - shows when routes are available
+            // Hide when navigating to avoid overlap with navigation overlay
+            Obx(
+              () =>
+                  (mapController.selectedRouteId.value.isNotEmpty ||
+                          mapController.polylines.isNotEmpty) &&
+                      mapController.pickupLocation.value != null &&
+                      mapController.destinationLocation.value != null &&
+                      !mapController.isNavigating.value
+                  ? _buildRouteDetailsBottomSheet(context, mapController)
+                  : const SizedBox.shrink(),
+            ),
+          ],
+        ),
       ),
     );
   }

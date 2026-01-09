@@ -757,9 +757,16 @@ class AppStrings {
   static String cannotAddYourOwnPhoneNumber(BuildContext context) =>
       _translate(context, 'cannotAddYourOwnPhoneNumber');
 
-  static String phoneNumberAlreadyExistsInEmergencyContacts(BuildContext context) =>
-      _translate(context, 'phoneNumberAlreadyExistsInEmergencyContacts');
+  static String phoneNumberAlreadyExistsInEmergencyContacts(
+    BuildContext context,
+  ) => _translate(context, 'phoneNumberAlreadyExistsInEmergencyContacts');
 
-  static String search(BuildContext context) =>
-      _translate(context, 'search');
+  static String search(BuildContext context) => _translate(context, 'search');
+
+  // --- Internet Connectivity ---
+  static String noInternetConnection(BuildContext context) => _translate(
+    context,
+    'noInternetConnection',
+    defaultValue: 'No Internet Connection',
+  );
 }

@@ -25,6 +25,7 @@ import 'package:sovangels/data/data%20sources/local/storage_utility.dart';
 import 'package:sovangels/data/notificationSection/notification_service.dart';
 
 import 'features/chatting_section/controllers/chat_socket_controller.dart';
+import 'features/common/controllers/connectivity_controller.dart';
 
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
@@ -114,6 +115,10 @@ class _MyAppState extends State<MyApp> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       AppRes.init(context);
       languageController.loadSavedLanguage();
+      // Initialize connectivity controller globally
+      if (!Get.isRegistered<ConnectivityController>()) {
+        Get.put(ConnectivityController(), permanent: true);
+      }
     });
   }
 
