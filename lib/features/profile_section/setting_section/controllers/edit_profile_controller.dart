@@ -19,6 +19,13 @@ class EditProfileController extends GetxController {
       Get.find<CurrentUserController>();
   final ImagePicker imagePicker = ImagePicker();
 
+  // --------------------------- Dependency Injection ----------------------------
+  late final ProfileRepo profileRepo;
+
+  EditProfileController({ProfileRepo? profileRepo}) {
+    this.profileRepo = profileRepo ?? ProfileRepo();
+  }
+
   // ---------------------------- Form Key ----------------------------
 
   // ---------------------------- Text Editing Controllers ----------------------------
@@ -34,6 +41,23 @@ class EditProfileController extends GetxController {
 
   // ------------------------------Helper Function ------------------
 
+  @visibleForTesting
+  void showLoader(BuildContext context) {
+    context.loaderOverlay.show();
+  }
+
+  @visibleForTesting
+  void hideLoader(BuildContext context) {
+    context.loaderOverlay.hide();
+  }
+
+  @visibleForTesting
+  void showToast(String msg) {
+    Fluttertoast.showToast(msg: msg);
+  }
+
+  // ------------------------------Helper Function ------------------
+
   Future<void> pickImages(ImageSource imageSource, BuildContext context) async {
     pickedImage = await ImagePicker().pickImage(source: imageSource);
 
@@ -45,13 +69,10 @@ class EditProfileController extends GetxController {
     }
   }
 
-  // -----------------------------Repo Instance-----------------------------------
-  final ProfileRepo profileRepo = ProfileRepo();
-
   // -----------------------------Api Calling-----------------------------------
   Future<void> updateProfile(BuildContext context) async {
     try {
-      context.loaderOverlay.show();
+      showLoader(context);
 
       final newPhoneNumber =
           "+${phoneController.value.countryCode}${phoneController.value.nsn}";
@@ -98,16 +119,16 @@ class EditProfileController extends GetxController {
         }
       }
     } finally {
-      if (context.mounted) context.loaderOverlay.hide();
+      if (context.mounted) hideLoader(context);
     }
   }
 
   // Update Profile Picture
   Future<void> updateProfilePicture(BuildContext context) async {
     try {
-      context.loaderOverlay.show();
+      showLoader(context);
       if (pickedImage == null) {
-        Fluttertoast.showToast(msg: "Please pick an image first");
+        showToast("Please pick an image first");
         return;
       }
 

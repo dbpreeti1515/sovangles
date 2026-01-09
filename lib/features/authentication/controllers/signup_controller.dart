@@ -54,10 +54,34 @@ class SignUpController extends GetxController {
   }
 
   // ----------------------Repository----------------------
-  final AuthRepo authRepo = AuthRepo();
-  final UserPreferences prefs = UserPreferences();
+  late final AuthRepo authRepo;
+  late final UserPreferences prefs;
 
-  Future<void> signUp(BuildContext context) async {
+  SignUpController({AuthRepo? authRepo, UserPreferences? prefs}) {
+    this.authRepo = authRepo ?? AuthRepo();
+    this.prefs = prefs ?? UserPreferences();
+  }
+
+  @visibleForTesting
+  void showLoader(BuildContext context) {
+    try {
+      context.loaderOverlay.show();
+    } catch (e) {
+      // Ignore
+    }
+  }
+
+  @visibleForTesting
+  void hideLoader(BuildContext context) {
+    try {
+      context.loaderOverlay.hide();
+    } catch (e) {
+      // Ignore
+    }
+  }
+
+  @visibleForTesting
+  Future<String> getFirebaseToken() async {
     String token = '';
     try {
       if (Platform.isIOS) {
@@ -95,9 +119,14 @@ class SignUpController extends GetxController {
       log("[DEBUG] Unexpected error getting token: $e");
       token = '';
     }
+    return token;
+  }
+
+  Future<void> signUp(BuildContext context) async {
+    String token = await getFirebaseToken();
 
     try {
-      context.loaderOverlay.show();
+      showLoader(context);
       final body = {
         "fullName": nameController.text.trim().capitalize.toString(),
         "email": emailController.text,
@@ -129,7 +158,7 @@ class SignUpController extends GetxController {
       log("Error: $e");
       log("StackTrace: $stackTrace");
     } finally {
-      context.loaderOverlay.hide();
+      hideLoader(context);
     }
   }
 }

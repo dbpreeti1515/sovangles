@@ -12,7 +12,9 @@ import 'package:permission_handler/permission_handler.dart';
 import 'package:sovangels/features/report_section/models/location_data.dart';
 
 class SelectLocationController extends GetxController {
-  final Dio dio = Dio();
+  final Dio dio;
+
+  SelectLocationController({Dio? dio}) : dio = dio ?? Dio();
 
   // ---------------- Controllers ----------------
   final TextEditingController searchController = TextEditingController();
@@ -32,6 +34,43 @@ class SelectLocationController extends GetxController {
     super.onClose();
   }
 
+  @visibleForTesting
+  void showToast(String msg) {
+    Fluttertoast.showToast(msg: msg);
+  }
+
+  @visibleForTesting
+  Future<bool> isLocationServiceEnabled() {
+    return Geolocator.isLocationServiceEnabled();
+  }
+
+  @visibleForTesting
+  Future<PermissionStatus> requestLocationPermissionStatus() {
+    return Permission.locationWhenInUse.request();
+  }
+
+  @visibleForTesting
+  Future<Position> getCurrentPosition() {
+    return Geolocator.getCurrentPosition(
+      desiredAccuracy: LocationAccuracy.high,
+    );
+  }
+
+  @visibleForTesting
+  Future<List<Placemark>> getPlacemarks(double lat, double lng) {
+    return placemarkFromCoordinates(lat, lng);
+  }
+
+  @visibleForTesting
+  Future<bool> openSettings() {
+    return openAppSettings();
+  }
+
+  @visibleForTesting
+  String? getApiKey() {
+    return dotenv.env['GOOGLE_MAPS_API_KEY'];
+  }
+
   Future<void> fetchPredictions(String input, {bool metroOnly = false}) async {
     if (input.isEmpty) {
       predictions.clear();
@@ -39,7 +78,7 @@ class SelectLocationController extends GetxController {
     }
 
     try {
-      final apiKey = dotenv.env['GOOGLE_MAPS_API_KEY'];
+      final apiKey = getApiKey();
       if (apiKey == null || apiKey.isEmpty) {
         log('Google Maps API key missing');
         return;
@@ -74,20 +113,20 @@ class SelectLocationController extends GetxController {
   }
 
   Future<LocationData?> requestLocationPermission() async {
-    final serviceEnabled = await Geolocator.isLocationServiceEnabled();
+    final serviceEnabled = await isLocationServiceEnabled();
     if (!serviceEnabled) {
-      Fluttertoast.showToast(msg: 'Please enable location services.');
+      showToast('Please enable location services.');
       return null;
     }
 
-    final status = await Permission.locationWhenInUse.request();
+    final status = await requestLocationPermissionStatus();
     if (status.isGranted) {
       return await _getCurrentLocation();
     } else if (status.isPermanentlyDenied) {
-      Fluttertoast.showToast(msg: 'Enable location permission from settings.');
-      openAppSettings();
+      showToast('Enable location permission from settings.');
+      openSettings();
     } else {
-      Fluttertoast.showToast(msg: 'Location permission is required.');
+      showToast('Location permission is required.');
     }
     return null;
   }
@@ -96,9 +135,7 @@ class SelectLocationController extends GetxController {
     try {
       isLoading.value = true;
 
-      final position = await Geolocator.getCurrentPosition(
-        desiredAccuracy: LocationAccuracy.high,
-      );
+      final position = await getCurrentPosition();
 
       final latLng = LatLng(position.latitude, position.longitude);
       _userLocation.value = latLng;
@@ -113,7 +150,7 @@ class SelectLocationController extends GetxController {
         );
       }
     } catch (e) {
-      Fluttertoast.showToast(msg: 'Unable to fetch location.');
+      showToast('Unable to fetch location.');
     } finally {
       isLoading.value = false;
     }
@@ -121,30 +158,34 @@ class SelectLocationController extends GetxController {
   }
 
   Future<String?> _reverseGeocode(LatLng position) async {
-    final placemarks = await placemarkFromCoordinates(
-      position.latitude,
-      position.longitude,
-    );
+    try {
+      final placemarks = await getPlacemarks(
+        position.latitude,
+        position.longitude,
+      );
 
-    if (placemarks.isEmpty) return null;
+      if (placemarks.isEmpty) return null;
 
-    final place = placemarks.first;
-    final address = [
-      if (place.street?.isNotEmpty == true) place.street!,
-      if (place.subLocality?.isNotEmpty == true) place.subLocality!,
-      if (place.locality?.isNotEmpty == true) place.locality!,
-    ].join(', ');
+      final place = placemarks.first;
+      final address = [
+        if (place.street?.isNotEmpty == true) place.street!,
+        if (place.subLocality?.isNotEmpty == true) place.subLocality!,
+        if (place.locality?.isNotEmpty == true) place.locality!,
+      ].join(', ');
 
-    if (address.isNotEmpty) {
-      searchController.text = address;
-      return address;
+      if (address.isNotEmpty) {
+        searchController.text = address;
+        return address;
+      }
+    } catch (e) {
+      log('Error reverse geocoding: $e');
     }
     return null;
   }
 
   Future<LocationData?> getPlaceDetails(String placeId) async {
     try {
-      final apiKey = dotenv.env['GOOGLE_MAPS_API_KEY'];
+      final apiKey = getApiKey();
 
       final url =
           "https://maps.googleapis.com/maps/api/place/details/json"
@@ -170,5 +211,45 @@ class SelectLocationController extends GetxController {
       log('Error fetching place details: $e');
     }
     return null;
+  }
+
+  Future<void> fetchNearbyMetros() async {
+    try {
+      isLoading.value = true;
+      final apiKey = dotenv.env['GOOGLE_MAPS_API_KEY'];
+      if (apiKey == null || apiKey.isEmpty) return;
+
+      final position = await Geolocator.getCurrentPosition(
+        desiredAccuracy: LocationAccuracy.high,
+      );
+
+      final url =
+          "https://maps.googleapis.com/maps/api/place/nearbysearch/json"
+          "?location=${position.latitude},${position.longitude}"
+          "&radius=5000"
+          "&type=transit_station"
+          "&keyword=metro"
+          "&key=$apiKey";
+
+      final response = await dio.get(url);
+
+      if (response.statusCode == 200) {
+        final results = response.data['results'] as List;
+        predictions.value = results.map((e) {
+          return Prediction(
+            placeId: e['place_id'],
+            description: e['vicinity'],
+            structuredFormatting: StructuredFormatting(
+              mainText: e['name'],
+              secondaryText: e['vicinity'],
+            ),
+          );
+        }).toList();
+      }
+    } catch (e) {
+      log('Error fetching nearby metros: $e');
+    } finally {
+      isLoading.value = false;
+    }
   }
 }

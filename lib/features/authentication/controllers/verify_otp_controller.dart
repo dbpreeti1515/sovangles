@@ -17,8 +17,13 @@ class VerifyOtpController extends GetxController {
   final TextEditingController otpController = TextEditingController();
 
   // ----------------------Repository----------------------
-  final AuthRepo authRepo = AuthRepo();
-  final UserPreferences prefs = UserPreferences();
+  late final AuthRepo authRepo;
+  late final UserPreferences prefs;
+
+  VerifyOtpController({AuthRepo? authRepo, UserPreferences? prefs}) {
+    this.authRepo = authRepo ?? AuthRepo();
+    this.prefs = prefs ?? UserPreferences();
+  }
 
   // ----------------------Timer----------------------
   Timer? _timer;
@@ -59,13 +64,41 @@ class VerifyOtpController extends GetxController {
     _timer?.cancel();
   }
 
+  @visibleForTesting
+  void showLoader(BuildContext context) {
+    try {
+      if (context.mounted) context.loaderOverlay.show();
+    } catch (e) {
+      // Ignore
+    }
+  }
+
+  @visibleForTesting
+  void hideLoader(BuildContext context) {
+    try {
+      if (context.mounted) context.loaderOverlay.hide();
+    } catch (e) {
+      // Ignore
+    }
+  }
+
+  @visibleForTesting
+  void showToast(String msg) {
+    Fluttertoast.showToast(msg: msg);
+  }
+
+  @visibleForTesting
+  void showAppToast(String msg) {
+    AppSnackBar.showToast(message: msg);
+  }
+
   // ----------------------Api Call----------------------
   Future<void> verifyOtp(
     BuildContext context, {
     required String phoneNumber,
   }) async {
     try {
-      context.loaderOverlay.show();
+      showLoader(context);
       final body = {"phoneNo": phoneNumber, "otp": otpController.text};
 
       final response = await authRepo.verifyOtp(body);
@@ -74,7 +107,7 @@ class VerifyOtpController extends GetxController {
         prefs.setIsLoggedIn(true);
         await prefs.setToken(model.token);
         await prefs.setUserId(model.data.id);
-        Fluttertoast.showToast(msg: model.message);
+        showToast(model.message);
         if (model.data.identityVerification?.status == 'approved') {
           context.go(AppConstants.locationAccesRoute);
         } else {
@@ -82,7 +115,7 @@ class VerifyOtpController extends GetxController {
         }
         otpController.clear();
       } else {
-        AppSnackBar.showToast(message: model.message);
+        showAppToast(model.message);
       }
     } catch (e, stackTrace) {
       log("Error: $e");
@@ -91,9 +124,7 @@ class VerifyOtpController extends GetxController {
       //   msg: e.toString().replaceAll("Error during communication", ""),
       // );
     } finally {
-      if (context.mounted) {
-        context.loaderOverlay.hide();
-      }
+      hideLoader(context);
     }
   }
 
@@ -103,17 +134,17 @@ class VerifyOtpController extends GetxController {
     required String phoneNumber,
   }) async {
     try {
-      context.loaderOverlay.show();
+      showLoader(context);
       final body = {"phoneNo": phoneNumber, "otp": otpController.text};
 
       final response = await authRepo.verifyForgotPasswordOtp(body);
       final model = VerifyOtpModel.fromJson(response);
       if (model.status == true) {
         context.go(AppConstants.createPasswordRoute);
-        Fluttertoast.showToast(msg: model.message);
+        showToast(model.message);
         otpController.clear();
       } else {
-        AppSnackBar.showToast(message: model.message);
+        showAppToast(model.message);
       }
     } catch (e, stackTrace) {
       log("Error: $e");
@@ -121,10 +152,9 @@ class VerifyOtpController extends GetxController {
       // Fluttertoast.showToast(
       //   msg: e.toString().replaceAll("Error during communication", ""),
       // );
+
     } finally {
-      if (context.mounted) {
-        context.loaderOverlay.hide();
-      }
+      hideLoader(context);
     }
   }
 
@@ -135,15 +165,15 @@ class VerifyOtpController extends GetxController {
     required String otp,
   }) async {
     try {
-      context.loaderOverlay.show();
+      showLoader(context);
       final body = {"phoneNumber": phoneNumber, "otp": otp};
       final response = await authRepo.verifyNewNumber(body);
       final model = VerifyOtpModel.fromJson(response);
       if (model.status == true) {
-        AppSnackBar.showToast(message: model.message);
+        showAppToast(model.message);
         context.pop();
       } else {
-        AppSnackBar.showToast(message: model.message);
+        showAppToast(model.message);
       }
     } catch (e, stackTrace) {
       log("Error: $e");
@@ -152,9 +182,7 @@ class VerifyOtpController extends GetxController {
       //   msg: e.toString().replaceAll("Error during communication", ""),
       // );
     } finally {
-      if (context.mounted) {
-        context.loaderOverlay.hide();
-      }
+      hideLoader(context);
     }
   }
 
@@ -165,21 +193,21 @@ class VerifyOtpController extends GetxController {
   }) async {
     // Check if timer is still active
     if (isTimerActive) {
-      AppSnackBar.showToast(message: "Please wait");
+      showAppToast("Please wait");
       return;
     }
 
     try {
-      context.loaderOverlay.show();
+      showLoader(context);
       final body = {"phoneNo": phoneNumber};
       final response = await authRepo.resendOtp(body);
 
       if (response['status'] == true) {
-        AppSnackBar.showToast(message: response['message'] ?? '');
+        showAppToast(response['message'] ?? '');
         // Restart timer after successful resend
         startTimer();
       } else {
-        AppSnackBar.showToast(message: response['message'] ?? '');
+        showAppToast(response['message'] ?? '');
       }
     } catch (e, stackTrace) {
       log("Error: $e");
@@ -188,9 +216,7 @@ class VerifyOtpController extends GetxController {
       //   msg: e.toString().replaceAll("Error during communication", ""),
       // );
     } finally {
-      if (context.mounted) {
-        context.loaderOverlay.hide();
-      }
+      hideLoader(context);
     }
   }
 }

@@ -35,7 +35,11 @@ class CmsController extends GetxController {
     }
   }
 
-  final ProfileRepo profileRepo = ProfileRepo();
+  late final ProfileRepo profileRepo;
+
+  CmsController({ProfileRepo? profileRepo}) {
+    this.profileRepo = profileRepo ?? ProfileRepo();
+  }
 
   Future<void> privacyPolicy() async {
     isLoading.value = true;

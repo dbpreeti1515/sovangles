@@ -347,7 +347,8 @@
     "cannotAddYourOwnPhoneNumber": "No puedes agregar tu propio número.",
     "phoneNumberAlreadyExistsInEmergencyContacts": "Este número ya está agregado.",
     "search": "Buscar",
-    "chooseMetroLocation": "Seleccionar ubicación de metro",
+    "searchMetroStation": "Buscar estación de metro",
     "sessionExpired": "Sesión expirada. Cerrando sesión...",
-    "logoutSuccess": "Cierre de sesión exitoso!"
+    "logoutSuccess": "Cierre de sesión exitoso!",
+    "failedToPickImage": "Error al seleccionar la imagen. Por favor intenta nuevamente."
 }

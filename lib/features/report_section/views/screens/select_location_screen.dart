@@ -17,20 +17,35 @@ import 'package:sovangels/utils/constants/app_strings.dart';
 import 'package:sovangels/utils/constants/app_svgs.dart';
 import 'package:sovangels/utils/routes/app_constants.dart';
 
-class SelectLocationScreen extends StatelessWidget {
+class SelectLocationScreen extends StatefulWidget {
   final bool metroOnly;
 
-  SelectLocationScreen({super.key, this.metroOnly = false});
+  const SelectLocationScreen({super.key, this.metroOnly = false});
 
+  @override
+  State<SelectLocationScreen> createState() => _SelectLocationScreenState();
+}
+
+class _SelectLocationScreenState extends State<SelectLocationScreen> {
   // Controller is provided by GetX. Do NOT delete it here.
   final SelectLocationController controller = Get.put(
     SelectLocationController(),
   );
 
   @override
+  void initState() {
+    super.initState();
+    if (widget.metroOnly) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        controller.fetchNearbyMetros();
+      });
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     final sizer = AppSizer(context);
-    log("--------- metroOnly: $metroOnly");
+    log("--------- metroOnly: ${widget.metroOnly}");
 
     return Scaffold(
       backgroundColor: AppColors.white1,
@@ -64,11 +79,13 @@ class SelectLocationScreen extends StatelessWidget {
                         controller: controller.searchController,
                         onChanged: (value) => controller.fetchPredictions(
                           value,
-                          metroOnly: metroOnly,
+                          metroOnly: widget.metroOnly,
                         ),
                         decoration: InputDecoration(
                           border: InputBorder.none,
-                          hintText: metroOnly ? AppStrings.chooseMetroLocation(context) : AppStrings.chooseYourLocation(context),
+                          hintText: widget.metroOnly
+                              ? AppStrings.searchMetroStation(context)
+                              : AppStrings.chooseYourLocation(context),
                         ),
                         style: GoogleFonts.montserrat(
                           fontSize: sizer.w(18),
@@ -92,7 +109,7 @@ class SelectLocationScreen extends StatelessWidget {
         child: SingleChildScrollView(
           child: Column(
             children: [
-              metroOnly
+              widget.metroOnly
                   ? SizedBox.shrink()
                   : Obx(
                       () => ListTile(
@@ -115,7 +132,7 @@ class SelectLocationScreen extends StatelessWidget {
                     ),
 
               // CHOOSE ON MAP
-              metroOnly
+              widget.metroOnly
                   ? SizedBox.shrink()
                   : ListTile(
                       onTap: () async {
@@ -153,6 +170,19 @@ class SelectLocationScreen extends StatelessWidget {
                       text: AppStrings.noResultsFound(context),
                       fontSize: sizer.w(16),
                       fontWeight: FontWeight.w500,
+                    ),
+                  );
+                }
+
+                if (widget.metroOnly &&
+                    controller.isLoading.value &&
+                    list.isEmpty) {
+                  return SizedBox(
+                    height: sizer.h(500),
+                    child: const Center(
+                      child: CircularProgressIndicator(
+                        color: AppColors.goldenAmber,
+                      ),
                     ),
                   );
                 }

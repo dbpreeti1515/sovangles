@@ -167,7 +167,7 @@ class ReportsController extends GetxController {
     } catch (e) {
       log("Image pick error: $e");
       Fluttertoast.showToast(
-        msg: "Failed to pick image. Please try again.",
+        msg: AppStrings.failedToPickImage(context),
         toastLength: Toast.LENGTH_SHORT,
         gravity: ToastGravity.BOTTOM,
       );
@@ -232,9 +232,6 @@ class ReportsController extends GetxController {
     } catch (e, st) {
       log("❌ Error creating incident report: $e");
       log("❌ Stack trace: $st");
-      Fluttertoast.showToast(
-        msg: e.toString().replaceAll('Error during communication', '').trim(),
-      );
     } finally {
       if (context.mounted) {
         context.loaderOverlay.hide();
@@ -295,9 +292,6 @@ class ReportsController extends GetxController {
     } catch (e, st) {
       log("❌ Error creating incident report: $e");
       log("❌ Stack trace: $st");
-      Fluttertoast.showToast(
-        msg: e.toString().replaceAll('Error during communication', '').trim(),
-      );
     } finally {
       if (context.mounted) {
         context.loaderOverlay.hide();
@@ -390,9 +384,6 @@ class ReportsController extends GetxController {
     } catch (e, st) {
       log("❌ Error creating incident report: $e");
       log("❌ Stack trace: $st");
-      Fluttertoast.showToast(
-        msg: e.toString().replaceAll('Error during communication', '').trim(),
-      );
     } finally {
       if (context.mounted) {
         context.loaderOverlay.hide();

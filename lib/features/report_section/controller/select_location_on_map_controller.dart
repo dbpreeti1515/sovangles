@@ -43,42 +43,86 @@ class SelectLocationOnMapController extends GetxController {
     googleMapController.value = controller;
     // Align camera to already-fetched user location on creation.
     if (userLocation.value != null) {
-      _moveCameraToLocation(userLocation.value!);
+      moveCameraToLocation(userLocation.value!);
     }
+  }
+
+  @visibleForTesting
+  void showToast(String msg) {
+    Fluttertoast.showToast(msg: msg);
+  }
+
+  @visibleForTesting
+  Future<bool> isLocationServiceEnabled() {
+    return Geolocator.isLocationServiceEnabled();
+  }
+
+  @visibleForTesting
+  Future<PermissionStatus> requestLocationPermissionStatus() {
+    return Permission.locationWhenInUse.request();
+  }
+
+  @visibleForTesting
+  Future<Position> getCurrentPosition() {
+    return Geolocator.getCurrentPosition(
+      desiredAccuracy: LocationAccuracy.high,
+    );
+  }
+
+  @visibleForTesting
+  Future<List<Placemark>> getPlacemarks(double lat, double lng) {
+    return placemarkFromCoordinates(lat, lng);
+  }
+
+  @visibleForTesting
+  Future<LocationPermission> checkGeolocatorPermission() {
+    return Geolocator.checkPermission();
+  }
+
+  @visibleForTesting
+  Future<LocationPermission> requestGeolocatorPermission() {
+    return Geolocator.requestPermission();
+  }
+
+  @visibleForTesting
+  Future<void> animateMapCamera(CameraUpdate update) async {
+    await googleMapController.value?.animateCamera(update);
   }
 
   // Request location permission and get current location
   Future<void> _requestLocationPermission() async {
     try {
-      final serviceEnabled = await Geolocator.isLocationServiceEnabled();
+      final serviceEnabled = await isLocationServiceEnabled();
       if (!serviceEnabled) {
-        Fluttertoast.showToast(
-          msg: AppStrings.pleaseEnableLocationServicesToContinue(Get.context!),
-          toastLength: Toast.LENGTH_SHORT,
-          gravity: ToastGravity.BOTTOM,
-        );
+        if (Get.context != null) {
+          showToast(
+            AppStrings.pleaseEnableLocationServicesToContinue(Get.context!),
+          );
+        } else {
+          showToast('Please enable location services to continue.');
+        }
         _setInitialLocation(defaultLocation);
         return;
       }
 
-      final status = await Permission.locationWhenInUse.request();
+      final status = await requestLocationPermissionStatus();
       if (status.isGranted) {
         await _getCurrentLocation();
       } else if (status.isPermanentlyDenied) {
-        Fluttertoast.showToast(
-          msg: AppStrings.pleaseEnableLocationPermissionFromSettings(
-            Get.context!,
-          ),
-          toastLength: Toast.LENGTH_SHORT,
-          gravity: ToastGravity.BOTTOM,
-        );
+        if (Get.context != null) {
+          showToast(
+            AppStrings.pleaseEnableLocationPermissionFromSettings(Get.context!),
+          );
+        } else {
+          showToast('Please enable location permission from settings.');
+        }
         _setInitialLocation(defaultLocation);
       } else {
-        Fluttertoast.showToast(
-          msg: AppStrings.locationPermissionRequired(Get.context!),
-          toastLength: Toast.LENGTH_SHORT,
-          gravity: ToastGravity.BOTTOM,
-        );
+        if (Get.context != null) {
+          showToast(AppStrings.locationPermissionRequired(Get.context!));
+        } else {
+          showToast('Location permission is required.');
+        }
         _setInitialLocation(defaultLocation);
       }
     } catch (e) {
@@ -92,19 +136,17 @@ class SelectLocationOnMapController extends GetxController {
     try {
       isLoading.value = true;
 
-      final position = await Geolocator.getCurrentPosition(
-        desiredAccuracy: LocationAccuracy.high,
-      );
+      final position = await getCurrentPosition();
 
       final latLng = LatLng(position.latitude, position.longitude);
       _setInitialLocation(latLng);
     } catch (e) {
       debugPrint('Error getting current location: $e');
-      Fluttertoast.showToast(
-        msg: AppStrings.failedToGetCurrentLocation(Get.context!),
-        toastLength: Toast.LENGTH_SHORT,
-        gravity: ToastGravity.BOTTOM,
-      );
+      if (Get.context != null) {
+        showToast(AppStrings.failedToGetCurrentLocation(Get.context!));
+      } else {
+        showToast('Failed to get current location.');
+      }
       _setInitialLocation(defaultLocation);
     } finally {
       isLoading.value = false;
@@ -116,51 +158,51 @@ class SelectLocationOnMapController extends GetxController {
     userLocation.value = location;
     _updateSelectedLocation(location);
     _reverseGeocode(location);
-    _moveCameraToLocation(location);
+    moveCameraToLocation(location);
   }
 
   // Move camera to a specific location
-  Future<void> _moveCameraToLocation(LatLng location) async {
+  Future<void> moveCameraToLocation(LatLng location) async {
     if (googleMapController.value != null) {
-      await googleMapController.value!.animateCamera(
-        CameraUpdate.newLatLngZoom(location, 15.0),
-      );
+      await animateMapCamera(CameraUpdate.newLatLngZoom(location, 15.0));
     }
   }
 
   /// 📍 Public method for "My Location" button
   Future<void> moveToCurrentLocation() async {
     try {
-      final serviceEnabled = await Geolocator.isLocationServiceEnabled();
+      final serviceEnabled = await isLocationServiceEnabled();
       if (!serviceEnabled) {
-        Fluttertoast.showToast(
-          msg: AppStrings.pleaseEnableLocationServicesToContinue(Get.context!),
-          toastLength: Toast.LENGTH_SHORT,
-        );
+        if (Get.context != null) {
+          showToast(
+            AppStrings.pleaseEnableLocationServicesToContinue(Get.context!),
+          );
+        } else {
+          showToast('Please enable location services to continue.');
+        }
         return;
       }
 
-      LocationPermission permission = await Geolocator.checkPermission();
+      LocationPermission permission = await checkGeolocatorPermission();
       if (permission == LocationPermission.denied) {
-        permission = await Geolocator.requestPermission();
+        permission = await requestGeolocatorPermission();
       }
 
       if (permission == LocationPermission.denied ||
           permission == LocationPermission.deniedForever) {
-        Fluttertoast.showToast(
-          msg: AppStrings.pleaseEnableLocationPermissionFromSettings(
-            Get.context!,
-          ),
-          toastLength: Toast.LENGTH_SHORT,
-        );
+        if (Get.context != null) {
+          showToast(
+            AppStrings.pleaseEnableLocationPermissionFromSettings(Get.context!),
+          );
+        } else {
+          showToast('Please enable location permission from settings.');
+        }
         return;
       }
 
       isLoading.value = true;
 
-      final position = await Geolocator.getCurrentPosition(
-        desiredAccuracy: LocationAccuracy.high,
-      );
+      final position = await getCurrentPosition();
 
       final latLng = LatLng(position.latitude, position.longitude);
 
@@ -168,10 +210,11 @@ class SelectLocationOnMapController extends GetxController {
       _setInitialLocation(latLng);
     } catch (e) {
       debugPrint('Error moving to current location: $e');
-      Fluttertoast.showToast(
-        msg: AppStrings.failedToGetCurrentLocation(Get.context!),
-        toastLength: Toast.LENGTH_SHORT,
-      );
+      if (Get.context != null) {
+        showToast(AppStrings.failedToGetCurrentLocation(Get.context!));
+      } else {
+        showToast('Failed to get current location.');
+      }
     } finally {
       isLoading.value = false;
     }
@@ -199,7 +242,7 @@ class SelectLocationOnMapController extends GetxController {
       isGeocoding.value = true;
       selectedAddress.value = '';
 
-      final placemarks = await placemarkFromCoordinates(
+      final placemarks = await getPlacemarks(
         location.latitude,
         location.longitude,
       );
@@ -234,11 +277,7 @@ class SelectLocationOnMapController extends GetxController {
     } catch (e) {
       debugPrint('Error reverse geocoding: $e');
       selectedAddress.value = 'Unable to get address';
-      Fluttertoast.showToast(
-        msg: 'Failed to get address for selected location',
-        toastLength: Toast.LENGTH_SHORT,
-        gravity: ToastGravity.BOTTOM,
-      );
+      showToast('Failed to get address for selected location');
     } finally {
       isGeocoding.value = false;
     }

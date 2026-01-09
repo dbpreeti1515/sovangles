@@ -7,9 +7,17 @@ import '../../../main.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
 class NotificationService {
-  final FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
-  final FlutterLocalNotificationsPlugin _flutterLocalNotificationsPlugin =
-      FlutterLocalNotificationsPlugin();
+  late final FirebaseMessaging _firebaseMessaging;
+  late final FlutterLocalNotificationsPlugin _flutterLocalNotificationsPlugin;
+
+  NotificationService({
+    FirebaseMessaging? firebaseMessaging,
+    FlutterLocalNotificationsPlugin? flutterLocalNotificationsPlugin,
+  }) {
+    _firebaseMessaging = firebaseMessaging ?? FirebaseMessaging.instance;
+    _flutterLocalNotificationsPlugin =
+        flutterLocalNotificationsPlugin ?? FlutterLocalNotificationsPlugin();
+  }
 
   // Flag to prevent duplicate notifications
   bool isNotificationAlreadyShown = false;

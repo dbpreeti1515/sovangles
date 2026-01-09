@@ -31,7 +31,9 @@ class SplashScreenController extends GetxController {
             }
             // Wait for socket connection with timeout - don't block app if offline
             try {
-              await chatService.waitUntilConnected(timeout: Duration(seconds: 3));
+              await chatService.waitUntilConnected(
+                timeout: Duration(seconds: 3),
+              );
             } catch (e) {
               debugPrint('Socket connection failed or timed out: $e');
               // Continue anyway - socket will connect when internet is available

@@ -42,7 +42,11 @@ class SosController extends GetxController {
   }
 
   // ------------------- Dependency Injection -----------------
-  final HomeRepo homeRepo = HomeRepo();
+  late final HomeRepo homeRepo;
+
+  SosController({HomeRepo? homeRepo}) {
+    this.homeRepo = homeRepo ?? HomeRepo();
+  }
 
   // Restore emergency snackbar if it was active
   Future<void> restoreEmergencySnackBar([BuildContext? context]) async {
@@ -92,11 +96,7 @@ class SosController extends GetxController {
 
     final serviceEnabled = await Geolocator.isLocationServiceEnabled();
     if (!serviceEnabled) {
-      Fluttertoast.showToast(
-        msg: AppStrings.pleaseEnableLocationServicesToContinue(context),
-        toastLength: Toast.LENGTH_SHORT,
-        gravity: ToastGravity.BOTTOM,
-      );
+      showToast(AppStrings.pleaseEnableLocationServicesToContinue(context));
       return false;
     }
 
@@ -106,20 +106,12 @@ class SosController extends GetxController {
     }
 
     if (permission == LocationPermission.denied) {
-      Fluttertoast.showToast(
-        msg: AppStrings.locationPermissionRequired(context),
-        toastLength: Toast.LENGTH_SHORT,
-        gravity: ToastGravity.BOTTOM,
-      );
+      showToast(AppStrings.locationPermissionRequired(context));
       return false;
     }
 
     if (permission == LocationPermission.deniedForever) {
-      Fluttertoast.showToast(
-        msg: AppStrings.pleaseEnableLocationPermissionFromSettings(context),
-        toastLength: Toast.LENGTH_SHORT,
-        gravity: ToastGravity.BOTTOM,
-      );
+      showToast(AppStrings.pleaseEnableLocationPermissionFromSettings(context));
       return false;
     }
 
@@ -130,9 +122,7 @@ class SosController extends GetxController {
     final hasPermission = await requestLocationPermission(context);
     if (!hasPermission) return null;
 
-    final position = await Geolocator.getCurrentPosition(
-      desiredAccuracy: LocationAccuracy.high,
-    );
+    final position = await getCurrentPosition();
     _userPosition.value = position;
     return position;
   }
@@ -150,11 +140,7 @@ class SosController extends GetxController {
 
       final location = await _getCurrentLocation(context);
       if (location == null) {
-        Fluttertoast.showToast(
-          msg: AppStrings.unableToFetchCurrentLocation(context),
-          toastLength: Toast.LENGTH_SHORT,
-          gravity: ToastGravity.BOTTOM,
-        );
+        showToast(AppStrings.unableToFetchCurrentLocation(context));
         return;
       }
 
@@ -162,17 +148,13 @@ class SosController extends GetxController {
           'https://sovangels.com/map_screen?q=${location.latitude},${location.longitude}';
 
       final message = '${AppStrings.myCurrentLocation(context)}: $mapsUrl';
-      await Share.share(
+      await shareMessage(
         message,
         subject: AppStrings.myCurrentLocation(context),
       );
     } catch (e) {
       // final errorContext = ContextHelper.getSafeContext(context);
-      Fluttertoast.showToast(
-        msg: AppStrings.somethingWentWrong(context),
-        toastLength: Toast.LENGTH_SHORT,
-        gravity: ToastGravity.BOTTOM,
-      );
+      showToast(AppStrings.somethingWentWrong(context));
     } finally {
       isLoading.value = false;
     }
@@ -275,9 +257,7 @@ class SosController extends GetxController {
 
       // final errorContext = ContextHelper.getSafeContext(context);
       if (context != null) {
-        Fluttertoast.showToast(
-          msg: e.toString().replaceAll("Error during communication", ''),
-        );
+        showToast(e.toString().replaceAll("Error during communication", ''));
       }
 
       // Try to close dialog if context is available
@@ -313,7 +293,7 @@ class SosController extends GetxController {
 
         isSnackBarActive.value = false;
 
-        Fluttertoast.showToast(msg: response['message'] ?? '');
+        showToast(response['message'] ?? '');
 
         if (context.mounted) {
           try {
@@ -407,5 +387,27 @@ class SosController extends GetxController {
       isAlertDialogOpen.value = false;
       suppressSnackBar.value = false;
     }
+  }
+
+  // ------------------- Helper Methods -------------------
+  @visibleForTesting
+  void showToast(String msg) {
+    Fluttertoast.showToast(
+      msg: msg,
+      toastLength: Toast.LENGTH_SHORT,
+      gravity: ToastGravity.BOTTOM,
+    );
+  }
+
+  @visibleForTesting
+  Future<Position> getCurrentPosition() async {
+    return await Geolocator.getCurrentPosition(
+      desiredAccuracy: LocationAccuracy.high,
+    );
+  }
+
+  @visibleForTesting
+  Future<void> shareMessage(String message, {String? subject}) async {
+    await Share.share(message, subject: subject);
   }
 }
