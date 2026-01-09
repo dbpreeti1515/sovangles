@@ -10,7 +10,8 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:google_places_flutter/google_places_flutter.dart';
 import 'package:google_places_flutter/model/prediction.dart';
-import 'package:sovangels/features/home_section/controllers/map_controller.dart';
+import 'package:sovangels/features/home_section/controllers/map_controller.dart'
+    show MapController, TravelMode;
 import 'package:sovangels/features/home_section/widgets/incident_sheet.dart';
 import 'package:sovangels/features/home_section/widgets/shimmer_card.dart';
 import 'package:sovangels/features/profile_section/setting_section/controllers/language_controller.dart';
@@ -40,9 +41,9 @@ class _MapScreenState extends State<MapScreen> {
     super.initState();
     mapController.loadCustomMarkerIcon();
 
-    // Handle deep linked location
+    // Handle deep linked location - set as destination and search for routes
     if (widget.initialLocation != null) {
-      mapController.setCustomLocation(widget.initialLocation!);
+      mapController.setDestinationFromDeepLink(widget.initialLocation!);
     } else {
       mapController.requestLocationPermission();
     }
@@ -434,6 +435,8 @@ class _MapScreenState extends State<MapScreen> {
                                     mapController.destinationFocusNode
                                         .unfocus();
                                     FocusScope.of(context).unfocus();
+                                    // Trigger route search
+                                    mapController.getAllRoutes();
                                   },
                                 ),
                               ),

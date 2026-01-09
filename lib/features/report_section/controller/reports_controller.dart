@@ -15,8 +15,13 @@ import 'package:sovangels/utils/constants/app_svgs.dart';
 
 class ReportsController extends GetxController {
   // ******************* Dependency Injection *******************
-  final BottomBarController bottomBarController =
-      Get.find<BottomBarController>();
+  // Make BottomBarController optional to handle deep link scenarios
+  BottomBarController? get bottomBarController {
+    if (Get.isRegistered<BottomBarController>()) {
+      return Get.find<BottomBarController>();
+    }
+    return null;
+  }
 
   final MapController mapController = Get.put(MapController());
   final IncidentTypeController incidentTypeController = Get.put(
@@ -217,7 +222,7 @@ class ReportsController extends GetxController {
 
           // ✅ Cleanup AFTER sheet closes
           onAutoDismissed: () {
-            bottomBarController.changeTab(0);
+            bottomBarController?.changeTab(0);
             clearControllers();
           },
         );
@@ -375,7 +380,7 @@ class ReportsController extends GetxController {
 
           /// ✅ Navigate ONLY after sheet is closed
           onAutoDismissed: () {
-            bottomBarController.changeTab(0);
+            bottomBarController?.changeTab(0);
             clearControllers();
           },
         );
