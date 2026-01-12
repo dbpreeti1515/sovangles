@@ -114,7 +114,7 @@ class MapController extends GetxController {
       {}; // Incident counts per route ID
 
   // Travel mode selection
-  final Rx<TravelMode> selectedTravelMode = TravelMode.driving.obs;
+  final Rx<TravelMode> selectedTravelMode = TravelMode.twoWheeler.obs;
 
   // Getter to check if routes are available
   bool get hasRoutes => basePolylines.isNotEmpty;

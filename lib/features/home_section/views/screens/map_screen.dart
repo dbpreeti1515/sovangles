@@ -815,16 +815,16 @@ class _MapScreenState extends State<MapScreen> {
                                             mapController
                                                 .selectedTravelMode
                                                 .value ==
-                                            TravelMode.driving,
+                                            TravelMode.bicycling,
                                         onTap: () => mapController
-                                            .setTravelMode(TravelMode.driving),
+                                            .setTravelMode(TravelMode.bicycling),
                                       ),
                                     ),
                                     Obx(
                                       () => _buildCompactTravelModeButton(
                                         sizer: sizer,
-                                        icon: Icons.two_wheeler,
-                                        label: 'Two-wheeler',
+                                        icon: Icons.directions_bike,
+                                        label: AppStrings.cycling(context),
                                         isSelected:
                                             mapController
                                                 .selectedTravelMode
@@ -840,7 +840,7 @@ class _MapScreenState extends State<MapScreen> {
                                       () => _buildCompactTravelModeButton(
                                         sizer: sizer,
                                         icon: Icons.directions_walk,
-                                        label: 'Walk',
+                                        label: AppStrings.walking(context),
                                         isSelected:
                                             mapController
                                                 .selectedTravelMode
@@ -887,8 +887,9 @@ class _MapScreenState extends State<MapScreen> {
                                         Container(
                                           padding: EdgeInsets.all(sizer.w(12)),
                                           decoration: BoxDecoration(
-                                            color: AppColors.primary
-                                                .withOpacity(0.1),
+                                            color: AppColors.primary.withValues(
+                                              alpha: 0.1,
+                                            ),
                                             borderRadius: BorderRadius.circular(
                                               sizer.w(10),
                                             ),
@@ -912,7 +913,9 @@ class _MapScreenState extends State<MapScreen> {
                                                   children: [
                                                     AppText(
                                                       text:
-                                                          'From your location',
+                                                          AppStrings.fromYourLocation(
+                                                            context,
+                                                          ),
                                                       fontSize: sizer.w(11),
                                                       color: AppColors.greyText,
                                                       fontWeight:
@@ -990,7 +993,10 @@ class _MapScreenState extends State<MapScreen> {
                                                     CrossAxisAlignment.start,
                                                 children: [
                                                   AppText(
-                                                    text: 'Route estimate',
+                                                    text:
+                                                        AppStrings.routeEstimate(
+                                                          context,
+                                                        ),
                                                     fontSize: sizer.w(11),
                                                     color: AppColors.greyText,
                                                     fontWeight: FontWeight.w500,

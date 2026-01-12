@@ -401,25 +401,25 @@ class OverviewTab extends StatelessWidget {
                             ?.status
                             ?.toLowerCase();
 
-                        if (verificationStatus == 'pending') {
-                          final reason =
-                              userOverview?.identityVerification?.reason;
-                          final message = reason != null && reason.isNotEmpty
-                              ? reason
-                              : AppStrings.yourIdIsNotVerifiedPleaseVerifyYourId(
-                                  context,
-                                );
-                          Fluttertoast.showToast(
-                            msg: message,
-                            toastLength: Toast.LENGTH_SHORT,
-                            gravity: ToastGravity.BOTTOM,
-                          );
-                        } else {
-                          context.push(
-                            AppConstants.verifyIdScreen,
-                            extra: "Profile_Flow",
-                          );
-                        }
+                        // if (verificationStatus == 'pending') {
+                        //   final reason =
+                        //       userOverview?.identityVerification?.reason;
+                        //   final message = reason != null && reason.isNotEmpty
+                        //       ? reason
+                        //       : AppStrings.yourIdIsNotVerifiedPleaseVerifyYourId(
+                        //           context,
+                        //         );
+                        //   Fluttertoast.showToast(
+                        //     msg: message,
+                        //     toastLength: Toast.LENGTH_SHORT,
+                        //     gravity: ToastGravity.BOTTOM,
+                        //   );
+                        // } else {
+                        context.push(
+                          AppConstants.verifyIdScreen,
+                          extra: "Profile_Flow",
+                        );
+                        // }
                       },
                       child: Container(
                         height: mq.height * 0.05,
