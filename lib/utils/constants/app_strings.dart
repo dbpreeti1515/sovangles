@@ -837,4 +837,11 @@ class AppStrings {
 
   static String pressAgainToExit(BuildContext context) =>
       _translate(context, 'pressAgainToExit');
+
+  static String editLocations(BuildContext context) =>
+      _translate(context, 'editLocations');
+
+  static String start(BuildContext context) => _translate(context, 'start');
+  static String destination(BuildContext context) =>
+      _translate(context, 'destination');
 }

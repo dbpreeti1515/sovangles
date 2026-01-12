@@ -368,5 +368,8 @@
     "weCouldntFindOneOfTheSelectedLocationsPleaseTryAgain": "Nous n’avons pas pu trouver l’un des emplacements sélectionnés. Veuillez réessayer.",
     "tooManyStopsWereAddedToThisRoute": "Trop d’arrêts ont été ajoutés à cet itinéraire.",
     "alertIsActiveRouteSearchIsDisabled": "L’alerte est active. La recherche d’itinéraire est désactivée.",
-    "pressAgainToExit": "Appuyez à nouveau pour quitter"
+    "pressAgainToExit": "Appuyez à nouveau pour quitter",
+   "editLocations": "Modifier les emplacements",
+    "start": "Commencer",
+    "destination": "Destination"
 }

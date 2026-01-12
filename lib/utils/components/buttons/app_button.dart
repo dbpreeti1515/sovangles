@@ -52,6 +52,7 @@ class AppButton extends StatelessWidget {
           fontSize: fontSize ?? 16,
           fontWeight: fontWeight ?? FontWeight.w600,
           color: textColor ?? AppColors.black,
+          maxLines: 1,
         ),
       ),
     );
