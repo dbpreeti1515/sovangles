@@ -785,4 +785,56 @@ class AppStrings {
       _translate(context, 'logoutSuccess');
   static String failedToPickImage(BuildContext context) =>
       _translate(context, 'failedToPickImage');
+
+  // --- Map Screen ---
+  static String cycling(BuildContext context) => _translate(context, 'cycling');
+  static String walking(BuildContext context) => _translate(context, 'walking');
+  static String fromYourLocation(BuildContext context) =>
+      _translate(context, 'fromYourLocation');
+  static String routeEstimate(BuildContext context) =>
+      _translate(context, 'routeEstimate');
+
+  static String noWalkingRoutesFoundBetweenSelectedLocations(
+    BuildContext context,
+  ) => _translate(context, 'noWalkingRoutesFoundBetweenSelectedLocations');
+  static String noBicycleFriendlyRoutesAvailableForThisPath(
+    BuildContext context,
+  ) => _translate(context, 'noBicycleFriendlyRoutesAvailableForThisPath');
+  static String noPublicTransportRoutesFoundForThisRoute(
+    BuildContext context,
+  ) => _translate(context, 'noPublicTransportRoutesFoundForThisRoute');
+  static String theRouteIsTooLongToBeProcessed(BuildContext context) =>
+      _translate(context, 'theRouteIsTooLongToBeProcessed');
+  static String somethingWentWrongWithTheRouteRequestPleaseTryAgain(
+    BuildContext context,
+  ) => _translate(
+    context,
+    'somethingWentWrongWithTheRouteRequestPleaseTryAgain',
+  );
+  static String routeServiceIsTemporarilyUnavailablePleaseTryAgainLater(
+    BuildContext context,
+  ) => _translate(
+    context,
+    'routeServiceIsTemporarilyUnavailablePleaseTryAgainLater',
+  );
+  static String routeAccessWasDeniedPleaseCheckAppPermissions(
+    BuildContext context,
+  ) => _translate(context, 'routeAccessWasDeniedPleaseCheckAppPermissions');
+  static String aTemporaryErrorOccurredPleaseTryAgain(BuildContext context) =>
+      _translate(context, 'aTemporaryErrorOccurredPleaseTryAgain');
+  static String unableToFetchRoutesAtTheMoment(BuildContext context) =>
+      _translate(context, 'unableToFetchRoutesAtTheMoment');
+  static String weCouldntFindOneOfTheSelectedLocationsPleaseTryAgain(
+    BuildContext context,
+  ) => _translate(
+    context,
+    'weCouldntFindOneOfTheSelectedLocationsPleaseTryAgain',
+  );
+  static String tooManyStopsWereAddedToThisRoute(BuildContext context) =>
+      _translate(context, 'tooManyStopsWereAddedToThisRoute');
+  static String alertIsActiveRouteSearchIsDisabled(BuildContext context) =>
+      _translate(context, 'alertIsActiveRouteSearchIsDisabled');
+
+  static String pressAgainToExit(BuildContext context) =>
+      _translate(context, 'pressAgainToExit');
 }

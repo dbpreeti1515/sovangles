@@ -146,6 +146,21 @@ class ProfileController extends GetxController {
     }
   }
 
+  // For Update Veriff Status
+  Future<void> updateVeriffStatus(BuildContext context) async {
+    try {
+      final response = await profileRepo.updateStatus();
+      if (response["status"] == true) {
+        showToast(response["message"] ?? 'Verification completed successfully');
+      }
+    } catch (e) {
+      log("❌ Error: $e");
+      showToast(
+        e.toString().replaceAll("Error During Communication", "").trim(),
+      );
+    }
+  }
+
   // Logout
   Future<void> logout(BuildContext context) async {
     showLoader(context);
@@ -161,7 +176,6 @@ class ProfileController extends GetxController {
         logoutSuccessToastShown = true;
       }
     } catch (e) {
-
       Fluttertoast.showToast(
         msg: AppStrings.sessionExpired(context),
         toastLength: Toast.LENGTH_SHORT,
@@ -176,7 +190,7 @@ class ProfileController extends GetxController {
         gravity: ToastGravity.BOTTOM,
       );
     }
-   await cleardata();
+    await cleardata();
     Get.deleteAll();
     goRoute(context, AppConstants.loginRoute);
     hideLoader(context);
@@ -208,7 +222,7 @@ class ProfileController extends GetxController {
   }
 
   Future<void> cleardata() async {
-       await prefs.clearAll();
+    await prefs.clearAll();
     prefs.removeIsLoggedIn();
     prefs.removeToken();
     prefs.removeUserData();

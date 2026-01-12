@@ -11,7 +11,7 @@
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
 
-    <application android:label="sovangels" android:name="${applicationName}" android:icon="@mipmap/ic_launcher">
+    <application android:label="Sovangels" android:name="${applicationName}" android:icon="@mipmap/ic_launcher">
         <meta-data android:name="com.google.android.geo.API_KEY" android:value="AIzaSyC045hVGbBjWN3wAkHBIPtKscIdrYJhxnw" />
         <meta-data android:name="com.google.android.gms.maps.renderer" android:value="latest" />
         <meta-data android:name="flutter_deeplinking_enabled" android:value="false" />

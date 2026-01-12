@@ -73,5 +73,6 @@ class AppUrls {
 
   // For Veriff Web View
   static const String startVeriffSession = "$apiVersion/veriff/start-session";
-
+  static const String updateVeriffStatus =
+      "$apiVersion/veriff/successfully-submitted";
 }

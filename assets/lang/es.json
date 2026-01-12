@@ -352,5 +352,22 @@
     "logoutSuccess": "Cierre de sesión exitoso!",
     "failedToPickImage": "Error al seleccionar la imagen. Por favor intenta nuevamente.",
     "pleaseCheckYourInternetConnectionAndTryAgain": "Por favor verifica tu conexión a internet y vuelve a intentarlo",
-    "noInternetConnection": "No hay conexión a internet"
+    "noInternetConnection": "No hay conexión a internet",
+    "cycling": "Ciclismo",
+    "walking": "Caminata",
+    "fromYourLocation": "De tu ubicación",
+    "routeEstimate": "Estimación de ruta",  
+    "noWalkingRoutesFoundBetweenSelectedLocations": "No se encontraron rutas de caminata entre los puntos seleccionados.",
+    "noBicycleFriendlyRoutesAvailableForThisPath": "No hay rutas de ciclismo disponibles para este camino.",
+    "noPublicTransportRoutesFoundForThisRoute": "No se encontraron rutas de transporte público para esta ruta.",
+    "theRouteIsTooLongToBeProcessed": "La ruta es demasiado larga para ser procesada.",
+    "somethingWentWrongWithTheRouteRequestPleaseTryAgain": "Ocurrió un error al solicitar la ruta. Por favor intenta nuevamente.",
+    "routeServiceIsTemporarilyUnavailablePleaseTryAgainLater": "El servicio de ruta no está disponible temporalmente. Por favor intenta nuevamente más tarde.",
+    "routeAccessWasDeniedPleaseCheckAppPermissions": "El acceso a la ruta fue denegado. Por favor verifica los permisos de la aplicación.",
+    "aTemporaryErrorOccurredPleaseTryAgain": "Ocurrió un error temporal. Por favor intenta nuevamente.",
+    "unableToFetchRoutesAtTheMoment": "No se pudieron obtener las rutas en este momento. Por favor intenta nuevamente.",
+    "weCouldntFindOneOfTheSelectedLocationsPleaseTryAgain": "No pudimos encontrar una de las ubicaciones seleccionadas. Por favor intenta nuevamente.",
+    "tooManyStopsWereAddedToThisRoute": "Se agregaron demasiadas paradas a esta ruta.",
+    "alertIsActiveRouteSearchIsDisabled": "La alerta está activa. La búsqueda de rutas está deshabilitada.",
+    "pressAgainToExit": "Presiona nuevamente para salir"
 }
