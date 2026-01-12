@@ -353,7 +353,7 @@
     "failedToPickImage": "Error al seleccionar la imagen. Por favor intenta nuevamente.",
     "pleaseCheckYourInternetConnectionAndTryAgain": "Por favor verifica tu conexión a internet y vuelve a intentarlo",
     "noInternetConnection": "No hay conexión a internet",
-    "cycling": "Ciclismo",
+    "cycling": "Bicicleta",
     "walking": "Caminata",
     "fromYourLocation": "De tu ubicación",
     "routeEstimate": "Estimación de ruta",  
@@ -369,5 +369,9 @@
     "weCouldntFindOneOfTheSelectedLocationsPleaseTryAgain": "No pudimos encontrar una de las ubicaciones seleccionadas. Por favor intenta nuevamente.",
     "tooManyStopsWereAddedToThisRoute": "Se agregaron demasiadas paradas a esta ruta.",
     "alertIsActiveRouteSearchIsDisabled": "La alerta está activa. La búsqueda de rutas está deshabilitada.",
-    "pressAgainToExit": "Presiona nuevamente para salir"
+    "pressAgainToExit": "Presiona nuevamente para salir",
+    "editLocations": "Editar ubicaciones",
+    "start": "Comenzar",
+    "destination": "Destino"
+
 }

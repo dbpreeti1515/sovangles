@@ -69,6 +69,16 @@ class MapController extends GetxController {
 
   // ---------------------------Observable States --------------------------
 
+  final RxBool userPressedStart = false.obs;
+
+  bool get canSearchRoute =>
+      pickupLocation.value != null &&
+      destinationLocation.value != null &&
+      pickupController.text.trim().isNotEmpty &&
+      destinationController.text.trim().isNotEmpty &&
+      selectedVehicle.value != null &&
+      !isRouteLoading.value;
+
   final RxDouble zoom = 15.0.obs; // Current map zoom level
   final RxBool isLoading = false.obs; // for loading state
   final RxBool isRouteLoading = false.obs; // Loading state for route fetching
@@ -114,7 +124,8 @@ class MapController extends GetxController {
       {}; // Incident counts per route ID
 
   // Travel mode selection
-  final Rx<TravelMode> selectedTravelMode = TravelMode.twoWheeler.obs;
+  // final Rx<TravelMode> selectedTravelMode = TravelMode.twoWheeler.obs;
+  final Rx<TravelMode?> selectedVehicle = Rx<TravelMode?>(null);
 
   // Getter to check if routes are available
   bool get hasRoutes => basePolylines.isNotEmpty;
@@ -265,7 +276,7 @@ class MapController extends GetxController {
       hue: BitmapDescriptor.hueBlue,
       title: 'Start',
     );
-    _fetchRoutesIfReady();
+    // _fetchRoutesIfReady();
   }
 
   // set map controller
@@ -384,6 +395,7 @@ class MapController extends GetxController {
 
   /// Sets the start location and adds a marker
   void setPickupLocation(LatLng pos) {
+    userPressedStart.value = false;
     pickupLocation.value = pos;
     _upsertLocationMarker(
       markerId: 'pickup_location',
@@ -391,11 +403,12 @@ class MapController extends GetxController {
       hue: BitmapDescriptor.hueBlue,
       title: 'Start',
     );
-    _fetchRoutesIfReady();
+    // _fetchRoutesIfReady();
   }
 
   /// Sets the end location and adds a marker
   void setDestinationLocation(LatLng pos) {
+    userPressedStart.value = false;
     destinationLocation.value = pos;
     _upsertLocationMarker(
       markerId: 'destination_location',
@@ -403,7 +416,7 @@ class MapController extends GetxController {
       hue: BitmapDescriptor.hueRed,
       title: 'Destination',
     );
-    _fetchRoutesIfReady();
+    // _fetchRoutesIfReady();
   }
 
   /// Clears the pickup text field along with its map artifacts.
@@ -489,26 +502,13 @@ class MapController extends GetxController {
   // -------------------------- Route Management --------------------------
 
   /// Sets the travel mode for route calculation
+
   void setTravelMode(TravelMode mode) {
-    selectedTravelMode.value = mode;
-    // Rebuild polylines with new pattern based on travel mode
+    selectedVehicle.value = mode;
+
+    // Only rebuild UI styles if routes already exist
     if (basePolylines.isNotEmpty) {
       _rebuildPolylineSet();
-    }
-    // Refresh routes if both locations are already set
-    if (pickupLocation.value != null && destinationLocation.value != null) {
-      // Store the current selected route ID to reselect it after fetching
-      final currentRouteId = selectedRouteId.value;
-      getAllRoutes().then((_) {
-        // After routes are fetched, reselect the route to update UI
-        if (currentRouteId.isNotEmpty &&
-            basePolylines.containsKey(currentRouteId)) {
-          selectRoute(currentRouteId, showError: false);
-        } else if (basePolylines.isNotEmpty) {
-          // If old route ID doesn't exist, select the first route
-          selectRoute(basePolylines.keys.first, showError: false);
-        }
-      });
     }
   }
 
@@ -543,7 +543,7 @@ class MapController extends GetxController {
         throw Exception('Google Maps API key is not configured');
       }
 
-      final travelMode = selectedTravelMode.value.apiValue;
+      final travelMode = selectedVehicle.value!.apiValue;
       final url =
           'https://maps.googleapis.com/maps/api/directions/json?'
           'origin=$origin&destination=$destination&mode=$travelMode&alternatives=true&key=$apiKey';
@@ -607,7 +607,7 @@ class MapController extends GetxController {
         }
 
         // Determine pattern based on travel mode (will be updated in _rebuildPolylineSet)
-        final isWalking = selectedTravelMode.value == TravelMode.walking;
+        final isWalking = selectedVehicle.value == TravelMode.walking;
         final patterns = isWalking
             ? [
                 PatternItem.dash(20),
@@ -878,20 +878,18 @@ class MapController extends GetxController {
   void _rebuildPolylineSet() {
     final newPolylines = <Polyline>{};
 
-    // Determine pattern based on travel mode
-    final isWalking = selectedTravelMode.value == TravelMode.walking;
+    // Determine pattern based on selected vehicle
+    final isWalking = selectedVehicle.value == TravelMode.walking;
     final patterns = isWalking
-        ? [
-            PatternItem.dash(20),
-            PatternItem.gap(10),
-          ] // Dashed pattern for walking
-        : <PatternItem>[]; // Solid line for driving and two-wheeler
+        ? [PatternItem.dash(20), PatternItem.gap(10)] // Dashed for walking
+        : const <PatternItem>[]; // Solid for others
 
-    // 1) Add non-selected base routes first (background)
+    // 1️⃣ Add base routes
     basePolylines.forEach((id, route) {
       final isSelected = selectedRouteId.value == id;
       final points = routePoints[id];
 
+      // Safety fallback
       if (points == null || points.isEmpty) {
         newPolylines.add(
           route.copyWith(
@@ -906,8 +904,8 @@ class MapController extends GetxController {
         return;
       }
 
-      // If not selected, draw as simple background polyline
-      if (!isSelected || !isNavigating.value) {
+      // Not navigating OR not selected → simple polyline
+      if (!isNavigating.value || !isSelected) {
         newPolylines.add(
           Polyline(
             polylineId: PolylineId(id),
@@ -923,13 +921,13 @@ class MapController extends GetxController {
         return;
       }
 
-      // If navigating and this is the selected route, split into segments
+      // 2️⃣ Navigating + selected → split route
       final progressIndex = currentProgressIndex.value.clamp(
         0,
         points.length - 1,
       );
 
-      // Remaining segment - blue (from current position to destination)
+      // Remaining segment
       final remainingPoints = points.sublist(progressIndex);
       if (remainingPoints.length > 1) {
         newPolylines.add(
@@ -940,12 +938,11 @@ class MapController extends GetxController {
             color: AppColors.blueText1,
             zIndex: 3,
             patterns: patterns,
-            consumeTapEvents: false,
           ),
         );
       }
 
-      // Completed segment - grey (from start to current position) should be drawn ON TOP
+      // Completed segment
       final completedPoints = points.sublist(0, progressIndex + 1);
       if (completedPoints.length > 1) {
         newPolylines.add(
@@ -956,33 +953,31 @@ class MapController extends GetxController {
             color: Colors.grey,
             zIndex: 5,
             patterns: patterns,
-            consumeTapEvents: false,
           ),
         );
       }
     });
 
-    // 2) Add incident highlight polylines last with high zIndex so they're always visible
-    final incidentAdjusted = incidentPolylines
-        .map((p) => p.copyWith(zIndexParam: 10))
-        .toSet();
-    newPolylines.addAll(incidentAdjusted);
+    // 3️⃣ Incident polylines (always on top)
+    newPolylines.addAll(
+      incidentPolylines.map((p) => p.copyWith(zIndexParam: 10)),
+    );
 
     polylines
       ..clear()
-      ..addAll(newPolylines);
-    polylines.refresh();
+      ..addAll(newPolylines)
+      ..refresh();
   }
 
   // fetch routes when both start and end location are set
-  void _fetchRoutesIfReady() {
-    if (isRouteLoading.value ||
-        pickupLocation.value == null ||
-        destinationLocation.value == null) {
-      return;
-    }
-    getAllRoutes();
-  }
+  // void _fetchRoutesIfReady() {
+  //   if (isRouteLoading.value ||
+  //       pickupLocation.value == null ||
+  //       destinationLocation.value == null) {
+  //     return;
+  //   }
+  //   getAllRoutes();
+  // }
 
   // ******************************** Report Routes API ********************************
   /// Fetches report routes from the API using encoded polyline
