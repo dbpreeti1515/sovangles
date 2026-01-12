@@ -34,14 +34,14 @@ Widget buildRouteDetailsBottomSheet(
             mapController.routeDistance.value.isNotEmpty &&
             mapController.routeDuration.value.isNotEmpty;
 
-        final double initialSize = hasRoutes ? 0.3 : 0.15;
+        final double initialSize = hasRoutes ? 0.3 : 0.12;
 
         return SizedBox(
           height: screenHeight,
           child: DraggableScrollableSheet(
             controller: sheetController,
             initialChildSize: initialSize,
-            minChildSize: 0.15,
+            minChildSize: 0.12,
             maxChildSize: 0.37,
             expand: false,
             builder: (context, scrollController) {
