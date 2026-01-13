@@ -175,18 +175,18 @@ void main() {
 
     group('Travel Mode Tests', () {
       test('default travel mode is driving', () {
-        expect(controller.selectedTravelMode.value, TravelMode.driving);
+        expect(controller.selectedVehicle.value, TravelMode.driving);
       });
 
       test('setTravelMode updates selectedTravelMode', () {
         controller.setTravelMode(TravelMode.walking);
-        expect(controller.selectedTravelMode.value, TravelMode.walking);
+        expect(controller.selectedVehicle.value, TravelMode.walking);
 
         controller.setTravelMode(TravelMode.twoWheeler);
-        expect(controller.selectedTravelMode.value, TravelMode.twoWheeler);
+        expect(controller.selectedVehicle.value, TravelMode.twoWheeler);
 
         controller.setTravelMode(TravelMode.driving);
-        expect(controller.selectedTravelMode.value, TravelMode.driving);
+        expect(controller.selectedVehicle.value, TravelMode.driving);
       });
 
       test('TravelMode apiValue returns correct string', () {
@@ -209,7 +209,7 @@ void main() {
 
         // Polylines should be rebuilt (we can't easily test the pattern without accessing private methods)
         // But we can verify the travel mode changed
-        expect(controller.selectedTravelMode.value, TravelMode.walking);
+        expect(controller.selectedVehicle.value, TravelMode.walking);
       });
     });
 
@@ -359,11 +359,11 @@ void main() {
         controller.setTravelMode(TravelMode.walking);
         // Note: We can't easily test the pattern without accessing private _rebuildPolylineSet
         // But we can verify the travel mode is set correctly
-        expect(controller.selectedTravelMode.value, TravelMode.walking);
+        expect(controller.selectedVehicle.value, TravelMode.walking);
 
         // Test driving mode - should have solid pattern
         controller.setTravelMode(TravelMode.driving);
-        expect(controller.selectedTravelMode.value, TravelMode.driving);
+        expect(controller.selectedVehicle.value, TravelMode.driving);
       });
     });
 
@@ -468,13 +468,13 @@ void main() {
         // This test would require mocking the Dio response
         // For now, we can test that travel mode is accessible
         controller.setTravelMode(TravelMode.walking);
-        expect(controller.selectedTravelMode.value.apiValue, 'walking');
+        expect(controller.selectedVehicle.value!.apiValue, 'walking');
 
         controller.setTravelMode(TravelMode.driving);
-        expect(controller.selectedTravelMode.value.apiValue, 'driving');
+        expect(controller.selectedVehicle.value!.apiValue, 'driving');
 
         controller.setTravelMode(TravelMode.twoWheeler);
-        expect(controller.selectedTravelMode.value.apiValue, 'TWO_WHEELER');
+        expect(controller.selectedVehicle.value!.apiValue, 'TWO_WHEELER');
       });
     });
 

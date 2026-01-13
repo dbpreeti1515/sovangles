@@ -41,22 +41,22 @@ class _MapScreenState extends State<MapScreen> {
   @override
   void initState() {
     super.initState();
+
     mapController.loadCustomMarkerIcon();
     mapController.requestLocationPermission();
-    // Handle deep linked location - set as destination and search for routes
+
     if (widget.initialLocation != null) {
       mapController.setDestinationFromDeepLink(widget.initialLocation!);
-    } else {
-      mapController.requestLocationPermission();
     }
 
-    // Add listener to pickup focus node to move focus to destination when search is pressed
     mapController.pickupFocusNode.addListener(_handlePickupFocusChange);
-
-    // Add listener to destination focus node to trigger search when done/search is pressed
     mapController.destinationFocusNode.addListener(
       _handleDestinationFocusChange,
     );
+
+    // ✅ ADD THESE TWO
+    mapController.pickupController.addListener(_onPickupTextChanged);
+    mapController.destinationController.addListener(_onDestinationTextChanged);
   }
 
   void _handlePickupFocusChange() {
@@ -89,13 +89,35 @@ class _MapScreenState extends State<MapScreen> {
     }
   }
 
+  void _onPickupTextChanged() {
+    // Manual clear detected
+    if (mapController.pickupController.text.trim().isEmpty &&
+        mapController.pickupLocation.value != null) {
+      mapController.clearPickupSelection();
+    }
+  }
+
+  void _onDestinationTextChanged() {
+    // Manual clear detected
+    if (mapController.destinationController.text.trim().isEmpty &&
+        mapController.destinationLocation.value != null) {
+      mapController.clearDestinationSelection();
+    }
+  }
+
   @override
   void dispose() {
-    // Clean up listeners
     mapController.pickupFocusNode.removeListener(_handlePickupFocusChange);
     mapController.destinationFocusNode.removeListener(
       _handleDestinationFocusChange,
     );
+
+    // ✅ ADD THESE
+    mapController.pickupController.removeListener(_onPickupTextChanged);
+    mapController.destinationController.removeListener(
+      _onDestinationTextChanged,
+    );
+
     super.dispose();
   }
 
