@@ -24,7 +24,7 @@ Widget buildRouteDetailsBottomSheet(
       alignment: Alignment.bottomCenter,
       child: Obx(() {
         final bool hasRoutes = mapController.basePolylines.isNotEmpty;
-        final bool canStart = mapController.canSearchRoute;
+        final bool canStart = mapController.canPressStart;
 
         final bool showRealTime =
             mapController.realTimeDistance.value.isNotEmpty &&
@@ -177,7 +177,9 @@ Widget buildRouteDetailsBottomSheet(
                                                     .selectedRouteId
                                                     .value ==
                                                 id;
-
+                                            print(
+                                              '**************${details?['label']}',
+                                            );
                                             return Padding(
                                               padding: EdgeInsets.only(
                                                 right: sizer.w(8),
@@ -190,21 +192,19 @@ Widget buildRouteDetailsBottomSheet(
                                                     AppColors.primary,
                                                 backgroundColor:
                                                     AppColors.grey2,
-                                                    
-                                                checkmarkColor: AppColors.white, 
-                                                    
+
+                                                checkmarkColor: AppColors.white,
+
                                                 label: Column(
                                                   children: [
                                                     AppText(
                                                       text:
                                                           details?['label'] ??
                                                           '',
-                                                      fontSize: sizer.w(9),
-                                                      fontWeight:
-                                                          FontWeight.bold,
+                                                      fontSize: sizer.w(10),
                                                       color: isSelected
                                                           ? AppColors.white
-                                                          : AppColors.primary,
+                                                          : AppColors.black,
                                                     ),
                                                     AppText(
                                                       text:
