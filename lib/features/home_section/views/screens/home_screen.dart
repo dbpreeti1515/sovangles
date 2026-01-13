@@ -3,7 +3,6 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
@@ -148,61 +147,50 @@ class _HomeScreenState extends State<HomeScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Obx(() {
-            final bool isDisabled = sosController.isSnackBarActive.value;
-            return GestureDetector(
-              onTap: isDisabled
-                  ? () {
-                      Fluttertoast.showToast(
-                        msg: AppStrings.alertIsActiveRouteSearchIsDisabled(
-                          context,
-                        ),
-                      );
-                    }
-                  : () {
-                      context.push(AppConstants.mapRoute);
-                    },
-              child: Container(
-                width: double.infinity,
-                padding: EdgeInsets.all(sizer.w(16)),
-                decoration: BoxDecoration(
-                  color: AppColors.white.withAlpha((0.95 * 255).round()),
-                  borderRadius: BorderRadius.circular(sizer.w(12)),
-                  boxShadow: [
-                    BoxShadow(
-                      color: AppColors.black.withAlpha((0.1 * 255).round()),
-                      blurRadius: 10,
-                      spreadRadius: 2,
-                      offset: const Offset(0, 2),
-                    ),
-                  ],
-                ),
-                child: Row(
-                  children: [
-                    SvgPicture.asset(
-                      AppSvgs.searchIcon,
-                      width: sizer.w(20),
-                      height: sizer.h(20),
-                    ),
-                    SizedBox(width: sizer.w(6)),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          AppText(
-                            text: AppStrings.whereTo(context),
-                            fontSize: sizer.w(14),
-                            fontWeight: FontWeight.w500,
-                            color: AppColors.greyText7,
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
+          GestureDetector(
+            onTap: () {
+              context.push(AppConstants.mapRoute);
+            },
+            child: Container(
+              width: double.infinity,
+              padding: EdgeInsets.all(sizer.w(16)),
+              decoration: BoxDecoration(
+                color: AppColors.white.withAlpha((0.95 * 255).round()),
+                borderRadius: BorderRadius.circular(sizer.w(12)),
+                boxShadow: [
+                  BoxShadow(
+                    color: AppColors.black.withAlpha((0.1 * 255).round()),
+                    blurRadius: 10,
+                    spreadRadius: 2,
+                    offset: const Offset(0, 2),
+                  ),
+                ],
               ),
-            );
-          }),
+              child: Row(
+                children: [
+                  SvgPicture.asset(
+                    AppSvgs.searchIcon,
+                    width: sizer.w(20),
+                    height: sizer.h(20),
+                  ),
+                  SizedBox(width: sizer.w(6)),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        AppText(
+                          text: AppStrings.whereTo(context),
+                          fontSize: sizer.w(14),
+                          fontWeight: FontWeight.w500,
+                          color: AppColors.greyText7,
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
           SizedBox(height: sizer.h(16)),
           Padding(
             padding: EdgeInsets.only(bottom: sizer.h(16), right: sizer.w(16)),

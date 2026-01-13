@@ -40,15 +40,12 @@ extension TravelModeExtension on TravelMode {
 }
 
 class MapController extends GetxController {
-  // -------------------------Context------------------------------
-  BuildContext? context;
-
   // --------------Instance Variables --------------
   // --------------Instance Variables --------------
   late final Dio dio;
   late final HomeRepo userRepo;
 
-  MapController({this.context, Dio? dio, HomeRepo? userRepo}) {
+  MapController({Dio? dio, HomeRepo? userRepo}) {
     this.dio = dio ?? Dio();
     this.userRepo = userRepo ?? HomeRepo();
   }
@@ -193,20 +190,20 @@ class MapController extends GetxController {
   }
 
   // location permission
-  Future<void> requestLocationPermission() async {
+  Future<void> requestLocationPermission({BuildContext? context}) async {
     try {
       final status = await requestPermission();
       if (status.isGranted) {
         await _getCurrentLocation();
       } else {
         if (context != null) {
-          showToast(AppStrings.locationPermissionRequired(context!));
+          showToast(AppStrings.locationPermissionRequired(context));
         }
       }
     } catch (e) {
       debugPrint('Error requesting location permission: $e');
       if (context != null) {
-        showToast(AppStrings.failedToRequestLocationPermission(context!));
+        showToast(AppStrings.failedToRequestLocationPermission(context));
       }
     }
   }
@@ -252,7 +249,6 @@ class MapController extends GetxController {
       }
 
       debugPrint('Using default location (Indore) as fallback');
-      showToast('Using default location (Indore)');
     } finally {
       isLoading.value = false;
     }
@@ -376,7 +372,8 @@ class MapController extends GetxController {
       if (pickupLocation.value != null && destinationLocation.value != null) {
         // Small delay to ensure UI is ready
         Future.delayed(const Duration(milliseconds: 500), () {
-          getAllRoutes();
+          // Requires a BuildContext, so leave to UI layer
+          // to trigger getAllRoutes with proper context.
         });
       }
     } catch (e) {
@@ -532,18 +529,14 @@ class MapController extends GetxController {
   }
 
   // get all possible routes
-  Future<void> getAllRoutes() async {
+  Future<void> getAllRoutes(BuildContext context) async {
     if (pickupLocation.value == null ||
         destinationLocation.value == null ||
         pickupController.text.isEmpty ||
         destinationController.text.isEmpty) {
-      if (context != null) {
-        Fluttertoast.showToast(
-          msg: AppStrings.pleaseSelectBothPickupAndDestinationLocations(
-            context!,
-          ),
-        );
-      }
+      Fluttertoast.showToast(
+        msg: AppStrings.pleaseSelectBothPickupAndDestinationLocations(context),
+      );
       return;
     }
 
@@ -580,7 +573,7 @@ class MapController extends GetxController {
       final List routes = data['routes'] ?? [];
       if (routes.isEmpty) {
         Fluttertoast.showToast(
-          msg: AppStrings.noRoutesFoundBetweenSelectedLocations(context!),
+          msg: AppStrings.noRoutesFoundBetweenSelectedLocations(context),
         );
         return;
       }
@@ -611,7 +604,7 @@ class MapController extends GetxController {
             'distance': leg['distance']['text'],
             'duration': leg['duration']['text'],
             'durationValue': leg['duration']['value'].toString(),
-            'label': '',
+            'label': colorIndex == 0 ? 'Fastest' : 'Balanced',
           };
         }
 
@@ -684,7 +677,7 @@ class MapController extends GetxController {
       }
     } catch (e) {
       debugPrint('Error fetching routes: $e');
-      Fluttertoast.showToast(msg: AppStrings.failedToFetchRoutes(context!));
+      Fluttertoast.showToast(msg: AppStrings.failedToFetchRoutes(context));
     } finally {
       isRouteLoading.value = false;
     }
@@ -701,12 +694,6 @@ class MapController extends GetxController {
       if (showError) {
         if (context != null) {
           _showNoRoutesDialog(context);
-        } else if (this.context != null) {
-          Fluttertoast.showToast(
-            msg: AppStrings.noRoutesAvailable(this.context!),
-            toastLength: Toast.LENGTH_SHORT,
-            gravity: ToastGravity.BOTTOM,
-          );
         }
       }
       return;
@@ -716,12 +703,6 @@ class MapController extends GetxController {
       if (showError) {
         if (context != null) {
           _showNoRoutesDialog(context);
-        } else if (this.context != null) {
-          Fluttertoast.showToast(
-            msg: AppStrings.selectedRouteIsNoLongerAvailable(this.context!),
-            toastLength: Toast.LENGTH_SHORT,
-            gravity: ToastGravity.BOTTOM,
-          );
         }
       }
       return;
@@ -1143,7 +1124,7 @@ class MapController extends GetxController {
   // ******************************** Route Navigation Tracking ********************************
 
   /// Automatically starts tracking when routes are available and user is moving
-  Future<void> startAutomaticTracking() async {
+  Future<void> startAutomaticTracking({BuildContext? context}) async {
     if (selectedRouteId.value.isEmpty || basePolylines.isEmpty) {
       return;
     }
@@ -1189,7 +1170,7 @@ class MapController extends GetxController {
     }
 
     // Start location stream
-    _startLocationTracking();
+    _startLocationTracking(context: context);
     _rebuildPolylineSet();
   }
 
@@ -1207,7 +1188,7 @@ class MapController extends GetxController {
   }
 
   /// Starts continuous location tracking for navigation
-  void _startLocationTracking() {
+  void _startLocationTracking({BuildContext? context}) {
     // Use very frequent updates (every second) and zero distance filter to emulate Google Maps
     final LocationSettings locationSettings = LocationSettings(
       accuracy: LocationAccuracy.best,
@@ -1236,14 +1217,14 @@ class MapController extends GetxController {
             }
 
             if (isNavigating.value && selectedRouteId.value.isNotEmpty) {
-              _updateRouteProgress(userLatLng);
+              _updateRouteProgress(userLatLng, context: context);
             }
           },
           onError: (error) {
             debugPrint('Error in location stream: $error');
             if (error is LocationServiceDisabledException && context != null) {
               Fluttertoast.showToast(
-                msg: AppStrings.locationServicesDisabled(context!),
+                msg: AppStrings.locationServicesDisabled(context),
                 toastLength: Toast.LENGTH_SHORT,
                 gravity: ToastGravity.BOTTOM,
               );
@@ -1253,7 +1234,7 @@ class MapController extends GetxController {
   }
 
   /// Updates route progress based on user's current location
-  void _updateRouteProgress(LatLng userLoc) {
+  void _updateRouteProgress(LatLng userLoc, {BuildContext? context}) {
     final currentRouteId = selectedRouteId.value;
     final currentPoints = routePoints[currentRouteId];
 
@@ -1280,10 +1261,10 @@ class MapController extends GetxController {
           fallbackMatch.routeId != currentRouteId;
 
       if (canSwitchToFallback) {
-        selectRoute(fallbackMatch.routeId, showError: false);
+        selectRoute(fallbackMatch.routeId, showError: false, context: context);
         if (context != null) {
           Fluttertoast.showToast(
-            msg: AppStrings.routeUpdatedToMatchYourCurrentDirection(context!),
+            msg: AppStrings.routeUpdatedToMatchYourCurrentDirection(context),
             toastLength: Toast.LENGTH_SHORT,
             gravity: ToastGravity.BOTTOM,
           );
@@ -1291,7 +1272,7 @@ class MapController extends GetxController {
         return;
       }
 
-      _notifyWrongRoute();
+      _notifyWrongRoute(context: context);
       _rebuildPolylineSet();
       return;
     }
@@ -1460,7 +1441,7 @@ class MapController extends GetxController {
     }
   }
 
-  void _notifyWrongRoute() {
+  void _notifyWrongRoute({BuildContext? context}) {
     final now = DateTime.now();
     if (_lastWrongRouteNotification == null ||
         now.difference(_lastWrongRouteNotification!) >
@@ -1470,7 +1451,7 @@ class MapController extends GetxController {
         Fluttertoast.showToast(
           msg:
               AppStrings.youAreGoingTheWrongWayNoRouteAvailableToYourDestination(
-                context!,
+                context,
               ),
           toastLength: Toast.LENGTH_SHORT,
           gravity: ToastGravity.BOTTOM,

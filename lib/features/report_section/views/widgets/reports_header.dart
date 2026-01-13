@@ -65,89 +65,90 @@ class ReportsHeader extends StatelessWidget {
               color: AppColors.grey1,
               fontSize: sizer.w(14),
               fontWeight: FontWeight.w400,
+              textAlign: TextAlign.center,
             ),
             SizedBox(height: sizer.h(20)),
             // Tab buttons
-            Obx(
-              () {
-                final mq = MediaQuery.of(context).size;
-                return Container(
-                  height: sizer.h(38),
-                  padding: EdgeInsets.all(sizer.w(3)),
-                  decoration: BoxDecoration(
-                    color: AppColors.settingTabBarColor,
-                    borderRadius: BorderRadius.circular(sizer.w(13)),
-                  ),
-                  child: Stack(
-                    alignment: Alignment.center,
-                    children: [
-                      // Sliding highlight
-                      AnimatedAlign(
-                        duration: const Duration(milliseconds: 250),
-                        curve: Curves.easeInOut,
-                        alignment: controller.selectedTab.value == 0
-                            ? Alignment.centerLeft
-                            : Alignment.centerRight,
-                        child: Container(
-                          width: (mq.width - sizer.w(42)) / 2, // matches each Expanded
-                          height: double.infinity,
-                          decoration: BoxDecoration(
-                            color: AppColors.goldenAmber,
-                            borderRadius: BorderRadius.circular(sizer.h(13)),
-                          ),
+            Obx(() {
+              final mq = MediaQuery.of(context).size;
+              return Container(
+                height: sizer.h(38),
+                padding: EdgeInsets.all(sizer.w(3)),
+                decoration: BoxDecoration(
+                  color: AppColors.settingTabBarColor,
+                  borderRadius: BorderRadius.circular(sizer.w(13)),
+                ),
+                child: Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    // Sliding highlight
+                    AnimatedAlign(
+                      duration: const Duration(milliseconds: 250),
+                      curve: Curves.easeInOut,
+                      alignment: controller.selectedTab.value == 0
+                          ? Alignment.centerLeft
+                          : Alignment.centerRight,
+                      child: Container(
+                        width:
+                            (mq.width - sizer.w(42)) /
+                            2, // matches each Expanded
+                        height: double.infinity,
+                        decoration: BoxDecoration(
+                          color: AppColors.goldenAmber,
+                          borderRadius: BorderRadius.circular(sizer.h(13)),
                         ),
                       ),
-                      Row(
-                        spacing: sizer.w(20),
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Expanded(
-                            child: GestureDetector(
-                              onTap: () => controller.changeTab(0),
-                              child: Container(
-                                color: Colors.transparent,
-                                child: Center(
-                                  child: AppText(
-                                    text: AppStrings.generalArea(context),
-                                    color: controller.selectedTab.value == 0
-                                        ? AppColors.white
-                                        : AppColors.black,
-                                    fontWeight: controller.selectedTab.value == 0
-                                        ? FontWeight.w500
-                                        : FontWeight.w400,
-                                    fontSize: sizer.w(14),
-                                  ),
+                    ),
+                    Row(
+                      spacing: sizer.w(20),
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Expanded(
+                          child: GestureDetector(
+                            onTap: () => controller.changeTab(0),
+                            child: Container(
+                              color: Colors.transparent,
+                              child: Center(
+                                child: AppText(
+                                  text: AppStrings.generalArea(context),
+                                  color: controller.selectedTab.value == 0
+                                      ? AppColors.white
+                                      : AppColors.black,
+                                  fontWeight: controller.selectedTab.value == 0
+                                      ? FontWeight.w500
+                                      : FontWeight.w400,
+                                  fontSize: sizer.w(14),
                                 ),
                               ),
                             ),
                           ),
-                          Expanded(
-                            child: GestureDetector(
-                              onTap: () => controller.changeTab(1),
-                              child: Container(
-                                color: Colors.transparent,
-                                child: Center(
-                                  child: AppText(
-                                    text: AppStrings.metroStation(context),
-                                    color: controller.selectedTab.value == 1
-                                        ? AppColors.white
-                                        : AppColors.black1,
-                                    fontWeight: controller.selectedTab.value == 1
-                                        ? FontWeight.w500
-                                        : FontWeight.w400,
-                                    fontSize: sizer.w(14),
-                                  ),
+                        ),
+                        Expanded(
+                          child: GestureDetector(
+                            onTap: () => controller.changeTab(1),
+                            child: Container(
+                              color: Colors.transparent,
+                              child: Center(
+                                child: AppText(
+                                  text: AppStrings.metroStation(context),
+                                  color: controller.selectedTab.value == 1
+                                      ? AppColors.white
+                                      : AppColors.black1,
+                                  fontWeight: controller.selectedTab.value == 1
+                                      ? FontWeight.w500
+                                      : FontWeight.w400,
+                                  fontSize: sizer.w(14),
                                 ),
                               ),
                             ),
                           ),
-                        ],
-                      ),
-                    ],
-                  ),
-                );
-              },
-            ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              );
+            }),
           ],
         ),
       ),

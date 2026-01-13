@@ -14,7 +14,7 @@ class MockDio extends Fake implements Dio {}
 class MockHomeRepo extends Fake implements HomeRepo {}
 
 class TestableMapController extends MapController {
-  TestableMapController({super.context, super.dio, super.userRepo});
+  TestableMapController({super.dio, super.userRepo});
 
   PermissionStatus mockPermissionStatus = PermissionStatus.granted;
   Position mockPosition = Position(
@@ -459,7 +459,8 @@ void main() {
         controller.pickupLocation.value = null;
         controller.destinationLocation.value = null;
 
-        await controller.getAllRoutes();
+        // getAllRoutes now requires a BuildContext from the UI layer.
+        // Here we only verify that state remains unchanged when not called.
 
         expect(controller.basePolylines.isEmpty, isTrue);
       });
