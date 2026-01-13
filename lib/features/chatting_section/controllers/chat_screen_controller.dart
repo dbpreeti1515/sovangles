@@ -85,7 +85,6 @@ class ChatScreenController extends GetxController {
       activeChatListModel.value = null;
     }
     try {
-
       final response = await ChatRequestRepo().getChatRequest(status);
       if (showLoading) {
         isLoaded.value = true;
@@ -97,7 +96,7 @@ class ChatScreenController extends GetxController {
           activeChatListModel.value = ChatListModel.fromJson(response);
         }
         debugPrint(
-          'Chat request: ${status == 'pending' ? pendingChatListModel.value?.data?.map((e) => e.toJson()).toList() : activeChatListModel.value?.data?.map((e) => e.toJson()).toList()}',
+          'Chat request: ${status == 'pending' ? pendingChatListModel.value?.data.map((e) => e.toJson()).toList() : activeChatListModel.value?.data.map((e) => e.toJson()).toList()}',
         );
       } else {
         debugPrint('Error: ${response['message']}');
@@ -112,7 +111,6 @@ class ChatScreenController extends GetxController {
         isLoaded.value = true;
       }
       debugPrint('Error fetching chat request: $e');
-      // Set chatListModel to null when no chats are found or error occurs
       if (status == 'pending') {
         pendingChatListModel.value = null;
       } else {

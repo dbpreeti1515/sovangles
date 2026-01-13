@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
-import 'package:get/get_utils/src/extensions/string_extensions.dart';
+import 'package:get/get.dart';
+import 'package:sovangels/features/profile_section/setting_section/controllers/language_controller.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
-
 import '../../Model/chatListModel.dart';
 
 class ChatTile extends StatelessWidget {
-
   final double? padding;
   final bool? isRequestList;
   final Participants? participant;
   final String? message;
+  final String? buttonText;
 
   final void Function()? onTap;
   const ChatTile({
@@ -22,11 +22,13 @@ class ChatTile extends StatelessWidget {
     this.padding,
     this.isRequestList,
     this.participant,
+    this.buttonText,
   });
 
   @override
   Widget build(BuildContext context) {
-    AppSizer sizer = AppSizer(context);
+    final LanguageController controller = Get.find<LanguageController>();
+    final AppSizer sizer = AppSizer(context);
     return GestureDetector(
       onTap: onTap,
       child: Padding(
@@ -46,7 +48,7 @@ class ChatTile extends StatelessWidget {
                   decoration: BoxDecoration(shape: BoxShape.circle),
                   clipBehavior: Clip.antiAlias,
                   child: Image.network(
-                    participant?.profilePicture?.url?? '',
+                    participant?.profilePicture?.url ?? '',
                     fit: BoxFit.cover,
                     errorBuilder: (context, error, stackTrace) {
                       return Icon(Icons.person, size: sizer.w(15));
@@ -55,14 +57,17 @@ class ChatTile extends StatelessWidget {
                 ),
               ),
               title: AppText(
-                text: participant?.fullName != null && participant!.fullName!.isNotEmpty
-                    ? participant!.fullName![0].toUpperCase() + participant!.fullName!.substring(1)
+                text:
+                    participant?.fullName != null &&
+                        participant!.fullName!.isNotEmpty
+                    ? participant!.fullName![0].toUpperCase() +
+                          participant!.fullName!.substring(1)
                     : 'User',
                 fontSize: sizer.w(14),
                 fontWeight: FontWeight.w600,
                 maxLines: 1,
               ),
-              subtitle:  AppText(
+              subtitle: AppText(
                 text: (message != null && message!.trim().isNotEmpty)
                     ? message!
                     : 'Trust ${participant?.trustScorePercent ?? 0}%',
@@ -71,25 +76,31 @@ class ChatTile extends StatelessWidget {
                 color: AppColors.green,
               ),
               trailing: isRequestList!
-                  ? Container(
-                      width: sizer.w(95),
-                      alignment: Alignment.center,
-                      height: sizer.h(35),
-                      padding: EdgeInsets.symmetric(horizontal: sizer.w(5)),
-                      decoration: BoxDecoration(
-                        color: AppColors.goldenAmber2,
-                        borderRadius: BorderRadius.circular(sizer.w(1)),
-                      ),
-                      child: Center(
-                        child: AppText(
-                          text: AppStrings.acceptChat(context),
-                          fontSize: sizer.w(12),
-                          fontWeight: FontWeight.w400,
-                          color: AppColors.white,
-                          textAlign: TextAlign.center,
+                  ? Obx(() {
+                      final currentLocale =
+                          controller.appLocale.value.languageCode;
+                      return Container(
+                        width: sizer.w(95),
+                        alignment: Alignment.center,
+                        height: sizer.h(35),
+                        padding: EdgeInsets.symmetric(horizontal: sizer.w(5)),
+                        decoration: BoxDecoration(
+                          color: AppColors.goldenAmber2,
+                          borderRadius: BorderRadius.circular(sizer.w(2)),
                         ),
-                      ),
-                    )
+                        child: Center(
+                          child: AppText(
+                            text: buttonText ?? AppStrings.acceptChat(context),
+                            fontSize: currentLocale == 'en'
+                                ? sizer.w(12)
+                                : sizer.w(10),
+                            fontWeight: FontWeight.w400,
+                            color: AppColors.white,
+                            textAlign: TextAlign.center,
+                          ),
+                        ),
+                      );
+                    })
                   : null,
             ),
           ],

@@ -43,7 +43,7 @@ class _MapScreenState extends State<MapScreen> {
     super.initState();
 
     mapController.loadCustomMarkerIcon();
-    mapController.requestLocationPermission();
+    mapController.requestLocationPermission(context: context);
 
     if (widget.initialLocation != null) {
       mapController.setDestinationFromDeepLink(widget.initialLocation!);
@@ -550,7 +550,9 @@ class _MapScreenState extends State<MapScreen> {
                                           onPressed: () {
                                             // mapController.pickupController.clear();
                                             mapController
-                                                .requestLocationPermission();
+                                                .requestLocationPermission(
+                                              context: context,
+                                            );
                                             mapController
                                                 .animateToUserLocation();
                                           },
