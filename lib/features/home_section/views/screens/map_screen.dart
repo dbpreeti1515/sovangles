@@ -253,11 +253,17 @@ class _MapScreenState extends State<MapScreen> {
             // _buildNavigationOverlay(sizer, mapController),
             // Route Details Draggable Sheet - shows when routes are available
             // Hide when navigating to avoid overlap with navigation overlay
-            Obx(
-              () => mapController.canSearchRoute
+            Obx(() {
+              final hasLocations =
+                  mapController.pickupLocation.value != null &&
+                  mapController.destinationLocation.value != null &&
+                  mapController.pickupController.text.trim().isNotEmpty &&
+                  mapController.destinationController.text.trim().isNotEmpty;
+
+              return hasLocations
                   ? buildRouteDetailsBottomSheet(context, mapController)
-                  : const SizedBox.shrink(),
-            ),
+                  : const SizedBox.shrink();
+            }),
           ],
         ),
       ),
@@ -570,7 +576,9 @@ class _MapScreenState extends State<MapScreen> {
                                                   .env['GOOGLE_MAPS_API_KEY'] ??
                                               '',
                                           inputDecoration: InputDecoration(
-                                            hintText: AppStrings.destination(context),
+                                            hintText: AppStrings.destination(
+                                              context,
+                                            ),
                                             alignLabelWithHint: true,
                                             border: InputBorder.none,
                                             enabledBorder: InputBorder.none,
