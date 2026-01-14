@@ -169,6 +169,20 @@ class ChatService {
     log("✅ Joined chat room: $chatRoomId");
   }
 
+  void sosJoin(String userId, String sosId) {
+      if (isConnected && userId != null) {
+      socket.emit('sos-join', {
+        'sosId': sosId,
+        'userId': userId,
+      
+      });
+     // log("✅ Chat accepted with $fromUserId in room $chatRoomId");
+    }  
+  }
+
+  //void sos
+
+
   // Accept chat request
   void acceptChat(String fromUserId, String chatRoomId) {
     if (isConnected && userId != null) {

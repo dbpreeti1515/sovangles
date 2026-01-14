@@ -396,7 +396,7 @@ class AlertBottomSheet {
                             Get.put(
                                   MapController(),
                                 ).destinationController.text =
-                                alert.location?.fullAddress ?? '';
+                                alert.location?.fullAddress ?? '';                               
                             Get.put(MapController()).setDestinationLocation(
                               LatLng(
                                 alert.location?.coordinates[1] ?? 0.0,
