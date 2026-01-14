@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:lottie/lottie.dart';
 import 'package:sovangels/features/home_section/controllers/home_controller.dart';
 import 'package:sovangels/features/sos_section/snackbar_helper/global_draggable_snackbar.dart';
@@ -23,7 +24,7 @@ Future<void> showEmergencyAlertDialog(BuildContext context) async {
   final HomeScreenController controller = Get.put(HomeScreenController());
   final SosController sosController = Get.put(SosController());
   final String fullAddress = await controller.getAddressFromCoordinates(
-    controller.userLocation.value!,
+    controller.userLocation.value ?? LatLng(22.2123, 76.456465),
   );
   int countdown = 10;
   late Timer timer;

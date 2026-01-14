@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:get_storage/get_storage.dart';
 import 'package:go_router/go_router.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:sovangels/features/home_section/repository/home_repo.dart';
@@ -14,6 +15,8 @@ import 'package:sovangels/features/sos_section/views/widgets/emergency_snackbar.
 import 'package:sovangels/utils/constants/app_strings.dart';
 import 'package:sovangels/features/sos_section/views/screens/sos_screen.dart'
     as sos_screen;
+
+import '../../../data/data sources/local/user_prefrence.dart';
 
 class SosController extends GetxController {
   final isSnackBarActive = false.obs;
@@ -127,8 +130,10 @@ class SosController extends GetxController {
     return position;
   }
 
-  Future<void> shareCurrentLocationToWhatsApp([BuildContext? context]) async {
-    // final safeContext = ContextHelper.getSafeContext(context ?? this.context);
+  Future<void> shareCurrentLocationToWhatsApp([
+    BuildContext? context,
+    SendSosData? sosData,
+  ]) async {
     if (context == null) {
       log('No context available for sharing location');
       isLoading.value = false;
@@ -144,16 +149,23 @@ class SosController extends GetxController {
         return;
       }
 
+      final prefs = UserPreferences();
+      final userId = await prefs.getUserId();
+      final sosId = sosData?.sosId ?? '';
+
       final mapsUrl =
-          'https://sovangels.com/map_screen?q=${location.latitude},${location.longitude}';
+          'https://sovangels.com/map_screen?'
+          'q=${location.latitude},${location.longitude}'
+          '&userId=$userId'
+          '&sosId=$sosId';
 
       final message = '${AppStrings.myCurrentLocation(context)}: $mapsUrl';
+
       await shareMessage(
         message,
         subject: AppStrings.myCurrentLocation(context),
       );
     } catch (e) {
-      // final errorContext = ContextHelper.getSafeContext(context);
       showToast(AppStrings.somethingWentWrong(context));
     } finally {
       isLoading.value = false;
@@ -176,6 +188,9 @@ class SosController extends GetxController {
         isSnackBarActive.value = true;
         // Get context BEFORE closing dialog to ensure we have valid context
         // final snackbarContext = ContextHelper.getSafeContext(safeContext);
+
+        // Share location
+        await shareCurrentLocationToWhatsApp(context, sendSosData.value);
 
         if (context != null) {
           final alertTitle = AppStrings.alertSentSuccessfully(context);
@@ -247,8 +262,6 @@ class SosController extends GetxController {
         // requiring an app restart.
         await getEmergencyAlertStatus();
 
-        // Share location
-        await shareCurrentLocationToWhatsApp(context);
         // Fluttertoast.showToast(msg: response['message'] ?? '');
       }
     } catch (e, stackTrace) {

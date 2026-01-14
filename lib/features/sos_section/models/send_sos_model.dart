@@ -24,16 +24,19 @@ class SendSosModel {
 
 class SendSosData {
   int? countOfNearbyUsers;
+  String? sosId;
 
-  SendSosData({this.countOfNearbyUsers});
+  SendSosData({this.countOfNearbyUsers, this.sosId});
 
   SendSosData.fromJson(Map<String, dynamic> json) {
     countOfNearbyUsers = json['countOfNearbyUsers'];
+     sosId = json['sosId'];
   }
-
+  
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['countOfNearbyUsers'] = countOfNearbyUsers;
+    data['sosId'] = sosId;
     return data;
   }
 }
