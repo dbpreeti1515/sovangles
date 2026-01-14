@@ -21,7 +21,6 @@ class ReportsContainer extends StatelessWidget {
     final mq = MediaQuery.of(context).size;
     return Container(
       alignment: Alignment.center,
-      height: mq.height * 0.14,
       width: mq.width * 0.45,
       padding: EdgeInsets.symmetric(
         horizontal: mq.width * 0.02,

@@ -41,7 +41,6 @@ extension TravelModeExtension on TravelMode {
 
 class MapController extends GetxController {
   // --------------Instance Variables --------------
-  // --------------Instance Variables --------------
   late final Dio dio;
   late final HomeRepo userRepo;
 
@@ -67,6 +66,10 @@ class MapController extends GetxController {
   // ---------------------------Observable States --------------------------
 
   final RxBool userPressedStart = false.obs;
+  final RxBool showRoutesInHomeScreen =
+      false.obs; // Track if routes should be shown in home screen
+  final RxBool isEditingFromHome =
+      false.obs; // Track if user is editing from home screen
 
   bool get canSearchRoute =>
       pickupLocation.value != null &&
@@ -431,26 +434,23 @@ class MapController extends GetxController {
   /// Clears the pickup text field along with its map artifacts.
   void clearPickupSelection() {
     pickupController.clear();
-    locationMarkers.clear();
-    locationMarkers.refresh();
+    _removeLocationMarkerById('pickup_location');
     _handlePickupCleared();
   }
 
   /// Clears the destination text field along with its map artifacts.
   void clearDestinationSelection() {
     destinationController.clear();
-    locationMarkers.clear();
-    locationMarkers.refresh();
+    _removeLocationMarkerById('destination_location');
     _handleDestinationCleared();
   }
 
   void _handlePickupCleared() {
-    if (pickupController.text.trim().isNotEmpty) {
-      return;
-    }
+    if (pickupController.text.trim().isNotEmpty) return;
+
     final hadPickup = pickupLocation.value != null;
+
     pickupLocation.value = null;
-    _removeLocationMarkerById('pickup_location');
 
     if (hadPickup || basePolylines.isNotEmpty || polylines.isNotEmpty) {
       _resetRouteState();
@@ -458,12 +458,11 @@ class MapController extends GetxController {
   }
 
   void _handleDestinationCleared() {
-    if (destinationController.text.trim().isNotEmpty) {
-      return;
-    }
+    if (destinationController.text.trim().isNotEmpty) return;
+
     final hadDestination = destinationLocation.value != null;
+
     destinationLocation.value = null;
-    _removeLocationMarkerById('destination_location');
 
     if (hadDestination || basePolylines.isNotEmpty || polylines.isNotEmpty) {
       _resetRouteState();
@@ -484,32 +483,44 @@ class MapController extends GetxController {
 
   void _resetRouteState() {
     stopNavigation();
+
     selectedRouteId.value = '';
-    routePoints.clear();
-    routeVehicle.value = null; // 👈 important
+    routeVehicle.value = null;
     userPressedStart.value = false;
+    showRoutesInHomeScreen.value = false;
+    isEditingFromHome.value = false;
+
+    // polylines.clear();
+    incidentPolylines.clear();
+    incidentCircles.clear();
+    // locationMarkers.clear();
+
+    // polylines.refresh();
+    incidentPolylines.refresh();
+    incidentCircles.refresh();
+    // locationMarkers.refresh();
 
     basePolylines.clear();
-    realTimeDistance.value = '';
-    realTimeDuration.value = '';
+    routePoints.clear();
     routeEncodedPolylines.clear();
-    incidentPolylines
-      ..clear()
-      ..refresh();
-    incidentCircles
-      ..clear()
-      ..refresh();
-    polylines
-      ..clear()
-      ..refresh();
+    routeReportsByRouteId.clear();
+    routeIncidentCounts.clear();
+    routeReportData.clear();
+    routeDetails.clear();
+
     routeDistance.value = '';
     routeDuration.value = '';
-    routeDetails.clear();
+    realTimeDistance.value = '';
+    realTimeDuration.value = '';
     timeRemaining.value = '';
     distanceRemaining.value = '';
-    routeIncidentCounts.clear();
-    routeReportsByRouteId.clear();
-    routeReportData.clear();
+  }
+
+  /// Public method to clear routes and reset route state
+  void clearRoutes() {
+    showRoutesInHomeScreen.value = false;
+    isEditingFromHome.value = false;
+    _resetRouteState();
   }
   // -------------------------- Route Management --------------------------
 
@@ -518,25 +529,25 @@ class MapController extends GetxController {
   void setTravelMode(TravelMode mode) {
     selectedVehicle.value = mode;
 
-    // Enable Start again if vehicle differs
     if (routeVehicle.value != mode) {
       userPressedStart.value = false;
     }
-
-    // if (basePolylines.isNotEmpty) {
-    //   _rebuildPolylineSet();
-    // }
   }
 
   // get all possible routes
   Future<void> getAllRoutes(BuildContext context) async {
     if (pickupLocation.value == null ||
         destinationLocation.value == null ||
-        pickupController.text.isEmpty ||
-        destinationController.text.isEmpty) {
+        pickupController.text.trim().isEmpty ||
+        destinationController.text.trim().isEmpty) {
       Fluttertoast.showToast(
         msg: AppStrings.pleaseSelectBothPickupAndDestinationLocations(context),
       );
+      return;
+    }
+
+    if (selectedVehicle.value == null) {
+      Fluttertoast.showToast(msg: 'Please select travel mode');
       return;
     }
 
@@ -557,8 +568,12 @@ class MapController extends GetxController {
       final travelMode = selectedMode.apiValue;
 
       final url =
-          'https://maps.googleapis.com/maps/api/directions/json?'
-          'origin=$origin&destination=$destination&mode=$travelMode&alternatives=true&key=$apiKey';
+          'https://maps.googleapis.com/maps/api/directions/json'
+          '?origin=$origin'
+          '&destination=$destination'
+          '&mode=$travelMode'
+          '&alternatives=true'
+          '&key=$apiKey';
 
       final response = await dio.get(url);
       final data = response.data;
@@ -578,51 +593,53 @@ class MapController extends GetxController {
         return;
       }
 
-      // ---------------- ROUTE BUILDING (UNCHANGED) ----------------
+      /// ---------------- ROUTE BUILDING ----------------
       final Map<String, List<LatLng>> newRoutePoints = {};
       final Map<String, Polyline> newBasePolylines = {};
       final Map<String, String> newRouteEncodedPolylines = {};
       final Map<String, Map<String, String>> newRouteDetails = {};
 
-      int colorIndex = 0;
+      int index = 0;
 
-      for (var route in routes) {
-        final polylinePoints = route['overview_polyline']?['points'];
-        if (polylinePoints == null) continue;
+      for (final route in routes) {
+        final encoded = route['overview_polyline']?['points'];
+        if (encoded == null) continue;
 
-        final decodedPoints = _decodePolyline(polylinePoints);
-        if (decodedPoints.isEmpty) continue;
+        final points = _decodePolyline(encoded);
+        if (points.isEmpty) continue;
 
-        final id = 'route_$colorIndex';
-        newRoutePoints[id] = decodedPoints;
-        newRouteEncodedPolylines[id] = polylinePoints;
+        final routeId = 'route_$index';
 
-        final legs = route['legs'] as List?;
-        if (legs != null && legs.isNotEmpty) {
-          final leg = legs[0];
-          newRouteDetails[id] = {
+        newRoutePoints[routeId] = points;
+        newRouteEncodedPolylines[routeId] = encoded;
+
+        final leg = route['legs']?[0];
+        if (leg != null) {
+          newRouteDetails[routeId] = {
             'distance': leg['distance']['text'],
             'duration': leg['duration']['text'],
             'durationValue': leg['duration']['value'].toString(),
-            'label': colorIndex == 0 ? 'Fastest' : 'Balanced',
+            'label': index == 0 ? 'Fastest' : 'Balanced',
           };
         }
 
-        newBasePolylines[id] = Polyline(
-          polylineId: PolylineId(id),
-          points: decodedPoints,
+        newBasePolylines[routeId] = Polyline(
+          polylineId: PolylineId(routeId),
+          points: points,
           width: 6,
           color: Colors.grey,
           consumeTapEvents: false,
-          onTap: () => selectRoute(id),
+          onTap: () => selectRoute(routeId),
         );
 
-        colorIndex++;
+        index++;
       }
 
       if (newBasePolylines.isEmpty) return;
 
-      // ---------------- STATE UPDATE ----------------
+      /// ---------------- STATE RESET ----------------
+      stopNavigation();
+
       routePoints
         ..clear()
         ..addAll(newRoutePoints);
@@ -639,32 +656,41 @@ class MapController extends GetxController {
         ..clear()
         ..addAll(newRouteDetails);
 
-      if (selectedRouteId.value.isEmpty) {
-        selectedRouteId.value = newBasePolylines.keys.first;
-      }
+      incidentPolylines.clear();
+      incidentCircles.clear();
+      routeReportsByRouteId.clear();
+      routeIncidentCounts.clear();
+
+      selectedRouteId.value = newBasePolylines.keys.first;
 
       final details = routeDetails[selectedRouteId.value]!;
       routeDistance.value = details['distance']!;
       routeDuration.value = details['duration']!;
 
-      incidentPolylines.clear();
-      incidentCircles.clear();
+      /// ⭐ VERY IMPORTANT
+      showRoutesInHomeScreen.value = true;
 
+      /// Initial draw (routes only)
       _rebuildPolylineSet();
 
-      // ⭐ NEW — lock Start button for this vehicle
+      /// Lock vehicle
       routeVehicle.value = selectedMode;
       userPressedStart.value = true;
 
-      // Fit map bounds
+      /// Fit camera
       Future.delayed(const Duration(milliseconds: 400), () {
         _fitBoundsToRoutes(basePolylines.values.toSet());
       });
 
-      // Fetch incidents
-      newRouteEncodedPolylines.forEach(_fetchReportRoutes);
+      /// ---------------- FETCH INCIDENTS ----------------
+      for (final entry in newRouteEncodedPolylines.entries) {
+        await _fetchReportRoutes(entry.key, entry.value);
+      }
 
-      // Auto navigation
+      /// 🔴 Rebuild again AFTER incidents are added
+      _rebuildPolylineSet();
+
+      /// Auto navigation
       if (userLocation.value != null && !isNavigating.value) {
         Future.delayed(
           const Duration(milliseconds: 500),
@@ -803,35 +829,22 @@ class MapController extends GetxController {
 
   // change color of selected route with progress tracking
   void _rebuildPolylineSet() {
-    final newPolylines = <Polyline>{};
+    final Set<Polyline> newPolylines = {};
 
-    // Determine pattern based on selected vehicle
-    final isWalking = routeVehicle.value == TravelMode.walking;
-    final patterns = isWalking
-        ? [PatternItem.dash(20), PatternItem.gap(10)] // Dashed for walking
-        : const <PatternItem>[]; // Solid for others
+    // Determine pattern based on ROUTE vehicle (not selected vehicle)
+    final bool isWalking = routeVehicle.value == TravelMode.walking;
+    final List<PatternItem> patterns = isWalking
+        ? [PatternItem.dash(20), PatternItem.gap(10)]
+        : const <PatternItem>[];
 
-    // 1️⃣ Add base routes
+    // 1️⃣ BASE ROUTES
     basePolylines.forEach((id, route) {
-      final isSelected = selectedRouteId.value == id;
-      final points = routePoints[id];
+      final bool isSelected = selectedRouteId.value == id;
+      final List<LatLng>? points = routePoints[id];
 
-      // Safety fallback
-      if (points == null || points.isEmpty) {
-        newPolylines.add(
-          route.copyWith(
-            colorParam: isSelected
-                ? AppColors.blueText1
-                : AppColors.goldenAmber,
-            widthParam: isSelected ? 7 : 5,
-            zIndexParam: isSelected ? 4 : 1,
-            patternsParam: patterns,
-          ),
-        );
-        return;
-      }
+      if (points == null || points.isEmpty) return;
 
-      // Not navigating OR not selected → simple polyline
+      // ── Not navigating OR not selected
       if (!isNavigating.value || !isSelected) {
         newPolylines.add(
           Polyline(
@@ -839,7 +852,7 @@ class MapController extends GetxController {
             points: points,
             width: isSelected ? 7 : 5,
             color: isSelected ? AppColors.blueText1 : AppColors.goldenAmber,
-            zIndex: isSelected ? 4 : 1,
+            zIndex: isSelected ? 3 : 1,
             patterns: patterns,
             consumeTapEvents: false,
             onTap: () => selectRoute(id),
@@ -848,8 +861,8 @@ class MapController extends GetxController {
         return;
       }
 
-      // 2️⃣ Navigating + selected → split route
-      final progressIndex = currentProgressIndex.value.clamp(
+      // ── Navigating + selected → split route
+      final int progressIndex = currentProgressIndex.value.clamp(
         0,
         points.length - 1,
       );
@@ -863,7 +876,7 @@ class MapController extends GetxController {
             points: remainingPoints,
             width: 7,
             color: AppColors.blueText1,
-            zIndex: 3,
+            zIndex: 4,
             patterns: patterns,
           ),
         );
@@ -878,18 +891,19 @@ class MapController extends GetxController {
             points: completedPoints,
             width: 8,
             color: Colors.grey,
-            zIndex: 5,
+            zIndex: 2,
             patterns: patterns,
           ),
         );
       }
     });
 
-    // 3️⃣ Incident polylines (always on top)
-    newPolylines.addAll(
-      incidentPolylines.map((p) => p.copyWith(zIndexParam: 10)),
-    );
+    // 2️⃣ INCIDENT POLYLINES — ALWAYS ADD LAST (VERY IMPORTANT)
+    for (final incident in incidentPolylines) {
+      newPolylines.add(incident.copyWith(zIndexParam: 10));
+    }
 
+    // 3️⃣ APPLY
     polylines
       ..clear()
       ..addAll(newPolylines)
@@ -1610,37 +1624,112 @@ class MapController extends GetxController {
       expandBounds(marker.position);
     }
 
-    if (bounds != null) {
+    if (bounds != null &&
+        pickupLocation.value != null &&
+        destinationLocation.value != null) {
       // Add a small delay to ensure map is ready, then zoom to bounds
       Future.delayed(const Duration(milliseconds: 300), () {
-        if (googleMapController.value == null) return;
+        final controller = googleMapController.value;
+        if (controller == null) return;
 
         try {
-          // Use increased padding (150) to better center the view and show both locations
-          // This ensures the polyline and both start/end locations are visible and centered
-          googleMapController.value?.animateCamera(
-            CameraUpdate.newLatLngBounds(bounds!, 150),
+          // Calculate bearing from pickup to destination to orient map like Google Maps
+          // Pickup should be at bottom, destination at top
+          final bearing = Geolocator.bearingBetween(
+            pickupLocation.value!.latitude,
+            pickupLocation.value!.longitude,
+            destinationLocation.value!.latitude,
+            destinationLocation.value!.longitude,
+          );
+
+          // Calculate center point between pickup and destination
+          final center = LatLng(
+            (pickupLocation.value!.latitude +
+                    destinationLocation.value!.latitude) /
+                2,
+            (pickupLocation.value!.longitude +
+                    destinationLocation.value!.longitude) /
+                2,
+          );
+
+          // Calculate distance to determine appropriate zoom
+          final distance = Geolocator.distanceBetween(
+            pickupLocation.value!.latitude,
+            pickupLocation.value!.longitude,
+            destinationLocation.value!.latitude,
+            destinationLocation.value!.longitude,
+          );
+
+          // Calculate zoom based on distance (similar to Google Maps)
+          double zoom = 14.0;
+          if (distance > 50000) {
+            zoom = 8.0;
+          } else if (distance > 20000) {
+            zoom = 9.0;
+          } else if (distance > 10000) {
+            zoom = 10.0;
+          } else if (distance > 5000) {
+            zoom = 11.0;
+          } else if (distance > 2000) {
+            zoom = 12.0;
+          } else if (distance > 1000) {
+            zoom = 13.0;
+          } else if (distance > 500) {
+            zoom = 14.0;
+          } else {
+            zoom = 15.0;
+          }
+
+          // Create camera position with bearing to orient pickup at bottom, destination at top
+          // The bearing points from pickup to destination, so destination will be at top
+          final cameraPosition = CameraPosition(
+            target: center,
+            zoom: zoom,
+            bearing: bearing,
+            tilt: 0.0, // No tilt for 2D view like Google Maps
+          );
+
+          controller.animateCamera(
+            CameraUpdate.newCameraPosition(cameraPosition),
           );
         } catch (e) {
-          debugPrint('Error fitting bounds: $e');
-          // Fallback: try with larger padding if bounds calculation fails
+          debugPrint('Error fitting bounds with bearing: $e');
+          // Fallback: try without bearing but with bounds
           try {
-            googleMapController.value?.animateCamera(
-              CameraUpdate.newLatLngBounds(bounds!, 200),
+            final controller2 = googleMapController.value;
+            if (controller2 == null) return;
+
+            controller2.animateCamera(
+              CameraUpdate.newLatLngBounds(bounds!, 150),
             );
           } catch (e2) {
             debugPrint('Error with fallback bounds: $e2');
             // Last resort: zoom to center of bounds
-            if (bounds != null) {
-              final center = LatLng(
-                (bounds!.northeast.latitude + bounds!.southwest.latitude) / 2,
-                (bounds!.northeast.longitude + bounds!.southwest.longitude) / 2,
-              );
-              googleMapController.value?.animateCamera(
-                CameraUpdate.newLatLngZoom(center, 14),
-              );
+            final controller3 = googleMapController.value;
+            if (controller3 == null) return;
+
+            final center = LatLng(
+              (bounds!.northeast.latitude + bounds!.southwest.latitude) / 2,
+              (bounds!.northeast.longitude + bounds!.southwest.longitude) / 2,
+            );
+            try {
+              controller3.animateCamera(CameraUpdate.newLatLngZoom(center, 14));
+            } catch (e3) {
+              debugPrint('Error with center zoom: $e3');
             }
           }
+        }
+      });
+    } else if (bounds != null) {
+      // If no pickup/destination, just fit bounds normally
+      Future.delayed(const Duration(milliseconds: 300), () {
+        final controller = googleMapController.value;
+        if (controller == null) return;
+
+        try {
+          controller.animateCamera(CameraUpdate.newLatLngBounds(bounds!, 150));
+        } catch (e) {
+          debugPrint('Error fitting bounds: $e');
         }
       });
     }

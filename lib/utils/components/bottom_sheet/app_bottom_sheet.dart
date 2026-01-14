@@ -15,7 +15,7 @@ class AppBottomSheet {
     String? message,
     bool isButtons = true,
     String? imageUrl,
-    VoidCallback? onAutoDismissed, // ✅ callback
+    VoidCallback? onAutoDismissed,
     String? yesText,
     String? noText,
   }) {
@@ -90,10 +90,10 @@ class AppBottomSheet {
                     Row(
                       children: [
                         Expanded(
-                          child: AppButton(
+                          child: ReusableButton(
                             text: yesText ?? AppStrings.remove(context),
-                            onPressed: submitTap,
-                            color: AppColors.redButton,
+                            onTap: submitTap,
+                            buttonColor: AppColors.red,
                             textColor: AppColors.white,
                             borderRadius: sizer.w(8),
                             width: sizer.w(175),

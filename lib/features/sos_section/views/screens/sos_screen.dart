@@ -65,188 +65,192 @@ Future<void> showEmergencyAlertDialog(BuildContext context) async {
                 vertical: as.h(20),
               ),
               child: Obx(
-                () => Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Lottie.asset(
-                      AppJsonImage.emergency,
-                      width: as.w(70),
-                      height: as.h(70),
-                    ),
-                    SizedBox(height: as.h(10)),
-                    // Title
-                    AppText(
-                      text: AppStrings.emergencyAlertTitle(context),
-                      fontSize: as.w(20),
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.redAlert,
-                    ),
-
-                    SizedBox(height: as.h(8)),
-
-                    // Description
-                    AppText(
-                      text: AppStrings.emergencyAlertDescription(context),
-                      fontSize: as.w(14),
-                      color: AppColors.redAlertText,
-                      textAlign: TextAlign.center,
-                      fontWeight: FontWeight.w400,
-                    ),
-
-                    SizedBox(height: as.h(10)),
-
-                    // Countdown
-                    // AppText(
-                    //   text: "${secondsLeft.value}",
-                    //   fontSize: as.w(40),
-                    //   fontWeight: FontWeight.bold,
-                    //   color: AppColors.red,
-                    // ),
-                    AnimatedSwitcher(
-                      duration: const Duration(milliseconds: 300),
-                      transitionBuilder:
-                          (Widget child, Animation<double> animation) {
-                            final inAnimation = Tween<Offset>(
-                              begin: const Offset(0, 1), // from bottom
-                              end: Offset.zero,
-                            ).animate(animation);
-                            final outAnimation = Tween<Offset>(
-                              begin: const Offset(1, 0),
-                              end: const Offset(1, 0), // exits to top
-                            ).animate(animation);
-                            return ClipRect(
-                              child: SlideTransition(
-                                position:
-                                    child.key == ValueKey(secondsLeft.value)
-                                    ? inAnimation
-                                    : outAnimation,
-                                child: child,
-                              ),
-                            );
-                          },
-                      child: AppText(
-                        text: "${secondsLeft.value}",
-                        key: ValueKey(secondsLeft.value),
-                        fontSize: as.w(40),
-                        fontWeight: FontWeight.bold,
-                        color: AppColors.red,
+                () => SingleChildScrollView(
+                  physics: const BouncingScrollPhysics(),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Lottie.asset(
+                        AppJsonImage.emergency,
+                        width: as.w(70),
+                        height: as.h(70),
                       ),
-                    ),
+                      SizedBox(height: as.h(10)),
+                      // Title
+                      AppText(
+                        text: AppStrings.emergencyAlertTitle(context),
+                        fontSize: as.w(20),
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.redAlert,
+                      ),
 
-                    AppText(
-                      text: AppStrings.emergencyCountdown(context),
-                      fontSize: as.w(13),
-                      color: AppColors.greyText,
-                      textAlign: TextAlign.center,
-                      fontWeight: FontWeight.w500,
-                      maxLines: 2,
-                    ),
-                    SizedBox(height: as.h(20)),
-                    Align(
-                      alignment: Alignment.centerLeft,
-                      child: AppText(
-                        text: AppStrings.emergencyWillDo(context),
+                      SizedBox(height: as.h(8)),
+
+                      // Description
+                      AppText(
+                        text: AppStrings.emergencyAlertDescription(context),
                         fontSize: as.w(14),
+                        color: AppColors.redAlertText,
+                        textAlign: TextAlign.center,
+                        fontWeight: FontWeight.w400,
+                      ),
+
+                      SizedBox(height: as.h(10)),
+
+                      // Countdown
+                      // AppText(
+                      //   text: "${secondsLeft.value}",
+                      //   fontSize: as.w(40),
+                      //   fontWeight: FontWeight.bold,
+                      //   color: AppColors.red,
+                      // ),
+                      AnimatedSwitcher(
+                        duration: const Duration(milliseconds: 300),
+                        transitionBuilder:
+                            (Widget child, Animation<double> animation) {
+                              final inAnimation = Tween<Offset>(
+                                begin: const Offset(0, 1), // from bottom
+                                end: Offset.zero,
+                              ).animate(animation);
+                              final outAnimation = Tween<Offset>(
+                                begin: const Offset(1, 0),
+                                end: const Offset(1, 0), // exits to top
+                              ).animate(animation);
+                              return ClipRect(
+                                child: SlideTransition(
+                                  position:
+                                      child.key == ValueKey(secondsLeft.value)
+                                      ? inAnimation
+                                      : outAnimation,
+                                  child: child,
+                                ),
+                              );
+                            },
+                        child: AppText(
+                          text: "${secondsLeft.value}",
+                          key: ValueKey(secondsLeft.value),
+                          fontSize: as.w(40),
+                          fontWeight: FontWeight.bold,
+                          color: AppColors.red,
+                        ),
+                      ),
+
+                      AppText(
+                        text: AppStrings.emergencyCountdown(context),
+                        fontSize: as.w(13),
+                        color: AppColors.greyText,
+                        textAlign: TextAlign.center,
                         fontWeight: FontWeight.w500,
-                        color: AppColors.black1,
+                        maxLines: 2,
                       ),
-                    ),
-                    SizedBox(height: as.h(12)),
-                    _buildAlertPoint(
-                      as: as,
-                      imageUrl: AppSvgs.groupIcon,
-                      text: AppStrings.notifyNearbyUsers(context),
-                    ),
-                    _buildAlertPoint(
-                      as: as,
-                      imageUrl: AppSvgs.phoneIcon,
-                      text: AppStrings.alertEmergencyContacts(context),
-                    ),
-                    _buildAlertPoint(
-                      as: as,
-                      imageUrl: AppSvgs.locationIcon,
-                      text: AppStrings.shareExactLocation(context),
-                    ),
-
-                    _buildAlertPoint(
-                      as: as,
-                      imageUrl: AppSvgs.shieldIcon,
-                      text: AppStrings.contactAuthorities(context),
-                    ),
-
-                    SizedBox(height: as.h(15)),
-
-                    // Buttons
-                    ReusableButton(
-                      text: AppStrings.sendAlertNow(context),
-                      onTap: () {
-                        timer.cancel();
-                        sosController.sendEmergencyAlert(context);
-                      },
-                      buttonColor: AppColors.red,
-                      textColor: AppColors.white,
-                      fontSize: as.w(14),
-                      fontWeight: FontWeight.w600,
-                      borderRadius: as.w(10),
-                      height: as.h(45),
-                      width: double.infinity,
-                      iconImage: Icon(
-                        Icons.warning_amber_rounded,
-                        color: AppColors.white,
-                        size: as.w(20),
+                      SizedBox(height: as.h(20)),
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: AppText(
+                          text: AppStrings.emergencyWillDo(context),
+                          fontSize: as.w(14),
+                          fontWeight: FontWeight.w500,
+                          color: AppColors.black1,
+                        ),
                       ),
-                    ),
-
-                    SizedBox(height: as.h(12)),
-
-                    ReusableButton(
-                      text: AppStrings.cancel(context),
-                      onTap: () {
-                        timer.cancel();
-                        context.pop();
-                      },
-                      buttonColor: AppColors.grey2,
-                      textColor: AppColors.black1,
-                      height: as.h(43),
-                      width: double.infinity,
-                      fontSize: as.w(14),
-                      fontWeight: FontWeight.w600,
-                      borderRadius: as.w(10),
-                      borderColor: AppColors.borderColor2,
-                    ),
-
-                    SizedBox(height: as.h(20)),
-
-                    // Current location
-                    Container(
-                      width: double.infinity,
-                      padding: EdgeInsets.all(as.w(12)),
-                      decoration: BoxDecoration(
-                        color: AppColors.greyContainer,
-                        borderRadius: BorderRadius.circular(as.w(10)),
+                      SizedBox(height: as.h(12)),
+                      _buildAlertPoint(
+                        as: as,
+                        imageUrl: AppSvgs.groupIcon,
+                        text: AppStrings.notifyNearbyUsers(context),
                       ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          AppText(
-                            text: AppStrings.currentLocation(context),
-                            fontWeight: FontWeight.w600,
-                            fontSize: as.w(14),
-                            color: AppColors.black1,
+                      _buildAlertPoint(
+                        as: as,
+                        imageUrl: AppSvgs.phoneIcon,
+                        text: AppStrings.alertEmergencyContacts(context),
+                      ),
+                      _buildAlertPoint(
+                        as: as,
+                        imageUrl: AppSvgs.locationIcon,
+                        text: AppStrings.shareExactLocation(context),
+                      ),
+
+                      _buildAlertPoint(
+                        as: as,
+                        imageUrl: AppSvgs.shieldIcon,
+                        text: AppStrings.contactAuthorities(context),
+                      ),
+
+                      SizedBox(height: as.h(15)),
+
+                      Obx(() {
+                        return ReusableButton(
+                          text: AppStrings.sendAlertNow(context),
+                          onTap: () {
+                            timer.cancel();
+                            sosController.sendEmergencyAlert(context);
+                          },
+                          isLoading: sosController.isLoading.value,
+                          buttonColor: AppColors.red,
+                          textColor: AppColors.white,
+                          fontSize: as.w(14),
+                          fontWeight: FontWeight.w600,
+                          borderRadius: as.w(10),
+                          height: as.h(45),
+                          width: double.infinity,
+                          iconImage: const Icon(
+                            Icons.warning_amber_rounded,
+                            color: AppColors.white,
                           ),
-                          SizedBox(height: as.h(6)),
-                          AppText(
-                            text: fullAddress,
-                            color: AppColors.shelterGrey,
-                            fontSize: as.w(12),
-                            fontWeight: FontWeight.w400,
-                          ),
-                        ],
+                        );
+                      }),
+
+                      SizedBox(height: as.h(12)),
+
+                      ReusableButton(
+                        text: AppStrings.cancel(context),
+                        onTap: () {
+                          timer.cancel();
+                          context.pop();
+                        },
+                        buttonColor: AppColors.grey2,
+                        textColor: AppColors.black1,
+                        height: as.h(43),
+                        width: double.infinity,
+                        fontSize: as.w(14),
+                        fontWeight: FontWeight.w600,
+                        borderRadius: as.w(10),
+                        borderColor: AppColors.borderColor2,
                       ),
-                    ),
-                    SizedBox(height: as.h(20)),
-                  ],
+
+                      SizedBox(height: as.h(20)),
+
+                      // Current location
+                      Container(
+                        width: double.infinity,
+                        padding: EdgeInsets.all(as.w(12)),
+                        decoration: BoxDecoration(
+                          color: AppColors.greyContainer,
+                          borderRadius: BorderRadius.circular(as.w(10)),
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            AppText(
+                              text: AppStrings.currentLocation(context),
+                              fontWeight: FontWeight.w600,
+                              fontSize: as.w(14),
+                              color: AppColors.black1,
+                            ),
+                            SizedBox(height: as.h(6)),
+                            AppText(
+                              text: fullAddress,
+                              color: AppColors.shelterGrey,
+                              fontSize: as.w(12),
+                              fontWeight: FontWeight.w400,
+                            ),
+                          ],
+                        ),
+                      ),
+                      SizedBox(height: as.h(20)),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -461,13 +465,9 @@ Future<void> sendEmergencyAlert(BuildContext context) {
                 ReusableButton(
                   text: AppStrings.iAmSafe(builderContext),
                   onTap: () {
-                    // final safeContext = ContextHelper.getSafeContext(
-                    //   builderContext,
-                    // );
                     AppBottomSheet.showCustomBottomSheet(
                       builderContext,
                       submitTap: () {
-                        // Pass builderContext to ensure the dialog can be closed
                         controller.cancelEmergencyAlert(
                           context: builderContext,
                         );
