@@ -10,6 +10,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:google_places_flutter/google_places_flutter.dart';
 import 'package:google_places_flutter/model/prediction.dart';
+import 'package:sovangels/data/services/chat_service.dart';
 import 'package:sovangels/features/home_section/controllers/map_controller.dart'
     show MapController;
 import 'package:sovangels/features/home_section/widgets/incident_sheet.dart';
@@ -28,7 +29,9 @@ import 'package:sovangels/utils/components/internet_check/internet_check_wrapper
 
 class MapScreen extends StatefulWidget {
   final LatLng? initialLocation;
-  const MapScreen({super.key, this.initialLocation});
+  final String? userId;
+  final String? sosId;
+  const MapScreen({super.key, this.initialLocation, this.userId, this.sosId});
 
   @override
   State<MapScreen> createState() => _MapScreenState();
@@ -47,6 +50,10 @@ class _MapScreenState extends State<MapScreen> {
 
     if (widget.initialLocation != null) {
       mapController.setDestinationFromDeepLink(widget.initialLocation!);
+    }
+
+    if (widget.userId != null && widget.sosId != null) {
+      ChatService().sosJoin(widget.userId ?? '', widget.sosId ?? '');
     }
 
     mapController.pickupFocusNode.addListener(_handlePickupFocusChange);
@@ -132,6 +139,9 @@ class _MapScreenState extends State<MapScreen> {
         floatingActionButton: SafeArea(
           child: InkWell(
             onTap: () {
+              if (widget.userId != null && widget.sosId != null) {
+                ChatService().sosLeave(widget.sosId ?? '');
+              }
               mapController.isEditingFromHome.value = false;
               context.pop();
             },

@@ -182,7 +182,7 @@ void main() {
       // But we can test it directly if we set location first
       controller.userLocation.value = LatLng(22.7196, 75.8577);
 
-      await controller.updateUserCurrentLocation();
+      await controller.updateUserCurrentLocation(LatLng(22.7196, 75.8577));
       expect(called, isTrue);
     });
 

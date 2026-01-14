@@ -19,14 +19,28 @@ class ChatService {
   Function(String chatRoomId)? onChatStarted;
   Function(String message, String fromUserId)? onMessageReceived;
   Function(Map<String, dynamic>)? onSosCancelled;
+  Function(Map<String, dynamic>)? onSosLocationReceived;
+  Function(Map<String, dynamic>)? onSosEnded;
   Function(Map<String, dynamic>)? onChatEnded;
 
   final List<Map<String, dynamic>> _pendingMessages =
       []; // Store messages when not connected
 
   void initializeSocket(String userId) {
-    this.userId = userId;
+    if (this.userId == userId && isConnected) {
+      log("🔌 Socket already initialized and connected for $userId");
+      return;
+    }
 
+    if (this.userId != null && this.userId != userId) {
+      log(
+        "🔌 Switching user from ${this.userId} to $userId. Disposing old socket.",
+      );
+      socket.dispose();
+      isConnected = false;
+    }
+
+    this.userId = userId;
     log("🔌 Initializing socket for $userId");
 
     socket = io.io(
@@ -62,8 +76,11 @@ class ChatService {
     });
 
     socket.on('reconnect', (_) {
-      log("🔁 Reconnected to socket. Rejoining...");
+      log(
+        "🔁 Reconnected to socket. Rejoining and retrying pending messages...",
+      );
       _join();
+      _retryPendingMessages();
     });
 
     // Listen for chat request received
@@ -134,6 +151,32 @@ class ChatService {
       }
     });
 
+    // Listen for SOS location updates
+    socket.on('sos-location', (data) {
+      try {
+        final eventPayload = data as Map<String, dynamic>?;
+        if (eventPayload != null) {
+          log("📍 SOS location update received for ${eventPayload['sosId']}");
+          onSosLocationReceived?.call(eventPayload);
+        }
+      } catch (err) {
+        log("❌ Error handling sos-location event: $err");
+      }
+    });
+
+    // Listen for SOS ended event
+    socket.on('sos-ended', (data) {
+      try {
+        final eventPayload = data as Map<String, dynamic>?;
+        if (eventPayload != null) {
+          log("🏁 SOS ended update received for ${eventPayload['sosId']}");
+          onSosEnded?.call(eventPayload);
+        }
+      } catch (err) {
+        log("❌ Error handling sos-ended event: $err");
+      }
+    });
+
     socket.on('connect_error', (err) {
       socket
           .connect(); // Retry the connection by calling the socket connect method again
@@ -170,18 +213,18 @@ class ChatService {
   }
 
   void sosJoin(String userId, String sosId) {
-      if (isConnected && userId != null) {
-      socket.emit('sos-join', {
-        'sosId': sosId,
-        'userId': userId,
-      
-      });
-     // log("✅ Chat accepted with $fromUserId in room $chatRoomId");
-    }  
+    if (isConnected && userId != null) {
+      socket.emit('sos-join', {'sosId': sosId, 'userId': userId});
+      log("🆘 Joined SOS room: $sosId");
+    }
   }
 
-  //void sos
-
+  void sosLeave(String sosId) {
+    if (isConnected) {
+      socket.emit('sos-leave', {'sosId': sosId});
+      log("🚪 Left SOS room: $sosId");
+    }
+  }
 
   // Accept chat request
   void acceptChat(String fromUserId, String chatRoomId) {
@@ -283,15 +326,6 @@ class ChatService {
   // Dispose of the socket connection
   void dispose() {
     socket.dispose();
-  }
-
-  // Handle socket reconnection attempts and retry sending queued messages
-  void handleReconnection() {
-    socket.on('reconnect', (_) {
-      log("🔁 Reconnected to socket.");
-      _join(); // Rejoin with userId
-      _retryPendingMessages(); // Send all pending messages after reconnect
-    });
   }
 
   // Track socket connection state

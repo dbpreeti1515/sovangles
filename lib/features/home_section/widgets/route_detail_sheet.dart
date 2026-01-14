@@ -155,6 +155,7 @@ Widget buildRouteDetailsBottomSheet(
                                                 text: AppStrings.start(context),
                                                 onPressed: canStart
                                                     ? () async {
+                                                      
                                                         mapController
                                                                 .userPressedStart
                                                                 .value =

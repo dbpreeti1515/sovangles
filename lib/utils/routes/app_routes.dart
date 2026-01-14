@@ -204,29 +204,40 @@ class AppRoutes {
             _buildTransitionPage(context, state, ChangeLanguageScreen()),
       ),
 
-      GoRoute(
-        path: AppConstants.mapRoute,
-        pageBuilder: (context, state) {
-          LatLng? initialLocation;
-          // Parse deep link query parameter ?q=lat,lng
-          final q = state.uri.queryParameters['q'];
-          if (q != null) {
-            final parts = q.split(',');
-            if (parts.length >= 2) {
-              final lat = double.tryParse(parts[0].trim());
-              final lng = double.tryParse(parts[1].trim());
-              if (lat != null && lng != null) {
-                initialLocation = LatLng(lat, lng);
-              }
-            }
-          }
-          return _buildTransitionPage(
-            context,
-            state,
-            MapScreen(initialLocation: initialLocation),
-          );
-        },
+  GoRoute(
+  path: AppConstants.mapRoute,
+  pageBuilder: (context, state) {
+    LatLng? initialLocation;
+
+    // ✅ Get query params
+    final q = state.uri.queryParameters['q'];
+    final userId = state.uri.queryParameters['userId'];
+    final sosId = state.uri.queryParameters['sosId'];
+
+    // ✅ Parse location from q=lat,lng
+    if (q != null) {
+      final parts = q.split(',');
+      if (parts.length >= 2) {
+        final lat = double.tryParse(parts[0].trim());
+        final lng = double.tryParse(parts[1].trim());
+        if (lat != null && lng != null) {
+          initialLocation = LatLng(lat, lng);
+        }
+      }
+    }
+
+    return _buildTransitionPage(
+      context,
+      state,
+      MapScreen(
+        initialLocation: initialLocation,
+        userId: userId,
+        sosId: sosId,
       ),
+    );
+  },
+),
+
 
       GoRoute(
         path: AppConstants.chatListRoute,

@@ -13,6 +13,8 @@ import 'package:sovangels/utils/constants/app_image_png.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
 import 'package:sovangels/features/home_section/repository/home_repo.dart';
 import 'package:sovangels/features/home_section/models/route_report_model.dart';
+import 'package:sovangels/data/services/chat_service.dart';
+import 'dart:developer' show log;
 
 enum TravelMode {
   driving,
@@ -144,6 +146,10 @@ class MapController extends GetxController {
 
   // List of available route IDs
   List<String> get availableRouteIds => basePolylines.keys.toList();
+
+  // Rx variables to hold the sos id and tracking user id
+  final RxString sosId = RxString('');
+  final RxString trackingUserId = RxString('');
 
   // --------------------------- Route Tracking Variables --------------------------
   StreamSubscription<Position>? _positionStreamSubscription;
@@ -1803,12 +1809,44 @@ class MapController extends GetxController {
   }
 
   // ------------------------- Life cycle methods -------------------------
-  // @override
-  // void onInit() {
-  //   super.onInit();
-  //   loadCustomMarkerIcon();
-  //   requestLocationPermission();
-  // }
+  @override
+  void onInit() {
+    super.onInit();
+    loadCustomMarkerIcon();
+    requestLocationPermission();
+
+    // Listen for real-time SOS location updates
+    ChatService.instance.onSosLocationReceived = _handleSosLocationUpdate;
+  }
+
+  void _handleSosLocationUpdate(Map<String, dynamic> data) {
+    final incomingSosId = data['sosId'] as String?;
+    final location = data['location'] as Map<String, dynamic>?;
+
+    log("📍 Received SOS location update: $data");
+
+    if (incomingSosId == sosId.value && location != null) {
+      final coords = location['coordinates'] as List<dynamic>?;
+      if (coords != null && coords.length == 2) {
+        final lat = coords[1] is int
+            ? (coords[1] as int).toDouble()
+            : coords[1] as double;
+        final lng = coords[0] is int
+            ? (coords[0] as int).toDouble()
+            : coords[0] as double;
+        final pos = LatLng(lat, lng);
+
+        log("📍 Updating SOS victim marker to $lat, $lng");
+
+        _upsertLocationMarker(
+          markerId: 'sos_victim_marker',
+          position: pos,
+          hue: BitmapDescriptor.hueYellow,
+          title: 'Victim Location',
+        );
+      }
+    }
+  }
 
   @override
   void onClose() {
