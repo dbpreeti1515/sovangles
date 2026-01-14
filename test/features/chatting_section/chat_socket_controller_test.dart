@@ -1,7 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
 import 'package:sovangels/features/chatting_section/controllers/chat_socket_controller.dart';
-import 'package:sovangels/features/chatting_section/controllers/chat_screen_controller.dart';
 import 'package:sovangels/data/services/chat_service.dart';
 import 'package:flutter/material.dart';
 

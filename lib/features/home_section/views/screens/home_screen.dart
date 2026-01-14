@@ -38,6 +38,7 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   final HomeScreenController mapController = Get.put(HomeScreenController());
   final NotificationService notificationService = NotificationService();
+
   @override
   void initState() {
     super.initState();
@@ -120,6 +121,7 @@ class _HomeScreenState extends State<HomeScreen> {
               heatmaps: _buildHeatmaps(mapController),
               polylines: _buildRoutePolylines(),
               circles: _buildRouteIncidentCircles(),
+              
             );
           }),
           // Top floating controls
@@ -489,6 +491,7 @@ class _HomeScreenState extends State<HomeScreen> {
         // Exclude only general markers from home screen
         if (markerId == 'pickup_location' ||
             markerId == 'destination_location' ||
+            markerId == 'sos_victim_marker' ||
             markerId.startsWith('marker_')) {
           routeMarkers.add(marker);
         }

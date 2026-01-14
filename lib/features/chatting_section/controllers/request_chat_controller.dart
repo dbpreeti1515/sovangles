@@ -49,9 +49,7 @@ class RequestChatController extends GetxController {
   /// ✅ ACCEPT CHAT (socket + navigation)
   Future<void> acceptChat(ChatDataModel chat, BuildContext context) async {
     final userId = await getUserId();
-    final otherUser = chat.participants?.firstWhere((u) => u.userId != userId);
-
-    if (otherUser == null) return;
+    final otherUser = chat.participants.firstWhere((u) => u.userId != userId);
 
     chatService.acceptChat(otherUser.userId!, chat.chatRoomId!);
 

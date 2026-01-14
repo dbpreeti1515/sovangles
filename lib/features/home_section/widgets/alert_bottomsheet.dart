@@ -391,18 +391,32 @@ class AlertBottomSheet {
                       Expanded(
                         child: ReusableButton(
                           onTap: () {
-                            // controller.toggleButtonState(alertIndex);
-                            context.push(AppConstants.mapRoute);
+                            final lat = alert.location?.coordinates[1] ?? 0.0;
+                            final lng = alert.location?.coordinates[0] ?? 0.0;
+
+                            final userId = alert.id ?? "";
+                            final sosId = alert.sosId ?? "";
+
                             Get.put(
                                   MapController(),
                                 ).destinationController.text =
-                                alert.location?.fullAddress ?? '';                               
-                            Get.put(MapController()).setDestinationLocation(
-                              LatLng(
-                                alert.location?.coordinates[1] ?? 0.0,
-                                alert.location?.coordinates[0] ?? 0.0,
-                              ),
-                            );
+                                alert.location?.fullAddress ?? '';
+
+                            Get.put(
+                              MapController(),
+                            ).setDestinationLocation(LatLng(lat, lng));
+
+                            // ✅ push route with params
+                            final url = Uri(
+                              path: AppConstants.mapRoute,
+                              queryParameters: {
+                                "q": "$lat,$lng",
+                                "userId": userId,
+                                "sosId": sosId,
+                              },
+                            ).toString();
+
+                            context.push(url);
                           },
                           text: AppStrings.navigate(context),
                           height: sizer.h(30),

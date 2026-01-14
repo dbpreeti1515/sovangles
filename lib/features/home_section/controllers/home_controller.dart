@@ -1,4 +1,4 @@
-// ignore_for_file: use_build_context_synchronously
+import 'dart:async';
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
@@ -11,6 +11,7 @@ import 'package:loader_overlay/loader_overlay.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:sovangels/data/notificationSection/notification_service.dart';
 import 'package:sovangels/features/home_section/models/get_report_detail_model.dart';
+import 'package:sovangels/data/services/chat_service.dart';
 import 'package:sovangels/features/home_section/repository/home_repo.dart';
 import 'package:sovangels/features/home_section/models/report_nearby_model.dart';
 import 'package:sovangels/features/home_section/widgets/show_report_detail.dart';
@@ -40,6 +41,7 @@ class HomeScreenController extends GetxController {
   ); // Store full model data
 
   //---------------------------- Rx Variables ----------------------------------
+  StreamSubscription<Position>? _positionStreamSubscription;
   final RxSet<Marker> markers = <Marker>{}.obs; // markers for the map
   final RxBool isLoading = false.obs; // for manage a loading state
   final Rx<LatLng?> userLocation = Rx<LatLng?>(null);
@@ -60,6 +62,9 @@ class HomeScreenController extends GetxController {
     null,
   ); // yellow icon (FFD700)
 
+  // Rx variables to hold the sos id and tracking user id
+  final RxString sosId = RxString('');
+  final RxString trackingUserId = RxString('');
   // ------------------- UI Helpers -------------------
   @visibleForTesting
   void showToast(String msg) {
@@ -105,6 +110,48 @@ class HomeScreenController extends GetxController {
   @visibleForTesting
   Future<List<Placemark>> getPlacemarks(double lat, double lng) async {
     return await placemarkFromCoordinates(lat, lng);
+  }
+
+  @override
+  void onInit() {
+    super.onInit();
+    // Listen for real-time SOS location updates
+    ChatService.instance.onSosLocationReceived = _handleSosLocationUpdate;
+  }
+
+  void _handleSosLocationUpdate(Map<String, dynamic> data) {
+    final incomingSosId = data['sosId'] as String?;
+    final location = data['location'] as Map<String, dynamic>?;
+
+    log("📍 Received SOS location update: $data");
+
+    if (incomingSosId == sosId.value && location != null) {
+      final coords = location['coordinates'] as List<dynamic>?;
+      if (coords != null && coords.length == 2) {
+        final lat = coords[1] is int
+            ? (coords[1] as int).toDouble()
+            : coords[1] as double;
+        final lng = coords[0] is int
+            ? (coords[0] as int).toDouble()
+            : coords[0] as double;
+        final pos = LatLng(lat, lng);
+
+        log("📍 Updating SOS victim marker on Home to $lat, $lng");
+
+        final marker = Marker(
+          markerId: const MarkerId('sos_victim_marker'),
+          position: pos,
+          icon: BitmapDescriptor.defaultMarkerWithHue(
+            BitmapDescriptor.hueYellow,
+          ),
+          infoWindow: const InfoWindow(title: 'Victim Location'),
+        );
+
+        markers.removeWhere((m) => m.markerId.value == 'sos_victim_marker');
+        markers.add(marker);
+        markers.refresh();
+      }
+    }
   }
 
   // ------------------- Load Custom Marker Icons -----------------
@@ -175,14 +222,14 @@ class HomeScreenController extends GetxController {
     final status = await Permission.location.request();
     if (status.isGranted) {
       if (context.mounted) {
-        _getCurrentLocation(context);
+        startLocationTracking(context);
       }
     } else {
       showToast(AppStrings.locationPermissionRequired(context));
     }
   }
 
-  // ------------------- Get current location -----------------
+  // ------------------- Get current location (One-time) -----------------
   Future<void> _getCurrentLocation(BuildContext context) async {
     try {
       isLoading.value = false;
@@ -202,7 +249,7 @@ class HomeScreenController extends GetxController {
       }
 
       // 🔁 Continue your existing logic
-      await updateUserCurrentLocation();
+      await updateUserCurrentLocation(latLng);
       await getReportNearby();
 
       if (context.mounted) {
@@ -388,6 +435,43 @@ class HomeScreenController extends GetxController {
     // updateUserCurrentLocation is already called in _getCurrentLocation
   }
 
+  // ------------------- Start continuous location tracking -----------------
+  void startLocationTracking(BuildContext context) {
+    if (_positionStreamSubscription != null) return;
+
+    const LocationSettings locationSettings = LocationSettings(
+      accuracy: LocationAccuracy.high,
+      distanceFilter: 10, // Update every 10 meters
+    );
+
+    _positionStreamSubscription =
+        Geolocator.getPositionStream(locationSettings: locationSettings).listen(
+          (Position position) {
+            final latLng = LatLng(position.latitude, position.longitude);
+            userLocation.value = latLng;
+
+            log(
+              "📍 User location updated: ${position.latitude}, ${position.longitude}",
+            );
+
+            updateUserCurrentLocation(LatLng(position.latitude, position.longitude));
+
+            if (context.mounted) {
+              addHeatmapMarkers(context);
+            }
+          },
+          onError: (e) {
+            log("❌ Error in location stream: $e");
+          },
+        );
+  }
+
+  @override
+  void onClose() {
+    _positionStreamSubscription?.cancel();
+    super.onClose();
+  }
+
   // ************************* Api Calls *************************
   // ------------------- Get report nearby -----------------
   Future<void> getReportNearby() async {
@@ -462,18 +546,18 @@ class HomeScreenController extends GetxController {
   }
 
   // ------------------- Update user location on server -----------------
-  Future<void> updateUserCurrentLocation() async {
+  Future<void> updateUserCurrentLocation(LatLng? latLng) async {
     try {
-      if (userLocation.value == null) {
+      if (latLng == null) {
         log("User location is null, skipping server update");
         return;
       }
       // Get full address from coordinates
-      final fullAddress = await getAddressFromCoordinates(userLocation.value!);
+      final fullAddress = await getAddressFromCoordinates(latLng);
       final body = {
         "fullAddress": fullAddress,
-        "latitude": userLocation.value!.latitude,
-        "longitude": userLocation.value!.longitude,
+        "latitude": latLng.latitude,
+        "longitude": latLng.longitude,
       };
       final response = await userRepo.updateUserCurrentLocation(body);
       if (response['status'] == true) {
