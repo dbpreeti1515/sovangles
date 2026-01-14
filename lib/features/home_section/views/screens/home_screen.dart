@@ -19,6 +19,12 @@ import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:sovangels/features/home_section/controllers/home_controller.dart';
+import 'package:sovangels/features/home_section/controllers/map_controller.dart'
+    as map_ctrl;
+import 'package:sovangels/features/home_section/widgets/route_detail_sheet.dart';
+import 'package:sovangels/features/home_section/widgets/incident_sheet.dart';
+import 'package:sovangels/features/report_section/controller/reports_controller.dart';
+import 'package:sovangels/utils/components/snackbar/app_snackbar.dart';
 import 'package:sovangels/utils/constants/app_svgs.dart';
 import 'package:sovangels/utils/routes/app_constants.dart';
 
@@ -109,28 +115,40 @@ class _HomeScreenState extends State<HomeScreen> {
               compassEnabled: false,
               zoomControlsEnabled: true,
               onCameraMove: mapController.onCameraMove,
-              markers: mapController.markers.toSet(),
+              onTap: (position) => _handleMapTap(context, position),
+              markers: _buildAllMarkers(mapController),
               heatmaps: _buildHeatmaps(mapController),
+              polylines: _buildRoutePolylines(),
+              circles: _buildRouteIncidentCircles(),
             );
           }),
-          _buildFloatingControls(sizer, mapController, context, sosController),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildFloatingControls(
-    AppSizer sizer,
-    HomeScreenController mapController,
-    BuildContext context,
-    SosController sosController,
-  ) {
-    return SafeArea(
-      child: Column(
-        children: [
-          _buildLocationInfo(sizer, mapController, context, sosController),
-          Spacer(),
-          _buildBottomControls(sizer, mapController, context),
+          // Top floating controls
+          Positioned(
+            top: 0,
+            left: 0,
+            right: 0,
+            child: SafeArea(
+              bottom: false,
+              child: _buildLocationInfo(
+                sizer,
+                mapController,
+                context,
+                sosController,
+              ),
+            ),
+          ),
+          // Bottom floating controls
+          Positioned(
+            bottom: 0,
+            left: 0,
+            right: 0,
+            child: SafeArea(
+              top: false,
+              child: _buildBottomControls(sizer, mapController, context),
+            ),
+          ),
+          // Show route details bottom sheet when in route mode
+          _buildRouteDetailsSheet(context),
         ],
       ),
     );
@@ -142,91 +160,370 @@ class _HomeScreenState extends State<HomeScreen> {
     BuildContext context,
     SosController sosController,
   ) {
-    return Padding(
-      padding: EdgeInsets.all(sizer.w(16)),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          GestureDetector(
-            onTap: () {
-              context.push(AppConstants.mapRoute);
-            },
-            child: Container(
-              width: double.infinity,
-              padding: EdgeInsets.all(sizer.w(16)),
-              decoration: BoxDecoration(
-                color: AppColors.white.withAlpha((0.95 * 255).round()),
-                borderRadius: BorderRadius.circular(sizer.w(12)),
-                boxShadow: [
-                  BoxShadow(
-                    color: AppColors.black.withAlpha((0.1 * 255).round()),
-                    blurRadius: 10,
-                    spreadRadius: 2,
-                    offset: const Offset(0, 2),
-                  ),
-                ],
+    // Get MapController to check route mode
+    if (!Get.isRegistered<map_ctrl.MapController>()) {
+      // If MapController is not registered, show normal "where to" button
+      return Padding(
+        padding: EdgeInsets.all(sizer.w(16)),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            GestureDetector(
+              onTap: () {
+                context.push(AppConstants.mapRoute);
+              },
+              child: Container(
+                width: double.infinity,
+                padding: EdgeInsets.all(sizer.w(16)),
+                decoration: BoxDecoration(
+                  color: AppColors.white.withAlpha((0.95 * 255).round()),
+                  borderRadius: BorderRadius.circular(sizer.w(12)),
+                  boxShadow: [
+                    BoxShadow(
+                      color: AppColors.black.withAlpha((0.1 * 255).round()),
+                      blurRadius: 10,
+                      spreadRadius: 2,
+                      offset: const Offset(0, 2),
+                    ),
+                  ],
+                ),
+                child: Row(
+                  children: [
+                    SvgPicture.asset(
+                      AppSvgs.searchIcon,
+                      width: sizer.w(20),
+                      height: sizer.h(20),
+                    ),
+                    SizedBox(width: sizer.w(6)),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          AppText(
+                            text: AppStrings.whereTo(context),
+                            fontSize: sizer.w(14),
+                            fontWeight: FontWeight.w500,
+                            color: AppColors.greyText7,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
               ),
-              child: Row(
+            ),
+            SizedBox(height: sizer.h(16)),
+            Padding(
+              padding: EdgeInsets.only(bottom: sizer.h(16), right: sizer.w(16)),
+              child: Obx(
+                () => Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    AnimatedSwitcher(
+                      duration: const Duration(milliseconds: 200),
+                      transitionBuilder:
+                          (Widget child, Animation<double> animation) {
+                            return SizeTransition(
+                              sizeFactor: Tween<double>(
+                                begin: 8.0,
+                                end: 1.0,
+                              ).animate(animation),
+                              axis: Axis.vertical,
+                              child: FadeTransition(
+                                opacity: animation,
+                                child: child,
+                              ),
+                            );
+                          },
+                      child:
+                          sosController.isSnackBarActive.value ||
+                              mapController.isSearchLocation.value
+                          ? const SizedBox.shrink()
+                          : _buildEmergencyButton(sizer, context),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+
+    final routeMapController = Get.find<map_ctrl.MapController>();
+
+    return Obx(() {
+      final bool isRouteMode = routeMapController.showRoutesInHomeScreen.value;
+
+      return Padding(
+        padding: EdgeInsets.all(sizer.w(16)),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            // Back button when in route mode
+            if (isRouteMode)
+              Row(
                 children: [
-                  SvgPicture.asset(
-                    AppSvgs.searchIcon,
-                    width: sizer.w(20),
-                    height: sizer.h(20),
-                  ),
-                  SizedBox(width: sizer.w(6)),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        AppText(
-                          text: AppStrings.whereTo(context),
-                          fontSize: sizer.w(14),
-                          fontWeight: FontWeight.w500,
-                          color: AppColors.greyText7,
+                  GestureDetector(
+                    onTap: () {
+                      routeMapController.clearRoutes();
+                    },
+                    child: Container(
+                      padding: EdgeInsets.symmetric(
+                        vertical: sizer.h(10),
+                        horizontal: sizer.w(12),
+                      ),
+                      decoration: BoxDecoration(
+                        color: AppColors.white,
+                        borderRadius: BorderRadius.circular(sizer.w(10)),
+                        boxShadow: [
+                          BoxShadow(
+                            color: AppColors.black.withAlpha(
+                              (0.08 * 255).round(),
+                            ),
+                            blurRadius: 6,
+                            offset: const Offset(0, 2),
+                          ),
+                        ],
+                      ),
+                      child: SvgPicture.asset(
+                        AppSvgs.arrowLeft,
+                        width: sizer.w(20),
+                        height: sizer.h(20),
+                        colorFilter: ColorFilter.mode(
+                          AppColors.black,
+                          BlendMode.srcIn,
                         ),
-                      ],
+                      ),
+                    ),
+                  ),
+                  SizedBox(width: sizer.w(8)),
+                  // Edit location button
+                  Expanded(
+                    child: GestureDetector(
+                      onTap: () {
+                        // Set editing flag when navigating to map screen
+                        routeMapController.isEditingFromHome.value = true;
+                        context.push(AppConstants.mapRoute);
+                      },
+                      child: Container(
+                        padding: EdgeInsets.all(sizer.w(16)),
+                        decoration: BoxDecoration(
+                          color: AppColors.white.withAlpha(
+                            (0.95 * 255).round(),
+                          ),
+                          borderRadius: BorderRadius.circular(sizer.w(12)),
+                          boxShadow: [
+                            BoxShadow(
+                              color: AppColors.black.withAlpha(
+                                (0.1 * 255).round(),
+                              ),
+                              blurRadius: 10,
+                              spreadRadius: 2,
+                              offset: const Offset(0, 2),
+                            ),
+                          ],
+                        ),
+                        child: Row(
+                          children: [
+                            SvgPicture.asset(
+                              AppSvgs.editIcon,
+                              width: sizer.w(20),
+                              height: sizer.h(20),
+                            ),
+                            SizedBox(width: sizer.w(6)),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  AppText(
+                                    text: AppStrings.editLocations(context),
+                                    fontSize: sizer.w(14),
+                                    fontWeight: FontWeight.w500,
+                                    color: AppColors.greyText7,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
                     ),
                   ),
                 ],
-              ),
-            ),
-          ),
-          SizedBox(height: sizer.h(16)),
-          Padding(
-            padding: EdgeInsets.only(bottom: sizer.h(16), right: sizer.w(16)),
-            child: Obx(
-              () => Row(
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: [
-                  AnimatedSwitcher(
-                    duration: const Duration(milliseconds: 200),
-                    transitionBuilder:
-                        (Widget child, Animation<double> animation) {
-                          return SizeTransition(
-                            sizeFactor: Tween<double>(
-                              begin: 8.0,
-                              end: 1.0,
-                            ).animate(animation),
-                            axis: Axis.vertical,
-                            child: FadeTransition(
-                              opacity: animation,
-                              child: child,
-                            ),
-                          );
-                        },
-                    child:
-                        sosController.isSnackBarActive.value ||
-                            mapController.isSearchLocation.value
-                        ? const SizedBox.shrink()
-                        : _buildEmergencyButton(sizer, context),
+              )
+            else
+              // Normal "where to" button
+              GestureDetector(
+                onTap: () {
+                  context.push(AppConstants.mapRoute);
+                },
+                child: Container(
+                  width: double.infinity,
+                  padding: EdgeInsets.all(sizer.w(16)),
+                  decoration: BoxDecoration(
+                    color: AppColors.white.withAlpha((0.95 * 255).round()),
+                    borderRadius: BorderRadius.circular(sizer.w(12)),
+                    boxShadow: [
+                      BoxShadow(
+                        color: AppColors.black.withAlpha((0.1 * 255).round()),
+                        blurRadius: 10,
+                        spreadRadius: 2,
+                        offset: const Offset(0, 2),
+                      ),
+                    ],
                   ),
-                ],
+                  child: Row(
+                    children: [
+                      SvgPicture.asset(
+                        AppSvgs.searchIcon,
+                        width: sizer.w(20),
+                        height: sizer.h(20),
+                      ),
+                      SizedBox(width: sizer.w(6)),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            AppText(
+                              text: AppStrings.whereTo(context),
+                              fontSize: sizer.w(14),
+                              fontWeight: FontWeight.w500,
+                              color: AppColors.greyText7,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               ),
-            ),
-          ),
-        ],
-      ),
-    );
+            SizedBox(height: sizer.h(16)),
+            // Hide emergency button when in route mode
+            if (!isRouteMode)
+              Padding(
+                padding: EdgeInsets.only(
+                  bottom: sizer.h(16),
+                  right: sizer.w(16),
+                ),
+                child: Obx(
+                  () => Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      AnimatedSwitcher(
+                        duration: const Duration(milliseconds: 200),
+                        transitionBuilder:
+                            (Widget child, Animation<double> animation) {
+                              return SizeTransition(
+                                sizeFactor: Tween<double>(
+                                  begin: 8.0,
+                                  end: 1.0,
+                                ).animate(animation),
+                                axis: Axis.vertical,
+                                child: FadeTransition(
+                                  opacity: animation,
+                                  child: child,
+                                ),
+                              );
+                            },
+                        child:
+                            sosController.isSnackBarActive.value ||
+                                mapController.isSearchLocation.value
+                            ? const SizedBox.shrink()
+                            : _buildEmergencyButton(sizer, context),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+          ],
+        ),
+      );
+    });
+  }
+
+  // Build route polylines from MapController
+  Set<Polyline> _buildRoutePolylines() {
+    final routeMapController = Get.isRegistered<map_ctrl.MapController>()
+        ? Get.find<map_ctrl.MapController>()
+        : null;
+
+    if (routeMapController == null ||
+        !routeMapController.showRoutesInHomeScreen.value) {
+      return {};
+    }
+
+    return routeMapController.polylines.toSet();
+  }
+
+  // Build route incident circles from MapController
+  Set<Circle> _buildRouteIncidentCircles() {
+    final routeMapController = Get.isRegistered<map_ctrl.MapController>()
+        ? Get.find<map_ctrl.MapController>()
+        : null;
+
+    if (routeMapController == null ||
+        !routeMapController.showRoutesInHomeScreen.value) {
+      return {};
+    }
+
+    return routeMapController.incidentCircles.toSet();
+  }
+
+  // Build all markers including route markers when in route mode
+  Set<Marker> _buildAllMarkers(HomeScreenController mapController) {
+    final routeMapController = Get.isRegistered<map_ctrl.MapController>()
+        ? Get.find<map_ctrl.MapController>()
+        : null;
+
+    // When routes are active, show:
+    // 1. Pickup and destination location markers
+    // 2. Red incident markers (near polyline)
+    // Hide all general markers from home screen
+    if (routeMapController != null &&
+        routeMapController.showRoutesInHomeScreen.value) {
+      final Set<Marker> routeMarkers = {};
+      for (final marker in routeMapController.locationMarkers) {
+        final markerId = marker.markerId.value;
+        // Include pickup, destination, and incident markers
+        // Exclude only general markers from home screen
+        if (markerId == 'pickup_location' ||
+            markerId == 'destination_location' ||
+            markerId.startsWith('marker_')) {
+          routeMarkers.add(marker);
+        }
+      }
+      return routeMarkers;
+    }
+
+    // Normal mode: show all markers from home screen
+    return Set<Marker>.from(mapController.markers);
+  }
+
+  // Build route details bottom sheet when in route mode
+  Widget _buildRouteDetailsSheet(BuildContext context) {
+    final routeMapController = Get.isRegistered<map_ctrl.MapController>()
+        ? Get.find<map_ctrl.MapController>()
+        : null;
+
+    if (routeMapController == null) {
+      return const SizedBox.shrink();
+    }
+
+    return Obx(() {
+      final bool isRouteMode = routeMapController.showRoutesInHomeScreen.value;
+      final bool hasLocations =
+          routeMapController.pickupLocation.value != null &&
+          routeMapController.destinationLocation.value != null &&
+          routeMapController.pickupController.text.trim().isNotEmpty &&
+          routeMapController.destinationController.text.trim().isNotEmpty;
+
+      if (!isRouteMode || !hasLocations) {
+        return const SizedBox.shrink();
+      }
+
+      return buildRouteDetailsBottomSheet(context, routeMapController);
+    });
   }
 
   Widget _buildBottomControls(
@@ -341,6 +638,16 @@ class _HomeScreenState extends State<HomeScreen> {
 
   // ------------------- Build Heatmaps with null safety -----------------
   Set<Heatmap> _buildHeatmaps(HomeScreenController mapController) {
+    // Hide heatmaps when routes are showing
+    final routeMapController = Get.isRegistered<map_ctrl.MapController>()
+        ? Get.find<map_ctrl.MapController>()
+        : null;
+
+    if (routeMapController != null &&
+        routeMapController.showRoutesInHomeScreen.value) {
+      return {};
+    }
+
     try {
       // Group heatmap points by gridColor
       final Map<String, List<WeightedLatLng>> colorGroups = {};
@@ -444,5 +751,64 @@ class _HomeScreenState extends State<HomeScreen> {
       // Fallback to DC2626 (Red from API)
       return const Color(0xFFDC2626);
     }
+  }
+
+  // Handle map tap for route selection and reporting
+  Future<void> _handleMapTap(BuildContext context, LatLng position) async {
+    final routeMapController = Get.isRegistered<map_ctrl.MapController>()
+        ? Get.find<map_ctrl.MapController>()
+        : null;
+
+    // Only handle taps when routes are active
+    if (routeMapController == null ||
+        !routeMapController.showRoutesInHomeScreen.value) {
+      return;
+    }
+
+    final selectedHit = routeMapController.findNearestRoutePoint(position);
+
+    if (selectedHit == null) {
+      AppSnackBar.showSnackbar(
+        context: context,
+        message: AppStrings.tapCloserToRouteToReportIncident(context),
+      );
+      return;
+    }
+
+    final alreadySelected = routeMapController.isRouteSelected(
+      selectedHit.polylineId,
+    );
+
+    if (!alreadySelected) {
+      routeMapController.selectRoute(selectedHit.polylineId, context: context);
+
+      AppSnackBar.showSnackbar(
+        context: context,
+        message: routeMapController.isNavigating.value
+            ? AppStrings.routeChangedNavigationUpdated(context)
+            : AppStrings.routeSelectedTapAgainToReportIncident(context),
+      );
+      return;
+    }
+
+    // Show incident sheet for reporting
+    final reportsController = Get.put(ReportsController());
+    InsidentBottomSheet.incidentSheet(
+      context,
+      routeReportData: routeMapController.routeReportData,
+      position: LatLng(
+        selectedHit.point.latitude.toDouble(),
+        selectedHit.point.longitude.toDouble(),
+      ),
+      onReportSubmitted: () {
+        reportsController.createMapIncidentReport(
+          context: context,
+          category: 'general',
+          lat: selectedHit.point.latitude.toString(),
+          lng: selectedHit.point.longitude.toString(),
+          selectedHit: selectedHit,
+        );
+      },
+    );
   }
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:sovangels/features/home_section/controllers/map_controller.dart';
 import 'package:sovangels/features/profile_section/setting_section/controllers/language_controller.dart';
 import 'package:sovangels/utils/components/buttons/app_button.dart';
@@ -7,6 +8,7 @@ import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
+import 'package:sovangels/utils/routes/app_constants.dart';
 
 Widget buildRouteDetailsBottomSheet(
   BuildContext context,
@@ -90,139 +92,199 @@ Widget buildRouteDetailsBottomSheet(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                /// ---------------- VEHICLE + START ----------------
-                                Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceEvenly,
-                                  children: [
-                                    _buildCompactTravelModeButton(
-                                      sizer: sizer,
-                                      icon: Icons.directions_bike,
-                                      label: AppStrings.cycling(context),
-                                      isSelected:
-                                          mapController.selectedVehicle.value ==
-                                          TravelMode.twoWheeler,
-                                      onTap: () {
-                                        mapController.selectedVehicle.value =
-                                            TravelMode.twoWheeler;
-                                      },
-                                    ),
-                                    _buildCompactTravelModeButton(
-                                      sizer: sizer,
-                                      icon: Icons.directions_walk,
-                                      label: AppStrings.walking(context),
-                                      isSelected:
-                                          mapController.selectedVehicle.value ==
-                                          TravelMode.walking,
-                                      onTap: () {
-                                        mapController.selectedVehicle.value =
-                                            TravelMode.walking;
-                                      },
-                                    ),
+                                Obx(() {
+                                  final bool isRoutesActiveInHome =
+                                      mapController
+                                          .showRoutesInHomeScreen
+                                          .value;
+                                  final bool isEditing =
+                                      mapController.isEditingFromHome.value;
 
-                                    Obx(() {
-                                      final currentLocale = languageController
-                                          .appLocale
-                                          .value
-                                          .languageCode;
-                                      return Expanded(
-                                        child: AppButton(
-                                          text: AppStrings.start(context),
-                                          onPressed: canStart
-                                              ? () async {
-                                                  mapController
-                                                          .userPressedStart
-                                                          .value =
-                                                      true;
+                                  // Hide only if routes are active in home AND not editing
+                                  if (isRoutesActiveInHome && !isEditing) {
+                                    return const SizedBox.shrink();
+                                  }
 
-                                                  await mapController
-                                                      .getAllRoutes(context);
+                                  return Column(
+                                    children: [
+                                      Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceEvenly,
+                                        children: [
+                                          _buildCompactTravelModeButton(
+                                            sizer: sizer,
+                                            icon: Icons.directions_bike,
+                                            label: AppStrings.cycling(context),
+                                            isSelected:
+                                                mapController
+                                                    .selectedVehicle
+                                                    .value ==
+                                                TravelMode.twoWheeler,
+                                            onTap: () {
+                                              mapController
+                                                      .selectedVehicle
+                                                      .value =
+                                                  TravelMode.twoWheeler;
+                                            },
+                                          ),
+                                          _buildCompactTravelModeButton(
+                                            sizer: sizer,
+                                            icon: Icons.directions_walk,
+                                            label: AppStrings.walking(context),
+                                            isSelected:
+                                                mapController
+                                                    .selectedVehicle
+                                                    .value ==
+                                                TravelMode.walking,
+                                            onTap: () {
+                                              mapController
+                                                      .selectedVehicle
+                                                      .value =
+                                                  TravelMode.walking;
+                                            },
+                                          ),
 
-                                                  sheetController.animateTo(
-                                                    0.32,
-                                                    duration: const Duration(
-                                                      milliseconds: 300,
-                                                    ),
-                                                    curve: Curves.easeOut,
-                                                  );
-                                                }
-                                              : null,
-                                          color: canStart
-                                              ? AppColors.primary
-                                              : AppColors.grey2,
-                                          textColor: AppColors.white,
-                                          fontSize: currentLocale == 'en'
-                                              ? sizer.w(14)
-                                              : sizer.w(10),
-                                          borderRadius: sizer.w(10),
-                                        ),
-                                      );
-                                    }),
-                                  ],
-                                ),
+                                          Obx(() {
+                                            final currentLocale =
+                                                languageController
+                                                    .appLocale
+                                                    .value
+                                                    .languageCode;
+                                            return Expanded(
+                                              child: AppButton(
+                                                text: AppStrings.start(context),
+                                                onPressed: canStart
+                                                    ? () async {
+                                                        mapController
+                                                                .userPressedStart
+                                                                .value =
+                                                            true;
 
-                                SizedBox(height: sizer.h(16)),
+                                                        await mapController
+                                                            .getAllRoutes(
+                                                              context,
+                                                            );
+
+                                                        // Set flag to show routes in home screen
+                                                        mapController
+                                                                .showRoutesInHomeScreen
+                                                                .value =
+                                                            true;
+
+                                                        // Reset editing flag
+                                                        mapController
+                                                                .isEditingFromHome
+                                                                .value =
+                                                            false;
+
+                                                        // Navigate to home screen
+                                                        if (context.mounted) {
+                                                          context.go(
+                                                            AppConstants
+                                                                .bottomBarRoute,
+                                                          );
+                                                        }
+                                                      }
+                                                    : null,
+                                                color: canStart
+                                                    ? AppColors.primary
+                                                    : AppColors.grey2,
+                                                textColor: AppColors.white,
+                                                fontSize: currentLocale == 'en'
+                                                    ? sizer.w(14)
+                                                    : sizer.w(10),
+                                                borderRadius: sizer.w(10),
+                                              ),
+                                            );
+                                          }),
+                                        ],
+                                      ),
+                                      SizedBox(height: sizer.h(16)),
+                                    ],
+                                  );
+                                }),
 
                                 /// ---------------- ROUTE OPTIONS ----------------
-                                if (mapController.availableRouteIds.length > 1)
-                                  SingleChildScrollView(
-                                    scrollDirection: Axis.horizontal,
-                                    child: Row(
-                                      children: mapController.availableRouteIds
-                                          .map((id) {
-                                            final details =
-                                                mapController.routeDetails[id];
-                                            final isSelected =
-                                                mapController
-                                                    .selectedRouteId
-                                                    .value ==
-                                                id;
-                                            print(
-                                              '**************${details?['label']}',
-                                            );
-                                            return Padding(
-                                              padding: EdgeInsets.only(
-                                                right: sizer.w(8),
-                                              ),
-                                              child: ChoiceChip(
-                                                selected: isSelected,
-                                                onSelected: (_) => mapController
-                                                    .selectRoute(id),
-                                                selectedColor:
-                                                    AppColors.primary,
-                                                backgroundColor:
-                                                    AppColors.grey2,
+                                /// Show whenever at least one route exists.
+                                /// (If API returns only 1 route, we still want to show "Fastest/Safest" label.)
+                                if (mapController.availableRouteIds.isNotEmpty)
+                                  Obx(() {
+                                    final selectedId =
+                                        mapController.selectedRouteId.value;
+                                    return SingleChildScrollView(
+                                      scrollDirection: Axis.horizontal,
+                                      child: Row(
+                                        children: mapController.availableRouteIds
+                                            .map((id) {
+                                              final details =
+                                                  mapController.routeDetails[id];
+                                              final isSelected =
+                                                  selectedId == id;
 
-                                                checkmarkColor: AppColors.white,
+                                              final labelText = (details?['label']
+                                                          ?.toString()
+                                                          .trim()
+                                                          .isNotEmpty ??
+                                                      false)
+                                                  ? details!['label']!
+                                                  : (id == mapController
+                                                          .availableRouteIds
+                                                          .first
+                                                      ? 'Fastest'
+                                                      : 'Balanced');
 
-                                                label: Column(
-                                                  children: [
-                                                    AppText(
-                                                      text:
-                                                          details?['label'] ??
-                                                          '',
-                                                      fontSize: sizer.w(10),
-                                                      color: isSelected
-                                                          ? AppColors.white
-                                                          : AppColors.black,
-                                                    ),
-                                                    AppText(
-                                                      text:
-                                                          details?['duration'] ??
-                                                          '',
-                                                      fontSize: sizer.w(10),
-                                                      color: isSelected
-                                                          ? AppColors.white
-                                                          : AppColors.black,
-                                                    ),
-                                                  ],
+                                              final durationText =
+                                                  (details?['duration']
+                                                              ?.toString()
+                                                              .trim()
+                                                              .isNotEmpty ??
+                                                          false)
+                                                      ? details!['duration']!
+                                                      : '';
+
+                                              return Padding(
+                                                padding: EdgeInsets.only(
+                                                  right: sizer.w(8),
                                                 ),
-                                              ),
-                                            );
-                                          })
-                                          .toList(),
-                                    ),
-                                  ),
+                                                child: ChoiceChip(
+                                                  selected: isSelected,
+                                                  onSelected: (_) => mapController
+                                                      .selectRoute(id),
+                                                  selectedColor:
+                                                      AppColors.primary,
+                                                  backgroundColor:
+                                                      AppColors.grey2,
+                                                  checkmarkColor:
+                                                      AppColors.white,
+                                                  label: Column(
+                                                    mainAxisSize:
+                                                        MainAxisSize.min,
+                                                    children: [
+                                                      AppText(
+                                                        text: labelText,
+                                                        fontSize: sizer.w(10),
+                                                        color: isSelected
+                                                            ? AppColors.white
+                                                            : AppColors.black,
+                                                      ),
+                                                      if (durationText
+                                                          .isNotEmpty)
+                                                        AppText(
+                                                          text: durationText,
+                                                          fontSize: sizer.w(10),
+                                                          color: isSelected
+                                                              ? AppColors.white
+                                                              : AppColors.black,
+                                                        ),
+                                                    ],
+                                                  ),
+                                                ),
+                                              );
+                                            })
+                                            .toList(),
+                                      ),
+                                    );
+                                  }),
 
                                 SizedBox(height: sizer.h(16)),
 

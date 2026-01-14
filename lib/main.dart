@@ -1,6 +1,8 @@
 import 'dart:developer';
+import 'package:device_preview/device_preview.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
@@ -93,7 +95,13 @@ Future<void> main() async {
   timeago.setLocaleMessages('fr', timeago.FrMessages());
   timeago.setLocaleMessages('es', timeago.EsMessages());
 
-  runApp(MyApp(applocale: appLocale));
+  runApp(
+    DevicePreview(
+      builder: (context) {
+        return MyApp(applocale: appLocale);
+      },
+    ),
+  );
 }
 
 class MyApp extends StatefulWidget {

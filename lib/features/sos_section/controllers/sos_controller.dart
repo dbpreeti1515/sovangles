@@ -275,8 +275,6 @@ class SosController extends GetxController {
 
   // ------------------- Cancel Emergency Alert -----------------
   Future<void> cancelEmergencyAlert({required BuildContext context}) async {
-    // final safeContext = ContextHelper.getSafeContext(context ?? this.context);
-
     try {
       isLoading.value = true;
       final response = await homeRepo.cancelEmergencyAlert();
@@ -316,7 +314,6 @@ class SosController extends GetxController {
               }
             });
           } catch (e) {
-            // Dialog might already be closed, try with root navigator
             try {
               if (context.mounted) {
                 Navigator.of(context, rootNavigator: true).pop();

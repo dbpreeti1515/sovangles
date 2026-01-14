@@ -130,103 +130,33 @@ class _MapScreenState extends State<MapScreen> {
         backgroundColor: AppColors.white1,
         floatingActionButtonLocation: FloatingActionButtonLocation.startTop,
         floatingActionButton: SafeArea(
-          child: SizedBox(
-            width: MediaQuery.of(context).size.width - sizer.w(30),
-            child: Row(
-              children: [
-                InkWell(
-                  onTap: () => context.pop(),
-                  child: Container(
-                    padding: EdgeInsets.symmetric(
-                      vertical: sizer.h(10),
-                      horizontal: sizer.w(12),
-                    ),
-                    decoration: BoxDecoration(
-                      color: AppColors.white,
-                      borderRadius: BorderRadius.circular(sizer.w(10)),
-                      boxShadow: [
-                        BoxShadow(
-                          color: AppColors.black.withAlpha(
-                            (0.08 * 255).round(),
-                          ),
-                          blurRadius: 6,
-                          offset: const Offset(0, 2),
-                        ),
-                      ],
-                    ),
-                    child: SvgPicture.asset(
-                      AppSvgs.arrowLeft,
-                      width: sizer.w(20),
-                      height: sizer.h(20),
-                      colorFilter: ColorFilter.mode(
-                        AppColors.black,
-                        BlendMode.srcIn,
-                      ),
-                    ),
+          child: InkWell(
+            onTap: () {
+              mapController.isEditingFromHome.value = false;
+              context.pop();
+            },
+            child: Container(
+              padding: EdgeInsets.symmetric(
+                vertical: sizer.h(10),
+                horizontal: sizer.w(12),
+              ),
+              decoration: BoxDecoration(
+                color: AppColors.white,
+                borderRadius: BorderRadius.circular(sizer.w(10)),
+                boxShadow: [
+                  BoxShadow(
+                    color: AppColors.black.withAlpha((0.08 * 255).round()),
+                    blurRadius: 6,
+                    offset: const Offset(0, 2),
                   ),
-                ),
-
-                SizedBox(width: sizer.w(8)),
-
-                /// EDIT BAR (ONLY AFTER START)
-                Obx(() {
-                  if (!mapController.userPressedStart.value) {
-                    return const SizedBox.shrink();
-                  }
-
-                  return Expanded(
-                    child: GestureDetector(
-                      onTap: () {
-                        mapController.userPressedStart.value = false;
-                        mapController.stopNavigation();
-                      },
-                      child: Container(
-                        padding: EdgeInsets.symmetric(
-                          vertical: sizer.h(12),
-                          horizontal: sizer.w(14),
-                        ),
-                        decoration: BoxDecoration(
-                          color: AppColors.white.withAlpha(
-                            (0.97 * 255).round(),
-                          ),
-                          borderRadius: BorderRadius.circular(sizer.w(12)),
-                          boxShadow: [
-                            BoxShadow(
-                              color: AppColors.black.withAlpha(
-                                (0.06 * 255).round(),
-                              ),
-                              blurRadius: 8,
-                              offset: const Offset(0, 3),
-                            ),
-                          ],
-                        ),
-                        child: Row(
-                          children: [
-                            SvgPicture.asset(
-                              AppSvgs.editIcon,
-                              width: sizer.w(18),
-                              height: sizer.h(18),
-                              colorFilter: ColorFilter.mode(
-                                AppColors.greyText7,
-                                BlendMode.srcIn,
-                              ),
-                            ),
-                            SizedBox(width: sizer.w(10)),
-                            Expanded(
-                              child: AppText(
-                                text: AppStrings.editLocations(context),
-                                fontSize: sizer.w(14),
-                                fontWeight: FontWeight.w500,
-                                color: AppColors.greyText7,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  );
-                }),
-              ],
+                ],
+              ),
+              child: SvgPicture.asset(
+                AppSvgs.arrowLeft,
+                width: sizer.w(20),
+                height: sizer.h(20),
+                colorFilter: ColorFilter.mode(AppColors.black, BlendMode.srcIn),
+              ),
             ),
           ),
         ),
@@ -323,408 +253,341 @@ class _MapScreenState extends State<MapScreen> {
       "------------------------------------------------------${languageController.appLocale.value.languageCode}",
     );
 
-    return Obx(() {
-      return mapController.userPressedStart.value
-          ? SizedBox.shrink()
-          : Padding(
-              padding: EdgeInsets.symmetric(horizontal: sizer.w(18)),
-              child: Container(
-                alignment: Alignment.center,
-                padding: EdgeInsets.symmetric(
-                  vertical: sizer.h(10),
-                  horizontal: sizer.w(20),
-                ),
-                decoration: BoxDecoration(
-                  color: AppColors.white,
-                  borderRadius: BorderRadius.circular(sizer.w(10)),
-                  boxShadow: [
-                    BoxShadow(
-                      color: AppColors.black.withAlpha((.1 * 255).round()),
-                      blurRadius: sizer.w(6),
-                      offset: const Offset(0, 1),
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: sizer.w(18)),
+      child: Container(
+        alignment: Alignment.center,
+        padding: EdgeInsets.symmetric(
+          vertical: sizer.h(10),
+          horizontal: sizer.w(20),
+        ),
+        decoration: BoxDecoration(
+          color: AppColors.white,
+          borderRadius: BorderRadius.circular(sizer.w(10)),
+          boxShadow: [
+            BoxShadow(
+              color: AppColors.black.withAlpha((.1 * 255).round()),
+              blurRadius: sizer.w(6),
+              offset: const Offset(0, 1),
+            ),
+          ],
+        ),
+        child: Column(
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(
+                      Icons.radio_button_unchecked,
+                      color: AppColors.black1.withAlpha((.8 * 255).round()),
+                      size: sizer.w(20),
+                    ),
+                    // Dotted line
+                    SizedBox(
+                      height: sizer.h(45),
+                      child: CustomPaint(
+                        painter: DashedBorderPainter(
+                          color: AppColors.greyText,
+                          strokeWidth: sizer.w(2),
+                          dashWidth: sizer.w(5),
+                          dashSpace: sizer.w(5),
+                          radius: sizer.w(5),
+                        ),
+                      ),
+                    ),
+                    // End pin
+                    SvgPicture.asset(
+                      AppSvgs.routeLocation,
+                      width: sizer.w(20),
+                      height: sizer.h(20),
                     ),
                   ],
                 ),
-                child: Column(
-                  children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Icon(
-                              Icons.radio_button_unchecked,
-                              color: AppColors.black1.withAlpha(
-                                (.8 * 255).round(),
-                              ),
-                              size: sizer.w(20),
-                            ),
-                            // Dotted line
-                            SizedBox(
-                              height: sizer.h(45),
-                              child: CustomPaint(
-                                painter: DashedBorderPainter(
-                                  color: AppColors.greyText,
-                                  strokeWidth: sizer.w(2),
-                                  dashWidth: sizer.w(5),
-                                  dashSpace: sizer.w(5),
-                                  radius: sizer.w(5),
-                                ),
-                              ),
-                            ),
-                            // End pin
-                            SvgPicture.asset(
-                              AppSvgs.routeLocation,
-                              width: sizer.w(20),
-                              height: sizer.h(20),
-                            ),
-                          ],
-                        ),
-                        SizedBox(width: sizer.w(3)),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
+                SizedBox(width: sizer.w(3)),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SizedBox(
+                        height: sizer.h(40),
+                        child: Obx(
+                          () => Row(
                             children: [
-                              SizedBox(
-                                height: sizer.h(40),
-                                child: Obx(
-                                  () => Row(
-                                    children: [
-                                      Expanded(
-                                        child: GooglePlaceAutoCompleteTextField(
-                                          language: languageController
-                                              .appLocale
-                                              .value
-                                              .languageCode,
-                                          boxDecoration: BoxDecoration(),
-                                          textEditingController:
-                                              mapController.pickupController,
-                                          googleAPIKey:
-                                              dotenv
-                                                  .env['GOOGLE_MAPS_API_KEY'] ??
-                                              '',
-                                          textStyle: GoogleFonts.montserrat(
-                                            color: AppColors.blueText3,
-                                            fontSize: sizer.w(15),
-                                          ),
+                              Expanded(
+                                child: GooglePlaceAutoCompleteTextField(
+                                  language: languageController
+                                      .appLocale
+                                      .value
+                                      .languageCode,
+                                  boxDecoration: BoxDecoration(),
+                                  textEditingController:
+                                      mapController.pickupController,
+                                  googleAPIKey:
+                                      dotenv.env['GOOGLE_MAPS_API_KEY'] ?? '',
+                                  textStyle: GoogleFonts.montserrat(
+                                    color: AppColors.blueText3,
+                                    fontSize: sizer.w(15),
+                                  ),
 
-                                          inputDecoration: InputDecoration(
-                                            hintText: AppStrings.yourLocation(
-                                              context,
-                                            ),
-                                            alignLabelWithHint: true,
-                                            border: InputBorder.none,
-                                            enabledBorder: InputBorder.none,
-                                            prefix: SizedBox(
-                                              width: sizer.w(10),
-                                            ),
-                                            hintStyle: GoogleFonts.montserrat(
-                                              color: AppColors.blueText3,
-                                              fontSize: sizer.w(15),
+                                  inputDecoration: InputDecoration(
+                                    hintText: AppStrings.yourLocation(context),
+                                    alignLabelWithHint: true,
+                                    border: InputBorder.none,
+                                    enabledBorder: InputBorder.none,
+                                    prefix: SizedBox(width: sizer.w(10)),
+                                    hintStyle: GoogleFonts.montserrat(
+                                      color: AppColors.blueText3,
+                                      fontSize: sizer.w(15),
+                                    ),
+                                  ),
+
+                                  // ⭐ Custom suggestion tile UI
+                                  itemBuilder:
+                                      (context, index, Prediction prediction) {
+                                        return Container(
+                                          padding: EdgeInsets.symmetric(
+                                            vertical: sizer.h(12),
+                                            horizontal: sizer.w(16),
+                                          ),
+                                          decoration: BoxDecoration(
+                                            color: AppColors.white,
+                                            border: Border(
+                                              bottom: BorderSide(
+                                                color: AppColors.grey2,
+                                              ),
                                             ),
                                           ),
-
-                                          // ⭐ Custom suggestion tile UI
-                                          itemBuilder:
-                                              (
-                                                context,
-                                                index,
-                                                Prediction prediction,
-                                              ) {
-                                                return Container(
-                                                  padding: EdgeInsets.symmetric(
-                                                    vertical: sizer.h(12),
-                                                    horizontal: sizer.w(16),
-                                                  ),
-                                                  decoration: BoxDecoration(
-                                                    color: AppColors.white,
-                                                    border: Border(
-                                                      bottom: BorderSide(
-                                                        color: AppColors.grey2,
-                                                      ),
-                                                    ),
-                                                  ),
-                                                  child: Row(
-                                                    crossAxisAlignment:
-                                                        CrossAxisAlignment
-                                                            .center,
-                                                    children: [
-                                                      Icon(
-                                                        Icons.location_on,
-                                                        color: AppColors.red,
-                                                        size: sizer.w(20),
-                                                      ),
-                                                      SizedBox(
-                                                        width: sizer.w(10),
-                                                      ),
-                                                      Expanded(
-                                                        child: AppText(
-                                                          text:
-                                                              prediction
-                                                                  .description ??
-                                                              "",
-                                                          color: AppColors
-                                                              .blackText,
-                                                          fontSize: sizer.w(13),
-                                                          fontWeight:
-                                                              FontWeight.w500,
-                                                        ),
-                                                      ),
-                                                    ],
-                                                  ),
-                                                );
-                                              },
-                                          debounceTime: 400,
-                                          isLatLngRequired: true,
-                                          isCrossBtnShown: false,
-                                          textInputAction:
-                                              TextInputAction.search,
-                                          getPlaceDetailWithLatLng: (dynamic prediction) {
-                                            final lat = double.parse(
-                                              prediction.lat!,
-                                            );
-                                            final lng = double.parse(
-                                              prediction.lng!,
-                                            );
-                                            mapController.setPickupLocation(
-                                              LatLng(lat, lng),
-                                            );
-                                            // Move focus to destination after selecting pickup
-                                            if (mapController
-                                                .destinationController
-                                                .text
-                                                .isEmpty) {
-                                              Future.delayed(
-                                                const Duration(
-                                                  milliseconds: 300,
+                                          child: Row(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.center,
+                                            children: [
+                                              Icon(
+                                                Icons.location_on,
+                                                color: AppColors.red,
+                                                size: sizer.w(20),
+                                              ),
+                                              SizedBox(width: sizer.w(10)),
+                                              Expanded(
+                                                child: AppText(
+                                                  text:
+                                                      prediction.description ??
+                                                      "",
+                                                  color: AppColors.blackText,
+                                                  fontSize: sizer.w(13),
+                                                  fontWeight: FontWeight.w500,
                                                 ),
-                                                () {
-                                                  mapController
-                                                      .destinationFocusNode
-                                                      .requestFocus();
-                                                },
-                                              );
-                                            } else {
-                                              // If destination is already set, trigger route search
-                                              FocusScope.of(context).unfocus();
-                                              // mapController.getAllRoutes();
-                                            }
-                                          },
-                                          itemClick: (dynamic prediction) {
-                                            mapController
-                                                    .pickupController
-                                                    .text =
-                                                prediction.description!;
-                                            mapController.pickupFocusNode
-                                                .unfocus();
-                                            // Move focus to destination or trigger search
-                                            if (mapController
-                                                .destinationController
-                                                .text
-                                                .isEmpty) {
-                                              mapController.destinationFocusNode
-                                                  .requestFocus();
-                                            } else {
-                                              mapController.destinationFocusNode
-                                                  .unfocus();
-                                              FocusScope.of(context).unfocus();
-                                              // mapController.getAllRoutes();
-                                            }
-                                          },
-                                        ),
-                                      ),
-                                      SizedBox(
-                                        width: sizer.w(40),
-                                        child: IconButton(
-                                          onPressed: mapController
-                                              .clearPickupSelection,
-                                          icon: const Icon(Icons.close),
-                                        ),
-                                      ),
-                                      SizedBox(
-                                        width: sizer.w(40),
-                                        child: IconButton(
-                                          onPressed: () {
-                                            // mapController.pickupController.clear();
-                                            mapController
-                                                .requestLocationPermission(
-                                              context: context,
-                                            );
-                                            mapController
-                                                .animateToUserLocation();
-                                          },
-                                          icon: Icon(Icons.my_location),
-                                          tooltip: AppStrings.myLocation(
-                                            context,
+                                              ),
+                                            ],
                                           ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
+                                        );
+                                      },
+                                  debounceTime: 400,
+                                  isLatLngRequired: true,
+                                  isCrossBtnShown: false,
+                                  textInputAction: TextInputAction.search,
+                                  getPlaceDetailWithLatLng: (dynamic prediction) {
+                                    final lat = double.parse(prediction.lat!);
+                                    final lng = double.parse(prediction.lng!);
+                                    mapController.setPickupLocation(
+                                      LatLng(lat, lng),
+                                    );
+                                    // Move focus to destination after selecting pickup
+                                    if (mapController
+                                        .destinationController
+                                        .text
+                                        .isEmpty) {
+                                      Future.delayed(
+                                        const Duration(milliseconds: 300),
+                                        () {
+                                          mapController.destinationFocusNode
+                                              .requestFocus();
+                                        },
+                                      );
+                                    } else {
+                                      // If destination is already set, trigger route search
+                                      FocusScope.of(context).unfocus();
+                                      // mapController.getAllRoutes();
+                                    }
+                                  },
+                                  itemClick: (dynamic prediction) {
+                                    mapController.pickupController.text =
+                                        prediction.description!;
+                                    mapController.pickupFocusNode.unfocus();
+                                    // Move focus to destination or trigger search
+                                    if (mapController
+                                        .destinationController
+                                        .text
+                                        .isEmpty) {
+                                      mapController.destinationFocusNode
+                                          .requestFocus();
+                                    } else {
+                                      mapController.destinationFocusNode
+                                          .unfocus();
+                                      FocusScope.of(context).unfocus();
+                                      // mapController.getAllRoutes();
+                                    }
+                                  },
                                 ),
                               ),
-                              SizedBox(height: sizer.h(10)),
-                              Divider(
-                                color: Colors.grey.shade300,
-                                thickness: sizer.w(2),
-                                height: sizer.h(3),
-                              ),
-                              SizedBox(height: sizer.h(10)),
                               SizedBox(
-                                height: sizer.h(40),
-                                child: Obx(
-                                  () => Row(
-                                    children: [
-                                      Expanded(
-                                        child: GooglePlaceAutoCompleteTextField(
-                                          boxDecoration: BoxDecoration(),
-                                          language: languageController
-                                              .appLocale
-                                              .value
-                                              .languageCode,
-                                          focusNode: mapController
-                                              .destinationFocusNode,
-                                          textInputAction:
-                                              TextInputAction.search,
-                                          textEditingController: mapController
-                                              .destinationController,
-
-                                          textStyle: GoogleFonts.montserrat(
-                                            fontSize: sizer.w(15),
-                                          ),
-                                          googleAPIKey:
-                                              dotenv
-                                                  .env['GOOGLE_MAPS_API_KEY'] ??
-                                              '',
-                                          inputDecoration: InputDecoration(
-                                            hintText: AppStrings.destination(
-                                              context,
-                                            ),
-                                            alignLabelWithHint: true,
-                                            border: InputBorder.none,
-                                            enabledBorder: InputBorder.none,
-
-                                            prefix: SizedBox(
-                                              width: sizer.w(10),
-                                            ),
-                                            hintStyle: GoogleFonts.montserrat(
-                                              color: AppColors.greyText,
-                                              fontSize: sizer.w(15),
-                                            ),
-                                          ),
-
-                                          itemBuilder:
-                                              (
-                                                context,
-                                                index,
-                                                Prediction prediction,
-                                              ) {
-                                                return Container(
-                                                  padding: EdgeInsets.symmetric(
-                                                    vertical: sizer.h(12),
-                                                    horizontal: sizer.w(16),
-                                                  ),
-                                                  decoration: BoxDecoration(
-                                                    color: AppColors.white,
-                                                    border: Border(
-                                                      bottom: BorderSide(
-                                                        color: AppColors.grey2,
-                                                      ),
-                                                    ),
-                                                  ),
-                                                  child: Row(
-                                                    crossAxisAlignment:
-                                                        CrossAxisAlignment
-                                                            .center,
-                                                    children: [
-                                                      Icon(
-                                                        Icons.location_on,
-                                                        color: AppColors.red,
-                                                        size: sizer.w(20),
-                                                      ),
-                                                      SizedBox(
-                                                        width: sizer.w(10),
-                                                      ),
-                                                      Expanded(
-                                                        child: AppText(
-                                                          text:
-                                                              prediction
-                                                                  .description ??
-                                                              "",
-                                                          color: AppColors
-                                                              .blackText,
-                                                          fontSize: sizer.w(13),
-                                                          fontWeight:
-                                                              FontWeight.w500,
-                                                        ),
-                                                      ),
-                                                    ],
-                                                  ),
-                                                );
-                                              },
-                                          debounceTime: 400,
-                                          isCrossBtnShown: false,
-                                          isLatLngRequired: true,
-
-                                          getPlaceDetailWithLatLng:
-                                              (dynamic prediction) {
-                                                final lat = double.parse(
-                                                  prediction.lat!,
-                                                );
-                                                final lng = double.parse(
-                                                  prediction.lng!,
-                                                );
-                                                mapController
-                                                    .setDestinationLocation(
-                                                      LatLng(lat, lng),
-                                                    );
-                                                // Trigger route search when destination is selected
-                                                FocusScope.of(
-                                                  context,
-                                                ).unfocus();
-                                                // mapController.getAllRoutes();
-                                              },
-                                          itemClick: (dynamic prediction) {
-                                            mapController
-                                                    .destinationController
-                                                    .text =
-                                                prediction.description!;
-                                            mapController.pickupFocusNode
-                                                .unfocus();
-                                            mapController.destinationFocusNode
-                                                .unfocus();
-                                            FocusScope.of(context).unfocus();
-                                            // Trigger route search
-                                            // mapController.getAllRoutes();
-                                          },
-                                        ),
-                                      ),
-                                      SizedBox(
-                                        width: sizer.w(40),
-                                        child: IconButton(
-                                          onPressed: mapController
-                                              .clearDestinationSelection,
-                                          icon: const Icon(Icons.close),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
+                                width: sizer.w(40),
+                                child: IconButton(
+                                  onPressed: mapController.clearPickupSelection,
+                                  icon: const Icon(Icons.close),
                                 ),
                               ),
-                              // SizedBox(height: sizer.h(10)),
+                              SizedBox(
+                                width: sizer.w(40),
+                                child: IconButton(
+                                  onPressed: () {
+                                    // mapController.pickupController.clear();
+                                    mapController.requestLocationPermission(
+                                      context: context,
+                                    );
+                                    mapController.animateToUserLocation();
+                                  },
+                                  icon: Icon(Icons.my_location),
+                                  tooltip: AppStrings.myLocation(context),
+                                ),
+                              ),
                             ],
                           ),
                         ),
-                      ],
-                    ),
-                  ],
+                      ),
+                      SizedBox(height: sizer.h(10)),
+                      Divider(
+                        color: Colors.grey.shade300,
+                        thickness: sizer.w(2),
+                        height: sizer.h(3),
+                      ),
+                      SizedBox(height: sizer.h(10)),
+                      SizedBox(
+                        height: sizer.h(40),
+                        child: Obx(
+                          () => Row(
+                            children: [
+                              Expanded(
+                                child: GooglePlaceAutoCompleteTextField(
+                                  boxDecoration: BoxDecoration(),
+                                  language: languageController
+                                      .appLocale
+                                      .value
+                                      .languageCode,
+                                  focusNode: mapController.destinationFocusNode,
+                                  textInputAction: TextInputAction.search,
+                                  textEditingController:
+                                      mapController.destinationController,
+
+                                  textStyle: GoogleFonts.montserrat(
+                                    fontSize: sizer.w(15),
+                                  ),
+                                  googleAPIKey:
+                                      dotenv.env['GOOGLE_MAPS_API_KEY'] ?? '',
+                                  inputDecoration: InputDecoration(
+                                    hintText: AppStrings.destination(context),
+                                    alignLabelWithHint: true,
+                                    border: InputBorder.none,
+                                    enabledBorder: InputBorder.none,
+
+                                    prefix: SizedBox(width: sizer.w(10)),
+                                    hintStyle: GoogleFonts.montserrat(
+                                      color: AppColors.greyText,
+                                      fontSize: sizer.w(15),
+                                    ),
+                                  ),
+
+                                  itemBuilder:
+                                      (context, index, Prediction prediction) {
+                                        return Container(
+                                          padding: EdgeInsets.symmetric(
+                                            vertical: sizer.h(12),
+                                            horizontal: sizer.w(16),
+                                          ),
+                                          decoration: BoxDecoration(
+                                            color: AppColors.white,
+                                            border: Border(
+                                              bottom: BorderSide(
+                                                color: AppColors.grey2,
+                                              ),
+                                            ),
+                                          ),
+                                          child: Row(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.center,
+                                            children: [
+                                              Icon(
+                                                Icons.location_on,
+                                                color: AppColors.red,
+                                                size: sizer.w(20),
+                                              ),
+                                              SizedBox(width: sizer.w(10)),
+                                              Expanded(
+                                                child: AppText(
+                                                  text:
+                                                      prediction.description ??
+                                                      "",
+                                                  color: AppColors.blackText,
+                                                  fontSize: sizer.w(13),
+                                                  fontWeight: FontWeight.w500,
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                        );
+                                      },
+                                  debounceTime: 400,
+                                  isCrossBtnShown: false,
+                                  isLatLngRequired: true,
+
+                                  getPlaceDetailWithLatLng: (dynamic prediction) {
+                                    final lat = double.parse(prediction.lat!);
+                                    final lng = double.parse(prediction.lng!);
+                                    mapController.setDestinationLocation(
+                                      LatLng(lat, lng),
+                                    );
+                                    // Trigger route search when destination is selected
+                                    FocusScope.of(context).unfocus();
+                                    // mapController.getAllRoutes();
+                                  },
+                                  itemClick: (dynamic prediction) {
+                                    mapController.destinationController.text =
+                                        prediction.description!;
+                                    mapController.pickupFocusNode.unfocus();
+                                    mapController.destinationFocusNode
+                                        .unfocus();
+                                    FocusScope.of(context).unfocus();
+                                    // Trigger route search
+                                    // mapController.getAllRoutes();
+                                  },
+                                ),
+                              ),
+                              SizedBox(
+                                width: sizer.w(40),
+                                child: IconButton(
+                                  onPressed:
+                                      mapController.clearDestinationSelection,
+                                  icon: const Icon(Icons.close),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                      // SizedBox(height: sizer.h(10)),
+                    ],
+                  ),
                 ),
-              ),
-            );
-    });
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   Future<void> _handleMapTap(
