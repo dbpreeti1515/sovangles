@@ -44,8 +44,9 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
-    homeMapController.loadCustomMarkerIcon(context);
     Future.microtask(() async {
+      // Load custom marker icons first before doing anything else
+      await homeMapController.loadCustomMarkerIcon(context);
       await notificationService.requestPermission();
       await homeMapController.requestLocationPermission(context);
       await homeMapController.getReportNearby();
