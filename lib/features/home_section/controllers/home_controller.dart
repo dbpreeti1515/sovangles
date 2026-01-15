@@ -246,9 +246,11 @@ class HomeScreenController extends GetxController {
         );
       }
 
+      print('********************************');
       // 🔁 Continue your existing logic
-      await updateUserCurrentLocation(latLng);
       await getReportNearby();
+      await updateUserCurrentLocation(latLng);
+      print('********************************');
 
       if (context.mounted) {
         addHeatmapMarkers(context);

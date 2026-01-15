@@ -36,18 +36,20 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  final HomeScreenController mapController = Get.put(HomeScreenController());
+  final HomeScreenController homeMapController = Get.put(
+    HomeScreenController(),
+  );
   final NotificationService notificationService = NotificationService();
 
   @override
   void initState() {
     super.initState();
+    homeMapController.loadCustomMarkerIcon(context);
     Future.microtask(() async {
       await notificationService.requestPermission();
-      await mapController.requestLocationPermission(context);
+      await homeMapController.requestLocationPermission(context);
+      await homeMapController.getReportNearby();
     });
-    mapController.loadCustomMarkerIcon(context);
-
     // Restore emergency snackbar if it was active
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       if (mounted) {
@@ -89,7 +91,7 @@ class _HomeScreenState extends State<HomeScreen> {
       body: Stack(
         children: [
           Obx(() {
-            if (mapController.isLoading.value) {
+            if (homeMapController.isLoading.value) {
               return Positioned.fill(
                 child: Stack(children: [buildWaveShimmer()]),
               );
@@ -99,29 +101,28 @@ class _HomeScreenState extends State<HomeScreen> {
                 languageController.appLocale.value.languageCode;
             return GoogleMap(
               onMapCreated: (controller) {
-                mapController.setMapController(controller);
+                homeMapController.setMapController(controller);
                 log("Google Map reloaded with locale: $currentLocale");
               },
 
               initialCameraPosition: CameraPosition(
                 target:
-                    mapController.userLocation.value ??
-                    mapController.defaultLocation.value ??
+                    homeMapController.userLocation.value ??
+                    homeMapController.defaultLocation.value ??
                     LatLng(22.7196, 75.8577),
-                zoom: mapController.zoom.value,
+                zoom: homeMapController.zoom.value,
               ),
               webCameraControlPosition: WebCameraControlPosition.bottomLeft,
               myLocationEnabled: true,
               myLocationButtonEnabled: false,
               compassEnabled: false,
               zoomControlsEnabled: true,
-              onCameraMove: mapController.onCameraMove,
+              onCameraMove: homeMapController.onCameraMove,
               onTap: (position) => _handleMapTap(context, position),
-              markers: _buildAllMarkers(mapController),
-              heatmaps: _buildHeatmaps(mapController),
+              markers: _buildAllMarkers(homeMapController),
+              heatmaps: _buildHeatmaps(homeMapController),
               polylines: _buildRoutePolylines(),
               circles: _buildRouteIncidentCircles(),
-
             );
           }),
           // Top floating controls
@@ -133,7 +134,7 @@ class _HomeScreenState extends State<HomeScreen> {
               bottom: false,
               child: _buildLocationInfo(
                 sizer,
-                mapController,
+                homeMapController,
                 context,
                 sosController,
               ),
@@ -146,7 +147,7 @@ class _HomeScreenState extends State<HomeScreen> {
             right: 0,
             child: SafeArea(
               top: false,
-              child: _buildBottomControls(sizer, mapController, context),
+              child: _buildBottomControls(sizer, homeMapController, context),
             ),
           ),
           // Show route details bottom sheet when in route mode
