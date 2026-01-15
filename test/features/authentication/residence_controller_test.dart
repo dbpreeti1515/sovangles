@@ -1,7 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
 import 'package:sovangels/features/authentication/controllers/residence_controller.dart';
-import 'package:flutter/material.dart';
 
 void main() {
   group('ResidenceController Tests', () {

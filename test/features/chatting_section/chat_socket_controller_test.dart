@@ -5,6 +5,7 @@ import 'package:sovangels/data/services/chat_service.dart';
 import 'package:flutter/material.dart';
 
 class MockChatService extends Fake implements ChatService {
+  @override
   void Function(String)? onChatStarted;
 }
 

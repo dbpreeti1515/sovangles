@@ -36,8 +36,9 @@ class MockProfileRepo extends Fake implements ProfileRepo {
 
   @override
   Future<Map<String, dynamic>> deleteEmergencyContact(String id) async {
-    if (mockDeleteEmergencyContact != null)
+    if (mockDeleteEmergencyContact != null) {
       return mockDeleteEmergencyContact!(id);
+    }
     return {'status': false, 'message': 'Mock Not Set'};
   }
 }

@@ -1,4 +1,4 @@
-import 'package:sovangels/features/chatting_section/Model/chatListModel.dart';
+import 'package:sovangels/features/chatting_section/Model/chat_list_model.dart';
 
 class ChatMessagesModel {
   bool? status;

@@ -607,6 +607,8 @@ class AppStrings {
       _translate(context, 'startChat');
   static String noRequestsFound(BuildContext context) =>
       _translate(context, 'noRequestsFound');
+  static String rejected(BuildContext context) =>
+      _translate(context, 'rejected');
 
   // --- Chat Detail Screen ---
   static String iAmSafeDescription(BuildContext context) =>

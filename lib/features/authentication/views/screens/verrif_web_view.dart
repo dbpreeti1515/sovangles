@@ -5,7 +5,7 @@ import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:permission_handler/permission_handler.dart';
-import 'package:sovangels/features/profile_section/common_controller/profile_controller.dart';
+import 'package:sovangels/features/home_section/controllers/current_user_controller.dart';
 import 'package:sovangels/utils/components/appbar/simple_app_bar.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
 
@@ -21,7 +21,7 @@ class VeriffWebViewScreen extends StatefulWidget {
 class _VeriffWebViewScreenState extends State<VeriffWebViewScreen> {
   bool _isLoading = true;
   StreamSubscription? _subscription;
-  final ProfileController profileController = Get.find<ProfileController>();
+  final CurrentUserController controller = Get.find<CurrentUserController>();
   @override
   void initState() {
     super.initState();
@@ -86,7 +86,8 @@ QUERY  : ${url?.query}
         uri.path.contains('/api/v1/veriff/callback')) {
       final status = uri.queryParameters['status'];
       debugPrint('✅ VERIFF CALLBACK STATUS: $status');
-      profileController.updateVeriffStatus(context);
+      // profileController.updateVeriffStatus(context);
+      controller.getProfileOverview();
       context.pop(status == 'approved');
       return true;
     }
@@ -95,7 +96,8 @@ QUERY  : ${url?.query}
     if (uri.scheme == 'myapp' && uri.host == 'veriff-result') {
       final status = uri.queryParameters['status'];
       debugPrint('✅ VERIFF DEEPLINK STATUS: $status');
-      profileController.updateVeriffStatus(context);
+      // profileController.updateVeriffStatus(context);
+      controller.getProfileOverview();
       context.pop(status == 'approved');
       return true;
     }

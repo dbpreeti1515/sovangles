@@ -87,6 +87,7 @@ class ProfileScreen extends StatelessWidget {
                       color: AppColors.grey1,
                       fontSize: sizer.w(14),
                       fontWeight: FontWeight.w400,
+                      textAlign: TextAlign.center,
                     ),
                     SizedBox(height: sizer.h(20)),
                     // Tab buttons

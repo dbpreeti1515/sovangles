@@ -48,9 +48,6 @@ class HomeScreenController extends GetxController {
   final RxBool isSearchLocation = false.obs; // is search location
   final RxDouble zoom = 14.0.obs; // zoom
 
-  // Default fallback location (used when user location is not available)
-  final Rx<LatLng?> defaultLocation = Rx<LatLng?>(LatLng(22.7196, 75.8577));
-
   // Rx variables to hold the custom icons for different colors
   Rx<BitmapDescriptor?> customIconRed = Rx<BitmapDescriptor?>(
     null,
@@ -224,7 +221,9 @@ class HomeScreenController extends GetxController {
         startLocationTracking(context);
       }
     } else {
-      showToast(AppStrings.locationPermissionRequired(context));
+      if (context.mounted) {
+        showToast(AppStrings.locationPermissionRequired(context));
+      }
     }
   }
 
@@ -247,11 +246,9 @@ class HomeScreenController extends GetxController {
         );
       }
 
-      print('********************************');
       // 🔁 Continue your existing logic
       await getReportNearby();
       await updateUserCurrentLocation(latLng);
-      print('********************************');
 
       if (context.mounted) {
         addHeatmapMarkers(context);
@@ -316,12 +313,15 @@ class HomeScreenController extends GetxController {
       markers.removeWhere((m) => currentPointIds.contains(m.markerId.value));
 
       // Check if custom icons are loaded, if not log a warning
-      final bool iconsLoaded = customIconRed.value != null &&
+      final bool iconsLoaded =
+          customIconRed.value != null &&
           customIconOrange.value != null &&
           customIconYellow.value != null;
 
       if (!iconsLoaded) {
-        log("⚠️ Custom marker icons not yet loaded, using default markers. Markers will refresh when icons load.");
+        log(
+          "⚠️ Custom marker icons not yet loaded, using default markers. Markers will refresh when icons load.",
+        );
       }
 
       for (final point in heatmapPoints) {
@@ -397,32 +397,30 @@ class HomeScreenController extends GetxController {
   Future<void> animateToUserLocation(BuildContext context) async {
     PermissionStatus status = await Permission.location.status;
 
-    // If not granted, request permission
     if (!status.isGranted) {
       status = await Permission.location.request();
     }
 
-    if (status.isGranted) {
-      if (userLocation.value != null && googleMapController.value != null) {
-        await googleMapController.value!.animateCamera(
-          CameraUpdate.newCameraPosition(
-            CameraPosition(target: userLocation.value!, zoom: zoom.value),
-          ),
-        );
-      }
-    }
-    // User denied permission permanently
-    else if (status.isPermanentlyDenied) {
+    if (!status.isGranted) {
       if (context.mounted) {
         showToast(AppStrings.locationPermissionRequired(context));
       }
-      await openAppSettings();
+      return;
     }
-    // Normal denial
-    else {
+
+    // 🔥 FETCH LOCATION IF NULL
+    if (userLocation.value == null) {
       if (context.mounted) {
-        showToast(AppStrings.locationPermissionRequired(context));
+        await _getCurrentLocation(context);
       }
+    }
+
+    if (userLocation.value != null && googleMapController.value != null) {
+      await googleMapController.value!.animateCamera(
+        CameraUpdate.newCameraPosition(
+          CameraPosition(target: userLocation.value!, zoom: zoom.value),
+        ),
+      );
     }
   }
 

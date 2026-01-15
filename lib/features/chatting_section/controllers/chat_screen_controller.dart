@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sovangels/features/home_section/controllers/alert_controller.dart';
 
-import '../Model/chatListModel.dart';
+import '../Model/chat_list_model.dart';
 import '../chat_request/chat_request.dart';
 
 class ChatScreenController extends GetxController {

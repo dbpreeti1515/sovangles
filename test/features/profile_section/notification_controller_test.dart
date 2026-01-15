@@ -16,8 +16,9 @@ class MockProfileRepo extends Fake implements ProfileRepo {
 
   @override
   Future<Map<String, dynamic>> getNotificationSettings() async {
-    if (mockGetNotificationSettings != null)
+    if (mockGetNotificationSettings != null) {
       return mockGetNotificationSettings!();
+    }
     return {'status': false};
   }
 
@@ -25,8 +26,9 @@ class MockProfileRepo extends Fake implements ProfileRepo {
   Future<Map<String, dynamic>> updateNotificationSettings(
     Map<String, dynamic> body,
   ) async {
-    if (mockUpdateNotificationSettings != null)
+    if (mockUpdateNotificationSettings != null) {
       return mockUpdateNotificationSettings!(body);
+    }
     return {'status': false};
   }
 }

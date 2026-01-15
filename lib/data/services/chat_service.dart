@@ -213,7 +213,7 @@ class ChatService {
   }
 
   void sosJoin(String userId, String sosId) {
-    if (isConnected && userId != null) {
+    if (isConnected) {
       socket.emit('sos-join', {'sosId': sosId, 'userId': userId});
       log("🆘 Joined SOS room: $sosId");
     }

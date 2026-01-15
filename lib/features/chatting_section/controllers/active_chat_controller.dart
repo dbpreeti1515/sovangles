@@ -4,7 +4,7 @@ import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../utils/routes/app_constants.dart';
-import '../Model/chatListModel.dart';
+import '../Model/chat_list_model.dart';
 import '../chat_request/chat_request.dart';
 
 class ActiveChatController extends GetxController {

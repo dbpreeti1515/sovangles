@@ -2,7 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
 import 'package:sovangels/features/chatting_section/controllers/active_chat_controller.dart';
 import 'package:sovangels/features/chatting_section/chat_request/chat_request.dart';
-import 'package:sovangels/features/chatting_section/Model/chatListModel.dart';
+import 'package:sovangels/features/chatting_section/Model/chat_list_model.dart';
 import 'package:flutter/material.dart';
 
 class MockChatRequestRepo extends Fake implements ChatRequestRepo {

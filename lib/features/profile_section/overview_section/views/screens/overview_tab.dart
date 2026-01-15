@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sovangels/features/home_section/controllers/current_user_controller.dart';
@@ -147,6 +146,7 @@ class OverviewTab extends StatelessWidget {
       }
 
       return SingleChildScrollView(
+        physics: AlwaysScrollableScrollPhysics(),
         padding: EdgeInsets.all(mq.width * 0.025),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -198,7 +198,6 @@ class OverviewTab extends StatelessWidget {
                                 errorWidget: Center(
                                   child: Image.asset(
                                     AppImagesPng.profileUser,
-
                                     fit: BoxFit.contain,
                                   ),
                                 ),
@@ -396,10 +395,10 @@ class OverviewTab extends StatelessWidget {
                     padding: EdgeInsets.symmetric(horizontal: mq.width * 0.02),
                     child: GestureDetector(
                       onTap: () {
-                        final verificationStatus = userOverview
-                            ?.identityVerification
-                            ?.status
-                            ?.toLowerCase();
+                        // final verificationStatus = userOverview
+                        //     ?.identityVerification
+                        //     ?.status
+                        //     ?.toLowerCase();
 
                         // if (verificationStatus == 'pending') {
                         //   final reason =

@@ -3,7 +3,7 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
-import 'package:sovangels/features/chatting_section/Model/chatMessagesModel.dart';
+import 'package:sovangels/features/chatting_section/Model/chat_messages_model.dart';
 
 import '../../../data/data sources/local/user_prefrence.dart';
 import '../../../data/services/chat_service.dart';
