@@ -1,3 +1,5 @@
+// ignore_for_file: use_build_context_synchronously
+
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
@@ -113,7 +115,9 @@ class ProfileController extends GetxController {
         log('************************** $sessionUrl');
         log('************************** $response');
 
-        hideLoader(context);
+        if (context.mounted) {
+          hideLoader(context);
+        }
 
         // Open WebView
         final result = await pushRoute(
@@ -138,10 +142,14 @@ class ProfileController extends GetxController {
           log("❌ Verification WebView cancelled or failed");
         }
       } else {
-        hideLoader(context);
+        if (context.mounted) {
+          hideLoader(context);
+        }
       }
     } catch (e, s) {
-      hideLoader(context);
+      if (context.mounted) {
+        hideLoader(context);
+      }
       log("❌ Error: $e $s");
     }
   }
@@ -193,7 +201,9 @@ class ProfileController extends GetxController {
     await cleardata();
     Get.deleteAll();
     goRoute(context, AppConstants.loginRoute);
-    hideLoader(context);
+    if (context.mounted) {
+      hideLoader(context);
+    }
   }
 
   // Delete account
@@ -217,7 +227,9 @@ class ProfileController extends GetxController {
         e.toString().replaceAll("Error During Communication", "").trim(),
       );
     } finally {
-      hideLoader(context);
+      if (context.mounted) {
+        hideLoader(context);
+      }
     }
   }
 

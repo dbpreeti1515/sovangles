@@ -5,7 +5,7 @@ import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
-import '../../Model/chatListModel.dart';
+import '../../Model/chat_list_model.dart';
 
 class ChatTile extends StatelessWidget {
   final double? padding;

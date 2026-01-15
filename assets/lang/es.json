@@ -372,6 +372,7 @@
     "pressAgainToExit": "Presiona nuevamente para salir",
     "editLocations": "Editar ubicaciones",
     "start": "Comenzar",
-    "destination": "Destino"
+    "destination": "Destino",
+    "rejected": "Rechazado"
 
 }

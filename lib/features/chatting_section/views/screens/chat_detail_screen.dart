@@ -12,16 +12,16 @@ import 'package:sovangels/utils/constants/app_strings.dart';
 import 'package:sovangels/utils/constants/app_svgs.dart';
 import 'package:sovangels/utils/components/loader/animation_refresh_indicator.dart';
 
-import '../../Model/chatListModel.dart';
-import '../../Model/chatMessagesModel.dart';
+import '../../Model/chat_list_model.dart';
+import '../../Model/chat_messages_model.dart';
 
 enum ChatMenuAction { report, block }
 
 class ChatDetailScreen extends StatefulWidget {
   final String chatId;
-  Participants? appointedUser;
+  final Participants? appointedUser;
 
-  ChatDetailScreen({
+  const ChatDetailScreen({
     super.key,
     required this.chatId,
     required this.appointedUser,

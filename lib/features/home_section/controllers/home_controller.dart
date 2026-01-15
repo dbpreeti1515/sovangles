@@ -221,7 +221,9 @@ class HomeScreenController extends GetxController {
         startLocationTracking(context);
       }
     } else {
-      showToast(AppStrings.locationPermissionRequired(context));
+      if (context.mounted) {
+        showToast(AppStrings.locationPermissionRequired(context));
+      }
     }
   }
 
@@ -244,11 +246,9 @@ class HomeScreenController extends GetxController {
         );
       }
 
-      print('********************************');
       // 🔁 Continue your existing logic
       await getReportNearby();
       await updateUserCurrentLocation(latLng);
-      print('********************************');
 
       if (context.mounted) {
         addHeatmapMarkers(context);
@@ -410,7 +410,9 @@ class HomeScreenController extends GetxController {
 
     // 🔥 FETCH LOCATION IF NULL
     if (userLocation.value == null) {
-      await _getCurrentLocation(context);
+      if (context.mounted) {
+        await _getCurrentLocation(context);
+      }
     }
 
     if (userLocation.value != null && googleMapController.value != null) {

@@ -26,7 +26,7 @@ import 'package:sovangels/features/profile_section/setting_section/views/screens
 import 'package:sovangels/features/profile_section/setting_section/views/screens/terms_and_conditions_screen.dart';
 import 'package:sovangels/features/profile_section/setting_section/views/screens/privacy_policy_screen.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import '../../features/chatting_section/Model/chatListModel.dart';
+import '../../features/chatting_section/Model/chat_list_model.dart';
 import 'package:get/get.dart';
 
 class AppRoutes {

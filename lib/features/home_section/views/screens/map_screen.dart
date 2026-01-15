@@ -213,10 +213,20 @@ class _MapScreenState extends State<MapScreen> {
               }
               return Stack(children: [buildWaveShimmer()]);
             }),
-            _buildFloatingControls(sizer, mapController, context),
-            // _buildNavigationOverlay(sizer, mapController),
-            // Route Details Draggable Sheet - shows when routes are available
-            // Hide when navigating to avoid overlap with navigation overlay
+
+            Obx(() {
+              return mapController.isRouteLoading.value
+                  ? const SizedBox.shrink()
+                  : SafeArea(
+                      child: Column(
+                        children: [
+                          SizedBox(height: sizer.h(42)),
+                          _buildLocationInfo(sizer, mapController, context),
+                        ],
+                      ),
+                    );
+            }),
+
             Obx(() {
               final hasLocations =
                   mapController.pickupLocation.value != null &&
@@ -230,23 +240,6 @@ class _MapScreenState extends State<MapScreen> {
             }),
           ],
         ),
-      ),
-    );
-  }
-
-  Widget _buildFloatingControls(
-    AppSizer sizer,
-    MapController mapController,
-    BuildContext context,
-  ) {
-    return SafeArea(
-      child: Column(
-        children: [
-          SizedBox(height: sizer.h(42)),
-          _buildLocationInfo(sizer, mapController, context),
-          Spacer(),
-          //  _buildBottomControls(sizer, mapController, context),
-        ],
       ),
     );
   }
@@ -461,7 +454,7 @@ class _MapScreenState extends State<MapScreen> {
                                     mapController.requestLocationPermission(
                                       context: context,
                                     );
-                                    mapController.animateToUserLocation();                                    
+                                    mapController.animateToUserLocation();
                                   },
                                   icon: Icon(Icons.my_location),
                                   tooltip: AppStrings.myLocation(context),
@@ -639,7 +632,7 @@ class _MapScreenState extends State<MapScreen> {
         selectedHit.point.longitude.toDouble(),
       ),
       onReportSubmitted: () {
-        print(
+        log(
           "*************************${reportsController.selectedIncidentTypes}",
         );
         reportsController.createMapIncidentReport(
@@ -650,7 +643,7 @@ class _MapScreenState extends State<MapScreen> {
           selectedHit: selectedHit,
         );
 
-        print(
+        log(
           "*************************${reportsController.selectedIncidentTypes}",
         );
       },
@@ -669,29 +662,28 @@ class _MapScreenState extends State<MapScreen> {
         final place = placemarks.first;
         final addressParts = <String>[];
 
-        if (place.street != null && place.street!.isNotEmpty) {
+        if (place.street?.isNotEmpty == true) {
           addressParts.add(place.street!);
         }
-        if (place.subLocality != null && place.subLocality!.isNotEmpty) {
+        if (place.subLocality?.isNotEmpty == true) {
           addressParts.add(place.subLocality!);
         }
-        if (place.locality != null && place.locality!.isNotEmpty) {
+        if (place.locality?.isNotEmpty == true) {
           addressParts.add(place.locality!);
         }
-        if (place.administrativeArea != null &&
-            place.administrativeArea!.isNotEmpty) {
+        if (place.administrativeArea?.isNotEmpty == true) {
           addressParts.add(place.administrativeArea!);
         }
-        if (place.country != null && place.country!.isNotEmpty) {
+        if (place.country?.isNotEmpty == true) {
           addressParts.add(place.country!);
         }
 
         return addressParts.isNotEmpty
             ? addressParts.join(', ')
             : 'Unknown Location';
-      } else {
-        return 'Unknown Location';
       }
+
+      return 'Unknown Location';
     } catch (e) {
       debugPrint('Error reverse geocoding: $e');
       Fluttertoast.showToast(
@@ -699,7 +691,6 @@ class _MapScreenState extends State<MapScreen> {
         toastLength: Toast.LENGTH_SHORT,
         gravity: ToastGravity.BOTTOM,
       );
-    } finally {
       return 'Unknown Location';
     }
   }

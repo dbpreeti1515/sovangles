@@ -2,7 +2,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
 import 'package:sovangels/features/common/controllers/incident_type_controller.dart';
 import 'package:sovangels/features/common/common_repo/repository.dart';
-import 'package:sovangels/features/common/models/incident_type_model.dart';
 
 class MockCommonRepo extends Fake implements CommonRepo {
   final Future<Map<String, dynamic>> Function()? mockGetIncidentTypes;

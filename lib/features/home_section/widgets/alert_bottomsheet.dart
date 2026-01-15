@@ -20,7 +20,7 @@ import 'package:sovangels/utils/routes/app_constants.dart';
 
 import '../../../data/services/chat_service.dart';
 import '../../../utils/constants/enums.dart';
-import '../../chatting_section/Model/chatListModel.dart';
+import '../../chatting_section/Model/chat_list_model.dart';
 
 class AlertBottomSheet {
   static void showAlertBottomSheet(BuildContext context) {
@@ -246,8 +246,8 @@ class AlertBottomSheet {
         case ChatRequestStatus.rejected:
           return ReusableButton(
             onTap: null,
-            text: "Rejected",
-            buttonColor: AppColors.red.withOpacity(0.1),
+            text: AppStrings.rejected(context),
+            buttonColor: AppColors.red.withAlpha((0.1 * 255).round()),
             textColor: AppColors.red,
             borderColor: AppColors.red,
             iconImage: Icon(
@@ -394,8 +394,8 @@ class AlertBottomSheet {
                             final lat = alert.location?.coordinates[1] ?? 0.0;
                             final lng = alert.location?.coordinates[0] ?? 0.0;
 
-                            final userId = alert.id ?? "";
-                            final sosId = alert.sosId ?? "";
+                            final userId = alert.id;
+                            final sosId = alert.sosId;
 
                             Get.put(
                                   MapController(),

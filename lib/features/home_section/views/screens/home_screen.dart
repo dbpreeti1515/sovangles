@@ -160,7 +160,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Widget _buildLocationInfo(
     AppSizer sizer,
-    HomeScreenController mapController,
+    HomeScreenController homeMapController,
     BuildContext context,
     SosController sosController,
   ) {
@@ -241,7 +241,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           },
                       child:
                           sosController.isSnackBarActive.value ||
-                              mapController.isSearchLocation.value
+                              homeMapController.isSearchLocation.value
                           ? const SizedBox.shrink()
                           : _buildEmergencyButton(sizer, context),
                     ),
@@ -432,7 +432,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             },
                         child:
                             sosController.isSnackBarActive.value ||
-                                mapController.isSearchLocation.value
+                                homeMapController.isSearchLocation.value
                             ? const SizedBox.shrink()
                             : _buildEmergencyButton(sizer, context),
                       ),
@@ -475,7 +475,7 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   // Build all markers including route markers when in route mode
-  Set<Marker> _buildAllMarkers(HomeScreenController mapController) {
+  Set<Marker> _buildAllMarkers(HomeScreenController homeMapController) {
     final routeMapController = Get.isRegistered<map_ctrl.MapController>()
         ? Get.find<map_ctrl.MapController>()
         : null;
@@ -502,7 +502,7 @@ class _HomeScreenState extends State<HomeScreen> {
     }
 
     // Normal mode: show all markers from home screen
-    return Set<Marker>.from(mapController.markers);
+    return Set<Marker>.from(homeMapController.markers);
   }
 
   // Build route details bottom sheet when in route mode
@@ -533,7 +533,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Widget _buildBottomControls(
     AppSizer sizer,
-    HomeScreenController mapController,
+    HomeScreenController homeMapController,
     BuildContext context,
   ) {
     return Padding(
@@ -546,13 +546,13 @@ class _HomeScreenState extends State<HomeScreen> {
               _buildMapControlButton(
                 sizer,
                 Icons.my_location,
-                () => mapController.animateToUserLocation(context),
+                () => homeMapController.animateToUserLocation(context),
               ),
               SizedBox(width: sizer.w(12)),
               _buildMapControlButton(
                 sizer,
                 Icons.refresh,
-                () => mapController.refreshLocation(context),
+                () => homeMapController.refreshLocation(context),
               ),
             ],
           ),
@@ -642,7 +642,7 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   // ------------------- Build Heatmaps with null safety -----------------
-  Set<Heatmap> _buildHeatmaps(HomeScreenController mapController) {
+  Set<Heatmap> _buildHeatmaps(HomeScreenController homeMapController) {
     // Hide heatmaps when routes are showing
     final routeMapController = Get.isRegistered<map_ctrl.MapController>()
         ? Get.find<map_ctrl.MapController>()
@@ -658,11 +658,11 @@ class _HomeScreenState extends State<HomeScreen> {
       final Map<String, List<WeightedLatLng>> colorGroups = {};
 
       // Add nearby report locations grouped by color
-      if (mapController.heatmapPoints.isNotEmpty) {
+      if (homeMapController.heatmapPoints.isNotEmpty) {
         log(
-          "Adding ${mapController.heatmapPoints.length} nearby report locations",
+          "Adding ${homeMapController.heatmapPoints.length} nearby report locations",
         );
-        for (final heatmapPoint in mapController.heatmapPoints) {
+        for (final heatmapPoint in homeMapController.heatmapPoints) {
           // Validate coordinates
           if (heatmapPoint.position.latitude >= -90 &&
               heatmapPoint.position.latitude <= 90 &&
@@ -703,7 +703,7 @@ class _HomeScreenState extends State<HomeScreen> {
             heatmapId: HeatmapId('heatmap_$heatmapIndex'),
             data: heatmapData,
             radius: HeatmapRadius.fromPixels(
-              mapController.getDynamicRadius(mapController.zoom.value),
+              homeMapController.getDynamicRadius(homeMapController.zoom.value),
             ),
             gradient: HeatmapGradient([
               HeatmapGradientColor(baseColor.withAlpha(100), 0.1),

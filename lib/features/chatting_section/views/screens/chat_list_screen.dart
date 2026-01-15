@@ -16,7 +16,7 @@ import 'package:sovangels/utils/routes/app_constants.dart';
 
 import '../../../../data/data sources/local/user_prefrence.dart';
 import '../../../../data/services/chat_service.dart';
-import '../../Model/chatListModel.dart';
+import '../../Model/chat_list_model.dart';
 
 class ChatListScreen extends StatefulWidget {
   const ChatListScreen({super.key});
