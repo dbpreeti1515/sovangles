@@ -119,7 +119,7 @@ class HomeScreenController extends GetxController {
     ChatService.instance.onSosLocationReceived = _handleSosLocationUpdate;
   }
 
-  void _handleSosLocationUpdate(Map<String, dynamic> data) {
+  Future<void> _handleSosLocationUpdate(Map<String, dynamic> data) async {
     final incomingSosId = data['sosId'] as String?;
     final location = data['location'] as Map<String, dynamic>?;
 
@@ -128,12 +128,12 @@ class HomeScreenController extends GetxController {
     if (incomingSosId == sosId.value && location != null) {
       final coords = location['coordinates'] as List<dynamic>?;
       if (coords != null && coords.length == 2) {
-        final lat = coords[1] is int
-            ? (coords[1] as int).toDouble()
-            : coords[1] as double;
         final lng = coords[0] is int
             ? (coords[0] as int).toDouble()
             : coords[0] as double;
+        final lat = coords[1] is int
+            ? (coords[1] as int).toDouble()
+            : coords[1] as double;
         final pos = LatLng(lat, lng);
 
         log("📍 Updating SOS victim marker on Home to $lat, $lng");
@@ -141,9 +141,7 @@ class HomeScreenController extends GetxController {
         final marker = Marker(
           markerId: const MarkerId('sos_victim_marker'),
           position: pos,
-          icon: BitmapDescriptor.defaultMarkerWithHue(
-            BitmapDescriptor.hueYellow,
-          ),
+          icon: await getAssetBitmapDescriptor(AppImagesPng.sosVictimMarker),
           infoWindow: const InfoWindow(title: 'Victim Location'),
         );
 
@@ -441,7 +439,7 @@ class HomeScreenController extends GetxController {
 
     const LocationSettings locationSettings = LocationSettings(
       accuracy: LocationAccuracy.high,
-      distanceFilter: 10, // Update every 10 meters
+      distanceFilter: 5, // Update every 5 meters
     );
 
     _positionStreamSubscription =
@@ -454,7 +452,9 @@ class HomeScreenController extends GetxController {
               "📍 User location updated: ${position.latitude}, ${position.longitude}",
             );
 
-            updateUserCurrentLocation(LatLng(position.latitude, position.longitude));
+            updateUserCurrentLocation(
+              LatLng(position.latitude, position.longitude),
+            );
 
             if (context.mounted) {
               addHeatmapMarkers(context);

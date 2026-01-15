@@ -1120,6 +1120,16 @@ class MapController extends GetxController {
   // ******************************** Marker Management ********************************
 
   // update or insert a start or end location marker
+
+  @visibleForTesting
+  Future<BitmapDescriptor> getAssetBitmapDescriptor(String assetName) {
+    return BitmapDescriptor.asset(
+      const ImageConfiguration(size: Size(20, 20)),
+      assetName,
+      bitmapScaling: MapBitmapScaling.auto,
+    );
+  }
+
   void _upsertLocationMarker({
     required String markerId,
     required LatLng position,
@@ -1819,7 +1829,7 @@ class MapController extends GetxController {
     ChatService.instance.onSosLocationReceived = _handleSosLocationUpdate;
   }
 
-  void _handleSosLocationUpdate(Map<String, dynamic> data) {
+  Future<void> _handleSosLocationUpdate(Map<String, dynamic> data) async {
     final incomingSosId = data['sosId'] as String?;
     final location = data['location'] as Map<String, dynamic>?;
 
@@ -1828,22 +1838,28 @@ class MapController extends GetxController {
     if (incomingSosId == sosId.value && location != null) {
       final coords = location['coordinates'] as List<dynamic>?;
       if (coords != null && coords.length == 2) {
-        final lat = coords[1] is int
-            ? (coords[1] as int).toDouble()
-            : coords[1] as double;
         final lng = coords[0] is int
             ? (coords[0] as int).toDouble()
             : coords[0] as double;
+        final lat = coords[1] is int
+            ? (coords[1] as int).toDouble()
+            : coords[1] as double;
         final pos = LatLng(lat, lng);
 
         log("📍 Updating SOS victim marker to $lat, $lng");
 
-        _upsertLocationMarker(
-          markerId: 'sos_victim_marker',
+        final marker = Marker(
+          markerId: const MarkerId('sos_victim_marker'),
           position: pos,
-          hue: BitmapDescriptor.hueYellow,
-          title: 'Victim Location',
+          icon: await getAssetBitmapDescriptor(AppImagesPng.sosVictimMarker),
+          infoWindow: const InfoWindow(title: 'Victim Location'),
         );
+
+        locationMarkers.removeWhere(
+          (m) => m.markerId.value == 'sos_victim_marker',
+        );
+        locationMarkers.add(marker);
+        locationMarkers.refresh();
       }
     }
   }

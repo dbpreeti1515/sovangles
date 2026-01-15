@@ -121,7 +121,7 @@ class _HomeScreenState extends State<HomeScreen> {
               heatmaps: _buildHeatmaps(mapController),
               polylines: _buildRoutePolylines(),
               circles: _buildRouteIncidentCircles(),
-              
+
             );
           }),
           // Top floating controls
