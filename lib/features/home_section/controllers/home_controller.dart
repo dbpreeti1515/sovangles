@@ -173,7 +173,8 @@ class HomeScreenController extends GetxController {
 
       log("Custom marker icons loaded successfully (Red, Orange, Yellow).");
       // If markers are added before this, we need to refresh them
-      if (userLocation.value != null) {
+      // Refresh markers if we have heatmap points (data is available)
+      if (heatmapPoints.isNotEmpty) {
         if (context.mounted) {
           addHeatmapMarkers(context);
         }
@@ -306,10 +307,22 @@ class HomeScreenController extends GetxController {
   // ------------------- Add Heatmap Data Markers -----------------
   void addHeatmapMarkers(BuildContext context) {
     try {
-      // Remove old heatmap markers
-      markers.removeWhere((m) => m.markerId.value.startsWith('heatmap_'));
+      if (heatmapPoints.isEmpty) {
+        return;
+      }
 
-      if (heatmapPoints.isEmpty) return;
+      // Remove old heatmap markers by matching point IDs from current heatmap points
+      final currentPointIds = heatmapPoints.map((p) => p.id).toSet();
+      markers.removeWhere((m) => currentPointIds.contains(m.markerId.value));
+
+      // Check if custom icons are loaded, if not log a warning
+      final bool iconsLoaded = customIconRed.value != null &&
+          customIconOrange.value != null &&
+          customIconYellow.value != null;
+
+      if (!iconsLoaded) {
+        log("⚠️ Custom marker icons not yet loaded, using default markers. Markers will refresh when icons load.");
+      }
 
       for (final point in heatmapPoints) {
         final latLng = point.position;
@@ -351,6 +364,10 @@ class HomeScreenController extends GetxController {
 
         markers.add(marker);
       }
+
+      // Refresh markers to ensure UI updates
+      markers.refresh();
+      log("✅ Added ${markers.length} markers to map");
     } catch (e) {
       log("❌ Error adding heatmap markers: $e");
     }
