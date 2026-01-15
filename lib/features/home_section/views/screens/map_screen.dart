@@ -53,6 +53,8 @@ class _MapScreenState extends State<MapScreen> {
     }
 
     if (widget.userId != null && widget.sosId != null) {
+      mapController.sosId.value = widget.sosId ?? '';
+      mapController.trackingUserId.value = widget.userId ?? '';
       ChatService().sosJoin(widget.userId ?? '', widget.sosId ?? '');
     }
 
