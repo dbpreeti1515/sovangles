@@ -46,10 +46,10 @@ class _HomeScreenState extends State<HomeScreen> {
     super.initState();
     Future.microtask(() async {
       // Load custom marker icons first before doing anything else
-      await homeMapController.loadCustomMarkerIcon(context);
       await notificationService.requestPermission();
       await homeMapController.requestLocationPermission(context);
       await homeMapController.getReportNearby();
+      await homeMapController.loadCustomMarkerIcon(context);
     });
     // Restore emergency snackbar if it was active
     WidgetsBinding.instance.addPostFrameCallback((_) async {
@@ -101,15 +101,15 @@ class _HomeScreenState extends State<HomeScreen> {
             final currentLocale =
                 languageController.appLocale.value.languageCode;
             return GoogleMap(
-              onMapCreated: (controller) {
+              onMapCreated: (controller) async {
                 homeMapController.setMapController(controller);
+                await homeMapController.animateToUserLocation(context);
                 log("Google Map reloaded with locale: $currentLocale");
               },
 
               initialCameraPosition: CameraPosition(
                 target:
                     homeMapController.userLocation.value ??
-                    homeMapController.defaultLocation.value ??
                     LatLng(22.7196, 75.8577),
                 zoom: homeMapController.zoom.value,
               ),

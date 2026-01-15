@@ -461,7 +461,7 @@ class _MapScreenState extends State<MapScreen> {
                                     mapController.requestLocationPermission(
                                       context: context,
                                     );
-                                    mapController.animateToUserLocation();
+                                    mapController.animateToUserLocation();                                    
                                   },
                                   icon: Icon(Icons.my_location),
                                   tooltip: AppStrings.myLocation(context),

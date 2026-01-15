@@ -319,6 +319,12 @@ class MapController extends GetxController {
           CameraPosition(target: userLocation.value!, zoom: 15),
         ),
       );
+      _upsertLocationMarker(
+        markerId: 'pickup_location',
+        position: userLocation.value!,
+        hue: BitmapDescriptor.hueBlue,
+        title: 'Start',
+      );
     } catch (e) {
       debugPrint('Error animating to user location: $e');
     }
@@ -496,15 +502,15 @@ class MapController extends GetxController {
     showRoutesInHomeScreen.value = false;
     isEditingFromHome.value = false;
 
-    // polylines.clear();
+    polylines.clear();
     incidentPolylines.clear();
     incidentCircles.clear();
-    // locationMarkers.clear();
+    locationMarkers.clear();
 
-    // polylines.refresh();
+    polylines.refresh();
     incidentPolylines.refresh();
     incidentCircles.refresh();
-    // locationMarkers.refresh();
+    locationMarkers.refresh();
 
     basePolylines.clear();
     routePoints.clear();
@@ -1124,7 +1130,7 @@ class MapController extends GetxController {
   @visibleForTesting
   Future<BitmapDescriptor> getAssetBitmapDescriptor(String assetName) {
     return BitmapDescriptor.asset(
-      const ImageConfiguration(size: Size(20, 20)),
+      const ImageConfiguration(size: Size(36, 36)),
       assetName,
       bitmapScaling: MapBitmapScaling.auto,
     );
