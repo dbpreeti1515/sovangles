@@ -34,7 +34,6 @@ class _ChatListScreenState extends State<ChatListScreen> {
     super.initState();
     _loadUserId();
     controller.getChatRequest('pending');
-    // controller.getChatRequest('active');
   }
 
   Future<void> _loadUserId() async {
@@ -297,7 +296,11 @@ class _ChatListScreenState extends State<ChatListScreen> {
                         return ChatTile(
                           participant: appointedUser,
                           isRequestList: true,
-                          buttonText: AppStrings.acceptChat(context),
+                          buttonText:
+                              chatIndex?.requestorId ==
+                                  loggedInUserId.toString()
+                              ? AppStrings.pending(context)
+                              : AppStrings.acceptChat(context),
                           message:
                               controller
                                   .pendingChatListModel
@@ -305,22 +308,26 @@ class _ChatListScreenState extends State<ChatListScreen> {
                                   ?.data[index]
                                   .lastMessage ??
                               '',
-                          onTap: () {
-                            if (appointedUser?.userId != null &&
-                                chatIndex?.chatRoomId != null) {
-                              chatService.acceptChat(
-                                appointedUser!.userId!,
-                                chatIndex!.chatRoomId!,
-                              );
-                              context.push(
-                                AppConstants.chatScreenRoute,
-                                extra: {
-                                  'chatId': chatIndex.chatRoomId!,
-                                  'appointedUser': appointedUser,
+                          onTap:
+                              chatIndex?.requestorId ==
+                                  loggedInUserId.toString()
+                              ? () {}
+                              : () {
+                                  if (appointedUser?.userId != null &&
+                                      chatIndex?.chatRoomId != null) {
+                                    chatService.acceptChat(
+                                      appointedUser!.userId!,
+                                      chatIndex!.chatRoomId!,
+                                    );
+                                    context.push(
+                                      AppConstants.chatScreenRoute,
+                                      extra: {
+                                        'chatId': chatIndex.chatRoomId!,
+                                        'appointedUser': appointedUser,
+                                      },
+                                    );
+                                  }
                                 },
-                              );
-                            }
-                          },
                         );
                       },
                     ),

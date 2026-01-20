@@ -93,13 +93,7 @@ Future<void> main() async {
   timeago.setLocaleMessages('fr', timeago.FrMessages());
   timeago.setLocaleMessages('es', timeago.EsMessages());
 
-  runApp(
-    // DevicePreview(
-    //   builder: (context) {
-    MyApp(applocale: appLocale),
-    //   },
-    // ),
-  );
+  runApp(MyApp(applocale: appLocale));
 }
 
 class MyApp extends StatefulWidget {

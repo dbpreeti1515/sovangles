@@ -13,8 +13,8 @@ class ChatTile extends StatelessWidget {
   final Participants? participant;
   final String? message;
   final String? buttonText;
-
   final void Function()? onTap;
+
   const ChatTile({
     super.key,
     this.message,

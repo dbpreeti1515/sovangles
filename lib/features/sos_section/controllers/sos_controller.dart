@@ -258,23 +258,12 @@ class SosController extends GetxController {
           });
         }
 
-        // Refresh the latest SOS meta (including createdAt) so UI like
-        // the "alert sent" dialog shows the up‑to‑date time without
-        // requiring an app restart.
         await getEmergencyAlertStatus();
-
-        // Fluttertoast.showToast(msg: response['message'] ?? '');
       }
     } catch (e, stackTrace) {
       log('error: $e');
       log('stackTrace: $stackTrace');
 
-      // final errorContext = ContextHelper.getSafeContext(context);
-      if (context != null) {
-        showToast(e.toString().replaceAll("Error during communication", ''));
-      }
-
-      // Try to close dialog if context is available
       if (context != null && context.mounted) {
         try {
           context.pop();
@@ -309,11 +298,8 @@ class SosController extends GetxController {
 
         if (context.mounted) {
           try {
-            // First, close the bottom sheet (if still open)
             context.pop();
 
-            // Then close the main dialog from sendEmergencyAlert
-            // Use root navigator since the dialog was shown with useRootNavigator: true
             Future.delayed(const Duration(milliseconds: 150), () {
               if (context.mounted) {
                 try {

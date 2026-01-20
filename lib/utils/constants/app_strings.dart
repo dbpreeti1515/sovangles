@@ -26,6 +26,7 @@ class AppStrings {
   static String at(BuildContext context) => _translate(context, 'at');
   static String saveChanges(BuildContext context) =>
       _translate(context, 'saveChanges');
+  static String pending(BuildContext context) => _translate(context, 'pending');
 
   // --- Bottom Bar & Home Screen ---
   static String home(BuildContext context) => _translate(context, 'home');
