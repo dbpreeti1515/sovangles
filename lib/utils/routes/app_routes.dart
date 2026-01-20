@@ -140,8 +140,16 @@ class AppRoutes {
       // Change Password route
       GoRoute(
         path: AppConstants.createPasswordRoute,
-        pageBuilder: (context, state) =>
-            _buildTransitionPage(context, state, CreatePasswordScreen()),
+        pageBuilder: (context, state) { 
+          final data = state.extra as Map<String, dynamic>;
+          final phonenumber = data['phoneNumber'] as String;
+
+          return _buildTransitionPage(
+            context,
+            state,
+            CreatePasswordScreen(phoneNumber: phonenumber),
+          );
+        },
       ),
       // Location Access route
       GoRoute(

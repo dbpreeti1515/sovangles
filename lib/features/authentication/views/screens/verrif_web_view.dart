@@ -21,7 +21,7 @@ class VeriffWebViewScreen extends StatefulWidget {
 class _VeriffWebViewScreenState extends State<VeriffWebViewScreen> {
   bool _isLoading = true;
   StreamSubscription? _subscription;
-  final CurrentUserController controller = Get.find<CurrentUserController>();
+  final CurrentUserController controller = Get.put(CurrentUserController());
   @override
   void initState() {
     super.initState();

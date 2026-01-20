@@ -23,6 +23,8 @@ class ForgotPasswordController extends GetxController {
     initialValue: const PhoneNumber(isoCode: IsoCode.ES, nsn: ''),
   );
 
+final RxString phoneNumber = ''.obs;
+
   // ---------------------Variables---------------------
   final RxBool obscurePassword = true.obs;
   final RxBool obscureConfirmPassword = true.obs;
@@ -78,7 +80,7 @@ class ForgotPasswordController extends GetxController {
       context.loaderOverlay.show();
       final body = {
         "phoneNo":
-            "+${phoneController.value.countryCode}${phoneController.value.nsn}",
+            "${phoneNumber}",
         "newPassword": passwordController.text,
       };
       final response = await authRepo.createPassword(body);
@@ -106,5 +108,6 @@ class ForgotPasswordController extends GetxController {
     passwordController.clear();
     confirmPasswordController.clear();
     phoneController.value = const PhoneNumber(isoCode: IsoCode.ES, nsn: '');
+    phoneNumber.value = '';
   }
 }

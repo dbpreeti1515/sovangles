@@ -11,14 +11,15 @@ import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:sovangels/utils/validators/validators.dart';
 
 class CreatePasswordScreen extends StatelessWidget {
-  CreatePasswordScreen({super.key});
+  final phoneNumber;
+  CreatePasswordScreen({super.key, this.phoneNumber});
 
-  final ForgotPasswordController controller = Get.put(
-    ForgotPasswordController(),
-  );
+  final ForgotPasswordController controller = Get.find();
+
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
   @override
   Widget build(BuildContext context) {
+    controller.phoneNumber.value = phoneNumber;
     final appSizer = AppSizer(context);
     return Form(
       key: formKey,

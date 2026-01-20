@@ -288,6 +288,35 @@ class ChooseLocationMapScreen extends StatelessWidget {
                       );
                     }),
 
+                    Obx(() {
+                      if (!controller.isLocationInCountry.value &&
+                          controller.selectedAddress.value.isNotEmpty) {
+                        return Padding(
+                          padding: EdgeInsets.only(top: sizer.h(8)),
+                          child: Row(
+                            children: [
+                              Icon(
+                                Icons.warning_amber_rounded,
+                                color: AppColors.red,
+                                size: sizer.w(16),
+                              ),
+                              SizedBox(width: sizer.w(8)),
+                              Expanded(
+                                child: AppText(
+                                  text:
+                                      'Location outside your current country is not allowed.',
+                                  fontSize: sizer.w(12),
+                                  fontWeight: FontWeight.w400,
+                                  color: AppColors.red,
+                                ),
+                              ),
+                            ],
+                          ),
+                        );
+                      }
+                      return const SizedBox.shrink();
+                    }),
+
                     SizedBox(height: sizer.h(16)),
 
                     // Confirm button

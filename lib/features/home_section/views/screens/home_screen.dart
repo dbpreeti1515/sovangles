@@ -308,6 +308,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       onTap: () {
                         // Set editing flag when navigating to map screen
                         routeMapController.isEditingFromHome.value = true;
+                        routeMapController.showRoutesInHomeScreen.value = false;
                         context.push(AppConstants.mapRoute);
                       },
                       child: Container(
