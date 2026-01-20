@@ -140,7 +140,10 @@ class VerifyOtpController extends GetxController {
       final response = await authRepo.verifyForgotPasswordOtp(body);
       final model = VerifyOtpModel.fromJson(response);
       if (model.status == true) {
-        context.go(AppConstants.createPasswordRoute);
+      final extra = {
+        "phoneNumber": phoneNumber,
+      };
+        context.go(AppConstants.createPasswordRoute, extra: extra);
         showToast(model.message);
         otpController.clear();
       } else {

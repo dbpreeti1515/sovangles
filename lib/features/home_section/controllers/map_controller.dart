@@ -136,10 +136,12 @@ class MapController extends GetxController {
   final Map<String, int> routeIncidentCounts =
       {}; // Incident counts per route ID
 
+  final RxList<String> currentCountries = <String>[].obs;
+
   // Travel mode selection
   // final Rx<TravelMode> selectedTravelMode = TravelMode.twoWheeler.obs;
-  final Rx<TravelMode?> selectedVehicle = Rx<TravelMode?>(null);
-  final Rx<TravelMode?> routeVehicle = Rx<TravelMode?>(null);
+  final Rx<TravelMode?> selectedVehicle = Rx<TravelMode?>(TravelMode.walking);
+  final Rx<TravelMode?> routeVehicle = Rx<TravelMode?>(TravelMode.walking);
 
   // Getter to check if routes are available
   bool get hasRoutes => basePolylines.isNotEmpty;
@@ -276,6 +278,11 @@ class MapController extends GetxController {
         final address =
             "${place.street}, ${place.subLocality}, ${place.locality}";
         pickupController.text = address;
+
+        if (place.isoCountryCode != null && place.isoCountryCode!.isNotEmpty) {
+          currentCountries.value = [place.isoCountryCode ?? ''];
+          log("Current country set to: ${place.isoCountryCode}");
+        }
       }
     } catch (e) {
       debugPrint('Error reverse geocoding: $e');
@@ -680,7 +687,7 @@ class MapController extends GetxController {
       routeDuration.value = details['duration']!;
 
       /// ⭐ VERY IMPORTANT
-      showRoutesInHomeScreen.value = true;
+      //showRoutesInHomeScreen.value = true;
 
       /// Initial draw (routes only)
       _rebuildPolylineSet();
@@ -865,7 +872,6 @@ class MapController extends GetxController {
             width: isSelected ? 7 : 5,
             color: isSelected ? AppColors.blueText1 : AppColors.goldenAmber,
             zIndex: isSelected ? 3 : 1,
-            patterns: patterns,
             consumeTapEvents: false,
             onTap: () => selectRoute(id),
           ),

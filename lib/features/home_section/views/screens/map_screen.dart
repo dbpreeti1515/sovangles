@@ -92,7 +92,7 @@ class _MapScreenState extends State<MapScreen> {
       // Small delay to ensure location is set from autocomplete
       Future.delayed(const Duration(milliseconds: 500), () {
         if (mounted && mapController.destinationLocation.value != null) {
-          // mapController.getAllRoutes();
+          mapController.getAllRoutes(context);
         }
       });
     }
@@ -329,6 +329,7 @@ class _MapScreenState extends State<MapScreen> {
                                       .appLocale
                                       .value
                                       .languageCode,
+                                  countries: mapController.currentCountries,
                                   boxDecoration: BoxDecoration(),
                                   textEditingController:
                                       mapController.pickupController,
@@ -416,7 +417,7 @@ class _MapScreenState extends State<MapScreen> {
                                     } else {
                                       // If destination is already set, trigger route search
                                       FocusScope.of(context).unfocus();
-                                      // mapController.getAllRoutes();
+                                      mapController.getAllRoutes(context);
                                     }
                                   },
                                   itemClick: (dynamic prediction) {
@@ -479,10 +480,12 @@ class _MapScreenState extends State<MapScreen> {
                               Expanded(
                                 child: GooglePlaceAutoCompleteTextField(
                                   boxDecoration: BoxDecoration(),
+
                                   language: languageController
                                       .appLocale
                                       .value
                                       .languageCode,
+                                  countries: mapController.currentCountries,
                                   focusNode: mapController.destinationFocusNode,
                                   textInputAction: TextInputAction.search,
                                   textEditingController:
@@ -557,17 +560,16 @@ class _MapScreenState extends State<MapScreen> {
                                     );
                                     // Trigger route search when destination is selected
                                     FocusScope.of(context).unfocus();
-                                    // mapController.getAllRoutes();
+                                    mapController.getAllRoutes(context);
                                   },
-                                  itemClick: (dynamic prediction) {
+                                  itemClick: (dynamic prediction) async {
                                     mapController.destinationController.text =
                                         prediction.description!;
+
                                     mapController.pickupFocusNode.unfocus();
                                     mapController.destinationFocusNode
                                         .unfocus();
                                     FocusScope.of(context).unfocus();
-                                    // Trigger route search
-                                    // mapController.getAllRoutes();
                                   },
                                 ),
                               ),

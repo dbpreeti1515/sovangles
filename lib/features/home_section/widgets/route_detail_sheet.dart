@@ -26,7 +26,7 @@ Widget buildRouteDetailsBottomSheet(
       alignment: Alignment.bottomCenter,
       child: Obx(() {
         final bool hasRoutes = mapController.basePolylines.isNotEmpty;
-        final bool canStart = mapController.canPressStart;
+        // final bool canStart = mapController.canPressStart;
 
         final bool showRealTime =
             mapController.realTimeDistance.value.isNotEmpty &&
@@ -36,14 +36,14 @@ Widget buildRouteDetailsBottomSheet(
             mapController.routeDistance.value.isNotEmpty &&
             mapController.routeDuration.value.isNotEmpty;
 
-        final double initialSize = hasRoutes ? 0.3 : 0.12;
+        final double initialSize = hasRoutes ? 0.3 : 0.15;
 
         return SizedBox(
           height: screenHeight,
           child: DraggableScrollableSheet(
             controller: sheetController,
             initialChildSize: initialSize,
-            minChildSize: 0.12,
+            minChildSize: 0.15,
             maxChildSize: 0.37,
             expand: false,
             builder: (context, scrollController) {
@@ -64,6 +64,7 @@ Widget buildRouteDetailsBottomSheet(
                 ),
                 child: SafeArea(
                   top: false,
+                  bottom: true,
                   child: Column(
                     children: [
                       /// Drag handle
@@ -97,11 +98,11 @@ Widget buildRouteDetailsBottomSheet(
                                       mapController
                                           .showRoutesInHomeScreen
                                           .value;
-                                  final bool isEditing =
-                                      mapController.isEditingFromHome.value;
+                                  // final bool isEditing =
+                                  //     mapController.isEditingFromHome.value;
 
                                   // Hide only if routes are active in home AND not editing
-                                  if (isRoutesActiveInHome && !isEditing) {
+                                  if (isRoutesActiveInHome) {
                                     return const SizedBox.shrink();
                                   }
 
@@ -120,11 +121,14 @@ Widget buildRouteDetailsBottomSheet(
                                                     .selectedVehicle
                                                     .value ==
                                                 TravelMode.twoWheeler,
-                                            onTap: () {
+                                            onTap: () async {
                                               mapController
                                                       .selectedVehicle
                                                       .value =
                                                   TravelMode.twoWheeler;
+                                              await mapController.getAllRoutes(
+                                                context,
+                                              );
                                             },
                                           ),
                                           _buildCompactTravelModeButton(
@@ -136,11 +140,14 @@ Widget buildRouteDetailsBottomSheet(
                                                     .selectedVehicle
                                                     .value ==
                                                 TravelMode.walking,
-                                            onTap: () {
+                                            onTap: () async {
                                               mapController
                                                       .selectedVehicle
                                                       .value =
                                                   TravelMode.walking;
+                                              await mapController.getAllRoutes(
+                                                context,
+                                              );
                                             },
                                           ),
 
@@ -153,43 +160,36 @@ Widget buildRouteDetailsBottomSheet(
                                             return Expanded(
                                               child: AppButton(
                                                 text: AppStrings.start(context),
-                                                onPressed: canStart
-                                                    ? () async {
-                                                      
-                                                        mapController
-                                                                .userPressedStart
-                                                                .value =
-                                                            true;
+                                                onPressed: () async {
+                                                  mapController
+                                                          .userPressedStart
+                                                          .value =
+                                                      true;
 
-                                                        await mapController
-                                                            .getAllRoutes(
-                                                              context,
-                                                            );
+                                                  // await mapController
+                                                  //     .getAllRoutes(context);
 
-                                                        // Set flag to show routes in home screen
-                                                        mapController
-                                                                .showRoutesInHomeScreen
-                                                                .value =
-                                                            true;
+                                                  // Set flag to show routes in home screen
+                                                  mapController
+                                                          .showRoutesInHomeScreen
+                                                          .value =
+                                                      true;
 
-                                                        // Reset editing flag
-                                                        mapController
-                                                                .isEditingFromHome
-                                                                .value =
-                                                            false;
+                                                  // Reset editing flag
+                                                  mapController
+                                                          .isEditingFromHome
+                                                          .value =
+                                                      false;
 
-                                                        // Navigate to home screen
-                                                        if (context.mounted) {
-                                                          context.go(
-                                                            AppConstants
-                                                                .bottomBarRoute,
-                                                          );
-                                                        }
-                                                      }
-                                                    : null,
-                                                color: canStart
-                                                    ? AppColors.primary
-                                                    : AppColors.grey2,
+                                                  // Navigate to home screen
+                                                  if (context.mounted) {
+                                                    context.go(
+                                                      AppConstants
+                                                          .bottomBarRoute,
+                                                    );
+                                                  }
+                                                },
+                                                color: AppColors.primary,
                                                 textColor: AppColors.white,
                                                 fontSize: currentLocale == 'en'
                                                     ? sizer.w(14)
@@ -215,33 +215,36 @@ Widget buildRouteDetailsBottomSheet(
                                     return SingleChildScrollView(
                                       scrollDirection: Axis.horizontal,
                                       child: Row(
-                                        children: mapController.availableRouteIds
+                                        children: mapController
+                                            .availableRouteIds
                                             .map((id) {
-                                              final details =
-                                                  mapController.routeDetails[id];
+                                              final details = mapController
+                                                  .routeDetails[id];
                                               final isSelected =
                                                   selectedId == id;
 
-                                              final labelText = (details?['label']
+                                              final labelText =
+                                                  (details?['label']
                                                           ?.toString()
                                                           .trim()
                                                           .isNotEmpty ??
                                                       false)
                                                   ? details!['label']!
-                                                  : (id == mapController
-                                                          .availableRouteIds
-                                                          .first
-                                                      ? 'Fastest'
-                                                      : 'Balanced');
+                                                  : (id ==
+                                                            mapController
+                                                                .availableRouteIds
+                                                                .first
+                                                        ? 'Fastest'
+                                                        : 'Balanced');
 
                                               final durationText =
                                                   (details?['duration']
-                                                              ?.toString()
-                                                              .trim()
-                                                              .isNotEmpty ??
-                                                          false)
-                                                      ? details!['duration']!
-                                                      : '';
+                                                          ?.toString()
+                                                          .trim()
+                                                          .isNotEmpty ??
+                                                      false)
+                                                  ? details!['duration']!
+                                                  : '';
 
                                               return Padding(
                                                 padding: EdgeInsets.only(
@@ -249,8 +252,10 @@ Widget buildRouteDetailsBottomSheet(
                                                 ),
                                                 child: ChoiceChip(
                                                   selected: isSelected,
-                                                  onSelected: (_) => mapController
-                                                      .selectRoute(id),
+                                                  onSelected: (_) =>
+                                                      mapController.selectRoute(
+                                                        id,
+                                                      ),
                                                   selectedColor:
                                                       AppColors.primary,
                                                   backgroundColor:
