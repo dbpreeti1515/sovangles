@@ -160,36 +160,41 @@ Widget buildRouteDetailsBottomSheet(
                                             return Expanded(
                                               child: AppButton(
                                                 text: AppStrings.start(context),
-                                                onPressed: () async {
-                                                  mapController
-                                                          .userPressedStart
-                                                          .value =
-                                                      true;
+                                                onPressed:
+                                                    mapController
+                                                        .isRouteLoading
+                                                        .value
+                                                    ? null
+                                                    : () async {
+                                                        mapController
+                                                                .userPressedStart
+                                                                .value =
+                                                            true;
 
-                                                  // await mapController
-                                                  //     .getAllRoutes(context);
+                                                        mapController
+                                                                .showRoutesInHomeScreen
+                                                                .value =
+                                                            true;
 
-                                                  // Set flag to show routes in home screen
-                                                  mapController
-                                                          .showRoutesInHomeScreen
-                                                          .value =
-                                                      true;
+                                                        mapController
+                                                                .isEditingFromHome
+                                                                .value =
+                                                            false;
 
-                                                  // Reset editing flag
-                                                  mapController
-                                                          .isEditingFromHome
-                                                          .value =
-                                                      false;
-
-                                                  // Navigate to home screen
-                                                  if (context.mounted) {
-                                                    context.go(
-                                                      AppConstants
-                                                          .bottomBarRoute,
-                                                    );
-                                                  }
-                                                },
-                                                color: AppColors.primary,
+                                                        // Navigate to home screen
+                                                        if (context.mounted) {
+                                                          context.go(
+                                                            AppConstants
+                                                                .bottomBarRoute,
+                                                          );
+                                                        }
+                                                      },
+                                                color:
+                                                    mapController
+                                                        .isRouteLoading
+                                                        .value
+                                                    ? AppColors.greyText4
+                                                    : AppColors.primary,
                                                 textColor: AppColors.white,
                                                 fontSize: currentLocale == 'en'
                                                     ? sizer.w(14)

@@ -386,6 +386,7 @@ class _MapScreenState extends State<MapScreen> {
                                                   color: AppColors.blackText,
                                                   fontSize: sizer.w(13),
                                                   fontWeight: FontWeight.w500,
+                                                  maxLines: 3,
                                                 ),
                                               ),
                                             ],
@@ -435,7 +436,6 @@ class _MapScreenState extends State<MapScreen> {
                                       mapController.destinationFocusNode
                                           .unfocus();
                                       FocusScope.of(context).unfocus();
-                                      // mapController.getAllRoutes();
                                     }
                                   },
                                 ),
@@ -450,12 +450,20 @@ class _MapScreenState extends State<MapScreen> {
                               SizedBox(
                                 width: sizer.w(40),
                                 child: IconButton(
-                                  onPressed: () {
-                                    // mapController.pickupController.clear();
-                                    mapController.requestLocationPermission(
-                                      context: context,
-                                    );
+                                  onPressed: () async {
+                                    await mapController
+                                        .requestLocationPermission(
+                                          context: context,
+                                          forceUpdate: true,
+                                        );
                                     mapController.animateToUserLocation();
+
+                                    if (mapController
+                                            .destinationLocation
+                                            .value !=
+                                        null) {
+                                      mapController.getAllRoutes(context);
+                                    }
                                   },
                                   icon: Icon(Icons.my_location),
                                   tooltip: AppStrings.myLocation(context),
@@ -480,7 +488,6 @@ class _MapScreenState extends State<MapScreen> {
                               Expanded(
                                 child: GooglePlaceAutoCompleteTextField(
                                   boxDecoration: BoxDecoration(),
-
                                   language: languageController
                                       .appLocale
                                       .value
@@ -542,6 +549,7 @@ class _MapScreenState extends State<MapScreen> {
                                                   color: AppColors.blackText,
                                                   fontSize: sizer.w(13),
                                                   fontWeight: FontWeight.w500,
+                                                  maxLines: 4,
                                                 ),
                                               ),
                                             ],

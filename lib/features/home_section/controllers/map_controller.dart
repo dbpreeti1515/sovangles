@@ -201,11 +201,14 @@ class MapController extends GetxController {
   }
 
   // location permission
-  Future<void> requestLocationPermission({BuildContext? context}) async {
+  Future<void> requestLocationPermission({
+    BuildContext? context,
+    bool forceUpdate = false,
+  }) async {
     try {
       final status = await requestPermission();
       if (status.isGranted) {
-        await _getCurrentLocation();
+        await _getCurrentLocation(forceUpdate: forceUpdate);
       } else {
         if (context != null) {
           showToast(AppStrings.locationPermissionRequired(context));
@@ -220,7 +223,7 @@ class MapController extends GetxController {
   }
 
   // get current location
-  Future<void> _getCurrentLocation() async {
+  Future<void> _getCurrentLocation({bool forceUpdate = false}) async {
     try {
       isLoading.value = true;
 
@@ -229,10 +232,18 @@ class MapController extends GetxController {
       final latLng = LatLng(position.latitude, position.longitude);
       userLocation.value = latLng;
 
-      await _setCurrentAddress(latLng); // for prefilled location
+      await _setCurrentAddress(
+        latLng,
+        forceUpdate: forceUpdate,
+      ); // for prefilled location
 
       // Set pickup location if not already set
-      _ensurePickupDefaults(latLng);
+      _ensurePickupDefaults(latLng, forceUpdate: forceUpdate);
+
+      // Auto-calculate routes if both locations are ready
+      if (canSearchRoute) {
+        getAllRoutes();
+      }
 
       // Auto-start tracking if routes are available
       if (selectedRouteId.value.isNotEmpty &&
@@ -247,10 +258,18 @@ class MapController extends GetxController {
       final latLng = defaultLocation;
       userLocation.value = latLng;
 
-      await _setCurrentAddress(latLng); // for prefilled location
+      await _setCurrentAddress(
+        latLng,
+        forceUpdate: forceUpdate,
+      ); // for prefilled location
 
       // Set pickup location if not already set
-      _ensurePickupDefaults(latLng);
+      _ensurePickupDefaults(latLng, forceUpdate: forceUpdate);
+
+      // Auto-calculate routes if both locations are ready
+      if (canSearchRoute) {
+        getAllRoutes();
+      }
 
       // Auto-start tracking if routes are available
       if (selectedRouteId.value.isNotEmpty &&
@@ -266,7 +285,10 @@ class MapController extends GetxController {
   }
 
   // set current address into textfield
-  Future<void> _setCurrentAddress(LatLng position) async {
+  Future<void> _setCurrentAddress(
+    LatLng position, {
+    bool forceUpdate = false,
+  }) async {
     try {
       final placemarks = await getPlacemarks(
         position.latitude,
@@ -277,7 +299,10 @@ class MapController extends GetxController {
         final place = placemarks.first;
         final address =
             "${place.street}, ${place.subLocality}, ${place.locality}";
-        pickupController.text = address;
+
+        if (forceUpdate || pickupController.text.trim().isEmpty) {
+          pickupController.text = address;
+        }
 
         if (place.isoCountryCode != null && place.isoCountryCode!.isNotEmpty) {
           currentCountries.value = [place.isoCountryCode ?? ''];
@@ -290,8 +315,8 @@ class MapController extends GetxController {
   }
 
   /// Sets pickup location to current position if not already set
-  void _ensurePickupDefaults(LatLng position) {
-    if (pickupLocation.value != null) return;
+  void _ensurePickupDefaults(LatLng position, {bool forceUpdate = false}) {
+    if (!forceUpdate && pickupLocation.value != null) return;
 
     pickupLocation.value = position;
     _upsertLocationMarker(
@@ -512,7 +537,18 @@ class MapController extends GetxController {
     polylines.clear();
     incidentPolylines.clear();
     incidentCircles.clear();
-    locationMarkers.clear();
+
+    // Selectively remove markers instead of clearing all
+    locationMarkers.removeWhere((marker) {
+      final id = marker.markerId.value;
+      if (id == 'pickup_location') {
+        return pickupLocation.value == null;
+      }
+      if (id == 'destination_location') {
+        return destinationLocation.value == null;
+      }
+      return true; // Remove route-specific incident markers
+    });
 
     polylines.refresh();
     incidentPolylines.refresh();
@@ -554,14 +590,20 @@ class MapController extends GetxController {
   }
 
   // get all possible routes
-  Future<void> getAllRoutes(BuildContext context) async {
+  Future<void> getAllRoutes([BuildContext? context]) async {
+    final effectiveContext = context ?? Get.context;
+
     if (pickupLocation.value == null ||
         destinationLocation.value == null ||
         pickupController.text.trim().isEmpty ||
         destinationController.text.trim().isEmpty) {
-      Fluttertoast.showToast(
-        msg: AppStrings.pleaseSelectBothPickupAndDestinationLocations(context),
-      );
+      if (effectiveContext != null) {
+        Fluttertoast.showToast(
+          msg: AppStrings.pleaseSelectBothPickupAndDestinationLocations(
+            effectiveContext,
+          ),
+        );
+      }
       return;
     }
 
@@ -606,9 +648,13 @@ class MapController extends GetxController {
 
       final List routes = data['routes'] ?? [];
       if (routes.isEmpty) {
-        Fluttertoast.showToast(
-          msg: AppStrings.noRoutesFoundBetweenSelectedLocations(context),
-        );
+        if (effectiveContext != null) {
+          Fluttertoast.showToast(
+            msg: AppStrings.noRoutesFoundBetweenSelectedLocations(
+              effectiveContext,
+            ),
+          );
+        }
         return;
       }
 
@@ -722,7 +768,11 @@ class MapController extends GetxController {
       }
     } catch (e) {
       debugPrint('Error fetching routes: $e');
-      Fluttertoast.showToast(msg: AppStrings.failedToFetchRoutes(context));
+      if (effectiveContext != null) {
+        Fluttertoast.showToast(
+          msg: AppStrings.failedToFetchRoutes(effectiveContext),
+        );
+      }
     } finally {
       isRouteLoading.value = false;
     }
@@ -846,15 +896,10 @@ class MapController extends GetxController {
   // check if a route is currently selected
   bool isRouteSelected(String routeId) => selectedRouteId.value == routeId;
 
-  // change color of selected route with progress tracking
   void _rebuildPolylineSet() {
     final Set<Polyline> newPolylines = {};
 
-    // Determine pattern based on ROUTE vehicle (not selected vehicle)
-    final bool isWalking = routeVehicle.value == TravelMode.walking;
-    final List<PatternItem> patterns = isWalking
-        ? [PatternItem.dash(20), PatternItem.gap(10)]
-        : const <PatternItem>[];
+    final List<PatternItem> patterns = const <PatternItem>[];
 
     // 1️⃣ BASE ROUTES
     basePolylines.forEach((id, route) {

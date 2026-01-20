@@ -340,6 +340,7 @@
   "logoutBlockedDueToActiveAlert": "You can’t log out while an alert is active.\nPlease end the alert first to continue.",
   "gotIt": "Got it",
   "deleteAccountUnavailable": "Delete Account Unavailable",
+  "pending": "Pending",
   "deleteAccountBlockedDueToActiveAlert": "You can’t delete your account while an alert is active.\nPlease end the alert first to continue.",
   "writeYourMessageHere": "Write your message here",
   "maxImageLimitReached": "You can upload a maximum of 3 images.",
@@ -370,9 +371,8 @@
   "tooManyStopsWereAddedToThisRoute": "Too many stops were added to this route.",
   "alertIsActiveRouteSearchIsDisabled": "Alert is active. Route search is disabled.",
   "pressAgainToExit": "Press again to exit",
-   "editLocations": "Edit locations",
+  "editLocations": "Edit locations",
   "start": "Start",
   "destination": "Destination",
   "rejected": "Rejected"
-
 }

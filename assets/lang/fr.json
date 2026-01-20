@@ -18,6 +18,7 @@
     "reports": "Rapports",
     "profile": "Profil",
     "createYourAccount": "Créez votre compte",
+    "pending": "En attente",
     "signupDesc": "Commencez votre voyage vers des trajets plus sûrs et des alertes instantanées.",
     "fullName": "Nom complet",
     "enterFullName": "Saisissez le nom complet",
@@ -369,7 +370,7 @@
     "tooManyStopsWereAddedToThisRoute": "Trop d’arrêts ont été ajoutés à cet itinéraire.",
     "alertIsActiveRouteSearchIsDisabled": "L’alerte est active. La recherche d’itinéraire est désactivée.",
     "pressAgainToExit": "Appuyez à nouveau pour quitter",
-   "editLocations": "Modifier les emplacements",
+    "editLocations": "Modifier les emplacements",
     "start": "Commencer",
     "destination": "Destination",
     "rejected": "Rejeté"
