@@ -9,6 +9,7 @@ import 'package:get/get.dart';
 import 'package:google_places_flutter/model/prediction.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:sovangels/features/home_section/controllers/map_controller.dart';
 import 'package:sovangels/features/report_section/models/location_data.dart';
 
 class SelectLocationController extends GetxController {
@@ -24,9 +25,28 @@ class SelectLocationController extends GetxController {
   final Rx<LatLng?> _userLocation = Rx<LatLng?>(null);
   final Rx<LatLng> _initialPosition = Rx<LatLng>(const LatLng(0, 0));
   final RxList<Prediction> predictions = <Prediction>[].obs;
+  final RxList<String> currentCountries = <String>[].obs;
 
   LatLng? get userLocation => _userLocation.value;
   LatLng get initialPosition => _initialPosition.value;
+
+  @override
+  void onInit() {
+    super.onInit();
+    _syncWithMapController();
+  }
+
+  void _syncWithMapController() {
+    if (Get.isRegistered<MapController>()) {
+      final mapCtrl = Get.find<MapController>();
+      if (mapCtrl.currentCountries.isNotEmpty) {
+        currentCountries.value = List<String>.from(mapCtrl.currentCountries);
+        log(
+          "Synced current countries from MapController: ${currentCountries.join(', ')}",
+        );
+      }
+    }
+  }
 
   @override
   void onClose() {
@@ -84,6 +104,10 @@ class SelectLocationController extends GetxController {
         return;
       }
 
+      final String countryFilter = currentCountries.isNotEmpty
+          ? "&components=country:${currentCountries.join('|country:')}"
+          : "";
+
       final String url = metroOnly
           // 🚇 METRO / TRANSIT STATIONS ONLY
           ? "https://maps.googleapis.com/maps/api/place/autocomplete/json"
@@ -91,12 +115,13 @@ class SelectLocationController extends GetxController {
                 "&key=$apiKey"
                 "&types=transit_station"
                 "&keyword=metro"
-                "&components=country:in"
+                "$countryFilter"
           // 🌍 GENERAL PLACES
           : "https://maps.googleapis.com/maps/api/place/autocomplete/json"
                 "?input=$input"
                 "&key=$apiKey"
-                "&types=geocode|establishment";
+                "&types=geocode|establishment"
+                "$countryFilter";
 
       final response = await dio.get(url);
 
@@ -167,6 +192,15 @@ class SelectLocationController extends GetxController {
       if (placemarks.isEmpty) return null;
 
       final place = placemarks.first;
+
+      // Update current country if found
+      if (place.isoCountryCode != null && place.isoCountryCode!.isNotEmpty) {
+        if (!currentCountries.contains(place.isoCountryCode!)) {
+          currentCountries.add(place.isoCountryCode!);
+          log("Added new country to filter: ${place.isoCountryCode}");
+        }
+      }
+
       final address = [
         if (place.street?.isNotEmpty == true) place.street!,
         if (place.subLocality?.isNotEmpty == true) place.subLocality!,

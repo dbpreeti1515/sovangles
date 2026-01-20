@@ -183,7 +183,6 @@ class _MapScreenState extends State<MapScreen> {
 
               return SafeArea(
                 top: false,
-                bottom: false,
                 child: GoogleMap(
                   onMapCreated: (controller) {
                     mapController.setMapController(controller);
