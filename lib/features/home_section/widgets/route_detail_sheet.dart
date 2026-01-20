@@ -64,7 +64,7 @@ Widget buildRouteDetailsBottomSheet(
                 ),
                 child: SafeArea(
                   top: false,
-                  bottom: true,
+                  // bottom: true,
                   child: Column(
                     children: [
                       /// Drag handle
