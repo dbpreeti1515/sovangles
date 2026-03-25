@@ -847,4 +847,14 @@ class AppStrings {
   static String start(BuildContext context) => _translate(context, 'start');
   static String destination(BuildContext context) =>
       _translate(context, 'destination');
+  static String noProfileData(BuildContext context) =>
+      _translate(context, 'noProfileData');
+  static String unableToLoadProfileInformation(BuildContext context) =>
+      _translate(context, 'unableToLoadProfileInformation');
+  static String memberSince(BuildContext context) =>
+      _translate(context, 'memberSince');
+  static String sosHasBeenCancelled(BuildContext context) =>
+      _translate(context, 'sosHasBeenCancelled');
+  static String chatHasEnded(BuildContext context) =>
+      _translate(context, 'chatHasEnded');
 }

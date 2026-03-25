@@ -82,4 +82,5 @@ class AppSvgs {
   static const String historyIcon = '$svgURL/history.svg';
   static const String chooseOnMapIcon = '$svgURL/choose_on_map.svg';
   static const String currentLocation = '$svgURL/current_location.svg';
+  static const String veriffId = '$svgURL/veriff_id.svg';
 }

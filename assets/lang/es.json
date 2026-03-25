@@ -374,5 +374,10 @@
     "editLocations": "Editar ubicaciones",
     "start": "Comenzar",
     "destination": "Destino",
-    "rejected": "Rechazado"
+    "rejected": "Rechazado",
+    "noProfileData": "No hay datos de perfil",
+    "unableToLoadProfileInformation": "No se pudo cargar la información del perfil",
+    "memberSince": "Miembro desde",
+    "sosHasBeenCancelled": "El SOS ha sido cancelado",
+    "chatHasEnded": "El chat ha finalizado"
 }

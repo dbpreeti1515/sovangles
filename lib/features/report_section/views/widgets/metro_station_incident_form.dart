@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:sovangels/utils/components/textfields/app_textfield.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
@@ -12,16 +13,18 @@ import 'package:sovangels/features/report_section/views/widgets/incident_type_ch
 import 'package:sovangels/features/report_section/views/widgets/location_selector.dart';
 import 'package:sovangels/features/report_section/views/widgets/metro_location_chip.dart';
 import 'package:sovangels/features/report_section/views/widgets/photo_evidence_picker.dart';
+import 'package:sovangels/utils/routes/app_constants.dart';
 import 'package:sovangels/utils/validators/validators.dart';
 
 class MetroStationIncidentForm extends StatelessWidget {
   final ReportsController controller;
   final AppSizer sizer;
-
+  final String status;
   const MetroStationIncidentForm({
     super.key,
     required this.controller,
     required this.sizer,
+    required this.status,
   });
 
   @override
@@ -174,7 +177,12 @@ class MetroStationIncidentForm extends StatelessWidget {
                 }
                 // Validate form fields (description has validator attached)
                 if (formKey.currentState!.validate()) {
-                  controller.createMetroIncidentReport(context: context);
+                  status == 'approved'
+                      ? controller.createMetroIncidentReport(context: context)
+                      : context.push(
+                          AppConstants.verifyIdScreen,
+                          extra: "Profile_Flow",
+                        );
                 }
               },
               color: AppColors.goldenAmber,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sovangels/features/home_section/controllers/current_user_controller.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/features/report_section/controller/reports_controller.dart';
@@ -14,6 +15,9 @@ class ReportsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ReportsController controller = Get.put(ReportsController());
+    final CurrentUserController profileController = Get.put(
+      CurrentUserController(),
+    );
     AppSizer sizer = AppSizer(context);
 
     // Sync PageView with selectedTab when widget is built
@@ -76,6 +80,13 @@ class ReportsScreen extends StatelessWidget {
                               child: GeneralAreaIncidentForm(
                                 controller: controller,
                                 sizer: sizer,
+                                status:
+                                    profileController
+                                        .userOverviewModel
+                                        .value
+                                        ?.identityVerification
+                                        ?.status ??
+                                    'pending',
                               ),
                             ),
                           ),
@@ -120,6 +131,13 @@ class ReportsScreen extends StatelessWidget {
                               child: MetroStationIncidentForm(
                                 controller: controller,
                                 sizer: sizer,
+                                status:
+                                    profileController
+                                        .userOverviewModel
+                                        .value
+                                        ?.identityVerification
+                                        ?.status ??
+                                    'pending',
                               ),
                             ),
                           ),

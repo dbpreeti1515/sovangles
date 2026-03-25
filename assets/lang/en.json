@@ -374,5 +374,10 @@
   "editLocations": "Edit locations",
   "start": "Start",
   "destination": "Destination",
-  "rejected": "Rejected"
+  "rejected": "Rejected",
+  "noProfileData": "No Profile Data",
+  "unableToLoadProfileInformation": "Unable to load profile information",
+  "memberSince": "Member since",
+  "sosHasBeenCancelled": "SOS has been cancelled",
+  "chatHasEnded": "Chat has ended"
 }

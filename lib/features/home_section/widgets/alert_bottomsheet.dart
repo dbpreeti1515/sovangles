@@ -444,34 +444,6 @@ class AlertBottomSheet {
                           context: context,
                         ),
                       ),
-
-                      // Expanded(
-                      //   child: ReusableButton(
-                      //     onTap: () async{
-                      //       bottomBarController.changeTab(1);
-                      //       final prefs = UserPreferences();
-                      //     //  final userId = await prefs.getUserId();
-                      //       final sosId = alert.sosId;
-                      //
-                      //       chatService.sendChatRequest(alert.id ?? "", sosId);
-                      //       context.pop();
-                      //     },
-                      //     text:alert.chatRequestStatus == "pending" ? AppStrings.startChat(context) : AppStrings.acceptedChat(context),
-                      //  //   AppStrings.startChat(context),
-                      //     height: sizer.h(30),
-                      //     fontSize: sizer.w(12),
-                      //     fontWeight: FontWeight.w500,
-                      //     textColor: AppColors.black,
-                      //     buttonColor: AppColors.white,
-                      //     borderRadius: sizer.w(5),
-                      //     borderColor: AppColors.black,
-                      //     iconImage: SvgPicture.asset(
-                      //       AppSvgs.unSelectChatIcon,
-                      //       width: sizer.w(16),
-                      //       // fit: BoxFit.scaleDown,
-                      //     ),
-                      //   ),
-                      // ),
                     ],
                   )
                 : ReusableButton(

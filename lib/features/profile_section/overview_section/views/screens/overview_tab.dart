@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sovangels/features/home_section/controllers/current_user_controller.dart';
@@ -6,6 +7,7 @@ import 'package:sovangels/utils/components/image/cache_image.dart';
 import 'package:sovangels/utils/components/image_view/image_view.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
+import 'package:sovangels/utils/constants/app_svgs.dart';
 import 'package:sovangels/utils/helper/date_formater.dart';
 import 'package:sovangels/utils/routes/app_constants.dart';
 import 'package:sovangels/utils/constants/app_image_png.dart';
@@ -90,11 +92,6 @@ class OverviewTab extends StatelessWidget {
     }
   }
 
-  // Helper method to check if status should show verified icon
-  bool _shouldShowVerifiedIcon(String? status) {
-    return status?.toLowerCase() == 'approved';
-  }
-
   @override
   Widget build(BuildContext context) {
     final mq = MediaQuery.of(context).size;
@@ -118,8 +115,8 @@ class OverviewTab extends StatelessWidget {
             children: [
               const Icon(Icons.person_off, size: 80, color: AppColors.grey1),
               const SizedBox(height: 16),
-              const Text(
-                'No Profile Data',
+              Text(
+                AppStrings.noProfileData(context),
                 style: TextStyle(
                   fontSize: 24,
                   fontWeight: FontWeight.bold,
@@ -127,8 +124,8 @@ class OverviewTab extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 8),
-              const Text(
-                'Unable to load profile information',
+              Text(
+                AppStrings.unableToLoadProfileInformation(context),
                 style: TextStyle(fontSize: 16, color: AppColors.grey1),
               ),
               const SizedBox(height: 16),
@@ -138,7 +135,7 @@ class OverviewTab extends StatelessWidget {
                   backgroundColor: AppColors.goldenAmber,
                   foregroundColor: AppColors.white,
                 ),
-                child: const Text('Retry'),
+                child: Text(AppStrings.retry(context)),
               ),
             ],
           ),
@@ -242,10 +239,6 @@ class OverviewTab extends StatelessWidget {
                                           _getVerificationStatusBorderColor(
                                             verificationStatus,
                                           );
-                                      final showVerifiedIcon =
-                                          _shouldShowVerifiedIcon(
-                                            verificationStatus,
-                                          );
 
                                       return Container(
                                         height: sizer.h(21),
@@ -269,22 +262,16 @@ class OverviewTab extends StatelessWidget {
                                               CrossAxisAlignment.center,
                                           spacing: sizer.w(4),
                                           children: [
-                                            showVerifiedIcon
-                                                ? Image.asset(
-                                                    AppImagesPng.verified,
-                                                    width: sizer.w(14),
-                                                    height: sizer.h(14),
-                                                    color: statusColor,
-                                                    fit: BoxFit.contain,
-                                                  )
-                                                : Image.asset(
-                                                    AppImagesPng.notVerified,
-                                                    width: sizer.w(14),
-                                                    height: sizer.h(14),
-                                                    fit: BoxFit.contain,
-                                                    colorBlendMode:
-                                                        BlendMode.srcIn,
-                                                  ),
+                                            SvgPicture.asset(
+                                              AppSvgs.notVerified,
+                                              width: sizer.w(14),
+                                              height: sizer.h(14),
+                                              fit: BoxFit.contain,
+                                              colorFilter: ColorFilter.mode(
+                                                statusColor,
+                                                BlendMode.srcIn,
+                                              ),
+                                            ),
                                             AppText(
                                               text: statusText,
                                               fontSize: sizer.w(12),
@@ -301,7 +288,7 @@ class OverviewTab extends StatelessWidget {
                               SizedBox(height: sizer.h(5)),
                               AppText(
                                 text:
-                                    'Member since ${DateFormater.formatMemberSince(userOverview?.joiningDate ?? DateTime.now().toString())}',
+                                    '${AppStrings.memberSince(context)} ${DateFormater.formatMemberSince(userOverview?.joiningDate ?? DateTime.now().toString())}',
                                 fontSize: sizer.w(14),
                                 fontWeight: FontWeight.w400,
                                 color: AppColors.grey1,

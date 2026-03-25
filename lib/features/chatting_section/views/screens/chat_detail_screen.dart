@@ -104,8 +104,8 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
                         controller.chatEndedMessage.value.isNotEmpty
                             ? controller.chatEndedMessage.value
                             : (controller.isSosCancelled.value
-                                  ? "SOS has been cancelled"
-                                  : "Chat has ended"),
+                                  ? AppStrings.sosHasBeenCancelled(context)
+                                  : AppStrings.chatHasEnded(context)),
                         style: TextStyle(
                           color: controller.isSosCancelled.value
                               ? Colors.red.shade700
@@ -196,7 +196,7 @@ class _ChatInputBar extends StatelessWidget {
                   controller: controller.messageController,
                   focusNode: controller.messageFocusNode,
                   hintText: isDisabled
-                      ? "Chat has ended"
+                      ? AppStrings.chatHasEnded(context)
                       : AppStrings.writeYourMessageHere(context),
                   readOnly: isDisabled,
                 ),
