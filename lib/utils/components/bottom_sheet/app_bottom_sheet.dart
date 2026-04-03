@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:sovangels/utils/components/buttons/app_button.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
@@ -18,6 +19,8 @@ class AppBottomSheet {
     VoidCallback? onAutoDismissed,
     String? yesText,
     String? noText,
+    dynamic isLoading = false,
+    Function()? crossTap,
   }) {
     final sizer = AppSizer(context);
 
@@ -49,11 +52,13 @@ class AppBottomSheet {
                   Align(
                     alignment: Alignment.topRight,
                     child: GestureDetector(
-                      onTap: () {
-                        if (Navigator.of(sheetContext).canPop()) {
-                          Navigator.of(sheetContext).pop();
-                        }
-                      },
+                      onTap:
+                          crossTap ??
+                          () {
+                            if (Navigator.of(sheetContext).canPop()) {
+                              Navigator.of(sheetContext).pop();
+                            }
+                          },
                       child: Icon(
                         CupertinoIcons.xmark_circle,
                         color: AppColors.black,
@@ -85,20 +90,36 @@ class AppBottomSheet {
                       textAlign: TextAlign.center,
                       fontWeight: FontWeight.w400,
                     ),
-
+                  isButtons ? SizedBox(height: sizer.h(20)) : SizedBox(),
                   if (isButtons)
                     Row(
                       children: [
                         Expanded(
-                          child: ReusableButton(
-                            text: yesText ?? AppStrings.remove(context),
-                            onTap: submitTap,
-                            buttonColor: AppColors.red,
-                            textColor: AppColors.white,
-                            borderRadius: sizer.w(8),
-                            width: sizer.w(175),
-                            height: sizer.h(48),
-                          ),
+                          child: (isLoading is RxBool)
+                              ? Obx(
+                                  () => ReusableButton(
+                                    text: yesText ?? AppStrings.remove(context),
+                                    onTap: submitTap,
+                                    buttonColor: AppColors.red,
+                                    textColor: AppColors.white,
+                                    borderRadius: sizer.w(8),
+                                    width: sizer.w(175),
+                                    height: sizer.h(48),
+                                    isLoading: isLoading.value,
+                                  ),
+                                )
+                              : ReusableButton(
+                                  text: yesText ?? AppStrings.remove(context),
+                                  onTap: submitTap,
+                                  buttonColor: AppColors.red,
+                                  textColor: AppColors.white,
+                                  borderRadius: sizer.w(8),
+                                  width: sizer.w(175),
+                                  height: sizer.h(48),
+                                  isLoading: isLoading is bool
+                                      ? isLoading
+                                      : false,
+                                ),
                         ),
                         SizedBox(width: sizer.w(12)),
                         Expanded(

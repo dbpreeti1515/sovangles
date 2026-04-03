@@ -474,6 +474,7 @@ Future<void> sendEmergencyAlert(BuildContext context) {
                         );
                       },
                       yesText: AppStrings.yes(builderContext),
+                      isLoading: controller.isLoading,
                       noText: AppStrings.no(builderContext),
                       message: AppStrings.iAmSafeDescription(builderContext),
                     );
