@@ -9,6 +9,7 @@ import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:phone_form_field/phone_form_field.dart';
+import 'package:app_links/app_links.dart';
 import 'package:sovangels/core/localization/applocalizationdelegate.dart';
 import 'package:sovangels/core/localization/custom_material_localizations_delegate.dart';
 import 'package:sovangels/core/localization/custom_cupertino_localizations.dart';
@@ -110,6 +111,8 @@ class _MyAppState extends State<MyApp> {
     permanent: true,
   );
 
+  late AppLinks appLinks;
+
   @override
   void initState() {
     super.initState();
@@ -121,6 +124,77 @@ class _MyAppState extends State<MyApp> {
         Get.put(ConnectivityController(), permanent: true);
       }
     });
+    
+    // Initialize deep link handling
+    _initDeepLinkListener();
+
+    initDeepLinks();
+
+  }
+
+  void _initDeepLinkListener() async {
+    // Handle initial deep link when app is cold started
+    final initialLink = await FirebaseMessaging.instance.getInitialMessage();
+    if (initialLink != null) {
+      _handleDeepLink(initialLink);
+    }
+
+    // Listen for incoming deep links when the app is in the foreground
+    FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
+      _handleDeepLink(message);
+    });
+  }
+
+  Future<void> initDeepLinks() async {
+    final appLinks = AppLinks(); // AppLinks is singleton
+
+//Subscribe to all events (initial link and further)
+    final sub = appLinks.uriLinkStream.listen((uri) async {
+      final route = uri.pathSegments.first;
+      log('Received URI: $uri');
+      if (uri.queryParameters.isNotEmpty) {
+
+
+        log('Navigating to route: $route');
+        // if (route == AppRoutes.profileDetailsScreen) {
+        //   if (uri.queryParameters.containsKey('serviceId')) {
+        //     final serviceId = uri.queryParameters['serviceId'] ?? '';
+        //     final fromWhereString =
+        //     serviceId == FirebaseAuth.instance.currentUser?.uid
+        //         ? FromWhere.fromMyListing.toString()
+        //         : FromWhere.fromVendorsList.toString();
+        //     context.pushNamed(AppRoutes.profileDetailsScreen, queryParameters: {
+        //       'fromWhere': fromWhereString,
+        //       'serviceData': 'null',
+        //       'serviceId': serviceId
+        //       // Pass the serviceList with image paths
+        //     });
+          } else if (route == 'no_internet_screen') {
+            // Navigate to the no internet screen
+            Get.toNamed('/no_internet_screen');
+          } else {
+            // Handle other routes or default behavior
+            log('Unknown route: $route');
+          }
+          // Navigate to the specific route
+          //context..pushNamed('/$route');
+       // }
+      //}
+    });
+  }
+
+  // Handle deep link navigation
+  void _handleDeepLink(RemoteMessage message) {
+    final data = message.data;
+    if (data.containsKey('route')) {
+      String route = data['route'] ?? '';
+      Get.toNamed(route);
+    }
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
   }
 
   @override
