@@ -857,4 +857,6 @@ class AppStrings {
       _translate(context, 'sosHasBeenCancelled');
   static String chatHasEnded(BuildContext context) =>
       _translate(context, 'chatHasEnded');
+  static String noIncidentTypesAvailable(BuildContext context) =>
+      _translate(context, 'noIncidentTypesAvailable');
 }

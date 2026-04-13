@@ -379,5 +379,6 @@
     "unableToLoadProfileInformation": "No se pudo cargar la información del perfil",
     "memberSince": "Miembro desde",
     "sosHasBeenCancelled": "El SOS ha sido cancelado",
-    "chatHasEnded": "El chat ha finalizado"
+    "chatHasEnded": "El chat ha finalizado",
+    "noIncidentTypesAvailable": "No hay tipos de incidentes disponibles"
 }

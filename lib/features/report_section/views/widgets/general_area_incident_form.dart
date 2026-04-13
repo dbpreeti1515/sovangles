@@ -86,7 +86,7 @@ class GeneralAreaIncidentForm extends StatelessWidget {
               }
               if (incidentTypeController.incidentTypes.isEmpty) {
                 return AppText(
-                  text: 'No incident types available',
+                  text: AppStrings.noIncidentTypesAvailable(context),
                   fontSize: sizer.w(12),
                   color: AppColors.greyText,
                 );
