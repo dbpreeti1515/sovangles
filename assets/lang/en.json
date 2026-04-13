@@ -379,5 +379,6 @@
   "unableToLoadProfileInformation": "Unable to load profile information",
   "memberSince": "Member since",
   "sosHasBeenCancelled": "SOS has been cancelled",
-  "chatHasEnded": "Chat has ended"
+  "chatHasEnded": "Chat has ended",
+  "noIncidentTypesAvailable": "No incident types available"
 }

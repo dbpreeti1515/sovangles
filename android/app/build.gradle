@@ -31,7 +31,7 @@ android {
         applicationId "com.app.sovangles"
         minSdkVersion flutter.minSdkVersion
                 targetSdkVersion flutter.targetSdkVersion
-                versionCode 2
+                versionCode 3
                 versionName "1.0.0"
     }
 
