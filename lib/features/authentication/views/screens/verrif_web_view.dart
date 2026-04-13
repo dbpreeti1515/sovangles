@@ -1,11 +1,11 @@
 import 'dart:async';
-
 import 'package:app_links/app_links.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
-import 'package:fluttertoast/fluttertoast.dart';
+import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:sovangels/features/home_section/controllers/current_user_controller.dart';
 import 'package:sovangels/utils/components/appbar/simple_app_bar.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
 
@@ -21,6 +21,7 @@ class VeriffWebViewScreen extends StatefulWidget {
 class _VeriffWebViewScreenState extends State<VeriffWebViewScreen> {
   bool _isLoading = true;
   StreamSubscription? _subscription;
+  final CurrentUserController controller = Get.put(CurrentUserController());
   @override
   void initState() {
     super.initState();
@@ -85,7 +86,8 @@ QUERY  : ${url?.query}
         uri.path.contains('/api/v1/veriff/callback')) {
       final status = uri.queryParameters['status'];
       debugPrint('✅ VERIFF CALLBACK STATUS: $status');
-
+      // profileController.updateVeriffStatus(context);
+      controller.getProfileOverview();
       context.pop(status == 'approved');
       return true;
     }
@@ -94,7 +96,8 @@ QUERY  : ${url?.query}
     if (uri.scheme == 'myapp' && uri.host == 'veriff-result') {
       final status = uri.queryParameters['status'];
       debugPrint('✅ VERIFF DEEPLINK STATUS: $status');
-
+      // profileController.updateVeriffStatus(context);
+      controller.getProfileOverview();
       context.pop(status == 'approved');
       return true;
     }
@@ -104,72 +107,60 @@ QUERY  : ${url?.query}
 
   @override
   Widget build(BuildContext context) {
-    return PopScope(
-      onPopInvokedWithResult: (didPop, result) {
-        if (didPop && result != true) {
-          Fluttertoast.showToast(
-            msg: AppStrings.identityVerificationNotCompleted(context),
-          );
-        }
-      },
-      child: Scaffold(
-        appBar: SimpleAppBar(
-          title: AppStrings.identityVerificationTitle(context),
-          showBackButton: true,
-          leadingTap: () {
-            context.pop(false);
-          },
-        ),
-        body: Stack(
-          children: [
-            SafeArea(
-              child: InAppWebView(
-                initialUrlRequest: URLRequest(
-                  url: WebUri.uri(Uri.parse(widget.sessionUrl)),
-                ),
-                initialSettings: InAppWebViewSettings(
-                  javaScriptEnabled: true,
-                  mediaPlaybackRequiresUserGesture: false,
-                  allowsInlineMediaPlayback: true,
-                  useHybridComposition: true,
-                ),
-                onPermissionRequest: (controller, request) async {
-                  return PermissionResponse(
-                    resources: request.resources,
-                    action: PermissionResponseAction.GRANT,
-                  );
-                },
-                onLoadStart: (controller, url) {
-                  setState(() => _isLoading = true);
-                  _logUrl('onLoadStart', url);
-                },
-                onLoadStop: (controller, url) {
-                  setState(() => _isLoading = false);
-
-                  _logUrl('onLoadStop', url);
-
-                  // _detectCallback(url);
-                },
-                shouldOverrideUrlLoading: (controller, navigationAction) async {
-                  final uri = navigationAction.request.url;
-                  _logUrl('shouldOverrideUrlLoading', uri);
-
-                  //    return _detectCallback(uri)
-                  //        ? NavigationActionPolicy.CANCEL
-                  //        : NavigationActionPolicy.ALLOW;
-                  return NavigationActionPolicy.ALLOW;
-                },
+    return Scaffold(
+      appBar: SimpleAppBar(
+        title: AppStrings.identityVerificationTitle(context),
+        showBackButton: true,
+      ),
+      body: Stack(
+        children: [
+          SafeArea(
+            child: InAppWebView(
+              initialUrlRequest: URLRequest(
+                url: WebUri.uri(Uri.parse(widget.sessionUrl)),
               ),
+              initialSettings: InAppWebViewSettings(
+                javaScriptEnabled: true,
+                mediaPlaybackRequiresUserGesture: false,
+                allowsInlineMediaPlayback: true,
+                useHybridComposition: true,
+              ),
+              onPermissionRequest: (controller, request) async {
+                return PermissionResponse(
+                  resources: request.resources,
+                  action: PermissionResponseAction.GRANT,
+                );
+              },
+              onLoadStart: (controller, url) {
+                setState(() => _isLoading = true);
+                _logUrl('onLoadStart', url);
+              },
+              onLoadStop: (controller, url) {
+                setState(() => _isLoading = false);
+
+                _logUrl('onLoadStop', url);
+
+                // _detectCallback(url);
+              },
+              shouldOverrideUrlLoading: (controller, navigationAction) async {
+                final uri = navigationAction.request.url;
+                _logUrl('shouldOverrideUrlLoading', uri);
+
+                //    return _detectCallback(uri)
+                //        ? NavigationActionPolicy.CANCEL
+                //        : NavigationActionPolicy.ALLOW;
+                return NavigationActionPolicy.ALLOW;
+              },
             ),
+          ),
 
-            /// 🔄 Loader overlay
-            if (_isLoading)
-              Container(
-                color: Colors.black.withValues(alpha: 0.2),
-                child: const Center(child: CircularProgressIndicator()),
-              ),
-          ],
-        ),
+          /// 🔄 Loader overlay
+          if (_isLoading)
+            Container(
+              color: Colors.black.withValues(alpha: 0.2),
+              child: const Center(child: CircularProgressIndicator()),
+            ),
+        ],
       ),
     );
   }

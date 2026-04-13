@@ -10,9 +10,11 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:google_places_flutter/google_places_flutter.dart';
 import 'package:google_places_flutter/model/prediction.dart';
+import 'package:sovangels/data/services/chat_service.dart';
 import 'package:sovangels/features/home_section/controllers/map_controller.dart'
-    show MapController, TravelMode;
+    show MapController;
 import 'package:sovangels/features/home_section/widgets/incident_sheet.dart';
+import 'package:sovangels/features/home_section/widgets/route_detail_sheet.dart';
 import 'package:sovangels/features/home_section/widgets/shimmer_card.dart';
 import 'package:sovangels/features/profile_section/setting_section/controllers/language_controller.dart';
 import 'package:sovangels/features/report_section/controller/reports_controller.dart';
@@ -27,7 +29,9 @@ import 'package:sovangels/utils/components/internet_check/internet_check_wrapper
 
 class MapScreen extends StatefulWidget {
   final LatLng? initialLocation;
-  const MapScreen({super.key, this.initialLocation});
+  final String? userId;
+  final String? sosId;
+  const MapScreen({super.key, this.initialLocation, this.userId, this.sosId});
 
   @override
   State<MapScreen> createState() => _MapScreenState();
@@ -40,22 +44,28 @@ class _MapScreenState extends State<MapScreen> {
   @override
   void initState() {
     super.initState();
+
     mapController.loadCustomMarkerIcon();
-    mapController.requestLocationPermission();
-    // Handle deep linked location - set as destination and search for routes
+    mapController.requestLocationPermission(context: context);
+
     if (widget.initialLocation != null) {
       mapController.setDestinationFromDeepLink(widget.initialLocation!);
-    } else {
-      mapController.requestLocationPermission();
     }
 
-    // Add listener to pickup focus node to move focus to destination when search is pressed
-    mapController.pickupFocusNode.addListener(_handlePickupFocusChange);
+    if (widget.userId != null && widget.sosId != null) {
+      mapController.sosId.value = widget.sosId ?? '';
+      mapController.trackingUserId.value = widget.userId ?? '';
+      ChatService().sosJoin(widget.userId ?? '', widget.sosId ?? '');
+    }
 
-    // Add listener to destination focus node to trigger search when done/search is pressed
+    mapController.pickupFocusNode.addListener(_handlePickupFocusChange);
     mapController.destinationFocusNode.addListener(
       _handleDestinationFocusChange,
     );
+
+    // ✅ ADD THESE TWO
+    mapController.pickupController.addListener(_onPickupTextChanged);
+    mapController.destinationController.addListener(_onDestinationTextChanged);
   }
 
   void _handlePickupFocusChange() {
@@ -82,19 +92,41 @@ class _MapScreenState extends State<MapScreen> {
       // Small delay to ensure location is set from autocomplete
       Future.delayed(const Duration(milliseconds: 500), () {
         if (mounted && mapController.destinationLocation.value != null) {
-          mapController.getAllRoutes();
+          mapController.getAllRoutes(context);
         }
       });
     }
   }
 
+  void _onPickupTextChanged() {
+    // Manual clear detected
+    if (mapController.pickupController.text.trim().isEmpty &&
+        mapController.pickupLocation.value != null) {
+      mapController.clearPickupSelection();
+    }
+  }
+
+  void _onDestinationTextChanged() {
+    // Manual clear detected
+    if (mapController.destinationController.text.trim().isEmpty &&
+        mapController.destinationLocation.value != null) {
+      mapController.clearDestinationSelection();
+    }
+  }
+
   @override
   void dispose() {
-    // Clean up listeners
     mapController.pickupFocusNode.removeListener(_handlePickupFocusChange);
     mapController.destinationFocusNode.removeListener(
       _handleDestinationFocusChange,
     );
+
+    // ✅ ADD THESE
+    mapController.pickupController.removeListener(_onPickupTextChanged);
+    mapController.destinationController.removeListener(
+      _onDestinationTextChanged,
+    );
+
     super.dispose();
   }
 
@@ -106,24 +138,37 @@ class _MapScreenState extends State<MapScreen> {
       child: Scaffold(
         backgroundColor: AppColors.white1,
         floatingActionButtonLocation: FloatingActionButtonLocation.startTop,
-        floatingActionButton: InkWell(
-          onTap: () {
-            context.pop();
-          },
-          child: Container(
-            padding: EdgeInsets.symmetric(
-              vertical: sizer.h(10),
-              horizontal: sizer.w(12),
-            ),
-            decoration: BoxDecoration(
-              color: AppColors.white,
-              borderRadius: BorderRadius.circular(sizer.w(10)),
-            ),
-            child: SvgPicture.asset(
-              AppSvgs.arrowLeft,
-              width: sizer.w(20),
-              height: sizer.h(20),
-              colorFilter: ColorFilter.mode(AppColors.black, BlendMode.srcIn),
+        floatingActionButton: SafeArea(
+          child: InkWell(
+            onTap: () {
+              if (widget.userId != null && widget.sosId != null) {
+                ChatService().sosLeave(widget.sosId ?? '');
+              }
+              mapController.isEditingFromHome.value = false;
+              context.pop();
+            },
+            child: Container(
+              padding: EdgeInsets.symmetric(
+                vertical: sizer.h(10),
+                horizontal: sizer.w(12),
+              ),
+              decoration: BoxDecoration(
+                color: AppColors.white,
+                borderRadius: BorderRadius.circular(sizer.w(10)),
+                boxShadow: [
+                  BoxShadow(
+                    color: AppColors.black.withAlpha((0.08 * 255).round()),
+                    blurRadius: 6,
+                    offset: const Offset(0, 2),
+                  ),
+                ],
+              ),
+              child: SvgPicture.asset(
+                AppSvgs.arrowLeft,
+                width: sizer.w(20),
+                height: sizer.h(20),
+                colorFilter: ColorFilter.mode(AppColors.black, BlendMode.srcIn),
+              ),
             ),
           ),
         ),
@@ -138,7 +183,6 @@ class _MapScreenState extends State<MapScreen> {
 
               return SafeArea(
                 top: false,
-                bottom: false,
                 child: GoogleMap(
                   onMapCreated: (controller) {
                     mapController.setMapController(controller);
@@ -168,38 +212,33 @@ class _MapScreenState extends State<MapScreen> {
               }
               return Stack(children: [buildWaveShimmer()]);
             }),
-            _buildFloatingControls(sizer, mapController, context),
-            // _buildNavigationOverlay(sizer, mapController),
-            // Route Details Draggable Sheet - shows when routes are available
-            // Hide when navigating to avoid overlap with navigation overlay
-            Obx(
-              () =>
-                  (mapController.selectedRouteId.value.isNotEmpty ||
-                          mapController.polylines.isNotEmpty) &&
-                      mapController.pickupLocation.value != null &&
-                      mapController.destinationLocation.value != null
-                  ? _buildRouteDetailsBottomSheet(context, mapController)
-                  : const SizedBox.shrink(),
-            ),
+
+            Obx(() {
+              return mapController.isRouteLoading.value
+                  ? const SizedBox.shrink()
+                  : SafeArea(
+                      child: Column(
+                        children: [
+                          SizedBox(height: sizer.h(42)),
+                          _buildLocationInfo(sizer, mapController, context),
+                        ],
+                      ),
+                    );
+            }),
+
+            Obx(() {
+              final hasLocations =
+                  mapController.pickupLocation.value != null &&
+                  mapController.destinationLocation.value != null &&
+                  mapController.pickupController.text.trim().isNotEmpty &&
+                  mapController.destinationController.text.trim().isNotEmpty;
+
+              return hasLocations
+                  ? buildRouteDetailsBottomSheet(context, mapController)
+                  : const SizedBox.shrink();
+            }),
           ],
         ),
-      ),
-    );
-  }
-
-  Widget _buildFloatingControls(
-    AppSizer sizer,
-    MapController mapController,
-    BuildContext context,
-  ) {
-    return SafeArea(
-      child: Column(
-        children: [
-          SizedBox(height: sizer.h(42)),
-          _buildLocationInfo(sizer, mapController, context),
-          Spacer(),
-          //  _buildBottomControls(sizer, mapController, context),
-        ],
       ),
     );
   }
@@ -289,6 +328,7 @@ class _MapScreenState extends State<MapScreen> {
                                       .appLocale
                                       .value
                                       .languageCode,
+                                  countries: mapController.currentCountries,
                                   boxDecoration: BoxDecoration(),
                                   textEditingController:
                                       mapController.pickupController,
@@ -298,6 +338,7 @@ class _MapScreenState extends State<MapScreen> {
                                     color: AppColors.blueText3,
                                     fontSize: sizer.w(15),
                                   ),
+
                                   inputDecoration: InputDecoration(
                                     hintText: AppStrings.yourLocation(context),
                                     alignLabelWithHint: true,
@@ -344,6 +385,7 @@ class _MapScreenState extends State<MapScreen> {
                                                   color: AppColors.blackText,
                                                   fontSize: sizer.w(13),
                                                   fontWeight: FontWeight.w500,
+                                                  maxLines: 3,
                                                 ),
                                               ),
                                             ],
@@ -375,7 +417,7 @@ class _MapScreenState extends State<MapScreen> {
                                     } else {
                                       // If destination is already set, trigger route search
                                       FocusScope.of(context).unfocus();
-                                      mapController.getAllRoutes();
+                                      mapController.getAllRoutes(context);
                                     }
                                   },
                                   itemClick: (dynamic prediction) {
@@ -393,7 +435,6 @@ class _MapScreenState extends State<MapScreen> {
                                       mapController.destinationFocusNode
                                           .unfocus();
                                       FocusScope.of(context).unfocus();
-                                      mapController.getAllRoutes();
                                     }
                                   },
                                 ),
@@ -408,10 +449,20 @@ class _MapScreenState extends State<MapScreen> {
                               SizedBox(
                                 width: sizer.w(40),
                                 child: IconButton(
-                                  onPressed: () {
-                                    // mapController.pickupController.clear();
-                                    mapController.requestLocationPermission();
+                                  onPressed: () async {
+                                    await mapController
+                                        .requestLocationPermission(
+                                          context: context,
+                                          forceUpdate: true,
+                                        );
                                     mapController.animateToUserLocation();
+
+                                    if (mapController
+                                            .destinationLocation
+                                            .value !=
+                                        null) {
+                                      mapController.getAllRoutes(context);
+                                    }
                                   },
                                   icon: Icon(Icons.my_location),
                                   tooltip: AppStrings.myLocation(context),
@@ -440,26 +491,30 @@ class _MapScreenState extends State<MapScreen> {
                                       .appLocale
                                       .value
                                       .languageCode,
+                                  countries: mapController.currentCountries,
                                   focusNode: mapController.destinationFocusNode,
                                   textInputAction: TextInputAction.search,
                                   textEditingController:
                                       mapController.destinationController,
+
                                   textStyle: GoogleFonts.montserrat(
                                     fontSize: sizer.w(15),
                                   ),
                                   googleAPIKey:
                                       dotenv.env['GOOGLE_MAPS_API_KEY'] ?? '',
                                   inputDecoration: InputDecoration(
-                                    hintText: "Destination",
+                                    hintText: AppStrings.destination(context),
                                     alignLabelWithHint: true,
                                     border: InputBorder.none,
                                     enabledBorder: InputBorder.none,
+
                                     prefix: SizedBox(width: sizer.w(10)),
                                     hintStyle: GoogleFonts.montserrat(
                                       color: AppColors.greyText,
                                       fontSize: sizer.w(15),
                                     ),
                                   ),
+
                                   itemBuilder:
                                       (context, index, Prediction prediction) {
                                         return Container(
@@ -493,6 +548,7 @@ class _MapScreenState extends State<MapScreen> {
                                                   color: AppColors.blackText,
                                                   fontSize: sizer.w(13),
                                                   fontWeight: FontWeight.w500,
+                                                  maxLines: 4,
                                                 ),
                                               ),
                                             ],
@@ -502,6 +558,7 @@ class _MapScreenState extends State<MapScreen> {
                                   debounceTime: 400,
                                   isCrossBtnShown: false,
                                   isLatLngRequired: true,
+
                                   getPlaceDetailWithLatLng: (dynamic prediction) {
                                     final lat = double.parse(prediction.lat!);
                                     final lng = double.parse(prediction.lng!);
@@ -510,17 +567,16 @@ class _MapScreenState extends State<MapScreen> {
                                     );
                                     // Trigger route search when destination is selected
                                     FocusScope.of(context).unfocus();
-                                    mapController.getAllRoutes();
+                                    mapController.getAllRoutes(context);
                                   },
-                                  itemClick: (dynamic prediction) {
+                                  itemClick: (dynamic prediction) async {
                                     mapController.destinationController.text =
                                         prediction.description!;
+
                                     mapController.pickupFocusNode.unfocus();
                                     mapController.destinationFocusNode
                                         .unfocus();
                                     FocusScope.of(context).unfocus();
-                                    // Trigger route search
-                                    mapController.getAllRoutes();
                                   },
                                 ),
                               ),
@@ -585,7 +641,7 @@ class _MapScreenState extends State<MapScreen> {
         selectedHit.point.longitude.toDouble(),
       ),
       onReportSubmitted: () {
-        print(
+        log(
           "*************************${reportsController.selectedIncidentTypes}",
         );
         reportsController.createMapIncidentReport(
@@ -596,477 +652,10 @@ class _MapScreenState extends State<MapScreen> {
           selectedHit: selectedHit,
         );
 
-        print(
+        log(
           "*************************${reportsController.selectedIncidentTypes}",
         );
       },
-    );
-  }
-
-  Widget _buildRouteDetailsBottomSheet(
-    BuildContext context,
-    MapController mapController,
-  ) {
-    final AppSizer sizer = AppSizer(context);
-    final screenHeight = MediaQuery.of(context).size.height;
-    return Positioned.fill(
-      child: Align(
-        alignment: Alignment.bottomCenter,
-        child: SizedBox(
-          height: screenHeight,
-          child: DraggableScrollableSheet(
-            initialChildSize: 0.35, // Start at 35% of screen height
-            minChildSize: 0.10, // Minimum 25% of screen height
-            maxChildSize: 0.4, // Maximum 75% of screen height
-            expand: false,
-            builder: (context, scrollController) {
-              return Container(
-                decoration: BoxDecoration(
-                  color: AppColors.white,
-                  borderRadius: BorderRadius.only(
-                    topLeft: Radius.circular(sizer.w(20)),
-                    topRight: Radius.circular(sizer.w(20)),
-                  ),
-                  boxShadow: [
-                    BoxShadow(
-                      color: AppColors.black.withAlpha((0.15 * 255).round()),
-                      blurRadius: 10,
-                      offset: const Offset(0, -2),
-                    ),
-                  ],
-                ),
-                child: SafeArea(
-                  top: false,
-                  child: Column(
-                    children: [
-                      // Handle bar
-                      Center(
-                        child: Container(
-                          width: sizer.w(40),
-                          height: sizer.h(4),
-                          margin: EdgeInsets.only(
-                            top: sizer.h(8),
-                            bottom: sizer.h(12),
-                          ),
-                          decoration: BoxDecoration(
-                            color: AppColors.grey2,
-                            borderRadius: BorderRadius.circular(sizer.w(2)),
-                          ),
-                        ),
-                      ),
-                      // Content starts here
-                      Expanded(
-                        child: SingleChildScrollView(
-                          controller: scrollController,
-                          child: Padding(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: sizer.w(16),
-                            ),
-                            child: Column(
-                              mainAxisSize: MainAxisSize.min,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                // Route info display
-                                Obx(() {
-                                  if (mapController
-                                          .routeDistance
-                                          .value
-                                          .isEmpty &&
-                                      mapController
-                                          .routeDuration
-                                          .value
-                                          .isEmpty) {
-                                    return const SizedBox.shrink();
-                                  }
-                                  return Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      if (mapController
-                                              .availableRouteIds
-                                              .length >
-                                          1) ...[
-                                        SingleChildScrollView(
-                                          scrollDirection: Axis.horizontal,
-                                          child: Row(
-                                            children: mapController
-                                                .availableRouteIds
-                                                .map((id) {
-                                                  final details = mapController
-                                                      .routeDetails[id];
-                                                  final isSelected =
-                                                      mapController
-                                                          .selectedRouteId
-                                                          .value ==
-                                                      id;
-                                                  final label =
-                                                      details?['label'] ?? '';
-                                                  final duration =
-                                                      details?['duration'] ??
-                                                      '';
-
-                                                  return Padding(
-                                                    padding: EdgeInsets.only(
-                                                      right: sizer.w(8),
-                                                    ),
-                                                    child: ChoiceChip(
-                                                      label: Column(
-                                                        mainAxisSize:
-                                                            MainAxisSize.min,
-                                                        children: [
-                                                          AppText(
-                                                            text: label,
-                                                            fontSize: sizer.w(
-                                                              10,
-                                                            ),
-                                                            fontWeight:
-                                                                FontWeight.bold,
-                                                            color: isSelected
-                                                                ? AppColors
-                                                                      .white
-                                                                : AppColors
-                                                                      .primary,
-                                                          ),
-                                                          AppText(
-                                                            text: duration,
-                                                            fontSize: sizer.w(
-                                                              12,
-                                                            ),
-                                                            color: isSelected
-                                                                ? AppColors
-                                                                      .white
-                                                                : AppColors
-                                                                      .black,
-                                                          ),
-                                                        ],
-                                                      ),
-                                                      selected: isSelected,
-                                                      onSelected: (_) =>
-                                                          mapController
-                                                              .selectRoute(id),
-                                                      selectedColor:
-                                                          AppColors.primary,
-                                                      backgroundColor:
-                                                          AppColors.grey2,
-                                                    ),
-                                                  );
-                                                })
-                                                .toList(),
-                                          ),
-                                        ),
-                                        SizedBox(height: sizer.h(10)),
-                                      ],
-                                    ],
-                                  );
-                                }),
-                                // Travel Mode Selection
-                                Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    Obx(
-                                      () => _buildCompactTravelModeButton(
-                                        sizer: sizer,
-                                        icon: Icons.directions_car,
-                                        label: 'Drive',
-                                        isSelected:
-                                            mapController
-                                                .selectedTravelMode
-                                                .value ==
-                                            TravelMode.driving,
-                                        onTap: () => mapController
-                                            .setTravelMode(TravelMode.driving),
-                                      ),
-                                    ),
-                                    Obx(
-                                      () => _buildCompactTravelModeButton(
-                                        sizer: sizer,
-                                        icon: Icons.two_wheeler,
-                                        label: 'Two-wheeler',
-                                        isSelected:
-                                            mapController
-                                                .selectedTravelMode
-                                                .value ==
-                                            TravelMode.twoWheeler,
-                                        onTap: () =>
-                                            mapController.setTravelMode(
-                                              TravelMode.twoWheeler,
-                                            ),
-                                      ),
-                                    ),
-                                    Obx(
-                                      () => _buildCompactTravelModeButton(
-                                        sizer: sizer,
-                                        icon: Icons.directions_walk,
-                                        label: 'Walk',
-                                        isSelected:
-                                            mapController
-                                                .selectedTravelMode
-                                                .value ==
-                                            TravelMode.walking,
-                                        onTap: () => mapController
-                                            .setTravelMode(TravelMode.walking),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                                SizedBox(height: sizer.h(16)),
-                                // Route Info - Show real-time if available, otherwise show route estimate
-                                Obx(() {
-                                  final showRealTime =
-                                      mapController
-                                          .realTimeDistance
-                                          .value
-                                          .isNotEmpty &&
-                                      mapController
-                                          .realTimeDuration
-                                          .value
-                                          .isNotEmpty;
-                                  final showRouteInfo =
-                                      mapController
-                                          .routeDistance
-                                          .value
-                                          .isNotEmpty &&
-                                      mapController
-                                          .routeDuration
-                                          .value
-                                          .isNotEmpty;
-
-                                  if (!showRealTime && !showRouteInfo) {
-                                    return const SizedBox.shrink();
-                                  }
-
-                                  return Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      // Real-time distance and time from current location
-                                      if (showRealTime)
-                                        Container(
-                                          padding: EdgeInsets.all(sizer.w(12)),
-                                          decoration: BoxDecoration(
-                                            color: AppColors.primary
-                                                .withOpacity(0.1),
-                                            borderRadius: BorderRadius.circular(
-                                              sizer.w(10),
-                                            ),
-                                            border: Border.all(
-                                              color: AppColors.primary,
-                                              width: 1,
-                                            ),
-                                          ),
-                                          child: Row(
-                                            children: [
-                                              Icon(
-                                                Icons.my_location,
-                                                size: sizer.w(18),
-                                                color: AppColors.primary,
-                                              ),
-                                              SizedBox(width: sizer.w(10)),
-                                              Expanded(
-                                                child: Column(
-                                                  crossAxisAlignment:
-                                                      CrossAxisAlignment.start,
-                                                  children: [
-                                                    AppText(
-                                                      text:
-                                                          'From your location',
-                                                      fontSize: sizer.w(11),
-                                                      color: AppColors.greyText,
-                                                      fontWeight:
-                                                          FontWeight.w500,
-                                                    ),
-                                                    SizedBox(
-                                                      height: sizer.h(4),
-                                                    ),
-                                                    Row(
-                                                      children: [
-                                                        Icon(
-                                                          Icons.access_time,
-                                                          size: sizer.w(16),
-                                                          color:
-                                                              AppColors.primary,
-                                                        ),
-                                                        SizedBox(
-                                                          width: sizer.w(6),
-                                                        ),
-                                                        AppText(
-                                                          text: mapController
-                                                              .realTimeDuration
-                                                              .value,
-                                                          fontSize: sizer.w(14),
-                                                          fontWeight:
-                                                              FontWeight.bold,
-                                                          color:
-                                                              AppColors.black,
-                                                        ),
-                                                        SizedBox(
-                                                          width: sizer.w(12),
-                                                        ),
-                                                        Icon(
-                                                          Icons.straighten,
-                                                          size: sizer.w(16),
-                                                          color:
-                                                              AppColors.primary,
-                                                        ),
-                                                        SizedBox(
-                                                          width: sizer.w(6),
-                                                        ),
-                                                        AppText(
-                                                          text: mapController
-                                                              .realTimeDistance
-                                                              .value,
-                                                          fontSize: sizer.w(14),
-                                                          fontWeight:
-                                                              FontWeight.bold,
-                                                          color:
-                                                              AppColors.black,
-                                                        ),
-                                                      ],
-                                                    ),
-                                                  ],
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                      if (showRealTime && showRouteInfo)
-                                        SizedBox(height: sizer.h(12)),
-                                      // Route estimate
-                                      if (showRouteInfo)
-                                        Row(
-                                          children: [
-                                            Icon(
-                                              Icons.route,
-                                              size: sizer.w(20),
-                                              color: AppColors.greyText,
-                                            ),
-                                            SizedBox(width: sizer.w(12)),
-                                            Expanded(
-                                              child: Column(
-                                                crossAxisAlignment:
-                                                    CrossAxisAlignment.start,
-                                                children: [
-                                                  AppText(
-                                                    text: 'Route estimate',
-                                                    fontSize: sizer.w(11),
-                                                    color: AppColors.greyText,
-                                                    fontWeight: FontWeight.w500,
-                                                  ),
-                                                  SizedBox(height: sizer.h(4)),
-                                                  Row(
-                                                    children: [
-                                                      Icon(
-                                                        Icons.access_time,
-                                                        size: sizer.w(16),
-                                                        color:
-                                                            AppColors.greyText,
-                                                      ),
-                                                      SizedBox(
-                                                        width: sizer.w(6),
-                                                      ),
-                                                      AppText(
-                                                        text: mapController
-                                                            .routeDuration
-                                                            .value,
-                                                        fontSize: sizer.w(14),
-                                                        fontWeight:
-                                                            FontWeight.normal,
-                                                        color:
-                                                            AppColors.greyText,
-                                                      ),
-                                                      SizedBox(
-                                                        width: sizer.w(12),
-                                                      ),
-                                                      Icon(
-                                                        Icons.straighten,
-                                                        size: sizer.w(16),
-                                                        color:
-                                                            AppColors.greyText,
-                                                      ),
-                                                      SizedBox(
-                                                        width: sizer.w(6),
-                                                      ),
-                                                      AppText(
-                                                        text: mapController
-                                                            .routeDistance
-                                                            .value,
-                                                        fontSize: sizer.w(14),
-                                                        color:
-                                                            AppColors.greyText,
-                                                      ),
-                                                    ],
-                                                  ),
-                                                ],
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                    ],
-                                  );
-                                }),
-                                SizedBox(height: sizer.h(16)),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              );
-            },
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildCompactTravelModeButton({
-    required AppSizer sizer,
-    required IconData icon,
-    required String label,
-    required bool isSelected,
-    required VoidCallback onTap,
-  }) {
-    return Expanded(
-      child: GestureDetector(
-        onTap: onTap,
-        child: Container(
-          margin: EdgeInsets.symmetric(horizontal: sizer.w(4)),
-          padding: EdgeInsets.symmetric(
-            vertical: sizer.h(12),
-            horizontal: sizer.w(8),
-          ),
-          decoration: BoxDecoration(
-            color: isSelected
-                ? AppColors.primary.withOpacity(0.1)
-                : AppColors.lightWhite,
-            borderRadius: BorderRadius.circular(sizer.w(10)),
-            border: Border.all(
-              color: isSelected ? AppColors.primary : AppColors.grey2,
-              width: isSelected ? 2 : 1,
-            ),
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(
-                icon,
-                size: sizer.w(22),
-                color: isSelected ? AppColors.primary : AppColors.greyText,
-              ),
-              SizedBox(height: sizer.h(4)),
-              AppText(
-                text: label,
-                fontSize: sizer.w(11),
-                fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-                color: isSelected ? AppColors.primary : AppColors.greyText,
-              ),
-            ],
-          ),
-        ),
-      ),
     );
   }
 
@@ -1082,29 +671,28 @@ class _MapScreenState extends State<MapScreen> {
         final place = placemarks.first;
         final addressParts = <String>[];
 
-        if (place.street != null && place.street!.isNotEmpty) {
+        if (place.street?.isNotEmpty == true) {
           addressParts.add(place.street!);
         }
-        if (place.subLocality != null && place.subLocality!.isNotEmpty) {
+        if (place.subLocality?.isNotEmpty == true) {
           addressParts.add(place.subLocality!);
         }
-        if (place.locality != null && place.locality!.isNotEmpty) {
+        if (place.locality?.isNotEmpty == true) {
           addressParts.add(place.locality!);
         }
-        if (place.administrativeArea != null &&
-            place.administrativeArea!.isNotEmpty) {
+        if (place.administrativeArea?.isNotEmpty == true) {
           addressParts.add(place.administrativeArea!);
         }
-        if (place.country != null && place.country!.isNotEmpty) {
+        if (place.country?.isNotEmpty == true) {
           addressParts.add(place.country!);
         }
 
         return addressParts.isNotEmpty
             ? addressParts.join(', ')
             : 'Unknown Location';
-      } else {
-        return 'Unknown Location';
       }
+
+      return 'Unknown Location';
     } catch (e) {
       debugPrint('Error reverse geocoding: $e');
       Fluttertoast.showToast(
@@ -1112,7 +700,6 @@ class _MapScreenState extends State<MapScreen> {
         toastLength: Toast.LENGTH_SHORT,
         gravity: ToastGravity.BOTTOM,
       );
-    } finally {
       return 'Unknown Location';
     }
   }

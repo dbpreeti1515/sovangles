@@ -3,19 +3,16 @@ class ChatListModel {
   String? message;
   List<ChatDataModel> data;
 
-  ChatListModel({
-    this.status,
-    this.message,
-    this.data = const [],
-  });
+  ChatListModel({this.status, this.message, this.data = const []});
 
   factory ChatListModel.fromJson(Map<String, dynamic> json) {
     return ChatListModel(
       status: json['status'],
       message: json['message'],
-      data: (json['data'] as List<dynamic>?)
-          ?.map((e) => ChatDataModel.fromJson(e))
-          .toList() ??
+      data:
+          (json['data'] as List<dynamic>?)
+              ?.map((e) => ChatDataModel.fromJson(e))
+              .toList() ??
           [],
     );
   }
@@ -27,18 +24,18 @@ class ChatListModel {
   };
 }
 
-
 class ChatDataModel {
   String? id;
   List<Participants> participants;
-  String? sosId;
+  SosModel? sosId;
   String? chatRoomId;
   String? status;
-  String? lastMessage;
+  dynamic lastMessage;
   String? lastMessageAt;
   String? createdAt;
   String? updatedAt;
   int? version;
+  String? requestorId;
 
   ChatDataModel({
     this.id,
@@ -51,30 +48,33 @@ class ChatDataModel {
     this.createdAt,
     this.updatedAt,
     this.version,
+    this.requestorId,
   });
 
   factory ChatDataModel.fromJson(Map<String, dynamic> json) {
     return ChatDataModel(
       id: json['_id'],
-      participants: (json['participants'] as List<dynamic>?)
-          ?.map((e) => Participants.fromJson(e))
-          .toList() ??
+      participants:
+          (json['participants'] as List<dynamic>?)
+              ?.map((e) => Participants.fromJson(e))
+              .toList() ??
           [],
-      sosId: json['sosId'],
+      sosId: json['sosId'] != null ? SosModel.fromJson(json['sosId']) : null,
       chatRoomId: json['chatRoomId'],
       status: json['status'],
-      lastMessage: json['lastMessage'],
+      lastMessage: json['lastMessage'], // dynamic-safe
       lastMessageAt: json['lastMessageAt'],
       createdAt: json['createdAt'],
       updatedAt: json['updatedAt'],
       version: json['__v'],
+      requestorId: json['requestorId'],
     );
   }
 
   Map<String, dynamic> toJson() => {
     '_id': id,
     'participants': participants.map((e) => e.toJson()).toList(),
-    'sosId': sosId,
+    'sosId': sosId?.toJson(),
     'chatRoomId': chatRoomId,
     'status': status,
     'lastMessage': lastMessage,
@@ -82,6 +82,7 @@ class ChatDataModel {
     'createdAt': createdAt,
     'updatedAt': updatedAt,
     '__v': version,
+    'requestorId': requestorId,
   };
 }
 
@@ -121,8 +122,7 @@ class Participants {
     'email': email,
     'score': score,
     'trustScorePercent': trustScorePercent,
-    if (profilePicture != null)
-      'profilePicture': profilePicture!.toJson(),
+    if (profilePicture != null) 'profilePicture': profilePicture!.toJson(),
   };
 }
 
@@ -160,5 +160,15 @@ class ProfilePicture {
   };
 }
 
+class SosModel {
+  String? id;
+  String? user;
 
+  SosModel({this.id, this.user});
 
+  factory SosModel.fromJson(Map<String, dynamic> json) {
+    return SosModel(id: json['_id'], user: json['user']);
+  }
+
+  Map<String, dynamic> toJson() => {'_id': id, 'user': user};
+}

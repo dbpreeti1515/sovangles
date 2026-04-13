@@ -20,7 +20,7 @@ import 'package:sovangels/utils/routes/app_constants.dart';
 
 import '../../../data/services/chat_service.dart';
 import '../../../utils/constants/enums.dart';
-import '../../chatting_section/Model/chatListModel.dart';
+import '../../chatting_section/Model/chat_list_model.dart';
 
 class AlertBottomSheet {
   static void showAlertBottomSheet(BuildContext context) {
@@ -246,8 +246,8 @@ class AlertBottomSheet {
         case ChatRequestStatus.rejected:
           return ReusableButton(
             onTap: null,
-            text: "Rejected",
-            buttonColor: AppColors.red.withOpacity(0.1),
+            text: AppStrings.rejected(context),
+            buttonColor: AppColors.red.withAlpha((0.1 * 255).round()),
             textColor: AppColors.red,
             borderColor: AppColors.red,
             iconImage: Icon(
@@ -391,18 +391,32 @@ class AlertBottomSheet {
                       Expanded(
                         child: ReusableButton(
                           onTap: () {
-                            // controller.toggleButtonState(alertIndex);
-                            context.push(AppConstants.mapRoute);
+                            final lat = alert.location?.coordinates[1] ?? 0.0;
+                            final lng = alert.location?.coordinates[0] ?? 0.0;
+
+                            final userId = alert.id;
+                            final sosId = alert.sosId;
+
                             Get.put(
                                   MapController(),
                                 ).destinationController.text =
                                 alert.location?.fullAddress ?? '';
-                            Get.put(MapController()).setDestinationLocation(
-                              LatLng(
-                                alert.location?.coordinates[1] ?? 0.0,
-                                alert.location?.coordinates[0] ?? 0.0,
-                              ),
-                            );
+
+                            Get.put(
+                              MapController(),
+                            ).setDestinationLocation(LatLng(lat, lng));
+
+                            // ✅ push route with params
+                            final url = Uri(
+                              path: AppConstants.mapRoute,
+                              queryParameters: {
+                                "q": "$lat,$lng",
+                                "userId": userId,
+                                "sosId": sosId,
+                              },
+                            ).toString();
+
+                            context.push(url);
                           },
                           text: AppStrings.navigate(context),
                           height: sizer.h(30),
@@ -430,34 +444,6 @@ class AlertBottomSheet {
                           context: context,
                         ),
                       ),
-
-                      // Expanded(
-                      //   child: ReusableButton(
-                      //     onTap: () async{
-                      //       bottomBarController.changeTab(1);
-                      //       final prefs = UserPreferences();
-                      //     //  final userId = await prefs.getUserId();
-                      //       final sosId = alert.sosId;
-                      //
-                      //       chatService.sendChatRequest(alert.id ?? "", sosId);
-                      //       context.pop();
-                      //     },
-                      //     text:alert.chatRequestStatus == "pending" ? AppStrings.startChat(context) : AppStrings.acceptedChat(context),
-                      //  //   AppStrings.startChat(context),
-                      //     height: sizer.h(30),
-                      //     fontSize: sizer.w(12),
-                      //     fontWeight: FontWeight.w500,
-                      //     textColor: AppColors.black,
-                      //     buttonColor: AppColors.white,
-                      //     borderRadius: sizer.w(5),
-                      //     borderColor: AppColors.black,
-                      //     iconImage: SvgPicture.asset(
-                      //       AppSvgs.unSelectChatIcon,
-                      //       width: sizer.w(16),
-                      //       // fit: BoxFit.scaleDown,
-                      //     ),
-                      //   ),
-                      // ),
                     ],
                   )
                 : ReusableButton(

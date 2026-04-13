@@ -12,16 +12,16 @@ import 'package:sovangels/utils/constants/app_strings.dart';
 import 'package:sovangels/utils/constants/app_svgs.dart';
 import 'package:sovangels/utils/components/loader/animation_refresh_indicator.dart';
 
-import '../../Model/chatListModel.dart';
-import '../../Model/chatMessagesModel.dart';
+import '../../Model/chat_list_model.dart';
+import '../../Model/chat_messages_model.dart';
 
 enum ChatMenuAction { report, block }
 
 class ChatDetailScreen extends StatefulWidget {
   final String chatId;
-  Participants? appointedUser;
+  final Participants? appointedUser;
 
-  ChatDetailScreen({
+  const ChatDetailScreen({
     super.key,
     required this.chatId,
     required this.appointedUser,
@@ -104,8 +104,8 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
                         controller.chatEndedMessage.value.isNotEmpty
                             ? controller.chatEndedMessage.value
                             : (controller.isSosCancelled.value
-                                  ? "SOS has been cancelled"
-                                  : "Chat has ended"),
+                                  ? AppStrings.sosHasBeenCancelled(context)
+                                  : AppStrings.chatHasEnded(context)),
                         style: TextStyle(
                           color: controller.isSosCancelled.value
                               ? Colors.red.shade700
@@ -196,7 +196,7 @@ class _ChatInputBar extends StatelessWidget {
                   controller: controller.messageController,
                   focusNode: controller.messageFocusNode,
                   hintText: isDisabled
-                      ? "Chat has ended"
+                      ? AppStrings.chatHasEnded(context)
                       : AppStrings.writeYourMessageHere(context),
                   readOnly: isDisabled,
                 ),

@@ -52,6 +52,7 @@ class AppButton extends StatelessWidget {
           fontSize: fontSize ?? 16,
           fontWeight: fontWeight ?? FontWeight.w600,
           color: textColor ?? AppColors.black,
+          maxLines: 1,
         ),
       ),
     );
@@ -72,6 +73,8 @@ class ReusableButton extends StatelessWidget {
   final FontWeight? fontWeight;
   final Color? buttonColor;
   final Color? borderColor;
+  final bool isLoading;
+
   const ReusableButton({
     super.key,
     required this.onTap,
@@ -87,43 +90,54 @@ class ReusableButton extends StatelessWidget {
     this.fontWeight,
     this.buttonColor,
     this.borderColor,
+    this.isLoading = false,
   });
 
   @override
   Widget build(BuildContext context) {
     final sizer = AppSizer(context);
+
     return GestureDetector(
-      onTap: isEnable ? onTap : null,
+      onTap: (isEnable && !isLoading) ? onTap : null,
       child: Container(
         alignment: Alignment.center,
         height: height ?? sizer.h(44),
         width: width ?? sizer.w(362),
         decoration: BoxDecoration(
-          color: isEnable ? buttonColor : AppColors.grey2,
+          color: (isEnable && !isLoading) ? buttonColor : AppColors.grey2,
           borderRadius: BorderRadius.circular(borderRadius),
           border: Border.all(
             color: borderColor ?? Colors.transparent,
             width: borderColor != null ? 1 : 0,
           ),
         ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            iconImage ?? SizedBox.shrink(),
-            iconImage != null
-                ? SizedBox(width: sizer.w(10))
-                : SizedBox.shrink(),
-            AppText(
-              text: text,
-              fontSize: fontSize ?? sizer.w(16),
-              fontWeight: fontWeight ?? FontWeight.w600,
-              color: textColor,
-              textAlign: TextAlign.center,
-              maxLines: 1,
-            ),
-          ],
-        ),
+        child: isLoading
+            ? SizedBox(
+                height: sizer.w(22),
+                width: sizer.w(22),
+                child: CircularProgressIndicator(
+                  strokeWidth: 2.5,
+                  valueColor: AlwaysStoppedAnimation<Color>(
+                    AppColors.goldenAmber,
+                  ),
+                ),
+              )
+            : Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  iconImage ?? const SizedBox.shrink(),
+                  if (iconImage != null) SizedBox(width: sizer.w(10)),
+                  AppText(
+                    text: text,
+                    fontSize: fontSize ?? sizer.w(16),
+                    fontWeight: fontWeight ?? FontWeight.w600,
+                    color: textColor,
+                    textAlign: TextAlign.center,
+                    maxLines: 1,
+                  ),
+                ],
+              ),
       ),
     );
   }

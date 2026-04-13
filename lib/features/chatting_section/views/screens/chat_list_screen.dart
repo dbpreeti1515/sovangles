@@ -16,7 +16,7 @@ import 'package:sovangels/utils/routes/app_constants.dart';
 
 import '../../../../data/data sources/local/user_prefrence.dart';
 import '../../../../data/services/chat_service.dart';
-import '../../Model/chatListModel.dart';
+import '../../Model/chat_list_model.dart';
 
 class ChatListScreen extends StatefulWidget {
   const ChatListScreen({super.key});
@@ -34,7 +34,6 @@ class _ChatListScreenState extends State<ChatListScreen> {
     super.initState();
     _loadUserId();
     controller.getChatRequest('pending');
-    // controller.getChatRequest('active');
   }
 
   Future<void> _loadUserId() async {
@@ -221,7 +220,7 @@ class _ChatListScreenState extends State<ChatListScreen> {
                   }
 
                   final hasData =
-                      controller.pendingChatListModel.value?.data?.isNotEmpty ==
+                      controller.pendingChatListModel.value?.data.isNotEmpty ==
                       true;
 
                   if (!hasData) {
@@ -232,7 +231,7 @@ class _ChatListScreenState extends State<ChatListScreen> {
                       child: SingleChildScrollView(
                         physics: const AlwaysScrollableScrollPhysics(),
                         child: SizedBox(
-                          height: sizer.h(600), // Ensure scrollable area
+                          height: sizer.h(600),
                           child: Center(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.center,
@@ -267,13 +266,13 @@ class _ChatListScreenState extends State<ChatListScreen> {
                       separatorBuilder: (context, index) =>
                           SizedBox(height: sizer.h(5)),
                       itemCount:
-                          controller.pendingChatListModel.value?.data?.length ??
+                          controller.pendingChatListModel.value?.data.length ??
                           0,
                       itemBuilder: (context, index) {
                         final participants = controller
                             .pendingChatListModel
                             .value
-                            ?.data?[index]
+                            ?.data[index]
                             .participants;
 
                         Participants? appointedUser;
@@ -293,33 +292,42 @@ class _ChatListScreenState extends State<ChatListScreen> {
                         }
 
                         final ChatDataModel? chatIndex =
-                            controller.pendingChatListModel.value?.data?[index];
+                            controller.pendingChatListModel.value?.data[index];
                         return ChatTile(
                           participant: appointedUser,
                           isRequestList: true,
+                          buttonText:
+                              chatIndex?.requestorId ==
+                                  loggedInUserId.toString()
+                              ? AppStrings.pending(context)
+                              : AppStrings.acceptChat(context),
                           message:
                               controller
                                   .pendingChatListModel
                                   .value
-                                  ?.data?[index]
+                                  ?.data[index]
                                   .lastMessage ??
                               '',
-                          onTap: () {
-                            if (appointedUser?.userId != null &&
-                                chatIndex?.chatRoomId != null) {
-                              chatService.acceptChat(
-                                appointedUser!.userId!,
-                                chatIndex!.chatRoomId!,
-                              );
-                              context.push(
-                                AppConstants.chatScreenRoute,
-                                extra: {
-                                  'chatId': chatIndex.chatRoomId!,
-                                  'appointedUser': appointedUser,
+                          onTap:
+                              chatIndex?.requestorId ==
+                                  loggedInUserId.toString()
+                              ? () {}
+                              : () {
+                                  if (appointedUser?.userId != null &&
+                                      chatIndex?.chatRoomId != null) {
+                                    chatService.acceptChat(
+                                      appointedUser!.userId!,
+                                      chatIndex!.chatRoomId!,
+                                    );
+                                    context.push(
+                                      AppConstants.chatScreenRoute,
+                                      extra: {
+                                        'chatId': chatIndex.chatRoomId!,
+                                        'appointedUser': appointedUser,
+                                      },
+                                    );
+                                  }
                                 },
-                              );
-                            }
-                          },
                         );
                       },
                     ),
@@ -338,7 +346,7 @@ class _ChatListScreenState extends State<ChatListScreen> {
                   }
 
                   final hasData =
-                      controller.activeChatListModel.value?.data?.isNotEmpty ==
+                      controller.activeChatListModel.value?.data.isNotEmpty ==
                       true;
 
                   if (!hasData) {
@@ -387,15 +395,15 @@ class _ChatListScreenState extends State<ChatListScreen> {
                       separatorBuilder: (context, index) =>
                           SizedBox(height: sizer.h(5)),
                       itemCount:
-                          controller.activeChatListModel.value?.data?.length ??
+                          controller.activeChatListModel.value?.data.length ??
                           0,
                       itemBuilder: (context, index) {
                         final ChatDataModel? acceptedChatIndex =
-                            controller.activeChatListModel.value?.data?[index];
+                            controller.activeChatListModel.value?.data[index];
                         final participants = controller
                             .activeChatListModel
                             .value
-                            ?.data?[index]
+                            ?.data[index]
                             .participants;
 
                         Participants? appointedUser;
@@ -416,6 +424,7 @@ class _ChatListScreenState extends State<ChatListScreen> {
                         return ChatTile(
                           participant: appointedUser,
                           message: acceptedChatIndex?.lastMessage ?? '',
+                          buttonText: AppStrings.acceptChat(context),
                           onTap: () {
                             if (acceptedChatIndex?.chatRoomId != null) {
                               context

@@ -4,7 +4,7 @@ import '../../../data/data sources/local/user_prefrence.dart';
 import '../../../data/data sources/remote/network_api_service.dart';
 import '../../../utils/constants/app_urls.dart';
 import '../../../utils/constants/enums.dart';
-import '../Model/chatMessagesModel.dart';
+import '../Model/chat_messages_model.dart';
 
 class ChatRequestRepo {
   final services = DioNetworkApiServices();
@@ -17,7 +17,7 @@ class ChatRequestRepo {
     }
 
     String url = AppUrls.sendChatRequest.replaceFirst(':', userId);
-    url = url + '?status=${status.toLowerCase()}';
+    url = '$url?status=${status.toLowerCase()}';
 
     final response = await services.sendHttpRequest(
       url: url,

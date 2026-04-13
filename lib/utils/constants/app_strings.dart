@@ -26,6 +26,7 @@ class AppStrings {
   static String at(BuildContext context) => _translate(context, 'at');
   static String saveChanges(BuildContext context) =>
       _translate(context, 'saveChanges');
+  static String pending(BuildContext context) => _translate(context, 'pending');
 
   // --- Bottom Bar & Home Screen ---
   static String home(BuildContext context) => _translate(context, 'home');
@@ -607,6 +608,8 @@ class AppStrings {
       _translate(context, 'startChat');
   static String noRequestsFound(BuildContext context) =>
       _translate(context, 'noRequestsFound');
+  static String rejected(BuildContext context) =>
+      _translate(context, 'rejected');
 
   // --- Chat Detail Screen ---
   static String iAmSafeDescription(BuildContext context) =>
@@ -785,4 +788,73 @@ class AppStrings {
       _translate(context, 'logoutSuccess');
   static String failedToPickImage(BuildContext context) =>
       _translate(context, 'failedToPickImage');
+
+  // --- Map Screen ---
+  static String cycling(BuildContext context) => _translate(context, 'cycling');
+  static String walking(BuildContext context) => _translate(context, 'walking');
+  static String fromYourLocation(BuildContext context) =>
+      _translate(context, 'fromYourLocation');
+  static String routeEstimate(BuildContext context) =>
+      _translate(context, 'routeEstimate');
+
+  static String noWalkingRoutesFoundBetweenSelectedLocations(
+    BuildContext context,
+  ) => _translate(context, 'noWalkingRoutesFoundBetweenSelectedLocations');
+  static String noBicycleFriendlyRoutesAvailableForThisPath(
+    BuildContext context,
+  ) => _translate(context, 'noBicycleFriendlyRoutesAvailableForThisPath');
+  static String noPublicTransportRoutesFoundForThisRoute(
+    BuildContext context,
+  ) => _translate(context, 'noPublicTransportRoutesFoundForThisRoute');
+  static String theRouteIsTooLongToBeProcessed(BuildContext context) =>
+      _translate(context, 'theRouteIsTooLongToBeProcessed');
+  static String somethingWentWrongWithTheRouteRequestPleaseTryAgain(
+    BuildContext context,
+  ) => _translate(
+    context,
+    'somethingWentWrongWithTheRouteRequestPleaseTryAgain',
+  );
+  static String routeServiceIsTemporarilyUnavailablePleaseTryAgainLater(
+    BuildContext context,
+  ) => _translate(
+    context,
+    'routeServiceIsTemporarilyUnavailablePleaseTryAgainLater',
+  );
+  static String routeAccessWasDeniedPleaseCheckAppPermissions(
+    BuildContext context,
+  ) => _translate(context, 'routeAccessWasDeniedPleaseCheckAppPermissions');
+  static String aTemporaryErrorOccurredPleaseTryAgain(BuildContext context) =>
+      _translate(context, 'aTemporaryErrorOccurredPleaseTryAgain');
+  static String unableToFetchRoutesAtTheMoment(BuildContext context) =>
+      _translate(context, 'unableToFetchRoutesAtTheMoment');
+  static String weCouldntFindOneOfTheSelectedLocationsPleaseTryAgain(
+    BuildContext context,
+  ) => _translate(
+    context,
+    'weCouldntFindOneOfTheSelectedLocationsPleaseTryAgain',
+  );
+  static String tooManyStopsWereAddedToThisRoute(BuildContext context) =>
+      _translate(context, 'tooManyStopsWereAddedToThisRoute');
+  static String alertIsActiveRouteSearchIsDisabled(BuildContext context) =>
+      _translate(context, 'alertIsActiveRouteSearchIsDisabled');
+
+  static String pressAgainToExit(BuildContext context) =>
+      _translate(context, 'pressAgainToExit');
+
+  static String editLocations(BuildContext context) =>
+      _translate(context, 'editLocations');
+
+  static String start(BuildContext context) => _translate(context, 'start');
+  static String destination(BuildContext context) =>
+      _translate(context, 'destination');
+  static String noProfileData(BuildContext context) =>
+      _translate(context, 'noProfileData');
+  static String unableToLoadProfileInformation(BuildContext context) =>
+      _translate(context, 'unableToLoadProfileInformation');
+  static String memberSince(BuildContext context) =>
+      _translate(context, 'memberSince');
+  static String sosHasBeenCancelled(BuildContext context) =>
+      _translate(context, 'sosHasBeenCancelled');
+  static String chatHasEnded(BuildContext context) =>
+      _translate(context, 'chatHasEnded');
 }

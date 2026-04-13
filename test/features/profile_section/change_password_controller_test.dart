@@ -32,7 +32,6 @@ class TestableChangePasswordController extends ChangePasswordController {
 void main() {
   group('ChangePasswordController Tests', () {
     late TestableChangePasswordController controller;
-    late MockProfileRepo mockRepo;
 
     setUp(() {
       Get.testMode = true;

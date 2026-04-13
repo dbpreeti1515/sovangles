@@ -1,3 +1,5 @@
+// ignore_for_file: use_build_context_synchronously
+
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
@@ -113,7 +115,9 @@ class ProfileController extends GetxController {
         log('************************** $sessionUrl');
         log('************************** $response');
 
-        hideLoader(context);
+        if (context.mounted) {
+          hideLoader(context);
+        }
 
         // Open WebView
         final result = await pushRoute(
@@ -138,11 +142,30 @@ class ProfileController extends GetxController {
           log("❌ Verification WebView cancelled or failed");
         }
       } else {
-        hideLoader(context);
+        if (context.mounted) {
+          hideLoader(context);
+        }
       }
     } catch (e, s) {
-      hideLoader(context);
+      if (context.mounted) {
+        hideLoader(context);
+      }
       log("❌ Error: $e $s");
+    }
+  }
+
+  // For Update Veriff Status
+  Future<void> updateVeriffStatus(BuildContext context) async {
+    try {
+      final response = await profileRepo.updateStatus();
+      if (response["status"] == true) {
+        showToast(response["message"] ?? 'Verification completed successfully');
+      }
+    } catch (e) {
+      log("❌ Error: $e");
+      showToast(
+        e.toString().replaceAll("Error During Communication", "").trim(),
+      );
     }
   }
 
@@ -161,7 +184,6 @@ class ProfileController extends GetxController {
         logoutSuccessToastShown = true;
       }
     } catch (e) {
-
       Fluttertoast.showToast(
         msg: AppStrings.sessionExpired(context),
         toastLength: Toast.LENGTH_SHORT,
@@ -176,10 +198,12 @@ class ProfileController extends GetxController {
         gravity: ToastGravity.BOTTOM,
       );
     }
-   await cleardata();
+    await cleardata();
     Get.deleteAll();
     goRoute(context, AppConstants.loginRoute);
-    hideLoader(context);
+    if (context.mounted) {
+      hideLoader(context);
+    }
   }
 
   // Delete account
@@ -203,12 +227,14 @@ class ProfileController extends GetxController {
         e.toString().replaceAll("Error During Communication", "").trim(),
       );
     } finally {
-      hideLoader(context);
+      if (context.mounted) {
+        hideLoader(context);
+      }
     }
   }
 
   Future<void> cleardata() async {
-       await prefs.clearAll();
+    await prefs.clearAll();
     prefs.removeIsLoggedIn();
     prefs.removeToken();
     prefs.removeUserData();

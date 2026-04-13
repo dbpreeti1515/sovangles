@@ -225,4 +225,17 @@ class ProfileRepo {
       rethrow;
     }
   }
+
+  // For Get Veriff Web View
+  Future<MapSD> updateStatus() async {
+    try {
+      return await services.sendHttpRequest0(
+        url: AppUrls.updateVeriffStatus,
+        method: DioMethod.get,
+        useToken: true,
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
 }

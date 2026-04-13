@@ -1,3 +1,5 @@
+// ignore_for_file: use_build_context_synchronously
+
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
@@ -14,6 +16,8 @@ import 'package:sovangels/features/sos_section/views/widgets/emergency_snackbar.
 import 'package:sovangels/utils/constants/app_strings.dart';
 import 'package:sovangels/features/sos_section/views/screens/sos_screen.dart'
     as sos_screen;
+
+import '../../../data/data sources/local/user_prefrence.dart';
 
 class SosController extends GetxController {
   final isSnackBarActive = false.obs;
@@ -127,8 +131,10 @@ class SosController extends GetxController {
     return position;
   }
 
-  Future<void> shareCurrentLocationToWhatsApp([BuildContext? context]) async {
-    // final safeContext = ContextHelper.getSafeContext(context ?? this.context);
+  Future<void> shareCurrentLocationToWhatsApp([
+    BuildContext? context,
+    SendSosData? sosData,
+  ]) async {
     if (context == null) {
       log('No context available for sharing location');
       isLoading.value = false;
@@ -144,16 +150,23 @@ class SosController extends GetxController {
         return;
       }
 
+      final prefs = UserPreferences();
+      final userId = await prefs.getUserId();
+      final sosId = sosData?.sosId ?? '';
+
       final mapsUrl =
-          'https://sovangels.com/map_screen?q=${location.latitude},${location.longitude}';
+          'https://sovangels.com/map_screen?'
+          'q=${location.latitude},${location.longitude}'
+          '&userId=$userId'
+          '&sosId=$sosId';
 
       final message = '${AppStrings.myCurrentLocation(context)}: $mapsUrl';
+
       await shareMessage(
         message,
         subject: AppStrings.myCurrentLocation(context),
       );
     } catch (e) {
-      // final errorContext = ContextHelper.getSafeContext(context);
       showToast(AppStrings.somethingWentWrong(context));
     } finally {
       isLoading.value = false;
@@ -176,6 +189,9 @@ class SosController extends GetxController {
         isSnackBarActive.value = true;
         // Get context BEFORE closing dialog to ensure we have valid context
         // final snackbarContext = ContextHelper.getSafeContext(safeContext);
+
+        // Share location
+        await shareCurrentLocationToWhatsApp(context, sendSosData.value);
 
         if (context != null) {
           final alertTitle = AppStrings.alertSentSuccessfully(context);
@@ -242,25 +258,12 @@ class SosController extends GetxController {
           });
         }
 
-        // Refresh the latest SOS meta (including createdAt) so UI like
-        // the "alert sent" dialog shows the up‑to‑date time without
-        // requiring an app restart.
         await getEmergencyAlertStatus();
-
-        // Share location
-        await shareCurrentLocationToWhatsApp(context);
-        // Fluttertoast.showToast(msg: response['message'] ?? '');
       }
     } catch (e, stackTrace) {
       log('error: $e');
       log('stackTrace: $stackTrace');
 
-      // final errorContext = ContextHelper.getSafeContext(context);
-      if (context != null) {
-        showToast(e.toString().replaceAll("Error during communication", ''));
-      }
-
-      // Try to close dialog if context is available
       if (context != null && context.mounted) {
         try {
           context.pop();
@@ -275,8 +278,6 @@ class SosController extends GetxController {
 
   // ------------------- Cancel Emergency Alert -----------------
   Future<void> cancelEmergencyAlert({required BuildContext context}) async {
-    // final safeContext = ContextHelper.getSafeContext(context ?? this.context);
-
     try {
       isLoading.value = true;
       final response = await homeRepo.cancelEmergencyAlert();
@@ -297,11 +298,8 @@ class SosController extends GetxController {
 
         if (context.mounted) {
           try {
-            // First, close the bottom sheet (if still open)
             context.pop();
 
-            // Then close the main dialog from sendEmergencyAlert
-            // Use root navigator since the dialog was shown with useRootNavigator: true
             Future.delayed(const Duration(milliseconds: 150), () {
               if (context.mounted) {
                 try {
@@ -316,7 +314,6 @@ class SosController extends GetxController {
               }
             });
           } catch (e) {
-            // Dialog might already be closed, try with root navigator
             try {
               if (context.mounted) {
                 Navigator.of(context, rootNavigator: true).pop();

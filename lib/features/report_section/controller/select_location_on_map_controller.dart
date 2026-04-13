@@ -8,6 +8,7 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:sovangels/features/report_section/models/location_data.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
+import 'package:sovangels/features/home_section/controllers/map_controller.dart';
 
 class SelectLocationOnMapController extends GetxController {
   // Google Maps Controller
@@ -22,6 +23,9 @@ class SelectLocationOnMapController extends GetxController {
   final RxString selectedAddress = ''.obs;
   final Rx<LatLng?> userLocation = Rx<LatLng?>(null);
   final RxSet<Marker> markers = <Marker>{}.obs;
+
+  final RxBool isLocationInCountry = true.obs;
+  final MapController mapController = Get.find<MapController>();
 
   // Default location (fallback if user location unavailable)
   static const LatLng defaultLocation = LatLng(28.6139, 77.2090);
@@ -271,8 +275,24 @@ class SelectLocationOnMapController extends GetxController {
         selectedAddress.value = addressParts.isNotEmpty
             ? addressParts.join(', ')
             : 'Unknown Location';
+
+        // Validate country
+        if (place.isoCountryCode != null &&
+            place.isoCountryCode!.isNotEmpty &&
+            mapController.currentCountries.isNotEmpty) {
+          isLocationInCountry.value = mapController.currentCountries.contains(
+            place.isoCountryCode,
+          );
+
+          if (!isLocationInCountry.value) {
+            showToast('Please select a location within your current country');
+          }
+        } else {
+          isLocationInCountry.value = true;
+        }
       } else {
         selectedAddress.value = 'Unknown Location';
+        isLocationInCountry.value = true;
       }
     } catch (e) {
       debugPrint('Error reverse geocoding: $e');
@@ -295,7 +315,9 @@ class SelectLocationOnMapController extends GetxController {
     return null;
   }
 
-  // Check if location is selected
+  // Check if location is selected and in valid country
   bool get hasSelectedLocation =>
-      selectedLocation.value != null && selectedAddress.value.isNotEmpty;
+      selectedLocation.value != null &&
+      selectedAddress.value.isNotEmpty &&
+      isLocationInCountry.value;
 }

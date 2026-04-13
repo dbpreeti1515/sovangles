@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:sovangels/utils/components/textfields/app_textfield.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
@@ -11,16 +12,18 @@ import 'package:sovangels/features/report_section/controller/reports_controller.
 import 'package:sovangels/features/report_section/views/widgets/location_selector.dart';
 import 'package:sovangels/features/report_section/views/widgets/photo_evidence_picker.dart';
 import 'package:sovangels/features/report_section/views/widgets/incident_type_chip.dart';
+import 'package:sovangels/utils/routes/app_constants.dart';
 import 'package:sovangels/utils/validators/validators.dart';
 
 class GeneralAreaIncidentForm extends StatelessWidget {
   final ReportsController controller;
   final AppSizer sizer;
-
+  final String status;
   const GeneralAreaIncidentForm({
     super.key,
     required this.controller,
     required this.sizer,
+    required this.status,
   });
 
   @override
@@ -134,7 +137,12 @@ class GeneralAreaIncidentForm extends StatelessWidget {
                   return;
                 }
                 if (formKey.currentState!.validate()) {
-                  controller.createGeneralIncidentReport(context: context);
+                  status == 'approved'
+                      ? controller.createGeneralIncidentReport(context: context)
+                      : context.push(
+                          AppConstants.verifyIdScreen,
+                          extra: "Profile_Flow",
+                        );
                 }
               },
               color: AppColors.goldenAmber,

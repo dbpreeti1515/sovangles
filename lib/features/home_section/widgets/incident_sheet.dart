@@ -14,6 +14,7 @@ import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
 import 'package:sovangels/utils/constants/app_strings.dart';
 import 'package:sovangels/utils/helper/geocoding_helper.dart';
+import 'package:sovangels/utils/routes/app_constants.dart';
 import 'package:timeago/timeago.dart' as timeago;
 import '../models/route_report_model.dart';
 
@@ -266,28 +267,30 @@ class InsidentBottomSheet {
                       children: [
                         AppButton(
                           onPressed:
-                              // profileController
-                              //         .userOverviewModel
-                              //         .value
-                              //         ?.identityVerified ??
-                              //     false
-                              // ?
-                              () {
-                                context.pop();
-                                CreateIncidentReport.createIncidentReport(
-                                  context,
-                                  onReportSubmitted: onReportSubmitted,
-                                  position: LatLng(
-                                    position.latitude,
-                                    position.longitude,
-                                  ),
-                                );
-                              },
-                          //     context.push(
-                          //       AppConstants.verifyIdScreen,
-                          //       extra: "Profile_Flow",
-                          //     );
-                          //   },
+                              profileController
+                                      .userOverviewModel
+                                      .value
+                                      ?.identityVerification
+                                      ?.status ==
+                                  'approved'
+                              ? () {
+                                  context.pop();
+                                  CreateIncidentReport.createIncidentReport(
+                                    context,
+                                    onReportSubmitted: onReportSubmitted,
+                                    position: LatLng(
+                                      position.latitude,
+                                      position.longitude,
+                                    ),
+                                  );
+                                }
+                              : () {
+                                  context.push(
+                                    AppConstants.verifyIdScreen,
+                                    extra: "Profile_Flow",
+                                  );
+                                },
+
                           width: double.infinity,
                           height: sizer.h(48),
                           text: AppStrings.createIncidentReport(context),

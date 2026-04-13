@@ -108,7 +108,6 @@ Widget buildIncidentCard(
                   size: sizer.w(24),
                   color: AppColors.greyText3,
                 ),
-             
               ),
             ),
 

@@ -38,12 +38,18 @@ class SplashScreenController extends GetxController {
               debugPrint('Socket connection failed or timed out: $e');
               // Continue anyway - socket will connect when internet is available
             }
-            context.go(AppConstants.bottomBarRoute);
+            if (context.mounted) {
+              context.go(AppConstants.bottomBarRoute);
+            }
           } else {
-            context.go(AppConstants.locationAccesRoute);
+            if (context.mounted) {
+              context.go(AppConstants.locationAccesRoute);
+            }
           }
         } else {
-          context.go(AppConstants.signupRoute, extra: {'fromSplash': true});
+          if (context.mounted) {
+            context.go(AppConstants.signupRoute, extra: {'fromSplash': true});
+          }
         }
       }
     });

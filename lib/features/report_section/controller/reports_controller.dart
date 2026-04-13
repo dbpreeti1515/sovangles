@@ -2,6 +2,7 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:sovangels/features/bottom_bar/controllers/bottom_bar_controller.dart';
@@ -219,7 +220,10 @@ class ReportsController extends GetxController {
           title: AppStrings.thankYouForReporting(context),
           message: AppStrings.yourInputMakesSovangelsStrongerStaySafe(context),
           isButtons: false,
-
+          crossTap: () {
+            clearControllers();
+            context.pop();
+          },
           // ✅ Cleanup AFTER sheet closes
           onAutoDismissed: () {
             bottomBarController?.changeTab(0);
@@ -280,6 +284,10 @@ class ReportsController extends GetxController {
           title: AppStrings.thankYouForReporting(context),
           message: AppStrings.yourInputMakesSovangelsStrongerStaySafe(context),
           isButtons: false,
+          crossTap: () {
+            clearControllers();
+            context.pop();
+          },
 
           // ✅ Cleanup only after sheet closes
           onAutoDismissed: () {
@@ -371,6 +379,10 @@ class ReportsController extends GetxController {
           title: AppStrings.thankYouForReporting(context),
           message: AppStrings.yourInputMakesSovangelsStrongerStaySafe(context),
           isButtons: false,
+          crossTap: () {
+            clearControllers();
+            context.pop();
+          },
 
           /// ✅ Navigate ONLY after sheet is closed
           onAutoDismissed: () {

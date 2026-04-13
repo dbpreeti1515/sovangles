@@ -6,7 +6,7 @@ import 'package:go_router/go_router.dart';
 import '../../../data/data sources/local/user_prefrence.dart';
 import '../../../data/services/chat_service.dart';
 import '../../../utils/routes/app_constants.dart';
-import '../Model/chatListModel.dart';
+import '../Model/chat_list_model.dart';
 import '../chat_request/chat_request.dart';
 
 class RequestChatController extends GetxController {
@@ -49,9 +49,7 @@ class RequestChatController extends GetxController {
   /// ✅ ACCEPT CHAT (socket + navigation)
   Future<void> acceptChat(ChatDataModel chat, BuildContext context) async {
     final userId = await getUserId();
-    final otherUser = chat.participants?.firstWhere((u) => u.userId != userId);
-
-    if (otherUser == null) return;
+    final otherUser = chat.participants.firstWhere((u) => u.userId != userId);
 
     chatService.acceptChat(otherUser.userId!, chat.chatRoomId!);
 
