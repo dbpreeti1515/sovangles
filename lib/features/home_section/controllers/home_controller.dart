@@ -47,6 +47,7 @@ class HomeScreenController extends GetxController {
   final Rx<LatLng?> userLocation = Rx<LatLng?>(null);
   final RxBool isSearchLocation = false.obs; // is search location
   final RxDouble zoom = 14.0.obs; // zoom
+  final RxDouble bearing = 0.0.obs; // bearing
 
   // Rx variables to hold the custom icons for different colors
   Rx<BitmapDescriptor?> customIconRed = Rx<BitmapDescriptor?>(
@@ -376,7 +377,28 @@ class HomeScreenController extends GetxController {
   // ------------------- On camera move -----------------
   void onCameraMove(CameraPosition position) {
     zoom.value = position.zoom;
+    bearing.value = position.bearing;
     update();
+  }
+
+  /// Resets the map rotation to North (0 bearing)
+  Future<void> resetMapRotation(BuildContext context) async {
+    if (googleMapController.value == null) return;
+
+    try {
+      await googleMapController.value!.animateCamera(
+        CameraUpdate.newCameraPosition(
+          CameraPosition(
+            target: userLocation.value ?? LatLng(22.7196, 75.8577),
+            zoom: zoom.value,
+            bearing: 0.0,
+            tilt: 0.0,
+          ),
+        ),
+      );
+    } catch (e) {
+      debugPrint('Error resetting map rotation: $e');
+    }
   }
 
   // ------------------- Get dynamic radius -----------------

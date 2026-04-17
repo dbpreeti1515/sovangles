@@ -190,6 +190,7 @@ class _MapScreenState extends State<MapScreen> {
                   },
 
                   onCameraMove: mapController.onCameraMove,
+                  compassEnabled: true,
                   onTap: (position) =>
                       _handleMapTap(context, mapController, position),
                   initialCameraPosition: CameraPosition(
@@ -237,6 +238,50 @@ class _MapScreenState extends State<MapScreen> {
               return hasLocations
                   ? buildRouteDetailsBottomSheet(context, mapController)
                   : const SizedBox.shrink();
+            }),
+
+            // Compass Arrow
+            Obx(() {
+              final isRotated = mapController.bearing.value.abs() > 0.1;
+              return AnimatedPositioned(
+                duration: const Duration(milliseconds: 300),
+                right: sizer.w(16),
+                bottom: sizer.h(220), // Above the bottom sheet/controls
+                child: AnimatedOpacity(
+                  duration: const Duration(milliseconds: 300),
+                  opacity: isRotated ? 1.0 : 0.0,
+                  child: IgnorePointer(
+                    ignoring: !isRotated,
+                    child: InkWell(
+                      onTap: mapController.resetMapRotation,
+                      child: Container(
+                        padding: EdgeInsets.all(sizer.w(10)),
+                        decoration: BoxDecoration(
+                          color: AppColors.white,
+                          shape: BoxShape.circle,
+                          boxShadow: [
+                            BoxShadow(
+                              color: AppColors.black.withAlpha(20),
+                              blurRadius: 4,
+                              offset: const Offset(0, 2),
+                            ),
+                          ],
+                        ),
+                        child: Transform.rotate(
+                          angle:
+                              -mapController.bearing.value *
+                              (3.141592653589793 / 180),
+                          child: Icon(
+                            Icons.navigation,
+                            color: AppColors.red,
+                            size: sizer.w(28),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              );
             }),
           ],
         ),

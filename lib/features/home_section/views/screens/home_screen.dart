@@ -116,7 +116,7 @@ class _HomeScreenState extends State<HomeScreen> {
               webCameraControlPosition: WebCameraControlPosition.bottomLeft,
               myLocationEnabled: true,
               myLocationButtonEnabled: false,
-              compassEnabled: false,
+              compassEnabled: true,
               zoomControlsEnabled: true,
               onCameraMove: homeMapController.onCameraMove,
               onTap: (position) => _handleMapTap(context, position),
@@ -557,6 +557,26 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ],
           ),
+          // Compass Arrow
+          Obx(() {
+            final isRotated = homeMapController.bearing.value.abs() > 0.1;
+            return AnimatedOpacity(
+              duration: const Duration(milliseconds: 300),
+              opacity: isRotated ? 1.0 : 0.0,
+              child: IgnorePointer(
+                ignoring: !isRotated,
+                child: _buildMapControlButton(
+                  sizer,
+                  Icons.navigation,
+                  () => homeMapController.resetMapRotation(context),
+                  iconRotateAngle:
+                      -homeMapController.bearing.value *
+                      (3.141592653589793 / 180),
+                  iconColor: AppColors.red,
+                ),
+              ),
+            );
+          }),
         ],
       ),
     );
@@ -619,8 +639,10 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget _buildMapControlButton(
     AppSizer sizer,
     IconData icon,
-    VoidCallback onTap,
-  ) {
+    VoidCallback onTap, {
+    double iconRotateAngle = 0,
+    Color? iconColor,
+  }) {
     return GestureDetector(
       onTap: onTap,
       child: Container(
@@ -637,7 +659,14 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ],
         ),
-        child: Icon(icon, color: AppColors.primary, size: sizer.w(20)),
+        child: Transform.rotate(
+          angle: iconRotateAngle,
+          child: Icon(
+            icon,
+            color: iconColor ?? AppColors.primary,
+            size: sizer.w(20),
+          ),
+        ),
       ),
     );
   }

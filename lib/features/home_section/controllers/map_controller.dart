@@ -143,6 +143,9 @@ class MapController extends GetxController {
   final Rx<TravelMode?> selectedVehicle = Rx<TravelMode?>(TravelMode.walking);
   final Rx<TravelMode?> routeVehicle = Rx<TravelMode?>(TravelMode.walking);
 
+  // Compass/Bearing state
+  final RxDouble bearing = 0.0.obs;
+
   // Getter to check if routes are available
   bool get hasRoutes => basePolylines.isNotEmpty;
 
@@ -336,7 +339,28 @@ class MapController extends GetxController {
   /// Called when camera moves - updates zoom and incident circle radii
   void onCameraMove(CameraPosition position) {
     zoom.value = position.zoom;
+    bearing.value = position.bearing;
     _updateIncidentCircleRadii();
+  }
+
+  /// Resets the map rotation to North (0 bearing)
+  Future<void> resetMapRotation() async {
+    if (googleMapController.value == null) return;
+
+    try {
+      await googleMapController.value!.animateCamera(
+        CameraUpdate.newCameraPosition(
+          CameraPosition(
+            target: userLocation.value ?? defaultLocation,
+            zoom: zoom.value,
+            bearing: 0.0,
+            tilt: 0.0,
+          ),
+        ),
+      );
+    } catch (e) {
+      debugPrint('Error resetting map rotation: $e');
+    }
   }
 
   /// Animates camera to user's current location
