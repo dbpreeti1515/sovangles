@@ -1,9 +1,7 @@
 class AppUrls {
   // base url is the url of the api this url directly pass on a dioNetworkmethod
-//   static const String baseUrl = 'https://sovangels-7zaau.ondigitalocean.app';
+  //   static const String baseUrl = 'https://sovangels-7zaau.ondigitalocean.app';
   static const String baseUrl = 'https://api.sovangels.com';
-
-
 
   static const String apiVersion = "/api/v1";
 
@@ -78,4 +76,7 @@ class AppUrls {
   static const String startVeriffSession = "$apiVersion/veriff/start-session";
   static const String updateVeriffStatus =
       "$apiVersion/veriff/successfully-submitted";
+
+  // For Managing Report History
+  static const String getMyReports = "$apiVersion/report";
 }

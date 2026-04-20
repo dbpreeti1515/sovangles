@@ -238,4 +238,34 @@ class ProfileRepo {
       rethrow;
     }
   }
+
+  // For Get Veriff Web View
+  Future<MapSD> getMyReports({required int page, required int limit}) async {
+    try {
+      return await services.sendHttpRequest0(
+        url: AppUrls.getMyReports,
+        method: DioMethod.get,
+        queryParams: {
+          "page": page,
+          "limit": limit,
+        },
+        useToken: true,
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  // For Delete Report
+  Future<MapSD> deleteMyReport(String id) async {
+    try {
+      return await services.sendHttpRequest0(
+        url: "${AppUrls.getMyReports}/$id",
+        method: DioMethod.delete,
+        useToken: true,
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
 }

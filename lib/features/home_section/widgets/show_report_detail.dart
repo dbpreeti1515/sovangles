@@ -8,6 +8,7 @@ import 'package:sovangels/features/home_section/widgets/incident_card.dart';
 import 'package:sovangels/utils/components/text/app_text.dart';
 import 'package:sovangels/utils/constants/app_colors.dart';
 import 'package:sovangels/utils/constants/app_sizer.dart';
+import 'package:sovangels/utils/constants/app_strings.dart';
 import 'package:sovangels/utils/helper/geocoding_helper.dart';
 
 void showReportDetailsBottomSheet(
@@ -83,13 +84,13 @@ void showReportDetailsBottomSheet(
                             )
                           : Future.value(
                               AddressResult(
-                                address: 'Unknown location',
+                                address: AppStrings.unknown(context),
                                 subAddress: '',
                               ),
                             ),
                       builder: (context, snapshot) {
                         if (!snapshot.hasData) {
-                          return const Text('Fetching location...');
+                          return Text(AppStrings.fetchingLocation(context));
                         }
                         final data = snapshot.data!;
                         return Column(

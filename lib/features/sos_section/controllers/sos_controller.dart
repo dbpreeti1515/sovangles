@@ -57,7 +57,6 @@ class SosController extends GetxController {
     try {
       // Don't restore while snackbar/dialog should be visually suppressed
       if (suppressSnackBar.value || isAlertDialogOpen.value) {
-        print('*********************************************************');
         return;
       }
       final isActive = await getEmergencyAlertStatus();

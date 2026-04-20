@@ -380,5 +380,13 @@
     "memberSince": "Miembro desde",
     "sosHasBeenCancelled": "El SOS ha sido cancelado",
     "chatHasEnded": "El chat ha finalizado",
-    "noIncidentTypesAvailable": "No hay tipos de incidentes disponibles"
+    "noIncidentTypesAvailable": "No hay tipos de incidentes disponibles",
+    "myReports": "Mis informes",
+    "trust": "Confianza",
+    "delete": "Eliminar",
+    "fetchingLocation": "Obteniendo ubicación...",
+    "deleteReport": "Eliminar informe",
+    "deleteReportDesc": "¿Estás seguro de que quieres eliminar este informe?",
+    "noReportsYet": "No has enviado ningún informe todavía. Tu historial de informes aparecerá aquí.",
+    "noReportsFound": "No se encontraron informes"
 }

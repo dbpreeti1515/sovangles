@@ -5,7 +5,6 @@ import 'package:go_router/go_router.dart';
 
 import '../../../data/data sources/local/user_prefrence.dart';
 import '../../../data/services/chat_service.dart';
-import '../../../utils/routes/app_constants.dart';
 import '../Model/chat_list_model.dart';
 import '../chat_request/chat_request.dart';
 
@@ -53,10 +52,6 @@ class RequestChatController extends GetxController {
 
     chatService.acceptChat(otherUser.userId!, chat.chatRoomId!);
 
-    pushRoute(
-      context,
-      AppConstants.chatScreenRoute,
-      extra: {'chatId': chat.chatRoomId},
-    );
+  if(context.mounted)
   }
 }

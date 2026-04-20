@@ -29,4 +29,5 @@ class AppConstants {
   static const String selectLocationRoute = '/select_location_screen';
 
   static const String veriffWebViewRoute = '/veriff_web_view_screen';
+  static const String myReportsRoute = '/my_reports_screen';
 }

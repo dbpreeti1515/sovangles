@@ -379,5 +379,13 @@
     "memberSince": "Membre depuis",
     "sosHasBeenCancelled": "Le SOS a été annulé",
     "chatHasEnded": "La conversation est terminée",
-    "noIncidentTypesAvailable": "Aucun type d'incident disponible"
+    "noIncidentTypesAvailable": "Aucun type d'incident disponible",
+    "myReports": "Mes rapports",
+    "trust": "Confiance",
+    "delete": "Supprimer",
+    "fetchingLocation": "Récupération de la position...",
+    "deleteReport": "Supprimer le rapport",
+    "deleteReportDesc": "Êtes-vous sûr de vouloir supprimer ce rapport?",
+    "noReportsYet": "Vous n'avez soumis aucun rapport. Votre historique de rapports apparaîtra ici.",
+    "noReportsFound": "Aucun rapport trouvé"
 }

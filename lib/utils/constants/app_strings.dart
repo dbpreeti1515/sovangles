@@ -859,4 +859,20 @@ class AppStrings {
       _translate(context, 'chatHasEnded');
   static String noIncidentTypesAvailable(BuildContext context) =>
       _translate(context, 'noIncidentTypesAvailable');
+
+  static String myReports(BuildContext context) =>
+      _translate(context, 'myReports');
+
+  static String trust(BuildContext context) => _translate(context, 'trust');
+  static String delete(BuildContext context) => _translate(context, 'delete');
+  static String fetchingLocation(BuildContext context) =>
+      _translate(context, 'fetchingLocation');
+  static String deleteReport(BuildContext context) =>
+      _translate(context, 'deleteReport');
+  static String deleteReportDesc(BuildContext context) =>
+      _translate(context, 'deleteReportDesc');
+  static String noReportsYet(BuildContext context) =>
+      _translate(context, 'noReportsYet');
+  static String noReportsFound(BuildContext context) =>
+      _translate(context, 'noReportsFound');
 }

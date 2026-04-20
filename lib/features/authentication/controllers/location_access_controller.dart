@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
@@ -44,16 +46,6 @@ class LocationAccessController extends GetxController {
     try {
       isLoading.value = true;
 
-      // Check if location services are enabled
-      final serviceEnabled = await isLocationServiceEnabled();
-      if (!serviceEnabled) {
-        if (context.mounted) {
-          showToast(AppStrings.pleaseEnableLocationServicesToContinue(context));
-        }
-        isLoading.value = false;
-        return;
-      }
-
       // Request location permission
       final status = await requestPermission();
 
@@ -76,8 +68,10 @@ class LocationAccessController extends GetxController {
           showToast(AppStrings.locationPermissionRequired(context));
         }
       }
-    } catch (e) {
-      debugPrint('Error requesting location permission: $e');
+    } catch (e, st) {
+      log("@@@@@@@@@@@@@@@@@@@@@@@@@@${e.toString()}");
+      log("@@@@@@@@@@@@@@@@@@@@@@@@@@${st.toString()}");
+
       if (context.mounted) {
         showToast(AppStrings.failedToRequestLocationPermission(context));
       }
