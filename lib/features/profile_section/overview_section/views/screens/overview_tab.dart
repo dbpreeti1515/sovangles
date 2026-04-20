@@ -336,7 +336,7 @@ class OverviewTab extends StatelessWidget {
                           ),
                           child: AppText(
                             text:
-                                "${userOverview?.trust?.capitalizeFirst ?? ''} Trust",
+                                "${userOverview?.trust?.capitalizeFirst ?? ''} ${AppStrings.trust(context)}",
                             fontSize: mq.width * 0.032,
                             fontWeight: FontWeight.w400,
                             color: AppColors.green,
@@ -382,30 +382,10 @@ class OverviewTab extends StatelessWidget {
                     padding: EdgeInsets.symmetric(horizontal: mq.width * 0.02),
                     child: GestureDetector(
                       onTap: () {
-                        // final verificationStatus = userOverview
-                        //     ?.identityVerification
-                        //     ?.status
-                        //     ?.toLowerCase();
-
-                        // if (verificationStatus == 'pending') {
-                        //   final reason =
-                        //       userOverview?.identityVerification?.reason;
-                        //   final message = reason != null && reason.isNotEmpty
-                        //       ? reason
-                        //       : AppStrings.yourIdIsNotVerifiedPleaseVerifyYourId(
-                        //           context,
-                        //         );
-                        //   Fluttertoast.showToast(
-                        //     msg: message,
-                        //     toastLength: Toast.LENGTH_SHORT,
-                        //     gravity: ToastGravity.BOTTOM,
-                        //   );
-                        // } else {
                         context.push(
                           AppConstants.verifyIdScreen,
                           extra: "Profile_Flow",
                         );
-                        // }
                       },
                       child: Container(
                         height: mq.height * 0.05,
@@ -482,13 +462,18 @@ class OverviewTab extends StatelessWidget {
                   value: '${userOverview?.totalVotes ?? 0}',
                   description: AppStrings.fromCommunity(context),
                 ),
-                ReportsContainer(
-                  icon: Icons.warning_amber_sharp,
-                  iconColor: Colors.orange,
-                  title: AppStrings.reports(context),
-                  value: '${userOverview?.totalReports ?? 0}',
-                  description:
-                      '${userOverview?.totalReports ?? 0} ${AppStrings.verified(context)}',
+                GestureDetector(
+                  onTap: () {
+                    context.push(AppConstants.myReportsRoute);
+                  },
+                  child: ReportsContainer(
+                    icon: Icons.warning_amber_sharp,
+                    iconColor: Colors.orange,
+                    title: AppStrings.reports(context),
+                    value: '${userOverview?.totalReports ?? 0}',
+                    description:
+                        '${userOverview?.totalReports ?? 0} ${AppStrings.verified(context)}',
+                  ),
                 ),
               ],
             ),

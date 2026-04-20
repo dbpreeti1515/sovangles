@@ -4,6 +4,7 @@ import 'package:sovangels/features/chatting_section/views/screens/chat_list_scre
 import 'package:sovangels/features/chatting_section/views/screens/chat_detail_screen.dart';
 import 'package:sovangels/features/home_section/views/screens/map_screen.dart';
 import 'package:sovangels/features/authentication/views/screens/verrif_web_view.dart';
+import 'package:sovangels/features/profile_section/overview_section/views/screens/my_report_screen.dart';
 import 'package:sovangels/features/profile_section/setting_section/views/screens/change_language_screen.dart';
 import 'package:sovangels/features/profile_section/setting_section/views/screens/emergency_contact_screen.dart';
 import 'package:sovangels/features/profile_section/setting_section/views/screens/verify_new_number.dart';
@@ -140,7 +141,7 @@ class AppRoutes {
       // Change Password route
       GoRoute(
         path: AppConstants.createPasswordRoute,
-        pageBuilder: (context, state) { 
+        pageBuilder: (context, state) {
           final data = state.extra as Map<String, dynamic>;
           final phonenumber = data['phoneNumber'] as String;
 
@@ -212,40 +213,39 @@ class AppRoutes {
             _buildTransitionPage(context, state, ChangeLanguageScreen()),
       ),
 
-  GoRoute(
-  path: AppConstants.mapRoute,
-  pageBuilder: (context, state) {
-    LatLng? initialLocation;
+      GoRoute(
+        path: AppConstants.mapRoute,
+        pageBuilder: (context, state) {
+          LatLng? initialLocation;
 
-    // ✅ Get query params
-    final q = state.uri.queryParameters['q'];
-    final userId = state.uri.queryParameters['userId'];
-    final sosId = state.uri.queryParameters['sosId'];
+          // ✅ Get query params
+          final q = state.uri.queryParameters['q'];
+          final userId = state.uri.queryParameters['userId'];
+          final sosId = state.uri.queryParameters['sosId'];
 
-    // ✅ Parse location from q=lat,lng
-    if (q != null) {
-      final parts = q.split(',');
-      if (parts.length >= 2) {
-        final lat = double.tryParse(parts[0].trim());
-        final lng = double.tryParse(parts[1].trim());
-        if (lat != null && lng != null) {
-          initialLocation = LatLng(lat, lng);
-        }
-      }
-    }
+          // ✅ Parse location from q=lat,lng
+          if (q != null) {
+            final parts = q.split(',');
+            if (parts.length >= 2) {
+              final lat = double.tryParse(parts[0].trim());
+              final lng = double.tryParse(parts[1].trim());
+              if (lat != null && lng != null) {
+                initialLocation = LatLng(lat, lng);
+              }
+            }
+          }
 
-    return _buildTransitionPage(
-      context,
-      state,
-      MapScreen(
-        initialLocation: initialLocation,
-        userId: userId,
-        sosId: sosId,
+          return _buildTransitionPage(
+            context,
+            state,
+            MapScreen(
+              initialLocation: initialLocation,
+              userId: userId,
+              sosId: sosId,
+            ),
+          );
+        },
       ),
-    );
-  },
-),
-
 
       GoRoute(
         path: AppConstants.chatListRoute,
@@ -324,6 +324,11 @@ class AppRoutes {
           final sessionUrl = data?["sessionUrl"] ?? "";
           return VeriffWebViewScreen(sessionUrl: sessionUrl);
         },
+      ),
+      GoRoute(
+        path: AppConstants.myReportsRoute,
+        pageBuilder: (context, state) =>
+            _buildTransitionPage(context, state, MyReportScreen()),
       ),
     ],
   );

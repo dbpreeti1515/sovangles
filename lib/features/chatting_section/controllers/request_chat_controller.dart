@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get_rx/src/rx_types/rx_types.dart';
 import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 import 'package:go_router/go_router.dart';
-
 import '../../../data/data sources/local/user_prefrence.dart';
 import '../../../data/services/chat_service.dart';
 import '../../../utils/routes/app_constants.dart';
@@ -53,10 +52,12 @@ class RequestChatController extends GetxController {
 
     chatService.acceptChat(otherUser.userId!, chat.chatRoomId!);
 
-    pushRoute(
-      context,
-      AppConstants.chatScreenRoute,
-      extra: {'chatId': chat.chatRoomId},
-    );
+    if (context.mounted) {
+      pushRoute(
+        context,
+        AppConstants.chatScreenRoute,
+        extra: {'chatId': chat.chatRoomId},
+      );
+    }
   }
 }

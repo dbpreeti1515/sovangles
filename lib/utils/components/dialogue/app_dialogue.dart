@@ -58,9 +58,7 @@ class AppDialogue {
                 ),
                 SizedBox(height: sizer.h(8)),
                 AppText(
-                  text:
-                      description ??
-                '',
+                  text: description ?? '',
                   fontSize: sizer.w(14),
                   color: AppColors.greyText,
                   fontWeight: FontWeight.w500,
